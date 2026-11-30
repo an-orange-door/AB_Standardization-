@@ -1,0 +1,17 @@
+import hou, os, sys
+out = sys.argv[1]
+geo = hou.node('/obj').createNode('geo','g')
+sub = geo.createNode('subnet','secret')
+box = sub.createNode('box')
+w = sub.createNode('attribwrangle','SECRETWRANGLE'); w.setInput(0, box)
+w.parm('snippet').set('// SECRET_VEX_MARKER\n@P.y += sin(@P.x*12.345);')
+py = sub.createNode('python','LICENSEGATE'); py.setInput(0, w)
+py.parm('python').set("# SECRET_PYSOP_MARKER\nimport hou\nif not hou.node('..').hdaModule().check():\n    raise hou.NodeError('AssetBash: licence not found')\n")
+outn = sub.createNode('output'); outn.setInput(0, py)
+hda = sub.createDigitalAsset(name='bbtest::gate::1.0', hda_file_name=os.path.join(out,'open.hda'), description='Gate')
+d = hda.type().definition()
+d.addSection('PythonModule', "# SECRET_PY_MARKER\nimport os\ndef check():\n    return os.environ.get('AB_LIC')=='ok'\n")
+d.setExtraFileOption('PythonModule/IsPython', True)
+d.save(d.libraryFilePath(), template_node=hda)
+d.save(os.path.join(out,'ship','blackbox.hda'), template_node=hda, black_box=True)
+print("built")

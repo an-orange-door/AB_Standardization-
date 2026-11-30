@@ -1,0 +1,272 @@
+{
+ "AB::TrashCanGenerator::2.0": {
+  "i": 14,
+  "fails": [
+   {
+    "sec": 0.0,
+    "prims": 184,
+    "hugebbox": [
+     0.0,
+     1.3189943709683164e+24,
+     0.0
+    ],
+    "combo": [
+     [
+      "trsh_box_width",
+      0.01
+     ]
+    ]
+   }
+  ],
+  "ran": 14,
+  "skipped": 0,
+  "singles": 14,
+  "pairs": 0,
+  "base": {
+   "sec": 0.19,
+   "prims": 488
+  },
+  "maxsec": 1.63
+ },
+ "AB::MailBoxGenerator::2.0": {
+  "i": 21,
+  "fails": [],
+  "ran": 21,
+  "skipped": 0,
+  "singles": 21,
+  "pairs": 0,
+  "base": {
+   "sec": 0.02,
+   "prims": 2509
+  },
+  "maxsec": 0.2
+ },
+ "AB::ElectricBoxGenerator::2.0": {
+  "i": 27,
+  "fails": [],
+  "ran": 27,
+  "skipped": 0,
+  "singles": 27,
+  "pairs": 0,
+  "base": {
+   "sec": 0.02,
+   "prims": 121
+  },
+  "maxsec": 0.06
+ },
+ "AB::BusStopGenerator::2.0": {
+  "i": 32,
+  "fails": [],
+  "ran": 32,
+  "skipped": 0,
+  "singles": 32,
+  "pairs": 0,
+  "base": {
+   "sec": 0.04,
+   "prims": 173
+  },
+  "maxsec": 0.16
+ },
+ "AB::FireHydrantGenerator::2.0": {
+  "i": 20,
+  "fails": [],
+  "ran": 20,
+  "skipped": 0,
+  "singles": 12,
+  "pairs": 8,
+  "base": {
+   "sec": 0.75,
+   "prims": 7547
+  },
+  "maxsec": 0.84
+ },
+ "AB::HardwareMaker::2.0": {
+  "i": 86,
+  "fails": [],
+  "ran": 86,
+  "skipped": 0,
+  "singles": 34,
+  "pairs": 52,
+  "base": {
+   "sec": 0.06,
+   "prims": 372
+  },
+  "maxsec": 0.1
+ },
+ "AB::DoorHardware::2.0": {
+  "i": 578,
+  "fails": [],
+  "ran": 578,
+  "skipped": 0,
+  "singles": 82,
+  "pairs": 496,
+  "base": {
+   "sec": 0.07,
+   "prims": 973
+  },
+  "maxsec": 0.09
+ },
+ "AB::SignPlate::1.0": {
+  "i": 27,
+  "fails": [
+   {
+    "sec": 0.0,
+    "prims": 0,
+    "empty": true,
+    "combo": [
+     [
+      "Shape",
+      6
+     ]
+    ]
+   }
+  ],
+  "ran": 27,
+  "skipped": 0,
+  "singles": 27,
+  "pairs": 0,
+  "base": {
+   "sec": 1.26,
+   "prims": 218
+  },
+  "maxsec": 0.0
+ },
+ "AB::SignLibrary::1.0": {
+  "i": 11,
+  "fails": [],
+  "ran": 11,
+  "skipped": 0,
+  "singles": 11,
+  "pairs": 0,
+  "base": {
+   "sec": 0.01,
+   "prims": 50
+  },
+  "maxsec": 0.0
+ },
+ "AB::WindowsCreateCopies::2.0": {
+  "i": 9,
+  "fails": [],
+  "ran": 9,
+  "skipped": 0,
+  "singles": 9,
+  "pairs": 0,
+  "base": {
+   "sec": 0.02,
+   "prims": 13
+  },
+  "maxsec": 0.0
+ },
+ "AB::DoorsCreateCopies::1.2": {
+  "i": 99,
+  "fails": [],
+  "ran": 99,
+  "skipped": 0,
+  "singles": 29,
+  "pairs": 70,
+  "base": {
+   "sec": 0.66,
+   "prims": 1766
+  },
+  "maxsec": 2.06
+ },
+ "AB::StreetSignGenerator::3.0": {
+  "i": 53,
+  "fails": [],
+  "ran": 53,
+  "skipped": 0,
+  "singles": 29,
+  "pairs": 24,
+  "base": {
+   "sec": 0.77,
+   "prims": 1840
+  },
+  "maxsec": 0.18
+ },
+ "AB::UtilityPoleGenerator::3.0": {
+  "i": 51,
+  "fails": [],
+  "ran": 51,
+  "skipped": 0,
+  "singles": 49,
+  "pairs": 2,
+  "base": {
+   "sec": 0.21,
+   "prims": 18058
+  },
+  "maxsec": 0.3
+ },
+ "AB::StreetLightGenerator::2.2": {
+  "i": 640,
+  "fails": [],
+  "ran": 640,
+  "skipped": 0,
+  "singles": 178,
+  "pairs": 462,
+  "base": {
+   "sec": 0.53,
+   "prims": 3261
+  },
+  "maxsec": 0.11
+ },
+ "AB::DoorGenerator::4.0": {
+  "i": 394,
+  "fails": [],
+  "ran": 394,
+  "skipped": 0,
+  "singles": 86,
+  "pairs": 308,
+  "base": {
+   "sec": 0.61,
+   "prims": 1190
+  },
+  "maxsec": 0.21
+ },
+ "AB::WindowGenerator::3.1": {
+  "i": 830,
+  "fails": [],
+  "ran": 830,
+  "skipped": 0,
+  "singles": 134,
+  "pairs": 696,
+  "base": {
+   "sec": 0.09,
+   "prims": 268
+  },
+  "maxsec": 0.06
+ },
+ "AB::HighwaySignGenerator::5.0": {
+  "i": 205,
+  "fails": [
+   {
+    "sec": 9.23,
+    "prims": 30358,
+    "combo": [
+     [
+      "AddUVLayout",
+      1
+     ]
+    ]
+   },
+   {
+    "sec": 30.32,
+    "prims": 14258,
+    "combo": [
+     [
+      "AutoSignGeneration",
+      0
+     ]
+    ]
+   }
+  ],
+  "ran": 205,
+  "skipped": 0,
+  "singles": 91,
+  "pairs": 114,
+  "base": {
+   "sec": 0.83,
+   "prims": 30358
+  },
+  "maxsec": 30.32
+ }
+}

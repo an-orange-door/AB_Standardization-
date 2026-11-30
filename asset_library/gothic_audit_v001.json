@@ -1,0 +1,7066 @@
+{
+ "audit": "gothic_audit_v001",
+ "date": "2026-11-25",
+ "root": "U:/FinalAssets/AB_models_pg/gothic/",
+ "method": "read-only; one hython 22.0.368 process per geometry file; iinfo for textures",
+ "assumed_scale_to_m": {
+  "PG_AD_church_wall_001": null,
+  "PG_prague_cemetery_001": 0.1,
+  "PG_prague_cemetery_002": 0.001,
+  "PG_prague_cemetery_003": 0.1,
+  "PG_prague_cemetery_004": 0.1,
+  "PG_prague_cemetery_005": 0.1,
+  "PG_prague_cemetery_006": 0.1,
+  "PG_prague_cemetery_007": 0.1,
+  "PG_prague_cemetery_008": 0.1,
+  "PG_prague_cemetery_009": 0.1,
+  "PG_prague_cemetery_010": 0.1,
+  "PG_prague_cemetery_012": 0.1,
+  "PG_prague_cemetery_014": 0.1,
+  "PG_prague_cemetery_015": null
+ },
+ "normal_convention_measured": {
+  "ue4_presets": "DirectX",
+  "unity_presets": "OpenGL",
+  "PG_prague_cemetery_001/base/1001_Normal.png": "same G handedness as DirectX (corr +0.92), not an OpenGL twin"
+ },
+ "assets": {
+  "PG_AD_church_wall_001": {
+   "class_": "Backdrop module",
+   "est_hours": 4,
+   "issues": "No BaseColor (vcols only); 2 UDIMs (spec prefers single atlas); 2,084-tri proxy that relies on maps; \"AB_AD\u2026rebuild\" naming; scale ambiguous",
+   "fixes": "Owner: vcols = albedo? \u2192 derive BaseColor; decide UDIM vs atlas; scale; rename; pivot",
+   "game_mesh": "PG_AD_church_wall_001/AB_AD_church_wall_rebuild_001_LR_Merged_AB_AD_church_wall_rebuild_001_LR_Merged.obj",
+   "texel_px_per_raw_unit": {
+    "8192": 492.9,
+    "4096": 246.5
+   }
+  },
+  "PG_prague_cemetery_001": {
+   "class_": "Hero (plot, several tombs + ground)",
+   "est_hours": 3,
+   "issues": "147 n-gons; 216k tris; 4 competing texture sets; lettering on a plaque; base 0.9 units below origin",
+   "fixes": "Pick set; triangulate n-gons; decimate to hero cap; pivot; inscription review",
+   "game_mesh": "PG_prague_cemetery_001/geo/PG_prague_cemetery_001_MR_01.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 192.0,
+    "4096": 96.0
+   }
+  },
+  "PG_prague_cemetery_002": {
+   "class_": "Set dressing",
+   "est_hours": 2.5,
+   "issues": "**100\u00d7 bigger than siblings** (1,360 units); 1 floater; 3 competing sets",
+   "fixes": "\u00d70.001 scale; delete floater; pick set; pivot",
+   "game_mesh": "PG_prague_cemetery_002/geo/PG_prague_cemetery_002_MR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 3.4,
+    "4096": 1.7
+   }
+  },
+  "PG_prague_cemetery_003": {
+   "class_": "Set dressing (large)",
+   "est_hours": 3,
+   "issues": "359k tris; 8 legacy Material_100x on one tile; `geo_export` FBX unwelded (12k pieces); LR LOD chain has mismatched UVs; 2 autosave .spp (7.5 GB)",
+   "fixes": "Use geo/MR; collapse materials; decimate; regenerate LODs; drop geo_export + autosaves",
+   "game_mesh": "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_MR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 331.2,
+    "4096": 165.6
+   }
+  },
+  "PG_prague_cemetery_004": {
+   "class_": "Hero (ornate arched headstone)",
+   "est_hours": 2.5,
+   "issues": "Origin at mid-height (base \u221211.9); 25 n-gons; 163k tris; lettering bands; 2 sets",
+   "fixes": "Pivot; triangulate; decimate; pick set; inscription review",
+   "game_mesh": "PG_prague_cemetery_004/geo/PG_prague_cemetery_004_HR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 245.4,
+    "4096": 122.7
+   }
+  },
+  "PG_prague_cemetery_005": {
+   "class_": "Set dressing",
+   "est_hours": 2,
+   "issues": "Floating 6.4 units above origin; 3 floaters; low texel density at 4K",
+   "fixes": "Pivot; delete floaters; rename maps",
+   "game_mesh": "PG_prague_cemetery_005/geo/PG_prague_cemetery_005_HR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 190.7,
+    "4096": 95.3
+   }
+  },
+  "PG_prague_cemetery_006": {
+   "class_": "Set dressing",
+   "est_hours": 2,
+   "issues": "26 floaters; flat box-clip sides (X \u00b110, Z +7)",
+   "fixes": "Delete floaters; pivot; rename",
+   "game_mesh": "PG_prague_cemetery_006/geo/PG_prague_cemetery_006_HR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 210.1,
+    "4096": 105.0
+   }
+  },
+  "PG_prague_cemetery_007": {
+   "class_": "Hero (tall mossy monument group)",
+   "est_hours": 2.5,
+   "issues": "30 floaters; 18 non-manifold edges; only 4K; scan stored as misnamed `\u2026002_HR.bgeo.sc`; heavy baked shade in BaseColor",
+   "fixes": "Delete floaters; clean; rename scan; optionally re-bake 8K from scan; delight check",
+   "game_mesh": "PG_prague_cemetery_007/geo/fbx/PG_prague_cemetery_007_MR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 151.7,
+    "4096": 75.9
+   }
+  },
+  "PG_prague_cemetery_008": {
+   "class_": "Set dressing",
+   "est_hours": 2,
+   "issues": "2,460 open edges (highest of the cemetery game meshes); 2 zero-area prims; duplicate texture folders",
+   "fixes": "Clean; check holes vs ground cut; dedupe maps; pivot",
+   "game_mesh": "PG_prague_cemetery_008/geo/PG_prague_cemetery_008_HR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 251.8,
+    "4096": 125.9
+   }
+  },
+  "PG_prague_cemetery_009": {
+   "class_": "Hero (pediment tomb plot with ground)",
+   "est_hours": 2.5,
+   "issues": "**Full script inscription panel**; 25 floaters; 123k tris; lowest texel density (669 px/m @4K)",
+   "fixes": "Inscription decision; delete floaters; decimate; ship 8K for hero",
+   "game_mesh": "PG_prague_cemetery_009/geo/PG_prague_cemetery_009_HR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 133.8,
+    "4096": 66.9
+   }
+  },
+  "PG_prague_cemetery_010": {
+   "class_": "Set dressing",
+   "est_hours": 2.5,
+   "issues": "245k tris (all quads); 12 floaters in HR (4 in `geo_exports` copy); origin 2.1 below base",
+   "fixes": "Use geo_exports copy; decimate; pivot",
+   "game_mesh": "PG_prague_cemetery_010/geo/PG_prague_cemetery_010_HR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 220.3,
+    "4096": 110.2
+   }
+  },
+  "PG_prague_cemetery_012": {
+   "class_": "Hero (winged angel sculpture)",
+   "est_hours": 2.5,
+   "issues": "**No normals**; 45 n-gons; 122k tris; sculpture \u2192 copyright question",
+   "fixes": "Add normals; triangulate; decimate; IP check",
+   "game_mesh": "PG_prague_cemetery_012/geo/PG_prague_cemetery_012_MR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 308.0,
+    "4096": 154.0
+   }
+  },
+  "PG_prague_cemetery_014": {
+   "class_": "Set dressing (large)",
+   "est_hours": 2,
+   "issues": "Scan saved as `\u2026033_MASTER.fbx`; texture names contain `.bgeo.sc`; 167k tris; box-clip sides",
+   "fixes": "Rename scan + maps; decimate; pivot",
+   "game_mesh": "PG_prague_cemetery_014/geo/PG_prague_cemetery_014_HR.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 165.2,
+    "4096": 82.6
+   }
+  },
+  "PG_prague_cemetery_015": {
+   "class_": "Insert / relief plaque",
+   "est_hours": 4,
+   "issues": "**No textures**; size normalised to ~1 unit; 219 n-gons; 9 non-manifold; 2 zero-area; 229k tris",
+   "fixes": "Export maps from .spp; owner gives real size; triangulate; clean; decimate",
+   "game_mesh": "PG_prague_cemetery_015/geo/PG_prague_cemetery_015_MR_01.fbx",
+   "texel_px_per_raw_unit": {
+    "8192": 6442.8,
+    "4096": 3221.4
+   }
+  }
+ },
+ "geometry": {
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_054.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_054.fbx",
+   "size_mb": 0.2,
+   "mtime": "2019-03-08",
+   "load_s": 0.3,
+   "points": 694,
+   "prims": 1329,
+   "vertices": 4005,
+   "prim_types": {},
+   "triangles": 1347,
+   "prim_vertex_hist": {
+    "tri": 1311,
+    "quad": 18,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 368.58179937826935,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -5.79524,
+    0.52866,
+    1.82537
+   ],
+   "bbox_max": [
+    7.01219,
+    16.30578,
+    12.19696
+   ],
+   "bbox_size": [
+    12.80743,
+    15.77712,
+    10.37159
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "N",
+     "P",
+     "fbx_rotation",
+     "fbx_scale"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    1.0006,
+    0.9765
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 1329
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6927
+   },
+   "uv_area_total": 0.6927,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout5"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 2025,
+   "open_edges": 45,
+   "nonmanifold_edges": 0,
+   "total_s": 0.5,
+   "peak_rss_gb": 0.61
+  },
+  "PG_AD_church_wall_001/AB_AD_church_wall_rebuild_001_LR_Merged_AB_AD_church_wall_rebuild_001_LR_Merged.obj": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_AD_church_wall_001/AB_AD_church_wall_rebuild_001_LR_Merged_AB_AD_church_wall_rebuild_001_LR_Merged.obj",
+   "size_mb": 0.2,
+   "mtime": "2020-04-10",
+   "load_s": 0.1,
+   "points": 1249,
+   "prims": 1044,
+   "vertices": 4172,
+   "prim_types": {},
+   "triangles": 2084,
+   "prim_vertex_hist": {
+    "tri": 4,
+    "quad": 1040,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 407.93067218665965,
+   "degenerate_prims": 2,
+   "zero_area_prims": 2,
+   "bbox_min": [
+    -5.59624,
+    -7.69931,
+    -1.0
+   ],
+   "bbox_max": [
+    5.61208,
+    7.13727,
+    0.45151
+   ],
+   "bbox_size": [
+    11.20832,
+    14.83658,
+    1.45151
+   ],
+   "attribs": {
+    "point": [
+     "P"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [],
+    "detail": []
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0,
+    0.0
+   ],
+   "uv_max": [
+    1.9459,
+    1.0
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 484,
+    "1002": 560
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7453,
+    "1002": 0.7318
+   },
+   "uv_area_total": 1.4771,
+   "zero_uv_area_prims": 2,
+   "pieces": 3,
+   "piece_prim_counts_top": [
+    484,
+    456,
+    104
+   ],
+   "tiny_pieces_lt10prims": 0,
+   "edges": 2292,
+   "open_edges": 412,
+   "nonmanifold_edges": 0,
+   "total_s": 0.3,
+   "peak_rss_gb": 0.61
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_04.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_04.fbx",
+   "size_mb": 0.3,
+   "mtime": "2019-03-08",
+   "load_s": 0.2,
+   "points": 1394,
+   "prims": 2658,
+   "vertices": 8045,
+   "prim_types": {},
+   "triangles": 2729,
+   "prim_vertex_hist": {
+    "tri": 2587,
+    "quad": 71,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 374.8404033774277,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -5.79732,
+    0.52866,
+    1.82699
+   ],
+   "bbox_max": [
+    7.0125,
+    16.34385,
+    12.19918
+   ],
+   "bbox_size": [
+    12.80982,
+    15.81519,
+    10.37219
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "N",
+     "P",
+     "fbx_rotation",
+     "fbx_scale"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.9983,
+    0.972
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 2658
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7188
+   },
+   "uv_area_total": 0.7188,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout4"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 4054,
+   "open_edges": 63,
+   "nonmanifold_edges": 0,
+   "total_s": 0.4,
+   "peak_rss_gb": 0.62
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_03.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_03.fbx",
+   "size_mb": 0.6,
+   "mtime": "2019-03-08",
+   "load_s": 0.3,
+   "points": 2898,
+   "prims": 5317,
+   "vertices": 16331,
+   "prim_types": {},
+   "triangles": 5697,
+   "prim_vertex_hist": {
+    "tri": 4937,
+    "quad": 380,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 377.1303711437795,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -5.79454,
+    0.51389,
+    1.82653
+   ],
+   "bbox_max": [
+    7.01629,
+    16.34497,
+    12.20016
+   ],
+   "bbox_size": [
+    12.81083,
+    15.83108,
+    10.37364
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "N",
+     "P",
+     "fbx_rotation",
+     "fbx_scale"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    1.0008,
+    0.9863
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 5317
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6928
+   },
+   "uv_area_total": 0.6928,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout3"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 8217,
+   "open_edges": 103,
+   "nonmanifold_edges": 0,
+   "total_s": 0.4,
+   "peak_rss_gb": 0.62
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_02.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_02.fbx",
+   "size_mb": 1.3,
+   "mtime": "2019-03-08",
+   "load_s": 0.4,
+   "points": 6263,
+   "prims": 10635,
+   "vertices": 33633,
+   "prim_types": {},
+   "triangles": 12363,
+   "prim_vertex_hist": {
+    "tri": 8907,
+    "quad": 1728,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 376.4190754341689,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -5.79454,
+    0.49918,
+    1.82719
+   ],
+   "bbox_max": [
+    7.01557,
+    16.3532,
+    12.20027
+   ],
+   "bbox_size": [
+    12.81011,
+    15.85402,
+    10.37308
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "N",
+     "P",
+     "fbx_rotation",
+     "fbx_scale"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.9998,
+    0.9986
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 10635
+   },
+   "uv_area_by_tile": {
+    "1001": 0.693
+   },
+   "uv_area_total": 0.693,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout2"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 16901,
+   "open_edges": 169,
+   "nonmanifold_edges": 0,
+   "total_s": 0.6,
+   "peak_rss_gb": 0.62
+  },
+  "PG_prague_cemetery_008/geo_exports/PG_prague_cemetery_008.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_008/geo_exports/PG_prague_cemetery_008.fbx",
+   "size_mb": 3.4,
+   "mtime": "2020-05-05",
+   "load_s": 0.6,
+   "points": 22639,
+   "prims": 43110,
+   "vertices": 129330,
+   "prim_types": {},
+   "triangles": 43110,
+   "prim_vertex_hist": {
+    "tri": 43110,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 672.4012441348697,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -7.78896,
+    -0.12146,
+    -5.50659
+   ],
+   "bbox_max": [
+    6.76611,
+    20.27051,
+    8.55911
+   ],
+   "bbox_size": [
+    14.55507,
+    20.39198,
+    14.06571
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "N",
+     "uv",
+     "tangentu",
+     "tangentv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": []
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.999,
+    0.9972
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 43110
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6355
+   },
+   "uv_area_total": 0.6355,
+   "zero_uv_area_prims": 1,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribdelete2"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 65895,
+   "open_edges": 2460,
+   "nonmanifold_edges": 0,
+   "total_s": 0.8,
+   "peak_rss_gb": 0.66
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_01.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_01.fbx",
+   "size_mb": 6.8,
+   "mtime": "2019-03-08",
+   "load_s": 1.2,
+   "points": 35726,
+   "prims": 35452,
+   "vertices": 141808,
+   "prim_types": {},
+   "triangles": 70904,
+   "prim_vertex_hist": {
+    "tri": 81,
+    "quad": 35290,
+    "ngon_gt4": 81,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 375.63244047758053,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -5.7912,
+    0.49854,
+    1.8288
+   ],
+   "bbox_max": [
+    7.01041,
+    16.35432,
+    12.192
+   ],
+   "bbox_size": [
+    12.8016,
+    15.85578,
+    10.3632
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "N",
+     "P",
+     "fbx_rotation",
+     "fbx_scale"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    1.0009,
+    0.998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 35452
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7455
+   },
+   "uv_area_total": 0.7455,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 71181,
+   "open_edges": 554,
+   "nonmanifold_edges": 0,
+   "total_s": 1.4,
+   "peak_rss_gb": 0.65
+  },
+  "PG_prague_cemetery_007/geo/fbx/PG_prague_cemetery_007_MR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_007/geo/fbx/PG_prague_cemetery_007_MR.fbx",
+   "size_mb": 7.2,
+   "mtime": "2020-04-10",
+   "load_s": 1.5,
+   "points": 14757,
+   "prims": 28854,
+   "vertices": 86562,
+   "prim_types": {},
+   "triangles": 28854,
+   "prim_vertex_hist": {
+    "tri": 28854,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1833.7886750217444,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -6.7229,
+    -1.04043,
+    -15.5514
+   ],
+   "bbox_max": [
+    13.90555,
+    35.62352,
+    6.66859
+   ],
+   "bbox_size": [
+    20.62845,
+    36.66395,
+    22.21999
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    0.9948,
+    0.9949
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 28854
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6292
+   },
+   "uv_area_total": 0.6292,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 31,
+   "piece_prim_counts_top": [
+    28734,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "tiny_pieces_lt10prims": 30,
+   "edges": 43574,
+   "open_edges": 622,
+   "nonmanifold_edges": 18,
+   "total_s": 2.1,
+   "peak_rss_gb": 0.64
+  },
+  "PG_prague_cemetery_012/geo/PG_prague_cemetery_012_MR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_012/geo/PG_prague_cemetery_012_MR.fbx",
+   "size_mb": 8.4,
+   "mtime": "2020-04-10",
+   "load_s": 1.6,
+   "points": 61015,
+   "prims": 60876,
+   "vertices": 243340,
+   "prim_types": {},
+   "triangles": 121588,
+   "prim_vertex_hist": {
+    "tri": 209,
+    "quad": 60622,
+    "ngon_gt4": 45,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 458.11389234698015,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -3.3528,
+    2.1336,
+    -4.52641
+   ],
+   "bbox_max": [
+    2.61046,
+    20.11741,
+    6.57174
+   ],
+   "bbox_size": [
+    5.96326,
+    17.98381,
+    11.09815
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "none",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.9989,
+    0.9946
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 60876
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6476
+   },
+   "uv_area_total": 0.6476,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout4"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 121894,
+   "open_edges": 448,
+   "nonmanifold_edges": 0,
+   "total_s": 1.9,
+   "peak_rss_gb": 0.67
+  },
+  "PG_prague_cemetery_002/geo/PG_prague_cemetery_002_MR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_002/geo/PG_prague_cemetery_002_MR.fbx",
+   "size_mb": 8.7,
+   "mtime": "2020-04-01",
+   "load_s": 1.7,
+   "points": 17379,
+   "prims": 33413,
+   "vertices": 100458,
+   "prim_types": {},
+   "triangles": 33632,
+   "prim_vertex_hist": {
+    "tri": 33194,
+    "quad": 219,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 3710198.178899222,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -436.20016,
+    -29.67504,
+    -439.92633
+   ],
+   "bbox_max": [
+    403.97522,
+    1330.97095,
+    577.34271
+   ],
+   "bbox_size": [
+    840.17538,
+    1360.64599,
+    1017.26904
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0,
+    0.0
+   ],
+   "uv_max": [
+    1.0,
+    0.9971
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 33413
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6508
+   },
+   "uv_area_total": 0.6508,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "transform1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 2,
+   "piece_prim_counts_top": [
+    33411,
+    2
+   ],
+   "tiny_pieces_lt10prims": 1,
+   "edges": 50936,
+   "open_edges": 1414,
+   "nonmanifold_edges": 0,
+   "total_s": 1.9,
+   "peak_rss_gb": 0.64
+  },
+  "PG_prague_cemetery_010/geo_exports/PG_prague_cemetery_010.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_010/geo_exports/PG_prague_cemetery_010.fbx",
+   "size_mb": 11.3,
+   "mtime": "2020-05-05",
+   "load_s": 1.5,
+   "points": 122501,
+   "prims": 122288,
+   "vertices": 489152,
+   "prim_types": {},
+   "triangles": 244576,
+   "prim_vertex_hist": {
+    "tri": 0,
+    "quad": 122288,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 896.2514840953311,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -3.63649,
+    2.1336,
+    -6.75341
+   ],
+   "bbox_max": [
+    4.90746,
+    27.12672,
+    6.61148
+   ],
+   "bbox_size": [
+    8.54395,
+    24.99312,
+    13.36489
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "N",
+     "uv",
+     "tangentu",
+     "tangentv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": []
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.9992,
+    0.9988
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 122288
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6483
+   },
+   "uv_area_total": 0.6483,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribdelete1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 4,
+   "piece_prim_counts_top": [
+    122236,
+    24,
+    22,
+    6
+   ],
+   "tiny_pieces_lt10prims": 1,
+   "edges": 244796,
+   "open_edges": 440,
+   "nonmanifold_edges": 0,
+   "total_s": 1.8,
+   "peak_rss_gb": 0.77
+  },
+  "PG_prague_cemetery_008/geo/PG_prague_cemetery_008_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_008/geo/PG_prague_cemetery_008_HR.fbx",
+   "size_mb": 11.4,
+   "mtime": "2020-04-12",
+   "load_s": 2.0,
+   "points": 22639,
+   "prims": 43110,
+   "vertices": 129330,
+   "prim_types": {},
+   "triangles": 43110,
+   "prim_vertex_hist": {
+    "tri": 43110,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 672.4012377914285,
+   "degenerate_prims": 2,
+   "zero_area_prims": 2,
+   "bbox_min": [
+    -7.78896,
+    -0.12146,
+    -5.50659
+   ],
+   "bbox_max": [
+    6.76611,
+    20.27051,
+    8.55911
+   ],
+   "bbox_size": [
+    14.55507,
+    20.39198,
+    14.06571
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.999,
+    0.9972
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 43110
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6355
+   },
+   "uv_area_total": 0.6355,
+   "zero_uv_area_prims": 1,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribdelete2"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 65895,
+   "open_edges": 2460,
+   "nonmanifold_edges": 0,
+   "total_s": 2.2,
+   "peak_rss_gb": 0.65
+  },
+  "PG_prague_cemetery_005/geo/PG_prague_cemetery_005_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_005/geo/PG_prague_cemetery_005_HR.fbx",
+   "size_mb": 12.8,
+   "mtime": "2020-04-13",
+   "load_s": 4.6,
+   "points": 25263,
+   "prims": 49999,
+   "vertices": 149997,
+   "prim_types": {},
+   "triangles": 49999,
+   "prim_vertex_hist": {
+    "tri": 49999,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1277.809917900437,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -9.06877,
+    6.37497,
+    -4.9034
+   ],
+   "bbox_max": [
+    6.75801,
+    37.6321,
+    2.82379
+   ],
+   "bbox_size": [
+    15.82677,
+    31.25713,
+    7.72719
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    1.0002,
+    0.987
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 49999
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6923
+   },
+   "uv_area_total": 0.6923,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 4,
+   "piece_prim_counts_top": [
+    49987,
+    4,
+    4,
+    4
+   ],
+   "tiny_pieces_lt10prims": 3,
+   "edges": 75263,
+   "open_edges": 529,
+   "nonmanifold_edges": 0,
+   "total_s": 4.8,
+   "peak_rss_gb": 0.66
+  },
+  "PG_prague_cemetery_006/geo/PG_prague_cemetery_006_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_006/geo/PG_prague_cemetery_006_HR.fbx",
+   "size_mb": 17.3,
+   "mtime": "2020-04-12",
+   "load_s": 3.1,
+   "points": 35338,
+   "prims": 69003,
+   "vertices": 207537,
+   "prim_types": {},
+   "triangles": 69531,
+   "prim_vertex_hist": {
+    "tri": 68475,
+    "quad": 528,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1155.0508444650059,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -10.0,
+    -0.22059,
+    -13.79034
+   ],
+   "bbox_max": [
+    10.00001,
+    18.50478,
+    7.0
+   ],
+   "bbox_size": [
+    20.00001,
+    18.72537,
+    20.79034
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    1.0001,
+    0.9805
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 69003
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7594
+   },
+   "uv_area_total": 0.7594,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribdelete2"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 27,
+   "piece_prim_counts_top": [
+    68875,
+    20,
+    12,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+   ],
+   "tiny_pieces_lt10prims": 24,
+   "edges": 104322,
+   "open_edges": 1107,
+   "nonmanifold_edges": 0,
+   "total_s": 3.3,
+   "peak_rss_gb": 0.67
+  },
+  "PG_prague_cemetery_004/geo/PG_prague_cemetery_004_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_004/geo/PG_prague_cemetery_004_HR.fbx",
+   "size_mb": 29.3,
+   "mtime": "2020-04-12",
+   "load_s": 4.8,
+   "points": 81492,
+   "prims": 81317,
+   "vertices": 325269,
+   "prim_types": {},
+   "triangles": 162635,
+   "prim_vertex_hist": {
+    "tri": 24,
+    "quad": 81268,
+    "ngon_gt4": 25,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 779.92461737702,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -5.46215,
+    -11.8872,
+    -0.55452
+   ],
+   "bbox_max": [
+    5.85776,
+    15.0229,
+    4.53822
+   ],
+   "bbox_size": [
+    11.31991,
+    26.9101,
+    5.09274
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.0015
+   ],
+   "uv_max": [
+    0.9987,
+    0.999
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 81317
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6997
+   },
+   "uv_area_total": 0.6997,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvtransform1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 162808,
+   "open_edges": 347,
+   "nonmanifold_edges": 0,
+   "total_s": 5.4,
+   "peak_rss_gb": 0.71
+  },
+  "PG_prague_cemetery_009/geo/PG_prague_cemetery_009_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_009/geo/PG_prague_cemetery_009_HR.fbx",
+   "size_mb": 30.8,
+   "mtime": "2020-04-12",
+   "load_s": 4.8,
+   "points": 62828,
+   "prims": 123485,
+   "vertices": 370455,
+   "prim_types": {},
+   "triangles": 123485,
+   "prim_vertex_hist": {
+    "tri": 123485,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 2210.5587915378783,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -8.01425,
+    1.14815,
+    -13.52646
+   ],
+   "bbox_max": [
+    12.33688,
+    37.82439,
+    14.07984
+   ],
+   "bbox_size": [
+    20.35113,
+    36.67624,
+    27.6063
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.0
+   ],
+   "uv_max": [
+    1.0002,
+    0.989
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 123485
+   },
+   "uv_area_by_tile": {
+    "1001": 0.5896
+   },
+   "uv_area_total": 0.5896,
+   "zero_uv_area_prims": 4,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribdelete3"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 26,
+   "piece_prim_counts_top": [
+    123212,
+    54,
+    44,
+    30,
+    18,
+    15,
+    14,
+    12,
+    10,
+    9
+   ],
+   "tiny_pieces_lt10prims": 17,
+   "edges": 186377,
+   "open_edges": 2299,
+   "nonmanifold_edges": 0,
+   "total_s": 5.1,
+   "peak_rss_gb": 0.72
+  },
+  "PG_prague_cemetery_003/geo_export/PG_prague_cemetery_003.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo_export/PG_prague_cemetery_003.fbx",
+   "size_mb": 33.6,
+   "mtime": "2020-05-05",
+   "load_s": 4.9,
+   "points": 282728,
+   "prims": 358514,
+   "vertices": 1075542,
+   "prim_types": {},
+   "triangles": 358514,
+   "prim_vertex_hist": {
+    "tri": 358514,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 465.24851570272085,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -6.096,
+    0.21104,
+    1.18777
+   ],
+   "bbox_max": [
+    7.3152,
+    16.44539,
+    13.13783
+   ],
+   "bbox_size": [
+    13.4112,
+    16.23434,
+    11.95006
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "N",
+     "uv",
+     "Cd",
+     "Alpha",
+     "tangentu",
+     "tangentv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": []
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    0.9998,
+    0.9768
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 358514
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7605
+   },
+   "uv_area_total": 0.7605,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 12386,
+   "piece_prim_counts_top": [
+    19206,
+    15697,
+    12956,
+    11970,
+    10923,
+    10088,
+    9340,
+    9067,
+    8978,
+    8610
+   ],
+   "tiny_pieces_lt10prims": 10348,
+   "edges": 636987,
+   "open_edges": 198432,
+   "nonmanifold_edges": 0,
+   "total_s": 5.5,
+   "peak_rss_gb": 1.04
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003.obj": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003.obj",
+   "size_mb": 37.8,
+   "mtime": "2020-04-14",
+   "load_s": 4.8,
+   "points": 181677,
+   "prims": 358514,
+   "vertices": 1075542,
+   "prim_types": {},
+   "triangles": 358514,
+   "prim_vertex_hist": {
+    "tri": 358514,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 465.2486132895397,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -6.096,
+    0.21104,
+    1.18777
+   ],
+   "bbox_max": [
+    7.3152,
+    16.4454,
+    13.1378
+   ],
+   "bbox_size": [
+    13.4112,
+    16.23436,
+    11.95003
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "N"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "shop_materialpath"
+    ],
+    "detail": []
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    0.9998,
+    0.9768
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 358514
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7605
+   },
+   "uv_area_total": 0.7605,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 1,
+     "sample": [
+      "/mat/1001"
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 540318,
+   "open_edges": 5094,
+   "nonmanifold_edges": 0,
+   "total_s": 5.4,
+   "peak_rss_gb": 0.9
+  },
+  "PG_prague_cemetery_001/geo/PG_prague_cemetery_001_MR_01.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_001/geo/PG_prague_cemetery_001_MR_01.fbx",
+   "size_mb": 39.0,
+   "mtime": "2019-03-08",
+   "load_s": 6.6,
+   "points": 108188,
+   "prims": 107766,
+   "vertices": 431065,
+   "prim_types": {},
+   "triangles": 215533,
+   "prim_vertex_hist": {
+    "tri": 147,
+    "quad": 107472,
+    "ngon_gt4": 147,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1344.498610375876,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -9.75359,
+    -0.89504,
+    -9.144
+   ],
+   "bbox_max": [
+    10.36321,
+    37.7542,
+    7.3152
+   ],
+   "bbox_size": [
+    20.1168,
+    38.64924,
+    16.4592
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    0.9997,
+    0.9834
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 107766
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7388
+   },
+   "uv_area_total": 0.7388,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "normal1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 215960,
+   "open_edges": 855,
+   "nonmanifold_edges": 0,
+   "total_s": 6.9,
+   "peak_rss_gb": 0.74
+  },
+  "PG_prague_cemetery_015/geo/PG_prague_cemetery_015_MR_01.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_015/geo/PG_prague_cemetery_015_MR_01.fbx",
+   "size_mb": 42.0,
+   "mtime": "2019-03-08",
+   "load_s": 8.1,
+   "points": 114928,
+   "prims": 114497,
+   "vertices": 457630,
+   "prim_types": {},
+   "triangles": 228636,
+   "prim_vertex_hist": {
+    "tri": 577,
+    "quad": 113701,
+    "ngon_gt4": 219,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1.28834324069868,
+   "degenerate_prims": 2,
+   "zero_area_prims": 2,
+   "bbox_min": [
+    -0.48854,
+    -0.4807,
+    -0.04809
+   ],
+   "bbox_max": [
+    0.48044,
+    0.48343,
+    0.04803
+   ],
+   "bbox_size": [
+    0.96899,
+    0.96412,
+    0.09612
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    0.9999,
+    0.9993
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 114497
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7969
+   },
+   "uv_area_total": 0.7969,
+   "zero_uv_area_prims": 2,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribdelete1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 229421,
+   "open_edges": 1230,
+   "nonmanifold_edges": 9,
+   "total_s": 8.5,
+   "peak_rss_gb": 0.75
+  },
+  "PG_prague_cemetery_014/geo/PG_prague_cemetery_014_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_014/geo/PG_prague_cemetery_014_HR.fbx",
+   "size_mb": 42.1,
+   "mtime": "2020-04-13",
+   "load_s": 7.5,
+   "points": 83854,
+   "prims": 166063,
+   "vertices": 498746,
+   "prim_types": {},
+   "triangles": 166620,
+   "prim_vertex_hist": {
+    "tri": 165507,
+    "quad": 555,
+    "ngon_gt4": 1,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1658.1843976223308,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -11.67984,
+    0.20969,
+    -15.0
+   ],
+   "bbox_max": [
+    15.00002,
+    33.8453,
+    5.0
+   ],
+   "bbox_size": [
+    26.67986,
+    33.63562,
+    20.0
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.9991,
+    0.9967
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 166063
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6745
+   },
+   "uv_area_total": 0.6745,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 249920,
+   "open_edges": 1094,
+   "nonmanifold_edges": 0,
+   "total_s": 7.9,
+   "peak_rss_gb": 0.76
+  },
+  "PG_prague_cemetery_010/geo/PG_prague_cemetery_010_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_010/geo/PG_prague_cemetery_010_HR.fbx",
+   "size_mb": 43.5,
+   "mtime": "2020-04-12",
+   "load_s": 8.6,
+   "points": 122833,
+   "prims": 122288,
+   "vertices": 489152,
+   "prim_types": {},
+   "triangles": 244576,
+   "prim_vertex_hist": {
+    "tri": 0,
+    "quad": 122288,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 896.2516119307894,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -3.63649,
+    2.1336,
+    -6.75341
+   ],
+   "bbox_max": [
+    4.90746,
+    27.12672,
+    6.61148
+   ],
+   "bbox_size": [
+    8.54395,
+    24.99312,
+    13.36489
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    0.9992,
+    0.9988
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 122288
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6483
+   },
+   "uv_area_total": 0.6483,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribdelete1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 13,
+   "piece_prim_counts_top": [
+    121708,
+    206,
+    171,
+    44,
+    40,
+    30,
+    29,
+    24,
+    22,
+    6
+   ],
+   "tiny_pieces_lt10prims": 4,
+   "edges": 245128,
+   "open_edges": 1104,
+   "nonmanifold_edges": 0,
+   "total_s": 10.8,
+   "peak_rss_gb": 0.76
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_MR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003_MR.fbx",
+   "size_mb": 58.0,
+   "mtime": "2019-03-07",
+   "load_s": 12.1,
+   "points": 181677,
+   "prims": 358516,
+   "vertices": 1075548,
+   "prim_types": {},
+   "triangles": 358516,
+   "prim_vertex_hist": {
+    "tri": 358516,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 465.2485170433845,
+   "degenerate_prims": 2,
+   "zero_area_prims": 2,
+   "bbox_min": [
+    -6.096,
+    0.21104,
+    1.18777
+   ],
+   "bbox_max": [
+    7.3152,
+    16.44539,
+    13.13783
+   ],
+   "bbox_size": [
+    13.4112,
+    16.23434,
+    11.95006
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "N",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1002_group",
+     "Material_1007_group",
+     "Material_1003_group",
+     "Material_1008_group",
+     "Material_1005_group",
+     "Material_1001_group",
+     "shop_materialpath",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap",
+     "coverage",
+     "numnonpacked"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0
+   ],
+   "uv_max": [
+    0.9998,
+    0.9768
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 358516
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7605
+   },
+   "uv_area_total": 0.7605,
+   "zero_uv_area_prims": 2,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 8,
+     "sample": [
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1003",
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1006",
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1005",
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1002",
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1007",
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1004",
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1001",
+      "/obj/PG_prague_cemetery_003_01_v002_fbx/materials/Material_1008"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "uvlayout1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 540319,
+   "open_edges": 5094,
+   "nonmanifold_edges": 2,
+   "total_s": 12.8,
+   "peak_rss_gb": 0.92
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_003/geo/PG_prague_cemetery_003_HR.fbx",
+   "size_mb": 201.8,
+   "mtime": "2019-03-07",
+   "load_s": 42.4,
+   "points": 633695,
+   "prims": 1260949,
+   "vertices": 3785021,
+   "prim_types": {},
+   "triangles": 1263123,
+   "prim_vertex_hist": {
+    "tri": 1258775,
+    "quad": 2174,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 486.95187068522023,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -6.096,
+    0.21104,
+    1.18777
+   ],
+   "bbox_max": [
+    7.3152,
+    16.44989,
+    13.13783
+   ],
+   "bbox_size": [
+    13.4112,
+    16.23885,
+    11.95006
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "N",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1002_group",
+     "Material_1007_group",
+     "Material_1003_group",
+     "Material_1008_group",
+     "Material_1005_group",
+     "Material_1001_group",
+     "shop_materialpath",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    0.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 1260949
+   },
+   "uv_area_by_tile": {
+    "1001": 1.662
+   },
+   "uv_area_total": 1.662,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 8,
+     "sample": [
+      "Material_1003",
+      "Material_1006",
+      "Material_1005",
+      "Material_1001",
+      "Material_1007",
+      "Material_1002",
+      "Material_1004",
+      "Material_1008"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file2"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 1894770,
+   "open_edges": 4523,
+   "nonmanifold_edges": 2,
+   "total_s": 44.3,
+   "peak_rss_gb": 1.69
+  },
+  "PG_prague_cemetery_014/geo/PG_prague_cemetery_033_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_014/geo/PG_prague_cemetery_033_MASTER.fbx",
+   "size_mb": 203.5,
+   "mtime": "2020-04-13",
+   "load_s": 39.0,
+   "points": 336686,
+   "prims": 671052,
+   "vertices": 2013921,
+   "prim_types": {},
+   "triangles": 671817,
+   "prim_vertex_hist": {
+    "tri": 670287,
+    "quad": 765,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 3403.0895517174986,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -25.0,
+    0.0,
+    -30.00001
+   ],
+   "bbox_max": [
+    24.94652,
+    33.85238,
+    15.0
+   ],
+   "bbox_size": [
+    49.94652,
+    33.85238,
+    45.0
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1007_group",
+     "Material_1001_group",
+     "Material_1012_group",
+     "Material_1009_group",
+     "Material_1003_group",
+     "Material_1006_group",
+     "Material_1011_group",
+     "Material_1008_group",
+     "Material_1013_group",
+     "Material_1002_group",
+     "Material_1005_group",
+     "shop_materialpath",
+     "Material_1010_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    9.9978,
+    1.9978
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 56653,
+    "1002": 87822,
+    "1003": 44882,
+    "1004": 53253,
+    "1005": 21709,
+    "1006": 30750,
+    "1007": 31089,
+    "1008": 28389,
+    "1009": 80944,
+    "1010": 13414,
+    "1011": 33995,
+    "1012": 95188,
+    "1013": 92964
+   },
+   "uv_area_by_tile": {
+    "1001": 0.326,
+    "1002": 0.3475,
+    "1003": 0.4622,
+    "1004": 0.4082,
+    "1005": 0.156,
+    "1006": 0.3161,
+    "1007": 0.2621,
+    "1008": 0.1685,
+    "1009": 0.1775,
+    "1010": 0.1247,
+    "1011": 0.0739,
+    "1012": 0.1375,
+    "1013": 0.2344
+   },
+   "uv_area_total": 3.1946,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 13,
+     "sample": [
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1006",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1003",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1007",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1013",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1002",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1011",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1001",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1010",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1004",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1008",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1009",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1005",
+      "/obj/PG_prague_cemetery_033_v001_fbx/materials/Material_1012"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "OUT"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 1007741,
+   "open_edges": 1561,
+   "nonmanifold_edges": 0,
+   "total_s": 42.7,
+   "peak_rss_gb": 1.28
+  },
+  "PG_prague_cemetery_007/geo/bgeo/PG_prague_cemetery_002_HR.bgeo.sc": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_007/geo/bgeo/PG_prague_cemetery_002_HR.bgeo.sc",
+   "size_mb": 269.4,
+   "mtime": "2019-03-02",
+   "load_s": 35.3,
+   "points": 3221873,
+   "prims": 6432560,
+   "vertices": 19301285,
+   "prim_types": {},
+   "triangles": 6436165,
+   "prim_vertex_hist": {
+    "tri": 6428956,
+    "quad": 3603,
+    "ngon_gt4": 1,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 2196.7666582050524,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -6.7056,
+    -1.12456,
+    -15.53886
+   ],
+   "bbox_max": [
+    13.87495,
+    35.81011,
+    6.65277
+   ],
+   "bbox_size": [
+    20.58055,
+    36.93467,
+    22.19163
+   ],
+   "attribs": {
+    "point": [
+     "P",
+     "N",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "shop_materialpath"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    7.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 918050,
+    "1002": 1012360,
+    "1003": 636262,
+    "1004": 898886,
+    "1005": 963719,
+    "1006": 812117,
+    "1007": 950742,
+    "1008": 240424
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6155,
+    "1002": 0.6512,
+    "1003": 0.4633,
+    "1004": 0.6253,
+    "1005": 0.6806,
+    "1006": 0.5364,
+    "1007": 0.5605,
+    "1008": 0.1513
+   },
+   "uv_area_total": 4.2841,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 8,
+     "sample": [
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1003",
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1001",
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1008",
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1002",
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1004",
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1006",
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1007",
+      "/obj/PG_prague_cemetery_007_v001_fbx/materials/Material_1005"
+     ]
+    }
+   },
+   "pieces": 34,
+   "piece_prim_counts_top": [
+    6429856,
+    286,
+    216,
+    206,
+    196,
+    192,
+    138,
+    136,
+    134,
+    126
+   ],
+   "tiny_pieces_lt10prims": 5,
+   "edges": 9654394,
+   "open_edges": 7521,
+   "nonmanifold_edges": 9,
+   "total_s": 42.5,
+   "peak_rss_gb": 4.87
+  },
+  "PG_prague_cemetery_005/geo/PG_prague_cemetery_005_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_005/geo/PG_prague_cemetery_005_MASTER.fbx",
+   "size_mb": 430.7,
+   "mtime": "2020-04-13",
+   "load_s": 79.9,
+   "points": 715695,
+   "prims": 1428266,
+   "vertices": 4285743,
+   "prim_types": {},
+   "triangles": 1429211,
+   "prim_vertex_hist": {
+    "tri": 1427321,
+    "quad": 945,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1483.7661928745474,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -9.09647,
+    5.75,
+    -4.93741
+   ],
+   "bbox_max": [
+    6.84325,
+    39.39963,
+    2.86771
+   ],
+   "bbox_size": [
+    15.93971,
+    33.64963,
+    7.80512
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1009_group",
+     "Material_1002_group",
+     "Material_1007_group",
+     "Material_1003_group",
+     "Material_1008_group",
+     "Material_1005_group",
+     "Material_1001_group",
+     "shop_materialpath",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    8.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 121988,
+    "1002": 68183,
+    "1003": 44341,
+    "1004": 127756,
+    "1005": 224801,
+    "1006": 268343,
+    "1007": 320883,
+    "1008": 225719,
+    "1009": 26252
+   },
+   "uv_area_by_tile": {
+    "1001": 0.1435,
+    "1002": 0.0713,
+    "1003": 0.0467,
+    "1004": 0.1293,
+    "1005": 0.2408,
+    "1006": 0.3069,
+    "1007": 0.3755,
+    "1008": 0.2516,
+    "1009": 0.0251
+   },
+   "uv_area_total": 1.5907,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 9,
+     "sample": [
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1005",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1007",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1001",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1004",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1008",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1003",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1006",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1009",
+      "/obj/PG_prague_cemetery_005_v001_fbx/materials/Material_1002"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file3"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 2,
+   "piece_prim_counts_top": [
+    1428256,
+    10
+   ],
+   "tiny_pieces_lt10prims": 0,
+   "edges": 2143992,
+   "open_edges": 2241,
+   "nonmanifold_edges": 0,
+   "total_s": 82.0,
+   "peak_rss_gb": 2.01
+  },
+  "PG_prague_cemetery_009/geo/PG_prague_cemetery_009_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_009/geo/PG_prague_cemetery_009_MASTER.fbx",
+   "size_mb": 554.5,
+   "mtime": "2020-04-12",
+   "load_s": 308.4,
+   "points": 2001007,
+   "prims": 3999999,
+   "vertices": 11999997,
+   "prim_types": {},
+   "triangles": 3999999,
+   "prim_vertex_hist": {
+    "tri": 3999999,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 2269.871860918998,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -8.01425,
+    1.14815,
+    -13.53
+   ],
+   "bbox_max": [
+    12.33688,
+    37.82439,
+    14.08492
+   ],
+   "bbox_size": [
+    20.35113,
+    36.67624,
+    27.61492
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1007_group",
+     "Material_1001_group",
+     "Material_1009_group",
+     "Material_1003_group",
+     "Material_1006_group",
+     "Material_1011_group",
+     "Material_1008_group",
+     "Material_1002_group",
+     "Material_1005_group",
+     "shop_materialpath",
+     "Material_1010_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "none",
+   "uv_min": [
+    0.0005,
+    0.0005
+   ],
+   "uv_max": [
+    0.9995,
+    0.9995
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 3999999
+   },
+   "uv_area_by_tile": {
+    "1001": 6.7338
+   },
+   "uv_area_total": 6.7338,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 11,
+     "sample": [
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1002",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1005",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1001",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1003",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1004",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1007",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1006",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1010",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1008",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1009",
+      "/obj/PG_prague_cemetery_009_v001_fbx/materials/Material_1011"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 26,
+   "piece_prim_counts_top": [
+    3994565,
+    754,
+    738,
+    681,
+    458,
+    393,
+    276,
+    246,
+    218,
+    212
+   ],
+   "tiny_pieces_lt10prims": 0,
+   "edges": 6001070,
+   "open_edges": 2143,
+   "nonmanifold_edges": 0,
+   "total_s": 345.2,
+   "peak_rss_gb": 3.97
+  },
+  "PG_prague_cemetery_012/geo/PG_prague_cemetery_012_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_012/geo/PG_prague_cemetery_012_HR.fbx",
+   "size_mb": 636.1,
+   "mtime": "2020-04-10",
+   "load_s": 122.9,
+   "points": 1998110,
+   "prims": 3993941,
+   "vertices": 11981823,
+   "prim_types": {},
+   "triangles": 3993941,
+   "prim_vertex_hist": {
+    "tri": 3993941,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 796.6772107824684,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -6.25724,
+    0.0,
+    -7.78059
+   ],
+   "bbox_max": [
+    6.25724,
+    20.13867,
+    7.78059
+   ],
+   "bbox_size": [
+    12.51448,
+    20.13867,
+    15.56119
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "N",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "patch",
+     "Material_1004_group",
+     "Material_1002_group",
+     "Material_1007_group",
+     "Material_1003_group",
+     "Material_1005_group",
+     "Material_1001_group",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    6.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 676788,
+    "1002": 721518,
+    "1003": 601609,
+    "1004": 633265,
+    "1005": 588487,
+    "1006": 450127,
+    "1007": 322147
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7816,
+    "1002": 0.7794,
+    "1003": 7.8303,
+    "1004": 1.8365,
+    "1005": 1.9309,
+    "1006": 0.5824,
+    "1007": 0.4206
+   },
+   "uv_area_total": 14.1618,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file2"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 5992241,
+   "open_edges": 2659,
+   "nonmanifold_edges": 0,
+   "total_s": 129.2,
+   "peak_rss_gb": 3.95
+  },
+  "PG_prague_cemetery_001/geo/PG_prague_cemetery_001_HR_01.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_001/geo/PG_prague_cemetery_001_HR_01.fbx",
+   "size_mb": 692.9,
+   "mtime": "2019-03-08",
+   "load_s": 134.9,
+   "points": 2001423,
+   "prims": 4000000,
+   "vertices": 12000000,
+   "prim_types": {},
+   "triangles": 4000000,
+   "prim_vertex_hist": {
+    "tri": 4000000,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1486.9445059143281,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -10.77011,
+    -1.52681,
+    -10.25227
+   ],
+   "bbox_max": [
+    11.63332,
+    37.76781,
+    8.81977
+   ],
+   "bbox_size": [
+    22.40343,
+    39.29462,
+    19.07204
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "N",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1007_group",
+     "Material_1001_group",
+     "Material_1015_group",
+     "Material_1012_group",
+     "Material_1009_group",
+     "Material_1003_group",
+     "Material_1006_group",
+     "Material_1011_group",
+     "Material_1014_group",
+     "Material_1008_group",
+     "Material_1013_group",
+     "Material_1016_group",
+     "Material_1002_group",
+     "Material_1005_group",
+     "Material_1010_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0005,
+    0.0005
+   ],
+   "uv_max": [
+    9.9995,
+    1.9995
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 303648,
+    "1002": 272630,
+    "1003": 317130,
+    "1004": 284324,
+    "1005": 280865,
+    "1006": 311199,
+    "1007": 295533,
+    "1008": 247887,
+    "1009": 239295,
+    "1010": 227752,
+    "1011": 241035,
+    "1012": 233598,
+    "1013": 216469,
+    "1014": 164370,
+    "1015": 268453,
+    "1016": 95812
+   },
+   "uv_area_by_tile": {
+    "1001": 0.8112,
+    "1002": 0.8097,
+    "1003": 0.7895,
+    "1004": 0.802,
+    "1005": 0.7968,
+    "1006": 0.7875,
+    "1007": 0.7307,
+    "1008": 0.6734,
+    "1009": 0.6876,
+    "1010": 0.6447,
+    "1011": 0.7075,
+    "1012": 0.5566,
+    "1013": 0.4988,
+    "1014": 0.4866,
+    "1015": 0.6009,
+    "1016": 0.2115
+   },
+   "uv_area_total": 10.5951,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 4,
+   "piece_prim_counts_top": [
+    3999944,
+    30,
+    15,
+    11
+   ],
+   "tiny_pieces_lt10prims": 0,
+   "edges": 6001462,
+   "open_edges": 2924,
+   "nonmanifold_edges": 0,
+   "total_s": 140.4,
+   "peak_rss_gb": 4.12
+  },
+  "PG_prague_cemetery_006/geo/PG_prague_cemetery_006_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_006/geo/PG_prague_cemetery_006_MASTER.fbx",
+   "size_mb": 698.9,
+   "mtime": "2020-04-12",
+   "load_s": 113.3,
+   "points": 2002030,
+   "prims": 3999999,
+   "vertices": 11999997,
+   "prim_types": {},
+   "triangles": 3999999,
+   "prim_vertex_hist": {
+    "tri": 3999999,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1788.596246137059,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -15.78786,
+    -0.22464,
+    -14.44895
+   ],
+   "bbox_max": [
+    14.88885,
+    18.50478,
+    13.27003
+   ],
+   "bbox_size": [
+    30.67671,
+    18.72942,
+    27.71898
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "N",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1007_group",
+     "Material_1001_group",
+     "Material_1015_group",
+     "Material_1012_group",
+     "Material_1009_group",
+     "Material_1003_group",
+     "Material_1006_group",
+     "Material_1011_group",
+     "Material_1014_group",
+     "Material_1008_group",
+     "Material_1013_group",
+     "Material_1002_group",
+     "Material_1005_group",
+     "shop_materialpath",
+     "Material_1010_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0005,
+    0.0005
+   ],
+   "uv_max": [
+    9.9995,
+    1.9995
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 312858,
+    "1002": 371820,
+    "1003": 305991,
+    "1004": 291753,
+    "1005": 310798,
+    "1006": 254208,
+    "1007": 345335,
+    "1008": 321700,
+    "1009": 273850,
+    "1010": 263766,
+    "1011": 218248,
+    "1012": 211991,
+    "1013": 215777,
+    "1014": 221306,
+    "1015": 80598
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7719,
+    "1002": 0.7771,
+    "1003": 0.7827,
+    "1004": 0.7796,
+    "1005": 0.7744,
+    "1006": 0.747,
+    "1007": 0.8106,
+    "1008": 0.7927,
+    "1009": 0.7392,
+    "1010": 0.7375,
+    "1011": 0.7225,
+    "1012": 0.6756,
+    "1013": 0.666,
+    "1014": 0.6099,
+    "1015": 0.1805
+   },
+   "uv_area_total": 10.5673,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 15,
+     "sample": [
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1002",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1004",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1008",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1001",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1013",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1007",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1006",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1009",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1014",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1012",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1015",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1005",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1003",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1011",
+      "/obj/PG_prague_cemetery_006_v001_fbx/materials/Material_1010"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "OUT"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 48,
+   "piece_prim_counts_top": [
+    3991783,
+    1244,
+    1138,
+    726,
+    634,
+    604,
+    470,
+    404,
+    336,
+    240
+   ],
+   "tiny_pieces_lt10prims": 0,
+   "edges": 6002035,
+   "open_edges": 4073,
+   "nonmanifold_edges": 0,
+   "total_s": 118.7,
+   "peak_rss_gb": 4.23
+  },
+  "PG_prague_cemetery_004/geo/PG_prague_cemetery_004_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_004/geo/PG_prague_cemetery_004_MASTER.fbx",
+   "size_mb": 708.1,
+   "mtime": "2020-04-12",
+   "load_s": 107.9,
+   "points": 1205453,
+   "prims": 2401511,
+   "vertices": 7207664,
+   "prim_types": {},
+   "triangles": 2404642,
+   "prim_vertex_hist": {
+    "tri": 2398382,
+    "quad": 3127,
+    "ngon_gt4": 2,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1140.9596085180751,
+   "degenerate_prims": 4,
+   "zero_area_prims": 4,
+   "bbox_min": [
+    -10.97279,
+    -14.84461,
+    -3.6576
+   ],
+   "bbox_max": [
+    10.97281,
+    15.11108,
+    7.3152
+   ],
+   "bbox_size": [
+    21.9456,
+    29.95569,
+    10.9728
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1002_group",
+     "Material_1003_group",
+     "Material_1005_group",
+     "Material_1001_group",
+     "shop_materialpath",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    5.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 594783,
+    "1002": 481369,
+    "1003": 390180,
+    "1004": 450612,
+    "1005": 347101,
+    "1006": 137466
+   },
+   "uv_area_by_tile": {
+    "1001": 0.5235,
+    "1002": 0.5704,
+    "1003": 0.3727,
+    "1004": 0.5264,
+    "1005": 0.3059,
+    "1006": 0.1131
+   },
+   "uv_area_total": 2.4121,
+   "zero_uv_area_prims": 4,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 1,
+     "sample": [
+      "PG_prague_cemetery_004"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "material1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 4,
+   "piece_prim_counts_top": [
+    2400986,
+    516,
+    6,
+    3
+   ],
+   "tiny_pieces_lt10prims": 2,
+   "edges": 3606975,
+   "open_edges": 6286,
+   "nonmanifold_edges": 0,
+   "total_s": 111.0,
+   "peak_rss_gb": 2.89
+  },
+  "PG_prague_cemetery_010/geo/PG_prague_cemetery_010_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_010/geo/PG_prague_cemetery_010_MASTER.fbx",
+   "size_mb": 938.5,
+   "mtime": "2020-04-12",
+   "load_s": 141.2,
+   "points": 1595134,
+   "prims": 3183684,
+   "vertices": 9553274,
+   "prim_types": {},
+   "triangles": 3185906,
+   "prim_vertex_hist": {
+    "tri": 3181463,
+    "quad": 2220,
+    "ngon_gt4": 1,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1043.2797669409063,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -3.63022,
+    0.71637,
+    -6.49821
+   ],
+   "bbox_max": [
+    4.89105,
+    27.30727,
+    6.35101
+   ],
+   "bbox_size": [
+    8.52127,
+    26.5909,
+    12.84922
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "Material_1001_group",
+     "Material_1002_group",
+     "Material_1003_group",
+     "Material_1004_group",
+     "Material_1005_group",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    5.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 625728,
+    "1002": 695968,
+    "1003": 553615,
+    "1004": 670491,
+    "1005": 593067,
+    "1006": 44815
+   },
+   "uv_area_by_tile": {
+    "1001": 0.5536,
+    "1002": 0.5616,
+    "1003": 0.6206,
+    "1004": 0.652,
+    "1005": 0.5519,
+    "1006": 0.0425
+   },
+   "uv_area_total": 2.9822,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "normal1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 2,
+   "piece_prim_counts_top": [
+    3183681,
+    3
+   ],
+   "tiny_pieces_lt10prims": 1,
+   "edges": 4778858,
+   "open_edges": 4442,
+   "nonmanifold_edges": 0,
+   "total_s": 145.4,
+   "peak_rss_gb": 3.6
+  },
+  "PG_prague_cemetery_007/geo/fbx/PG_prague_cemetery_007_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_007/geo/fbx/PG_prague_cemetery_007_MASTER.fbx",
+   "size_mb": 949.7,
+   "mtime": "2020-04-10",
+   "load_s": 162.8,
+   "points": 3221873,
+   "prims": 6432560,
+   "vertices": 19301285,
+   "prim_types": {},
+   "triangles": 6436165,
+   "prim_vertex_hist": {
+    "tri": 6428956,
+    "quad": 3603,
+    "ngon_gt4": 1,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 2196.766661928332,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -6.7056,
+    -1.12456,
+    -15.53886
+   ],
+   "bbox_max": [
+    13.87495,
+    35.81011,
+    6.65277
+   ],
+   "bbox_size": [
+    20.58055,
+    36.93467,
+    22.19163
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "N",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    7.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 918050,
+    "1002": 1012360,
+    "1003": 636262,
+    "1004": 898886,
+    "1005": 963719,
+    "1006": 812117,
+    "1007": 950742,
+    "1008": 240424
+   },
+   "uv_area_by_tile": {
+    "1001": 0.6155,
+    "1002": 0.6512,
+    "1003": 0.4633,
+    "1004": 0.6253,
+    "1005": 0.6806,
+    "1006": 0.5364,
+    "1007": 0.5605,
+    "1008": 0.1513
+   },
+   "uv_area_total": 4.2841,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "attribvop1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 34,
+   "piece_prim_counts_top": [
+    6429856,
+    286,
+    216,
+    206,
+    196,
+    192,
+    138,
+    136,
+    134,
+    126
+   ],
+   "tiny_pieces_lt10prims": 5,
+   "edges": 9654394,
+   "open_edges": 7521,
+   "nonmanifold_edges": 9,
+   "total_s": 171.0,
+   "peak_rss_gb": 5.63
+  },
+  "PG_prague_cemetery_008/geo/PG_prague_cemetery_008_MASTER.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_008/geo/PG_prague_cemetery_008_MASTER.fbx",
+   "size_mb": 1481.9,
+   "mtime": "2020-04-12",
+   "load_s": 226.3,
+   "points": 2501064,
+   "prims": 4999999,
+   "vertices": 14999997,
+   "prim_types": {},
+   "triangles": 4999999,
+   "prim_vertex_hist": {
+    "tri": 4999999,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 722.9626621148404,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -7.78896,
+    -0.12146,
+    -5.50666
+   ],
+   "bbox_max": [
+    6.76611,
+    20.28739,
+    8.55911
+   ],
+   "bbox_size": [
+    14.55507,
+    20.40885,
+    14.06577
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1002_group",
+     "Material_1007_group",
+     "Material_1003_group",
+     "Material_1005_group",
+     "Material_1001_group",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    6.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 775368,
+    "1002": 897230,
+    "1003": 832525,
+    "1004": 730578,
+    "1005": 804047,
+    "1006": 688346,
+    "1007": 271905
+   },
+   "uv_area_by_tile": {
+    "1001": 0.8104,
+    "1002": 0.8058,
+    "1003": 0.8376,
+    "1004": 0.7616,
+    "1005": 0.7371,
+    "1006": 0.6887,
+    "1007": 0.3021
+   },
+   "uv_area_total": 4.9433,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "normal1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 7501209,
+   "open_edges": 2421,
+   "nonmanifold_edges": 0,
+   "total_s": 233.2,
+   "peak_rss_gb": 5.39
+  },
+  "PG_prague_cemetery_002/geo/PG_prague_cemetery_002_HR.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_002/geo/PG_prague_cemetery_002_HR.fbx",
+   "size_mb": 1941.5,
+   "mtime": "2020-04-01",
+   "load_s": 303.6,
+   "points": 5958465,
+   "prims": 11913214,
+   "vertices": 35739642,
+   "prim_types": {},
+   "triangles": 11913214,
+   "prim_vertex_hist": {
+    "tri": 11913214,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 6065709.321616549,
+   "degenerate_prims": 0,
+   "zero_area_prims": 0,
+   "bbox_min": [
+    -716.3255,
+    -34.1927,
+    -439.92633
+   ],
+   "bbox_max": [
+    635.47211,
+    1335.1543,
+    878.36517
+   ],
+   "bbox_size": [
+    1351.79761,
+    1369.34699,
+    1318.2915
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "N",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv"
+    ],
+    "prim": [
+     "Material_1004_group",
+     "Material_1009_group",
+     "Material_1002_group",
+     "Material_1007_group",
+     "Material_1003_group",
+     "Material_1008_group",
+     "Material_1005_group",
+     "Material_1001_group",
+     "shop_materialpath",
+     "Material_1006_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "point N",
+   "uv_min": [
+    0.0002,
+    0.0002
+   ],
+   "uv_max": [
+    8.9998,
+    0.9998
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 1373394,
+    "1002": 1426810,
+    "1003": 1335740,
+    "1004": 1549392,
+    "1005": 1644801,
+    "1006": 1620563,
+    "1007": 1472332,
+    "1008": 1031735,
+    "1009": 458447
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7834,
+    "1002": 0.8035,
+    "1003": 0.7835,
+    "1004": 0.7511,
+    "1005": 0.7774,
+    "1006": 0.7442,
+    "1007": 0.7062,
+    "1008": 0.598,
+    "1009": 0.2839
+   },
+   "uv_area_total": 6.2313,
+   "zero_uv_area_prims": 0,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 1,
+     "sample": [
+      "PG_prague_cemetery_002"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "transform1"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 2,
+   "piece_prim_counts_top": [
+    11913212,
+    2
+   ],
+   "tiny_pieces_lt10prims": 1,
+   "edges": 17871983,
+   "open_edges": 4324,
+   "nonmanifold_edges": 0,
+   "total_s": 320.0,
+   "peak_rss_gb": 10.82
+  },
+  "PG_prague_cemetery_015/geo/PG_prague_cemetery_015_HR_01.fbx": {
+   "file": "U:/FinalAssets/AB_models_pg/gothic/PG_prague_cemetery_015/geo/PG_prague_cemetery_015_HR_01.fbx",
+   "size_mb": 4497.0,
+   "mtime": "2019-03-08",
+   "load_s": 715.9,
+   "points": 8522747,
+   "prims": 17007500,
+   "vertices": 51022500,
+   "prim_types": {},
+   "triangles": 17007500,
+   "prim_vertex_hist": {
+    "tri": 17007500,
+    "quad": 0,
+    "ngon_gt4": 0,
+    "lt3": 0
+   },
+   "area_m2_raw_units": 1.3467561163995565,
+   "degenerate_prims": 0,
+   "zero_area_prims": 157,
+   "bbox_min": [
+    -0.5,
+    -0.48914,
+    -0.0481
+   ],
+   "bbox_max": [
+    0.5,
+    0.48914,
+    0.0481
+   ],
+   "bbox_size": [
+    1.0,
+    0.97827,
+    0.09619
+   ],
+   "attribs": {
+    "point": [
+     "fbx_translation",
+     "fbx_scale",
+     "fbx_rotation",
+     "Alpha",
+     "P",
+     "Cd"
+    ],
+    "vertex": [
+     "uv",
+     "N"
+    ],
+    "prim": [
+     "Material_1018_group",
+     "Material_1004_group",
+     "Material_1007_group",
+     "Material_1001_group",
+     "Material_1015_group",
+     "Material_1012_group",
+     "Material_1009_group",
+     "Material_1003_group",
+     "Material_1006_group",
+     "Material_1011_group",
+     "Material_1014_group",
+     "Material_1017_group",
+     "Material_1008_group",
+     "Material_1013_group",
+     "Material_1016_group",
+     "Material_1002_group",
+     "Material_1005_group",
+     "shop_materialpath",
+     "Material_1010_group",
+     "name"
+    ],
+    "detail": [
+     "varmap"
+    ]
+   },
+   "uv_sets": [
+    "uv"
+   ],
+   "normals": "vertex N",
+   "uv_min": [
+    0.001,
+    0.001
+   ],
+   "uv_max": [
+    9.999,
+    1.999
+   ],
+   "udim_tiles_by_prim_centroid": {
+    "1001": 1351733,
+    "1002": 1348293,
+    "1003": 1106925,
+    "1004": 979571,
+    "1005": 1079125,
+    "1006": 1124821,
+    "1007": 1099473,
+    "1008": 990679,
+    "1009": 1028503,
+    "1010": 907578,
+    "1011": 761082,
+    "1012": 829453,
+    "1013": 744499,
+    "1014": 953404,
+    "1015": 962297,
+    "1016": 708833,
+    "1017": 850339,
+    "1018": 180892
+   },
+   "uv_area_by_tile": {
+    "1001": 0.7556,
+    "1002": 0.7579,
+    "1003": 0.7496,
+    "1004": 0.7177,
+    "1005": 0.6901,
+    "1006": 0.6761,
+    "1007": 0.6692,
+    "1008": 0.642,
+    "1009": 0.634,
+    "1010": 0.5433,
+    "1011": 0.4759,
+    "1012": 0.5139,
+    "1013": 0.5122,
+    "1014": 0.5102,
+    "1015": 0.5017,
+    "1016": 0.4866,
+    "1017": 0.5041,
+    "1018": 0.1112
+   },
+   "uv_area_total": 10.4513,
+   "zero_uv_area_prims": 1,
+   "prim_string_attribs": {
+    "shop_materialpath": {
+     "n_unique": 18,
+     "sample": [
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1009",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1017",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1002",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1001",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1003",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1005",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1004",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1010",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1007",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1006",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1015",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1008",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1018",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1013",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1016",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1014",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1011",
+      "/obj/PG_prague_cemetery_015_v003_fbx/materials/Material_1012"
+     ]
+    },
+    "name": {
+     "n_unique": 1,
+     "sample": [
+      "file2"
+     ]
+    }
+   },
+   "fbx_xform": {
+    "fbx_translation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_rotation": {
+     "min": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "max": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fbx_scale": {
+     "min": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "max": [
+      1.0,
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "pieces": 1,
+   "edges": 25530250,
+   "open_edges": 38000,
+   "nonmanifold_edges": 0,
+   "total_s": 735.8,
+   "peak_rss_gb": 17.04
+  }
+ },
+ "geometry_not_measured": [],
+ "fbx_headers": {
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_054.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_04.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_03.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_02.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_008/geo_exports/PG_prague_cemetery_008.fbx": {
+   "fbx_format": "binary",
+   "fbx_version": 7500,
+   "UpAxis": 1,
+   "UpAxisSign": 1,
+   "FrontAxis": 2,
+   "CoordAxis": 0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2017.0.1",
+   "ApplicationName": "KString",
+   "ApplicationVersion": "KString"
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_LR_01.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_007/geo/fbx/PG_prague_cemetery_007_MR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_012/geo/PG_prague_cemetery_012_MR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_002/geo/PG_prague_cemetery_002_MR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_010/geo_exports/PG_prague_cemetery_010.fbx": {
+   "fbx_format": "binary",
+   "fbx_version": 7500,
+   "UpAxis": 1,
+   "UpAxisSign": 1,
+   "FrontAxis": 2,
+   "CoordAxis": 0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2017.0.1",
+   "ApplicationName": "KString",
+   "ApplicationVersion": "KString"
+  },
+  "PG_prague_cemetery_008/geo/PG_prague_cemetery_008_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_005/geo/PG_prague_cemetery_005_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_006/geo/PG_prague_cemetery_006_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_004/geo/PG_prague_cemetery_004_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_009/geo/PG_prague_cemetery_009_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_003/geo_export/PG_prague_cemetery_003.fbx": {
+   "fbx_format": "binary",
+   "fbx_version": 7500,
+   "UpAxis": 1,
+   "UpAxisSign": 1,
+   "FrontAxis": 2,
+   "CoordAxis": 0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2017.0.1",
+   "ApplicationName": "KString",
+   "ApplicationVersion": "KString"
+  },
+  "PG_prague_cemetery_001/geo/PG_prague_cemetery_001_MR_01.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_015/geo/PG_prague_cemetery_015_MR_01.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_014/geo/PG_prague_cemetery_014_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_010/geo/PG_prague_cemetery_010_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_MR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_003/geo/PG_prague_cemetery_003_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_014/geo/PG_prague_cemetery_033_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_005/geo/PG_prague_cemetery_005_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_009/geo/PG_prague_cemetery_009_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_012/geo/PG_prague_cemetery_012_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_001/geo/PG_prague_cemetery_001_HR_01.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_006/geo/PG_prague_cemetery_006_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_004/geo/PG_prague_cemetery_004_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_010/geo/PG_prague_cemetery_010_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_007/geo/fbx/PG_prague_cemetery_007_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_008/geo/PG_prague_cemetery_008_MASTER.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_002/geo/PG_prague_cemetery_002_HR.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  },
+  "PG_prague_cemetery_015/geo/PG_prague_cemetery_015_HR_01.fbx": {
+   "fbx_format": "ascii_or_other",
+   "UpAxis": 1.0,
+   "UpAxisSign": 1.0,
+   "FrontAxis": 2.0,
+   "UnitScaleFactor": 1.0,
+   "OriginalUnitScaleFactor": 1.0,
+   "Creator": "FBX SDK/FBX Plugins version 2016.1.1"
+  }
+ },
+ "textures": [
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__bent_normal.1001.exr",
+   "size_mb": 207.0,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__bent_normal.1002.exr",
+   "size_mb": 197.8,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__concavity.1001.exr",
+   "size_mb": 174.8,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__concavity.1002.exr",
+   "size_mb": 167.4,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__convexity.1001.exr",
+   "size_mb": 260.8,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__convexity.1002.exr",
+   "size_mb": 249.4,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__curvature.1001.exr",
+   "size_mb": 177.9,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__curvature.1002.exr",
+   "size_mb": 170.2,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__height.1001.exr",
+   "size_mb": 112.4,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__height.1002.exr",
+   "size_mb": 106.0,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__normal.1001.exr",
+   "size_mb": 152.9,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__normal.1002.exr",
+   "size_mb": 144.8,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__occlusion.1001.exr",
+   "size_mb": 133.4,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__occlusion.1002.exr",
+   "size_mb": 134.0,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__os_bent_normal.1001.exr",
+   "size_mb": 208.2,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__os_bent_normal.1002.exr",
+   "size_mb": 198.9,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__os_normal.1001.exr",
+   "size_mb": 153.1,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__os_normal.1002.exr",
+   "size_mb": 144.0,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__vcols.1001.exr",
+   "size_mb": 135.6,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001__vcols.1002.exr",
+   "size_mb": 129.5,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001_roughness.1001.exr",
+   "size_mb": 128.1,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001_roughness.1002.exr",
+   "size_mb": 122.5,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001_specular.1001.exr",
+   "size_mb": 141.0,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_AD_church_wall_001/flats/AB_AD_church_wall_rebuild_001_specular.1002.exr",
+   "size_mb": 134.9,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "RLE"
+  },
+  {
+   "path": "PG_prague_cemetery_001/bake/PG_prague_cemetery_001_HR_.1001.exr",
+   "size_mb": 225.6,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Compression": "ZIP, Single scanline (zips)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/bake/PG_prague_cemetery_001_HR_basecolor.1001.exr",
+   "size_mb": 222.9,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit float",
+   "Color Model": "RGBA",
+   "Color Space": "linear",
+   "Channel Depth": "16 x 4 (64 bpp)",
+   "Compression": "ZIP, Single scanline (zips)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Ambient_occlusion.png",
+   "size_mb": 36.1,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "Single Channel",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 1 (16 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Base_Color.png",
+   "size_mb": 143.2,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Glossiness.png",
+   "size_mb": 15.2,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "Single Channel",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 1 (16 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Height.png",
+   "size_mb": 19.8,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "Single Channel",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 1 (16 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Metallic.png",
+   "size_mb": 0.1,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "Single Channel",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 1 (16 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Mixed_AO.png",
+   "size_mb": 40.7,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "Single Channel",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 1 (16 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Normal.png",
+   "size_mb": 176.9,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Normal_DirectX.png",
+   "size_mb": 287.1,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Roughness.png",
+   "size_mb": 21.5,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "Single Channel",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 1 (16 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/base/1001_Specular.png",
+   "size_mb": 63.2,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/ue4_16b_packed/PG_prague_cemetery_001_MR_01_1001_BaseColor.png",
+   "size_mb": 143.2,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/ue4_16b_packed/PG_prague_cemetery_001_MR_01_1001_Normal.png",
+   "size_mb": 287.1,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/ue4_16b_packed/PG_prague_cemetery_001_MR_01_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 71.5,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/uni_16b_standard/PG_prague_cemetery_001_MR_01_1001_AlbedoTransparency.png",
+   "size_mb": 143.2,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/uni_16b_standard/PG_prague_cemetery_001_MR_01_1001_Normal.png",
+   "size_mb": 287.1,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_000/uni_16b_standard/PG_prague_cemetery_001_MR_01_1001_SpecularSmoothness.png",
+   "size_mb": 24.1,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGBA",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 4 (64 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_001/ue4_16b_packed/PG_prague_cemetery_001_MR_01_1001_BaseColor.png",
+   "size_mb": 209.9,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_001/ue4_16b_packed/PG_prague_cemetery_001_MR_01_1001_Normal.png",
+   "size_mb": 303.8,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_001/ue4_16b_packed/PG_prague_cemetery_001_MR_01_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 103.9,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_002/PG_prague_cemetery_001_MR_01_1001_BaseColor.png",
+   "size_mb": 107.0,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_002/PG_prague_cemetery_001_MR_01_1001_Normal.png",
+   "size_mb": 172.9,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/PG_prague_cemetery_001_set_002/PG_prague_cemetery_001_MR_01_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 33.3,
+   "mtime": "2020-04-10",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/set_01/ue4_packed_4k/PG_prague_cemetery_001_MR_01_1001_BaseColor.png",
+   "size_mb": 21.1,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/set_01/ue4_packed_4k/PG_prague_cemetery_001_MR_01_1001_Normal.png",
+   "size_mb": 29.2,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_001/textures/set_01/ue4_packed_4k/PG_prague_cemetery_001_MR_01_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 16.6,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/8k_packed/PG_prague_cemetery_002_MR_1001_BaseColor.png",
+   "size_mb": 143.8,
+   "mtime": "2020-04-09",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/8k_packed/PG_prague_cemetery_002_MR_1001_Normal.png",
+   "size_mb": 307.2,
+   "mtime": "2020-04-09",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/8k_packed/PG_prague_cemetery_002_MR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 82.7,
+   "mtime": "2020-04-09",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/8k_unity/PG_prague_cemetery_002_MR_1001_AlbedoTransparency.png",
+   "size_mb": 143.8,
+   "mtime": "2020-04-09",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/8k_unity/PG_prague_cemetery_002_MR_1001_Normal.png",
+   "size_mb": 307.2,
+   "mtime": "2020-04-09",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/8k_unity/PG_prague_cemetery_002_MR_1001_SpecularSmoothness.png",
+   "size_mb": 27.0,
+   "mtime": "2020-04-09",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGBA",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 4 (64 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/ue4_packed_4k/PG_prague_cemetery_002_MR_1001_BaseColor.png",
+   "size_mb": 19.6,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/ue4_packed_4k/PG_prague_cemetery_002_MR_1001_Normal.png",
+   "size_mb": 28.0,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_01/ue4_packed_4k/PG_prague_cemetery_002_MR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 18.5,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_02/set_02_8k_packed/PG_prague_cemetery_002_MR_1001_AlbedoTransparency.png",
+   "size_mb": 254.4,
+   "mtime": "2020-04-11",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_02/set_02_8k_packed/PG_prague_cemetery_002_MR_1001_Normal.png",
+   "size_mb": 307.2,
+   "mtime": "2020-04-11",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_02/set_02_8k_packed/PG_prague_cemetery_002_MR_1001_SpecularSmoothness.png",
+   "size_mb": 45.5,
+   "mtime": "2020-04-11",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGBA",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 4 (64 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_03/ue4_16b_packed/PG_prague_cemetery_002_MR_1001_AlbedoTransparency.png",
+   "size_mb": 248.1,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_03/ue4_16b_packed/PG_prague_cemetery_002_MR_1001_Normal.png",
+   "size_mb": 311.0,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_002/textures/PG_prague_cemetery_002_set_03/ue4_16b_packed/PG_prague_cemetery_002_MR_1001_SpecularSmoothness.png",
+   "size_mb": 49.7,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGBA",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 4 (64 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_003/textures/PG_prague_cemetery_003_set_001/ue4_16b_packed/PG_prague_cemetery_003_MR_1001_BaseColor.png",
+   "size_mb": 92.1,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_003/textures/PG_prague_cemetery_003_set_001/ue4_16b_packed/PG_prague_cemetery_003_MR_1001_Normal.png",
+   "size_mb": 117.0,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_003/textures/PG_prague_cemetery_003_set_001/ue4_16b_packed/PG_prague_cemetery_003_MR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 78.2,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_003/textures/PG_prague_cemetery_003_set_001/ue4_packed_4k/PG_prague_cemetery_003_MR_1001_BaseColor.png",
+   "size_mb": 26.4,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_003/textures/PG_prague_cemetery_003_set_001/ue4_packed_4k/PG_prague_cemetery_003_MR_1001_Normal.png",
+   "size_mb": 31.8,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_003/textures/PG_prague_cemetery_003_set_001/ue4_packed_4k/PG_prague_cemetery_003_MR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 20.3,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_01/ue4_16b_packed/PG_prague_cemetery_004_HR_1001_BaseColor.png",
+   "size_mb": 195.1,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_01/ue4_16b_packed/PG_prague_cemetery_004_HR_1001_Normal.png",
+   "size_mb": 300.5,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_01/ue4_16b_packed/PG_prague_cemetery_004_HR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 92.9,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_01/ue4_packed_4k/PG_prague_cemetery_004_HR_1001_BaseColor.png",
+   "size_mb": 23.5,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_01/ue4_packed_4k/PG_prague_cemetery_004_HR_1001_Normal.png",
+   "size_mb": 20.0,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_01/ue4_packed_4k/PG_prague_cemetery_004_HR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 17.3,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_02/ue4_16b_packed/PG_prague_cemetery_004_HR_1001_BaseColor.png",
+   "size_mb": 155.2,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_02/ue4_16b_packed/PG_prague_cemetery_004_HR_1001_Normal.png",
+   "size_mb": 279.0,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_004/textures/PG_prague_cemetery_004_HR/set_02/ue4_16b_packed/PG_prague_cemetery_004_HR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 86.7,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_005/texture/hr/ue4_packed/PG_prague_cemetery_005_HR_DefaultMaterial_BaseColor.png",
+   "size_mb": 110.0,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_005/texture/hr/ue4_packed/PG_prague_cemetery_005_HR_DefaultMaterial_Normal.png",
+   "size_mb": 128.2,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_005/texture/hr/ue4_packed/PG_prague_cemetery_005_HR_DefaultMaterial_OcclusionRoughnessMetallic.png",
+   "size_mb": 69.6,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_005/texture/set_01/PG_prague_cemetery_005_HR_DefaultMaterial_BaseColor.png",
+   "size_mb": 17.5,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_005/texture/set_01/PG_prague_cemetery_005_HR_DefaultMaterial_Normal.png",
+   "size_mb": 26.3,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_005/texture/set_01/PG_prague_cemetery_005_HR_DefaultMaterial_OcclusionRoughnessMetallic.png",
+   "size_mb": 14.8,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_006/textures/PG_prague_cemetery_006_HR/set_01/PG_prague_cemetery_006_HR_DefaultMaterial_BaseColor.png",
+   "size_mb": 216.9,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_006/textures/PG_prague_cemetery_006_HR/set_01/PG_prague_cemetery_006_HR_DefaultMaterial_Normal.png",
+   "size_mb": 322.6,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_006/textures/PG_prague_cemetery_006_HR/set_01/PG_prague_cemetery_006_HR_DefaultMaterial_OcclusionRoughnessMetallic.png",
+   "size_mb": 99.5,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_006/textures/PG_prague_cemetery_006_HR/set_01/ue4_packed_4k/PG_prague_cemetery_006_HR_DefaultMaterial_BaseColor.png",
+   "size_mb": 28.1,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_006/textures/PG_prague_cemetery_006_HR/set_01/ue4_packed_4k/PG_prague_cemetery_006_HR_DefaultMaterial_Normal.png",
+   "size_mb": 31.2,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_006/textures/PG_prague_cemetery_006_HR/set_01/ue4_packed_4k/PG_prague_cemetery_006_HR_DefaultMaterial_OcclusionRoughnessMetallic.png",
+   "size_mb": 20.1,
+   "mtime": "2020-05-04",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_007/textures/PG_prague_cemetery_007_MR_1001_BaseColor.png",
+   "size_mb": 46.2,
+   "mtime": "2020-04-11",
+   "Resolution": "4096 x 4096",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_007/textures/PG_prague_cemetery_007_MR_1001_Normal.png",
+   "size_mb": 73.9,
+   "mtime": "2020-04-11",
+   "Resolution": "4096 x 4096",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_007/textures/PG_prague_cemetery_007_MR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 25.7,
+   "mtime": "2020-04-11",
+   "Resolution": "4096 x 4096",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_008/textures/set_001/PG_prague_cemetery_008_HR_1001_BaseColor.png",
+   "size_mb": 30.8,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_008/textures/set_001/PG_prague_cemetery_008_HR_1001_Normal.png",
+   "size_mb": 36.9,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_008/textures/set_001/PG_prague_cemetery_008_HR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 23.0,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_008/textures/set_01/4k/PG_prague_cemetery_008_HR_1001_BaseColor.png",
+   "size_mb": 30.8,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_008/textures/set_01/4k/PG_prague_cemetery_008_HR_1001_Normal.png",
+   "size_mb": 36.9,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_008/textures/set_01/4k/PG_prague_cemetery_008_HR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 23.0,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_009/textures/PG_prague_cemetery_009_HR/set_01/ue4_16b_packed/PG_prague_cemetery_009_HR_DefaultMaterial_BaseColor.png",
+   "size_mb": 176.2,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_009/textures/PG_prague_cemetery_009_HR/set_01/ue4_16b_packed/PG_prague_cemetery_009_HR_DefaultMaterial_Normal.png",
+   "size_mb": 307.6,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_009/textures/PG_prague_cemetery_009_HR/set_01/ue4_16b_packed/PG_prague_cemetery_009_HR_DefaultMaterial_OcclusionRoughnessMetallic.png",
+   "size_mb": 85.3,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_009/textures/PG_prague_cemetery_009_HR/set_01/ue4_packed_4k/PG_prague_cemetery_009_HR_DefaultMaterial_BaseColor.png",
+   "size_mb": 24.7,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_009/textures/PG_prague_cemetery_009_HR/set_01/ue4_packed_4k/PG_prague_cemetery_009_HR_DefaultMaterial_Normal.png",
+   "size_mb": 31.3,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_009/textures/PG_prague_cemetery_009_HR/set_01/ue4_packed_4k/PG_prague_cemetery_009_HR_DefaultMaterial_OcclusionRoughnessMetallic.png",
+   "size_mb": 19.1,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_010/textures/PG_prague_cemetery_010_HR/set_01/PG_prague_cemetery_010_HR_1001_BaseColor.png",
+   "size_mb": 215.6,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_010/textures/PG_prague_cemetery_010_HR/set_01/PG_prague_cemetery_010_HR_1001_Normal.png",
+   "size_mb": 337.7,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_010/textures/PG_prague_cemetery_010_HR/set_01/PG_prague_cemetery_010_HR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 101.2,
+   "mtime": "2020-04-12",
+   "Resolution": "8192 x 8192",
+   "Data": "16 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "16 x 3 (48 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_010/textures/PG_prague_cemetery_010_HR/set_01/ue4_packed_4k/PG_prague_cemetery_010_HR_1001_BaseColor.png",
+   "size_mb": 26.2,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_010/textures/PG_prague_cemetery_010_HR/set_01/ue4_packed_4k/PG_prague_cemetery_010_HR_1001_Normal.png",
+   "size_mb": 31.9,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_010/textures/PG_prague_cemetery_010_HR/set_01/ue4_packed_4k/PG_prague_cemetery_010_HR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 21.7,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_012/textures/PG_prague_cemetery_012_MR_1001_BaseColor.png",
+   "size_mb": 84.9,
+   "mtime": "2020-04-11",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_012/textures/PG_prague_cemetery_012_MR_1001_Normal.png",
+   "size_mb": 105.7,
+   "mtime": "2020-04-11",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_012/textures/PG_prague_cemetery_012_MR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 58.6,
+   "mtime": "2020-04-11",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_012/textures/set_01/PG_prague_cemetery_012_MR_1001_BaseColor.png",
+   "size_mb": 25.6,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_012/textures/set_01/PG_prague_cemetery_012_MR_1001_Normal.png",
+   "size_mb": 28.0,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_012/textures/set_01/PG_prague_cemetery_012_MR_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 17.9,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_014/textures/hr/set_01/PG_prague_cemetery_014_HR.bgeo.sc_1001_BaseColor.png",
+   "size_mb": 75.1,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_014/textures/hr/set_01/PG_prague_cemetery_014_HR.bgeo.sc_1001_Normal.png",
+   "size_mb": 89.2,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_014/textures/hr/set_01/PG_prague_cemetery_014_HR.bgeo.sc_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 51.8,
+   "mtime": "2020-04-14",
+   "Resolution": "8192 x 8192",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_014/textures/set_01/ue4_packed_4k/PG_prague_cemetery_014_HR.bgeo.sc_1001_BaseColor.png",
+   "size_mb": 25.2,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_014/textures/set_01/ue4_packed_4k/PG_prague_cemetery_014_HR.bgeo.sc_1001_Normal.png",
+   "size_mb": 29.3,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "PG_prague_cemetery_014/textures/set_01/ue4_packed_4k/PG_prague_cemetery_014_HR.bgeo.sc_1001_OcclusionRoughnessMetallic.png",
+   "size_mb": 15.4,
+   "mtime": "2020-05-05",
+   "Resolution": "4096 x 4096",
+   "Data": "8 bit integer",
+   "Color Model": "RGB",
+   "Color Space": "srgb",
+   "Channel Depth": "8 x 3 (24 bpp)"
+  },
+  {
+   "path": "textures/PG_prague_cemetery_016_HR.exr",
+   "size_mb": 2018.8,
+   "mtime": "2019-03-13",
+   "Resolution": "8192 x 8192",
+   "Compression": "ZIP, Single scanline (zips)"
+  }
+ ],
+ "spp": {
+  "PG_prague_cemetery_001/PG_prague_cemetery_001.spp": {
+   "size_gb": 3.97,
+   "mtime": "2020-05-04"
+  },
+  "PG_prague_cemetery_002/PG_prague_cemetery_002.spp": {
+   "size_gb": 3.81,
+   "mtime": "2020-05-04"
+  },
+  "PG_prague_cemetery_003/PG_prague_cemetery_003.spp": {
+   "size_gb": 3.7,
+   "mtime": "2023-05-20"
+  },
+  "PG_prague_cemetery_003/PG_prague_cemetery_003_autosave_0.spp": {
+   "size_gb": 3.65,
+   "mtime": "2023-05-20"
+  },
+  "PG_prague_cemetery_003/PG_prague_cemetery_003_autosave_1.spp": {
+   "size_gb": 3.7,
+   "mtime": "2023-05-20"
+  },
+  "PG_prague_cemetery_004/PG_prague_cemetery_004.spp": {
+   "size_gb": 3.81,
+   "mtime": "2020-05-04"
+  },
+  "PG_prague_cemetery_005/PG_prague_cemetery_005.spp": {
+   "size_gb": 4.15,
+   "mtime": "2020-05-05"
+  },
+  "PG_prague_cemetery_006/PG_prague_cemetery_006.spp": {
+   "size_gb": 4.19,
+   "mtime": "2020-05-04"
+  },
+  "PG_prague_cemetery_007/PG_prague_cemetery_007.spp": {
+   "size_gb": 3.37,
+   "mtime": "2020-04-11"
+  },
+  "PG_prague_cemetery_008/PG_prague_cemetery_008.spp": {
+   "size_gb": 4.51,
+   "mtime": "2020-05-05"
+  },
+  "PG_prague_cemetery_009/PG_prague_cemetery_009.spp": {
+   "size_gb": 4.09,
+   "mtime": "2020-05-05"
+  },
+  "PG_prague_cemetery_010/PG_prague_cemetery_010.spp": {
+   "size_gb": 4.16,
+   "mtime": "2020-05-05"
+  },
+  "PG_prague_cemetery_012/PG_prague_cemetery_012.spp": {
+   "size_gb": 3.63,
+   "mtime": "2020-05-05"
+  },
+  "PG_prague_cemetery_014/PG_prague_cemetery_014.spp": {
+   "size_gb": 3.41,
+   "mtime": "2020-05-05"
+  },
+  "PG_prague_cemetery_015/PG_prague_cemetery_015.spp": {
+   "size_gb": 2.7,
+   "mtime": "2020-05-05"
+  }
+ }
+}

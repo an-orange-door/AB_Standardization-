@@ -14,3 +14,14 @@ polyexpand_scan.log
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Raw offline HDA expansions and caches — regenerable from AssetBashTools, very large
+modeling_study/extract/
+modeling_study/tools/cache/
+release_audit_2026-11/extract/
+
+# Raw Google Drive listings and verbatim copies of old site pages — large, regenerable,
+# and they carry private file names. The written reports beside them are tracked.
+legacy_backup/drive_listing_raw.json
+legacy_backup/drive_only_files_v001.csv
+legacy_site_content/text/
