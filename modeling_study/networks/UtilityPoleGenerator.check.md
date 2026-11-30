@@ -1,0 +1,284 @@
+# UtilityPoleGenerator — no-hand-edits check
+
+Source: `C:/abtmp/mx/UtilityPoleGenerator_3.0` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 42 |
+| FAIL | H3 | 51 |
+| INFO | I1 | 36 |
+| INFO | R1 | 16 |
+| REVIEW | R1 | 47 |
+| REVIEW | R2 | 9 |
+| REVIEW | R3 | 1 |
+| REVIEW | R7 | 57 |
+
+## FAIL (93)
+
+- **H1** _[dead branch]_ `/CreateElectricalParts/Bracket_001/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateElectricalParts/Bracket_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreateElectricalParts/Streetlight_001/edit1` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/Streetlight_001/edit1` (`edit`): literal component list in `group` = `5-7`
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit4` (`edit`): literal component list in `group` = `20 41 44 47 268-289`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `20 41 44 47 268-289`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p1-3-7-8-9-6-12-11-10-2-60-5-14-15-16-13-19-18-17-4-0-39-59-272-271-270-269-268-267-266-265-264-263-262-261-260-259-258-257-256-255-254-253-252-40-20-1`
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit5` (`edit`): literal component list in `group` = `0 18-19 37 238-260 277-303`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `0 18-19 37 238-260 277-303`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `289-292`
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit6` (`edit`): literal component list in `group` = `288-289`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `288-289`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `278-297`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p257-254-309-259-260-264-307-305-303-301-299-297-295-293-291-289-287-285-283-281-279-277-275-273-271-269-267-263-257`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `306e2 307e2 308e2 309e2 310e2 311e2 312e2 313e2 314e2 315e2 316e2 317e2 318e2 319e2 320e2 321e2 322e2 323e2 324e2 325e2 326e2 327e2 328e2 329e2 330e2 331e2 332e2 333e2`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p257-258-262-305-303-301-299-297-295-293-291-289-287-285-283-281-279-277-275-273-271-269-267-265-261-256 p254-256`
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/edit2` (`edit`): literal component list in `group` = `278-331`
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p253-12 p253-8`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p293-320`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet1/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p320-295`
+- **H3** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p307-255-2-15-16-17-11-14-13 p2-246-1-18-36-225-226-227-228-229-230-231-232-233-234-235-236-237-238-239-240-241-242-243-244-245-53-35-2 p255-280-253-254-257-259-260-261-262-263-264-265-266-267-268-269`
+- **H3** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/blast1` (`blast`): literal component list in `group` = `788-809 838-839`
+- **H3** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/blast2` (`blast`): literal component list in `group` = `788-809 838-839`
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p42-41-55`
+- **H3** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p40-39 p53-40`
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet3/edit3` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Streetlight_001/subnet3/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet3/edit3` (`edit`): literal component list in `group` = `p7-4`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet3/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p7-4`
+- **H3** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet3/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p7-4`
+- **H3** `/CreateElectricalParts/Streetlight_001/subnet3/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p6-9-17-18-19-20-21-7-16-15-14-13-12-8-3-2-6 p10-5-1-0-11-27-28-29-30-31-4-26-25-24-23-22-10`
+- **H3** _[dead branch]_ `/CreateElectricalParts/ut_pole_strap_001/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p2-1 p3-0`
+- **H1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/HorizontalConnector_001/pt_bev` (`groupcreate`): literal component list in `basegroup` = `1-2`
+- **H1** `/CreateElectricalParts/HorizontalConnector_001/edit2` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/HorizontalConnector_001/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateElectricalParts/HorizontalConnector_001/edit2` (`edit`): literal component list in `group` = `1-2 5-6`
+- **H3** `/CreateElectricalParts/HorizontalConnector_001/polybevel7` (`polybevel::2.0`): literal component list in `group` = `p0-4 p7-3`
+- **H3** `/CreateElectricalParts/HorizontalConnector_001/polybevel9` (`polybevel::2.0`): literal component list in `group` = `p41-40-39-38-37-36-35-34-33-32-31-30-29-28-27-26-25-24-47-46-45-44-43-42-41 p64-63-62-61-60-59-58-57-56-55-54-53-52-51-50-49-48-71-70-69-68-67-66-65-64 p14-15-16-17-18-19-20-21-22-23-0-1-2-3-4-5-6-7-8`
+- **H3** `/CreateElectricalParts/HorizontalConnector_001/polybevel12` (`polybevel::2.0`): literal component list in `group` = `p111-110 p108-109`
+- **H3** `/CreateElectricalParts/HorizontalConnector_001/polybevel13` (`polybevel::2.0`): literal component list in `group` = `p1-0`
+- **H3** `/CreateElectricalParts/porclain_ins_001/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `660-689 720-749 780-809`
+- **H3** `/CreateElectricalParts/porclain_ins_001/blast1` (`blast`): literal component list in `group` = `0-29`
+- **H3** `/CreateElectricalParts/porclain_ins_001/blast2` (`blast`): literal component list in `group` = `600-629`
+- **H3** `/CreateElectricalParts/porclain_ins_001/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `p829-828-827-826-825-824-823-822-821-820-819-818-817-816-815-814-813-812-811-810-839-838-837-836-835-834-833-832-831-830-829`
+- **H3** `/CreateElectricalParts/porclain_ins_001/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `p17-18-19-20-21-22-23-24-25-26-27-28-29-0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17`
+- **H3** `/CreateElectricalParts/porclain_ins_001/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p607-608-609-610-611-612-613-614-615-616-617-618-619-620-621-622-623-624-625-626-627-628-629-600-601-602-603-604-605-606-607`
+- **H3** `/CreateElectricalParts/porclain_ins_001/group1` (`groupcreate`): literal component list in `basegroup` = `p571-570-599-598-597-596-595-594-593-592-591-590-589-588-587-586-585-584-583-582-581-580-579-578-577-576-575-574-573-572-571 p421-420-449-448-447-446-445-444-443-442-441-440-439-438-437-436-435-434-43`
+- **H3** `/CreateElectricalParts/porclain_ins_001/blast3` (`blast`): literal component list in `group` = `1292-1296 1307-1311`
+- **H1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreateElectricalParts/Bracket_002/edit1` (`edit`): hand-edit node type
+- **H1** `/CreateElectricalParts/Bracket_002/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreateElectricalParts/Bracket_002/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreateElectricalParts/Bracket_002/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreateElectricalParts/Bracket_002/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreateElectricalParts/Bracket_002/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreateElectricalParts/Bracket_002/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreateElectricalParts/Bracket_002/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreateElectricalParts/Bracket_002/blast2` (`blast`): literal component list in `group` = `2 13 21`
+- **H3** `/CreateElectricalParts/Bracket_002/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p8-16-23-12`
+- **H3** `/CreateElectricalParts/Bracket_002/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p19-9 p20-19 p13-20`
+- **H3** `/CreateElectricalParts/Bracket_002/blast3` (`blast`): literal component list in `group` = `3 12 20`
+- **H3** `/CreateElectricalParts/Bracket_002/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p16-8 p23-16 p12-23`
+- **H3** `/CreateElectricalParts/Bracket_002/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p9-19-20-13`
+- **H3** `/CreateElectricalParts/Bracket_002/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p2-9 p1-8`
+- **H3** `/CreateElectricalParts/Bracket_002/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p32-14-21-20-0-1-25-24-12-29 p28-33-47-45-44-46-32 p29-39-37-36-38-28 p2-15-5-4-13-3-2 p16-30-41-40-42-43-31-34-49-48-50-51-35-18-22-23-10-8-26-27-24 p26-25 p21-22 p23-20 p17-6-7-19-15 p5-0 p10-11-9-1`
+- **H3** `/CreateElectricalParts/Bracket_002/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p3-7 p4-0`
+- **H3** `/CreateElectricalParts/Bracket_002/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p6-22-26-34-7-35-27-15-11-28-36-4-37-29-17-5-8-16-23-12-6 p2-21-25-33-3-32-24-14-10-31-39-0-38-30-18-1-9-19-20-13-2 p6-2 p13-12 p8-9 p1-5`
+
+## REVIEW (114)
+
+- **R7** `/subnet3/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/subnet3/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R2** _[dead branch]_ `/CreateHandHolds/curve1` (`curve`): hand-drawn Curve SOP coords `0,0,0 0,0,-0.25 0,0.1,-0.25 `
+- **R7** _[dead branch]_ `/CreateHandHolds/subnet1/polybevel3` (`polybevel::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateHandHolds/subnet1/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateHandHolds/subnet1/delete9` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateDetails/group1` (`groupcreate`): small literal index selection `basegroup` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateDetails/transform6` (`xform`): hand-typed transform: sz=-1
+- **R1** _[dead branch]_ `/CreateDetails/AddStraps/transform1` (`xform`): hand-typed transform: rx=0.5
+- **R1** _[dead branch]_ `/CreateDetails/AddStraps/transform7` (`xform`): hand-typed transform: rx=0.5
+- **R7** _[dead branch]_ `/subnet2/delete5` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/subnet2/delete6` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateHorizonralWood/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/VerticalConnector_001/transform7` (`xform`): hand-typed transform: ty=-0.007374431937932968
+- **R7** `/CreateElectricalParts/VerticalConnector_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/VerticalConnector_001/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/VerticalConnector_001/transform2` (`xform`): hand-typed transform: scale=0
+- **R7** _[dead branch]_ `/CreateElectricalParts/VerticalConnector_002/attribwrangle1` (`attribwrangle`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/VerticalConnector_002/attribwrangle2` (`attribwrangle`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform2` (`xform`): hand-typed transform: ty=0.9422885775566101, scale=0.4
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform3` (`xform`): hand-typed transform: ty=0.7750000357627869, sy=0.6354576059693601
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform4` (`xform`): hand-typed transform: rz=6.2
+- **R7** `/CreateElectricalParts/VerticalConnector_002/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform6` (`xform`): hand-typed transform: scale=0.621
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform7` (`xform`): hand-typed transform: ty=-0.09, scale=0.3
+- **R7** `/CreateElectricalParts/VerticalConnector_002/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform11` (`xform`): hand-typed transform: sy=0.83
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform12` (`xform`): hand-typed transform: scale=0.1
+- **R7** _[dead branch]_ `/CreateElectricalParts/VerticalConnector_002/pt_0` (`groupcreate`): small literal index selection `basegroup` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/VerticalConnector_002/pt_1` (`groupcreate`): small literal index selection `basegroup` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform13` (`xform`): hand-typed transform: scale=0
+- **R1** _[dead branch]_ `/CreateElectricalParts/ut_pole_connect_001/transform7` (`xform`): hand-typed transform: ty=-0.007374431937932968
+- **R7** _[dead branch]_ `/CreateElectricalParts/ut_pole_connect_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/ut_pole_connect_001/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Bracket_001/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Bracket_001/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R2** `/CreateElectricalParts/Streetlight_001/curve1` (`curve`): hand-drawn Curve SOP coords `0.218055,7.60286,0 0.214235,7.90588,0 0.212962,8.09494,0 0.214872,8.16879,0 0.349828,8.21971,0 1.6,8.8,0 2.5,8.8,0 2.8,8`
+- **R2** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,1.4,-0.2 0,1.4,0.2 0,1.6,0.2 0,1.6,-0.2 `
+- **R7** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/polybevel1` (`polybevel::2.0`): small literal index selection `group` = `2 3` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/transform3` (`xform`): hand-typed transform: tx=2.6000001430511475, ty=-0.1
+- **R7** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R2** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/curve3` (`curve`): hand-drawn Curve SOP coords `3.1483,1.5,0 3.1483,1.5,0.05 3.1483,1.49766,0.0851562 3.1483,1.49063,0.115625 3.1483,1.47891,0.141406 3.1483,1.4625,0.16`
+- **R7** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/blast2` (`blast`): small literal index selection `group` = `0 40` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Streetlight_001/subnet1/subnet2/subnet1/blast3` (`blast`): small literal index selection `group` = `19 40` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Streetlight_001/subnet1/edit4` (`edit`): small literal index selection `group` = `321` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit4` (`edit`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/blast3` (`blast`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/blast4` (`blast`): small literal index selection `group` = `37` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit5` (`edit`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/blast5` (`blast`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/blast6` (`blast`): small literal index selection `group` = `10 22` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/blast7` (`blast`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit6` (`edit`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/Streetlight_001/subnet2/edit7` (`edit`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/Streetlight_001/subnet3/copy1` (`copyxform`): hand-typed transform: tz=-0.1
+- **R7** `/CreateElectricalParts/Streetlight_001/reverse2` (`reverse`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/Streetlight_001/transform1` (`xform`): hand-typed transform: scale=0.922
+- **R3** _[dead branch]_ `/CreateElectricalParts/ut_pole_strap_001/box1` (`box`): family `size` part-expression, part-literal: size[0]=0.04, size[2]=0.005
+- **R1** _[dead branch]_ `/CreateElectricalParts/ut_pole_strap_001/transform3` (`xform`): hand-typed transform: scale=0.213
+- **R7** _[dead branch]_ `/CreateElectricalParts/ut_pole_strap_001/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/delete1` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/delete2` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/transform1` (`xform`): hand-typed transform: rx=1.0172706538146484e-5, ry=-67.42, rz=-1.033108929699345e-5
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/subnet1/transform2` (`xform`): hand-typed transform: ty=0.04478359967470169
+- **R2** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/curve1` (`curve`): hand-drawn Curve SOP coords `0,-0.4,0 0,-0.3,0 0,-0.2,0 0,-0.123632,0.0239173 0,-0.0731138,0.0434279 0,-0.027065,0.0444452 0,-0.0265343,0.0271101 0,-`
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/transform2` (`xform`): hand-typed transform: ty=0.4193801060318947
+- **R7** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/edit1` (`edit`): small literal index selection `group` = `5 8` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/transform3` (`xform`): hand-typed transform: ty=0.002
+- **R2** `/CreateElectricalParts/HorizontalConnector_001/curve2` (`curve`): hand-drawn Curve SOP coords `1,0,0 1.7,0,0 2.1,0.3,0 3,0.3,0 `
+- **R7** `/CreateElectricalParts/HorizontalConnector_001/polybevel6` (`polybevel::2.0`): small literal index selection `group` = `0 23` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform4` (`xform`): hand-typed transform: ty=-0.01
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform5` (`xform`): hand-typed transform: tx=1.3000000715255737
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform7` (`xform`): hand-typed transform: tx=-0.5978682637214661
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform8` (`xform`): hand-typed transform: sy=0.415
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform10` (`xform`): hand-typed transform: ty=-0.30000001192092896
+- **R7** `/CreateElectricalParts/HorizontalConnector_001/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform11` (`xform`): hand-typed transform: scale=1.2
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform12` (`xform`): hand-typed transform: scale=0.88
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform13` (`xform`): hand-typed transform: tx=2.722738742828369
+- **R7** `/CreateElectricalParts/HorizontalConnector_001/polyextrude9` (`polyextrude::2.0`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform16` (`xform`): hand-typed transform: ty=-0.03521378431469202, scale=0.3
+- **R2** `/CreateElectricalParts/porclain_ins_001/curve4` (`curve`): hand-drawn Curve SOP coords `3,0,0 3,0.3,0 3,0.6,0 3.2,0.9,0 3.4,1.1,0 3.7,1.2,0 3.9,1.2,0 4,1.2,0 4,1.1,0 4,1.1,0 4,1.1,0 `
+- **R2** `/CreateElectricalParts/porclain_ins_001/curve5` (`curve`): hand-drawn Curve SOP coords `4,1.1,0 4,0.9,0 4,0.7,0 4,0.5,0 4,0.3,0 4,0.1,0 4,0,0 `
+- **R1** `/CreateElectricalParts/porclain_ins_001/transform13` (`xform`): hand-typed transform: tx=-0.2765166759490967
+- **R1** `/CreateElectricalParts/porclain_ins_001/transform2` (`xform`): hand-typed transform: scale=0
+- **R7** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/delete1` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/delete2` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/transform1` (`xform`): hand-typed transform: rx=1.0172706538146484e-5, ry=-67.42, rz=-1.033108929699345e-5
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/subnet1/transform2` (`xform`): hand-typed transform: ty=0.04478359967470169
+- **R2** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/curve1` (`curve`): hand-drawn Curve SOP coords `0,-0.4,0 0,-0.3,0 0,-0.2,0 0,-0.123632,0.0239173 0,-0.0731138,0.0434279 0,-0.027065,0.0444452 0,-0.0265343,0.0271101 0,-`
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/transform2` (`xform`): hand-typed transform: ty=0.4193801060318947
+- **R7** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/edit1` (`edit`): small literal index selection `group` = `5 8` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/transform3` (`xform`): hand-typed transform: ty=0.002
+- **R7** `/CreateElectricalParts/Transformer_001/delete2` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Transformer_001/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Transformer_001/delete6` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Transformer_001/delete7` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/Transformer_001/transform2` (`xform`): hand-typed transform: tx=-0.022203445434570313
+- **R7** `/CreateElectricalParts/Bracket_002/edit1` (`edit`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Bracket_002/blast1` (`blast`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** `/CreateElectricalParts/Bracket_002/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `11 20` (holds only while upstream topology is fixed)
+- **R1** `/CreateElectricalParts/Bracket_002/transform1` (`xform`): hand-typed transform: tx=-0.01609077677130699
+- **R1** `/parts_01_clean_up/transform2` (`xform`): hand-typed transform: tx=0.22725406289100647, ty=6.987626075744629
+- **R1** `/transformer_clean_up/transform1` (`xform`): hand-typed transform: tx=-0.02
+- **R7** `/MainPole/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/MainPole/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/MainPole/delete5` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/create_nurbs_pole/transform2` (`xform`): hand-typed transform: ry=45
+- **R1** `/assemb_transformer/transform5` (`xform`): hand-typed transform: tx=1.0256968438625336, ty=9.261025428771973
+- **R1** `/assemb_transformer/transform1` (`xform`): hand-typed transform: tx=0.4587037265300751, ty=9.350260853767395
+- **R1** _[dead branch]_ `/attach_parts/transform1` (`xform`): hand-typed transform: ty=8.5, tz=0.17499999701976776
+- **R1** _[dead branch]_ `/attach_parts/transform2` (`xform`): hand-typed transform: ty=8.31256103515625, tz=0.6450580954551697, rx=-77.13637581812915
+- **R1** _[dead branch]_ `/attach_parts/transform3` (`xform`): hand-typed transform: ry=22
+
+## INFO (52)
+
+- **I1** _[dead branch]_ `/CreateHandHolds/object_merge5` (`object_merge`): object merge from `../../ATTATCH_VERT_PTS`
+- **R1** _[dead branch]_ `/CreateHandHolds/transform9` (`xform`): orientation constant: ry=180
+- **R1** _[dead branch]_ `/CreateHandHolds/transform1` (`xform`): orientation constant: ry=90
+- **I1** _[dead branch]_ `/CreateDetails/object_merge3` (`object_merge`): object merge from `../../ATTATCH_BAR_PTS`
+- **I1** _[dead branch]_ `/CreateDetails/AddStraps/object_mergp` (`object_merge`): object merge from `../../../CreateElectricalParts/ut_pole_strap_001/OUT`
+- **I1** _[dead branch]_ `/CreateDetails/AddStraps/object_merge5` (`object_merge`): object merge from `../../INT_CONN_PTS_OUT`
+- **I1** _[dead branch]_ `/CreateDetails/PrepPoints1/object_merge5` (`object_merge`): object merge from `../../ALL_CONN_PTS_OUT`
+- **I1** _[dead branch]_ `/CreateDetails/PrepPoints2/object_merge1` (`object_merge`): object merge from `../../INT_CONN_PTS_OUT`
+- **R1** _[dead branch]_ `/subnet2/transform8` (`xform`): orientation constant: ry=90
+- **I1** `/CreateHorizonralWood/object_merge4` (`object_merge`): object merge from `../../ATTATCH_BAR_PTS`
+- **R1** `/CreateElectricalParts/VerticalConnector_001/transform1` (`xform`): orientation constant: rx=90
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform10` (`xform`): orientation constant: ry=90
+- **R1** `/CreateElectricalParts/VerticalConnector_002/transform12` (`xform`): orientation constant: rx=90, rz=-90
+- **R1** _[dead branch]_ `/CreateElectricalParts/ut_pole_connect_001/transform1` (`xform`): orientation constant: rx=90
+- **I1** `/CreateElectricalParts/Streetlight_001/object_merge1` (`object_merge`): object merge from `../OUT1`
+- **I1** `/CreateElectricalParts/Streetlight_001/object_merge2` (`object_merge`): object merge from `../OUT2`
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/subnet1/transform2` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_001/transform2` (`xform`): orientation constant: ry=90, rz=180
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform6` (`xform`): orientation constant: ry=180
+- **I1** `/CreateElectricalParts/HorizontalConnector_001/object_merge1` (`object_merge`): object merge from `../../porclain_ins_001/OUT`
+- **R1** `/CreateElectricalParts/HorizontalConnector_001/transform16` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/subnet1/transform2` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/transform2` (`xform`): orientation constant: ry=90, rz=180
+- **R1** _[dead branch]_ `/CreateElectricalParts/HorizontalConnector_002/transform4` (`xform`): orientation constant: rx=90
+- **I1** `/ProcessConnectors/object_merge2` (`object_merge`): object merge from `../../CreateElectricalParts/VerticalConnector_001/OUT`
+- **I1** `/ProcessConnectors/object_merge9` (`object_merge`): object merge from `../../CreateHorizonralWood/OUT_front_pts`
+- **I1** `/ProcessConnectors/object_merge3` (`object_merge`): object merge from `../../CreateElectricalParts/VerticalConnector_002/OUT`
+- **I1** `/ProcessConnectors/object_merge1` (`object_merge`): object merge from `../../CreateElectricalParts/HorizontalConnector_001/OUT`
+- **I1** `/ProcessConnectors/object_merge4` (`object_merge`): object merge from `../PARTS_IN`
+- **I1** `/wood_clean_up/object_merge5` (`object_merge`): object merge from `../../MAIN_POLE_OUT`
+- **I1** `/wood_clean_up/object_merge6` (`object_merge`): object merge from `../../H_BARS_OUT`
+- **I1** _[dead branch]_ `/parts_01_clean_up/object_merge7` (`object_merge`): object merge from `../../DETAILS_OUT`
+- **I1** _[dead branch]_ `/parts_01_clean_up/object_merge8` (`object_merge`): object merge from `../../HAND_HOLDS_OUT`
+- **I1** _[dead branch]_ `/parts_01_clean_up/object_merge11` (`object_merge`): object merge from `../../PARTS_OUT`
+- **I1** `/parts_01_clean_up/object_merge2` (`object_merge`): object merge from `../../CreateElectricalParts/Streetlight_001/OUT`
+- **I1** `/parts_02_clean_up/object_merge9` (`object_merge`): object merge from `../../TOP_BAR_CONNECTIONS_OUT`
+- **I1** `/transformer_clean_up/object_merge10` (`object_merge`): object merge from `../../TRANSFORMER_OUT`
+- **R1** _[dead branch]_ `/transformer_clean_up/copy1` (`copyxform`): orientation constant: ry=180
+- **I1** `/object_merge1` (`object_merge`): object merge from `../NURBS_POLE_OUT`
+- **I1** `/MainPole/object_merge2` (`object_merge`): object merge from `../../NURBS_POLE_OUT`
+- **R1** `/create_nurbs_pole/transform1` (`xform`): orientation constant: ry=90
+- **I1** `/assemb_transformer/object_merge1` (`object_merge`): object merge from `../../CreateElectricalParts/Transformer_001/OUT`
+- **I1** `/assemb_transformer/object_merge3` (`object_merge`): object merge from `../../CreateElectricalParts/Bracket_002/OUT`
+- **I1** _[dead branch]_ `/attach_parts/object_merge2` (`object_merge`): object merge from `../../CreateElectricalParts/Bracket_001`
+- **I1** _[dead branch]_ `/attach_parts/object_merge11` (`object_merge`): object merge from `../../CreateElectricalParts/ut_pole_connect_001/OUT`
+- **I1** `/Assembley/object_merge3` (`object_merge`): object merge from `../../WOOD_OUT`
+- **I1** `/Assembley/object_merge5` (`object_merge`): object merge from `../../PARTS_02_OUT`
+- **I1** `/Assembley/object_merge6` (`object_merge`): object merge from `../../TRANSFORMER_cu_OUT`
+- **I1** `/Assembley/AllPartsIn1` (`object_merge`): object merge from `../../PARTS_01_OUT`
+- **I1** `/Assembley/AllPartsIn2` (`object_merge`): object merge from `../../PARTS_01_OUT`
+- **I1** `/Assembley/AllPartsIn3` (`object_merge`): object merge from `../../PARTS_01_OUT`
+- **I1** `/Assembley/AllPartsIn4` (`object_merge`): object merge from `../../PARTS_01_OUT`

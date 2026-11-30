@@ -263,7 +263,7 @@ except Exception as e:
 
 #### `/pack1` — `pack`
 - inputs: 0 ← `unpack1`
-- parms [defaults: consensus(n=42)]: `createpath` = "off" · `packbyname` = "on" · `packedfragments` = "off" · `transfer_attributes` = "" · `transfer_groups` = ""
+- parms [defaults: consensus(n=42)]: `createpath` = "off" · `packbyname` = "on" · `packedfragments` = "off" · `transfer_attributes` = name · `transfer_groups` = ""
 
 #### `/switch_PackOn` — `switch`
 - inputs: 0 ← `transform1`; 1 ← `pack1`

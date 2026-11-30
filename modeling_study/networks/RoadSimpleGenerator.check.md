@@ -1,0 +1,342 @@
+# RoadSimpleGenerator — no-hand-edits check
+
+Source: `C:/abtmp/mx/RoadSimpleGenerator_3.4` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 19 |
+| FAIL | H2 | 3 |
+| FAIL | H3 | 14 |
+| INFO | I1 | 133 |
+| INFO | R1 | 20 |
+| REVIEW | R1 | 38 |
+| REVIEW | R2 | 5 |
+| REVIEW | R3 | 6 |
+| REVIEW | R4 | 1 |
+| REVIEW | R5 | 2 |
+| REVIEW | R7 | 65 |
+| REVIEW | R9 | 7 |
+
+## FAIL (36)
+
+- **H1** _[dead branch]_ `/CreateRoad/CreateRailSupport/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateRoad/CreateRailSupport/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/CreateRoad/CreateRailSupport/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p5-1 p6-2 p0-4 p7-3 p1-0 p2-1 p3-2 p0-3 p4-5-8 p4-9 p6-7 p11-10 p11-7 p12-11 p9-8 p12-9 p13-12 p6-10 p13-8 p10-13`
+- **H2** _[dead branch]_ `/CreateRoad/CreateRailCurve/curve1` (`curve`): saved data files: curve1.data
+- **H1** _[dead branch]_ `/CreateRoad/CreateRailCurve/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateRoad/CreateRailCurve/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/blast1` (`blast`): literal component list in `group` = `3231 3233 3235 3237 3239 3241 3243 3245 3247 3249 3251 3253 3255 3257 3259 3261 3263 3265 3267 3269 3271 3273 3275 3277 3279 3281 3283 3285 3287 3289 3291 3293 3295 3297 3299 3301 3303 3305 3307 3309 `
+- **H3** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/blast2` (`blast`): literal component list in `group` = `0-807`
+- **H3** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p3230-3231 p1614-1615`
+- **H3** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p4846-6463-6462-6461-6460-6459-6458-6457-6456-6455-6454-6453-6452-6451-6450-6449-6448-6447-6446-6445-6444-6443-6442-6441-6440-6439-6438-6437-6436-6435-6434-6433-6432-6431-6430-6429-6428-6427-6426-6425`
+- **H1** `/CreateHighway/CreateRailSupport/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CreateHighway/CreateRailSupport/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateHighway/CreateRailSupport/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p5-1 p6-2 p0-4 p7-3 p1-0 p2-1 p3-2 p0-3 p4-5-8 p4-9 p6-7 p11-10 p11-7 p12-11 p9-8 p12-9 p13-12 p6-10 p13-8 p10-13`
+- **H2** `/CreateHighway/CreateRailCurve/curve1` (`curve`): saved data files: curve1.data
+- **H1** `/CreateHighway/CreateRailCurve/edit1` (`edit`): hand-edit node type
+- **H1** `/CreateHighway/CreateRailCurve/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/blast1` (`blast`): literal component list in `group` = `3231 3233 3235 3237 3239 3241 3243 3245 3247 3249 3251 3253 3255 3257 3259 3261 3263 3265 3267 3269 3271 3273 3275 3277 3279 3281 3283 3285 3287 3289 3291 3293 3295 3297 3299 3301 3303 3305 3307 3309 `
+- **H3** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/blast2` (`blast`): literal component list in `group` = `0-807`
+- **H3** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p3230-3231 p1614-1615`
+- **H3** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p4846-6463-6462-6461-6460-6459-6458-6457-6456-6455-6454-6453-6452-6451-6450-6449-6448-6447-6446-6445-6444-6443-6442-6441-6440-6439-6438-6437-6436-6435-6434-6433-6432-6431-6430-6429-6428-6427-6426-6425`
+- **H3** _[dead branch]_ `/CreateCityRail/CreateTunnel/blast1` (`blast`): literal component list in `group` = `0-503`
+- **H3** _[dead branch]_ `/CreateCityRail/CreateTunnel/blast2` (`blast`): literal component list in `group` = `323064-323567`
+- **H1** `/TrainTracks/TrackTerrain/subnet1/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CreateRailSupport_01/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateRailSupport_01/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/CreateRailSupport_01/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p5-1 p6-2 p0-4 p7-3 p1-0 p2-1 p3-2 p0-3 p4-5-8 p4-9 p6-7 p11-10 p11-7 p12-11 p9-8 p12-9 p13-12 p6-10 p13-8 p10-13`
+- **H2** _[dead branch]_ `/CreateRailCurve/curve1` (`curve`): saved data files: curve1.data
+- **H1** _[dead branch]_ `/CreateRailCurve/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreateRailCurve/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateRailSupport_02/blast1` (`blast`): literal component list in `group` = `290-337`
+
+## REVIEW (124)
+
+- **R7** `/CreateFreeway/CreateFreewayProfile_01/transform5` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreateFreeway/CreateFreewayProfile_01/delete1` (`delete`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R7** `/CreateFreeway/CleanUp_01/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateFreeway/CreateSideSupports/delete6` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateFreeway/CreateSideSupports/delete7` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateFreeway/CreateUnderSupports/transform5` (`xform`): hand-typed transform: scale=0
+- **R1** `/CreateFreeway/CreateUnderSupports/transform7` (`xform`): hand-typed transform: ty=-10
+- **R4** _[dead branch]_ `/CreateFreeway/CreateLanes/object_merge2` (`object_merge`): absolute node path in `objpath1`: `/obj/Road/RoadSimpleGenerator7/CreateFreeway/CreateMedian/Median`
+- **R7** `/CreateFreeway/CreateLanes/delete4` (`delete`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R7** `/CreateFreeway/CreateLanes/delete5` (`delete`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R7** `/CreateFreeway/CreateLanes/delete6` (`delete`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R7** `/CreateFreeway/CreateLanes/delete7` (`delete`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R1** `/CreateFreeway/CreateLanes/transform1` (`xform`): hand-typed transform: ty=2
+- **R1** `/CreateFreeway/CreateLanes/transform2` (`xform`): hand-typed transform: ty=0.0002
+- **R7** _[dead branch]_ `/CreateRoad/StreetCurves/delete1` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateRoad/StreetCurves/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateRoad/StreetCurves/transform1` (`xform`): hand-typed transform: ty=1
+- **R7** _[dead branch]_ `/CreateRoad/CreateRailSupport/subnet1/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateRoad/CreateRailSupport/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateRoad/CreateRailSupport/subnet1/edit1` (`edit`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R2** _[dead branch]_ `/CreateRoad/CreateRailCurve/curve1` (`curve`): hand-drawn Curve SOP coords `0.7,0,0 1,0,0 1,-0.3,0 1,-0.6,0 0.7,-0.8,0 0.7,-1.1,0 0.7,-1.4,0 1,-1.7,0 1,-2,0 1,-2.3,0 0.7,-2.6,0 0.7,-2.9,0 0.7,-3.3`
+- **R7** _[dead branch]_ `/CreateRoad/CreateRailCurve/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateRoad/CreateRailCurve/transform4` (`xform`): hand-typed transform: ty=-0.13, scale=0.14
+- **R7** _[dead branch]_ `/CreateRoad/SideRailsCurves/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateRoad/SideRailsCurves/delete4` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateRoad/CreateUtilityPoles/CreateUtilityPoles/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateRoad/CreateUtilityPoles/CreateUtilityPoles/delete5` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreateRoad/CreateUtilityPoles/CreateWires/transform1` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreateRoad/CreateUtilityPoles/CreateWires/transform2` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateRoad/CreateUtilityPoles/CreateWires/transform2` (`xform`): hand-typed transform: ty=-2
+- **R3** `/CreateRoad/CreateUtilityPoles/AssemblePolesAndWires/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R3** `/CreateRoad/CreateUtilityPoles/AssemblePolesAndWires/divide2` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R1** _[dead branch]_ `/CreateRoad/CreateSidePosts/transform11` (`xform`): hand-typed transform: tx=0.35
+- **R2** _[dead branch]_ `/CreateRoad/CreateMainRoad/CreateFreewayProfile_01/add9` (`add`): family `pt` part-expression, part-literal: pt1[1]=-1
+- **R7** _[dead branch]_ `/CreateRoad/CreateMainRoad/CreateFreewayProfile_01/transform5` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateRoad/CreateMainRoad/CreateFreewayProfile_01/transform5` (`xform`): hand-typed transform: ty=1
+- **R7** _[dead branch]_ `/CreateRoad/CreateRoadDetails/delete1` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R1** `/CreateRoad/CreateRoadDetails/transform13` (`xform`): hand-typed transform: scale=2
+- **R7** `/CreateRoad/CreateRoadDetails/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R1** `/CreateRoad/CreateRoadDetails/transform14` (`xform`): hand-typed transform: ty=0.001
+- **R1** _[dead branch]_ `/CreateRoad/CreateRoadDetails/transform15` (`xform`): hand-typed transform: scale=0
+- **R7** `/CreateRoad/CreateRoadDetails/polyextrude11` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R1** `/CreateRoad/CreateRoadDetails/transform17` (`xform`): hand-typed transform: ty=0.001
+- **R1** `/CreateRoad/CreateRoadDetails/transform18` (`xform`): hand-typed transform: scale=2
+- **R1** _[dead branch]_ `/CreateRoad/CreateRoadDetails/transform20` (`xform`): hand-typed transform: ty=-1
+- **R3** _[dead branch]_ `/CreateRoad/CreateRoadDetails/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R7** _[dead branch]_ `/CreateRoad/CreateRoadDetails/blast3` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateRoad/CreateRoadDetails/blast4` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateHighway/StreetCurves/delete1` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateHighway/StreetCurves/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateHighway/StreetCurves/transform1` (`xform`): hand-typed transform: ty=1
+- **R7** `/CreateHighway/CreateRailSupport/subnet1/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/CreateRailSupport/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/CreateRailSupport/subnet1/edit1` (`edit`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R2** `/CreateHighway/CreateRailCurve/curve1` (`curve`): hand-drawn Curve SOP coords `0.7,0,0 1,0,0 1,-0.3,0 1,-0.6,0 0.7,-0.8,0 0.7,-1.1,0 0.7,-1.4,0 1,-1.7,0 1,-2,0 1,-2.3,0 0.7,-2.6,0 0.7,-2.9,0 0.7,-3.3`
+- **R7** `/CreateHighway/CreateRailCurve/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateHighway/CreateRailCurve/transform4` (`xform`): hand-typed transform: ty=-0.13, scale=0.14
+- **R7** `/CreateHighway/SideRailsCurves/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/SideRailsCurves/delete4` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/CreateUtilityPoles/CreateUtilityPoles/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/CreateUtilityPoles/CreateUtilityPoles/delete5` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/CreateUtilityPoles/CreateWires/transform1` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateHighway/CreateUtilityPoles/CreateWires/transform1` (`xform`): hand-typed transform: ty=-2
+- **R7** `/CreateHighway/CreateUtilityPoles/CreateWires/transform2` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateHighway/CreateUtilityPoles/CreateWires/transform2` (`xform`): hand-typed transform: ty=-2
+- **R3** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R3** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/divide2` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R1** `/CreateHighway/CreateSidePosts/transform11` (`xform`): hand-typed transform: tx=0.35
+- **R2** _[dead branch]_ `/CreateHighway/CreateMainRoad/CreateFreewayProfile_01/add9` (`add`): family `pt` part-expression, part-literal: pt1[1]=-1
+- **R7** _[dead branch]_ `/CreateHighway/CreateMainRoad/CreateFreewayProfile_01/transform5` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateHighway/CreateMainRoad/CreateFreewayProfile_01/transform5` (`xform`): hand-typed transform: ty=1
+- **R7** _[dead branch]_ `/CreateHighway/CreateFreewayDetails/delete1` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R1** `/CreateHighway/CreateFreewayDetails/transform13` (`xform`): hand-typed transform: scale=2
+- **R7** `/CreateHighway/CreateFreewayDetails/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R1** `/CreateHighway/CreateFreewayDetails/transform14` (`xform`): hand-typed transform: ty=0.001
+- **R1** _[dead branch]_ `/CreateHighway/CreateFreewayDetails/transform15` (`xform`): hand-typed transform: scale=0
+- **R7** `/CreateHighway/CreateFreewayDetails/polyextrude11` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R1** `/CreateHighway/CreateFreewayDetails/transform17` (`xform`): hand-typed transform: ty=0.001
+- **R1** `/CreateHighway/CreateFreewayDetails/transform18` (`xform`): hand-typed transform: scale=2
+- **R1** _[dead branch]_ `/CreateHighway/CreateFreewayDetails/transform20` (`xform`): hand-typed transform: ty=-1
+- **R3** _[dead branch]_ `/CreateHighway/CreateFreewayDetails/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R7** `/CreateHighway/CreateFreewayDetails/blast1` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/CreateFreewayDetails/blast3` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateHighway/CreateFreewayDetails/blast4` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R5** _[dead branch]_ `/CreateCityRail/material_assignments` (`AB::MaterialAssignments::1.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R7** `/CreateCityRail/CreateFreewayProfile_01/transform5` (`xform`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreateCityRail/CreateFreewayProfile_01/delete1` (`delete`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R7** `/CreateCityRail/CleanUp_01/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateCityRail/CreateSideSupports/delete6` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateCityRail/CreateSideSupports/delete7` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CreateCityRail/CreateUnderSupports/transform5` (`xform`): hand-typed transform: scale=0
+- **R7** `/CreateCityRail/CreateTrack/delete7` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateCityRail/CreateTrack/delete9` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateCityRail/CreateTunnel/transform3` (`xform`): hand-typed transform: ty=14
+- **R1** _[dead branch]_ `/CreateCityRail/CreateTunnel/transform5` (`xform`): hand-typed transform: ty=8
+- **R7** _[dead branch]_ `/CreateCityRail/CreateTunnel/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateCityRail/CreateTunnel/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R5** _[dead branch]_ `/TrainTracks/material_assignments` (`AB::MaterialAssignments::1.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R7** `/TrainTracks/CreateTrack/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/TrainTracks/CreateTrack/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/TrainTracks/TrackTerrain/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/TrainTracks/TrackTerrain/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/TrainTracks/TrackTerrain/transform1` (`xform`): hand-typed transform: ty=-0.25, tz=2
+- **R1** `/TrainTracks/TrackTerrain/transform2` (`xform`): hand-typed transform: ty=-0.25, tz=-2
+- **R1** `/TrainTracks/transform1` (`xform`): hand-typed transform: ty=-0.07
+- **R7** _[dead branch]_ `/CreateRailSupport_01/subnet1/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateRailSupport_01/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreateRailSupport_01/subnet1/edit1` (`edit`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R2** _[dead branch]_ `/CreateRailCurve/curve1` (`curve`): hand-drawn Curve SOP coords `0.7,0,0 1,0,0 1,-0.3,0 1,-0.6,0 0.7,-0.8,0 0.7,-1.1,0 0.7,-1.4,0 1,-1.7,0 1,-2,0 1,-2.3,0 0.7,-2.6,0 0.7,-2.9,0 0.7,-3.3`
+- **R7** _[dead branch]_ `/CreateRailCurve/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreateRailCurve/transform4` (`xform`): hand-typed transform: ty=-0.13, scale=0.14
+- **R1** `/CreateRailSupport_02/transform1` (`xform`): hand-typed transform: tx=0.22859999537467957, ty=0.6096000075340271
+- **R7** `/CreateRailSupport_02/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateRailSupport_02/polybevel2` (`polybevel::3.0`): small literal index selection `group` = `31 32` (holds only while upstream topology is fixed)
+- **R1** `/CreateRailSupport_02/transform3` (`xform`): hand-typed transform: tx=0.06453193724155426, ty=0.6099529266357422
+- **R1** `/CreateRailSupport_02/transform5` (`xform`): hand-typed transform: ty=0.01269999984651804
+- **R1** `/CreateRailSupport_02/transform6` (`xform`): hand-typed transform: scale=0
+- **R9** _[dead branch]_ `/CreateRoad/CreateUtilityPoles/CreateUtilityPoles/switch_MaterialStyle` (`switch`): `input` references `MaterialStyle` on `/CreateRoad`, which has no such parm - evaluates to 0
+- **R9** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/attribwrangle5` (`attribwrangle`): `Wires` references `Wires` on `/CreateHighway`, which has no such parm - evaluates to 0
+- **R9** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/attribwrangle5` (`attribwrangle`): `Wires1pos` references `Wires1pos` on `/CreateHighway`, which has no such parm - evaluates to 0
+- **R9** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/attribwrangle5` (`attribwrangle`): `Wires1c` references `Wires1cr` on `/CreateHighway`, which has no such parm - evaluates to 0
+- **R9** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/attribwrangle5` (`attribwrangle`): `Wires1c` references `Wires1cg` on `/CreateHighway`, which has no such parm - evaluates to 0
+- **R9** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/attribwrangle5` (`attribwrangle`): `Wires1c` references `Wires1cb` on `/CreateHighway`, which has no such parm - evaluates to 0
+- **R9** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/attribwrangle5` (`attribwrangle`): `Wires1interp` references `Wires1interp` on `/CreateHighway`, which has no such parm - evaluates to 0
+
+## INFO (153)
+
+- **I1** `/CreateFreeway/InjestCurve/object_merge1` (`object_merge`): object merge from `../../../MasterCurveIn`
+- **I1** `/CreateFreeway/FreewayMasterIn` (`object_merge`): object merge from `../FreewayMasterOut`
+- **I1** `/CreateFreeway/FreewayMasterIn1` (`object_merge`): object merge from `../SideSupportsOut`
+- **I1** `/CreateFreeway/FreewayMasterIn2` (`object_merge`): object merge from `../UnderSupportsOut`
+- **I1** `/CreateFreeway/object_merge3` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** _[dead branch]_ `/CreateFreeway/object_merge4` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** `/CreateFreeway/object_merge5` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** _[dead branch]_ `/CreateFreeway/object_merge6` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** _[dead branch]_ `/CreateFreeway/object_merge7` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** `/CreateFreeway/InjetCurve/MainCurveIn1` (`object_merge`): object merge from `../../MainCurveOut`
+- **I1** `/CreateFreeway/CreateSideSupports/object_merge9` (`object_merge`): object merge from `../../SideSupportCenterlinesOut`
+- **I1** `/CreateFreeway/CreateSideSupports/object_merge2` (`object_merge`): object merge from `../../../RailSupportOut_02`
+- **R1** `/CreateFreeway/CreateSideSupports/transform6` (`xform`): orientation constant: rx=180
+- **R1** `/CreateFreeway/CreateSideSupports/transform7` (`xform`): orientation constant: rx=180
+- **I1** `/CreateFreeway/CreateSideSupports/object_merge10` (`object_merge`): object merge from `../../../RailSupportOut_02`
+- **I1** _[dead branch]_ `/CreateFreeway/CreateUnderSupports/object_merge1` (`object_merge`): object merge from `../../FreewayUndersideCurve`
+- **R1** `/CreateFreeway/CreateUnderSupports/transform3` (`xform`): orientation constant: rx=-90, rz=90
+- **R1** `/CreateFreeway/CreateUnderSupports/transform4` (`xform`): orientation constant: ry=90, rz=90
+- **I1** `/CreateFreeway/CreateUnderSupports/object_merge9` (`object_merge`): object merge from `../../UndersideOut`
+- **I1** `/CreateFreeway/CreateMedian/object_merge1` (`object_merge`): object merge from `../../TopsideOut`
+- **I1** `/CreateFreeway/MedianIn` (`object_merge`): object merge from `../MedianOut`
+- **I1** `/CreateFreeway/CreateLanes/object_merge1` (`object_merge`): object merge from `../../TopsideOut`
+- **I1** _[dead branch]_ `/CreateFreeway/CreateLanes/object_merge2` (`object_merge`): object merge from `/obj/Road/RoadSimpleGenerator7/CreateFreeway/CreateMedian/Median`
+- **I1** `/CreateFreeway/object_merge1` (`object_merge`): object merge from `../LaneLinesOut`
+- **I1** `/CreateFreeway/MedianIn1` (`object_merge`): object merge from `../MedianCenterLineOut`
+- **I1** `/CreateFreeway/MedianIn2` (`object_merge`): object merge from `../RoadEdgeCurvesOut`
+- **I1** `/CreateFreeway/MedianIn3` (`object_merge`): object merge from `../LaneLinesOut1`
+- **I1** _[dead branch]_ `/CreateRoad/StreetCurves/object_merge1` (`object_merge`): object merge from `../../CreateMainRoad/OUT_NURBS_ROAD`
+- **R1** _[dead branch]_ `/CreateRoad/CreateRailSupport/subnet1/transform2` (`xform`): orientation constant: ry=90
+- **I1** _[dead branch]_ `/CreateRoad/SideRailsCurves/object_merge1` (`object_merge`): object merge from `../../../MasterCurveIn`
+- **I1** `/CreateRoad/CreateUtilityPoles/CreateUtilityPoles/object_merge4` (`object_merge`): object merge from `../../../CreateMainRoad/EdgeCurvesOut_01`
+- **R1** `/CreateRoad/CreateUtilityPoles/CreateUtilityPoles/transform1` (`xform`): orientation constant: ry=180
+- **I1** `/CreateRoad/CreateUtilityPoles/CreateWires/object_merge5` (`object_merge`): object merge from `../../WirePointsLeftOut`
+- **I1** `/CreateRoad/CreateUtilityPoles/CreateWires/number_of_instances` (`object_merge`): object merge from `../../CreateUtilityPoles/add1`
+- **I1** `/CreateRoad/CreateUtilityPoles/CreateWires/object_merge6` (`object_merge`): object merge from `../../WirePointsRightOut`
+- **I1** `/CreateRoad/CreateUtilityPoles/CreateWires/number_of_instances1` (`object_merge`): object merge from `../../CreateUtilityPoles/add1`
+- **I1** `/CreateRoad/CreateUtilityPoles/AssemblePolesAndWires/object_merge1` (`object_merge`): object merge from `../../UtilityPoleOut`
+- **I1** `/CreateRoad/CreateUtilityPoles/AssemblePolesAndWires/object_merge2` (`object_merge`): object merge from `../../WiresOut`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSideRails/object_merge5` (`object_merge`): object merge from `../../../RailCurveOut`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSideRails/object_merge6` (`object_merge`): object merge from `../../../RailCurveOut`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSideRails/object_merge24` (`object_merge`): object merge from `../SIDE_RAIL_01`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSideRails/object_merge25` (`object_merge`): object merge from `../SIDE_RAIL_02`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSideRails/object_merge1` (`object_merge`): object merge from `../../SideRailsCurvesOut`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/subnet17/object_merge32` (`object_merge`): object merge from `../../../MainRoadOut`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge2` (`object_merge`): object merge from `../../../RailSupportOut_01`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge3` (`object_merge`): object merge from `../../../RailSupportOut_01`
+- **R1** _[dead branch]_ `/CreateRoad/CreateSidePosts/transform11` (`xform`): orientation constant: ry=180
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge16` (`object_merge`): object merge from `../../CreateSideRails/SIDE_RAIL_01_01`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge17` (`object_merge`): object merge from `../SUPPORT_CURVE_OUT_01`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge18` (`object_merge`): object merge from `../../CreateSideRails/SIDE_RAIL_02_01`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge19` (`object_merge`): object merge from `../SUPPORT_CURVE_OUT_02`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge28` (`object_merge`): object merge from `../RAIL_SUPPORT_01`
+- **I1** _[dead branch]_ `/CreateRoad/CreateSidePosts/object_merge29` (`object_merge`): object merge from `../RAIL_SUPPORT_02`
+- **I1** `/CreateRoad/CreateMainRoad/object_merge1` (`object_merge`): object merge from `../../../MasterCurveIn`
+- **I1** `/CreateRoad/CreateMainRoad/object_merge2` (`object_merge`): object merge from `../ROAD_PROJECT_OUT1`
+- **I1** `/CreateRoad/CreateMainRoad/MainCurveIn1` (`object_merge`): object merge from `../MainCurveOut`
+- **I1** `/CreateRoad/CreateMainRoad/MainCurveIn2` (`object_merge`): object merge from `../MainCurveOut`
+- **I1** _[dead branch]_ `/CreateRoad/CreateMainRoad/MainCurveIn3` (`object_merge`): object merge from `../MainCurveOut`
+- **I1** `/CreateRoad/CreateRoadDetails/object_merge5` (`object_merge`): object merge from `../../CreateMainRoad/OUT_NURBS_ROAD`
+- **R1** _[dead branch]_ `/CreateRoad/CreateRoadDetails/transform2` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/CreateRoad/CreateRoadDetails/transform5` (`xform`): orientation constant: ry=90
+- **R1** `/CreateRoad/CreateRoadDetails/transform12` (`xform`): orientation constant: rx=-90
+- **R1** `/CreateRoad/CreateRoadDetails/transform19` (`xform`): orientation constant: rx=-90
+- **I1** `/CreateRoad/CreateRoadDetails/CenterLinesIn` (`object_merge`): object merge from `../CenterLinesOut`
+- **I1** `/CreateRoad/CreateRoadDetails/ReflectorsIn` (`object_merge`): object merge from `../ReflectorsOut`
+- **I1** _[dead branch]_ `/CreateRoad/CreateMainRoad_02/object_merge6` (`object_merge`): object merge from `../../MainRoadOut`
+- **I1** `/CreateRoad/object_merge1` (`object_merge`): object merge from `../MainRoadOut`
+- **I1** _[dead branch]_ `/CreateRoad/object_merge2` (`object_merge`): object merge from `../SideRailsOut`
+- **I1** _[dead branch]_ `/CreateRoad/object_merge3` (`object_merge`): object merge from `../SidePostsOut`
+- **I1** `/CreateRoad/object_merge4` (`object_merge`): object merge from `../UtilityPolesOut`
+- **I1** `/CreateRoad/object_merge5` (`object_merge`): object merge from `../AddFreewayDetails`
+- **I1** _[dead branch]_ `/CreateHighway/StreetCurves/object_merge1` (`object_merge`): object merge from `../../CreateMainRoad/OUT_NURBS_ROAD`
+- **R1** `/CreateHighway/CreateRailSupport/subnet1/transform2` (`xform`): orientation constant: ry=90
+- **I1** `/CreateHighway/SideRailsCurves/object_merge1` (`object_merge`): object merge from `../../../MasterCurveIn`
+- **I1** `/CreateHighway/CreateUtilityPoles/CreateUtilityPoles/object_merge4` (`object_merge`): object merge from `../../../CreateMainRoad/EdgeCurvesOut_01`
+- **R1** `/CreateHighway/CreateUtilityPoles/CreateUtilityPoles/transform1` (`xform`): orientation constant: ry=180
+- **I1** `/CreateHighway/CreateUtilityPoles/CreateWires/object_merge5` (`object_merge`): object merge from `../../WirePointsLeftOut`
+- **I1** `/CreateHighway/CreateUtilityPoles/CreateWires/number_of_instances` (`object_merge`): object merge from `../../CreateUtilityPoles/add1`
+- **I1** `/CreateHighway/CreateUtilityPoles/CreateWires/object_merge6` (`object_merge`): object merge from `../../WirePointsRightOut`
+- **I1** `/CreateHighway/CreateUtilityPoles/CreateWires/number_of_instances1` (`object_merge`): object merge from `../../CreateUtilityPoles/add1`
+- **I1** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/object_merge1` (`object_merge`): object merge from `../../UtilityPoleOut`
+- **I1** `/CreateHighway/CreateUtilityPoles/AssemblePolesAndWires/object_merge2` (`object_merge`): object merge from `../../WiresOut`
+- **I1** `/CreateHighway/CreateSideRails/object_merge5` (`object_merge`): object merge from `../../RailCurveOut`
+- **I1** `/CreateHighway/CreateSideRails/object_merge6` (`object_merge`): object merge from `../../RailCurveOut`
+- **I1** `/CreateHighway/CreateSideRails/object_merge24` (`object_merge`): object merge from `../SIDE_RAIL_01`
+- **I1** `/CreateHighway/CreateSideRails/object_merge25` (`object_merge`): object merge from `../SIDE_RAIL_02`
+- **I1** `/CreateHighway/CreateSideRails/object_merge1` (`object_merge`): object merge from `../../SideRailsCurvesOut`
+- **I1** _[dead branch]_ `/CreateHighway/CreateSidePosts/subnet17/object_merge32` (`object_merge`): object merge from `../../../MainRoadOut`
+- **I1** `/CreateHighway/CreateSidePosts/object_merge2` (`object_merge`): object merge from `../../RailSupportOut`
+- **I1** `/CreateHighway/CreateSidePosts/object_merge3` (`object_merge`): object merge from `../../RailSupportOut`
+- **R1** `/CreateHighway/CreateSidePosts/transform11` (`xform`): orientation constant: ry=180
+- **I1** `/CreateHighway/CreateSidePosts/object_merge16` (`object_merge`): object merge from `../../CreateSideRails/SIDE_RAIL_01_01`
+- **I1** `/CreateHighway/CreateSidePosts/object_merge17` (`object_merge`): object merge from `../SUPPORT_CURVE_OUT_01`
+- **I1** `/CreateHighway/CreateSidePosts/object_merge18` (`object_merge`): object merge from `../../CreateSideRails/SIDE_RAIL_02_01`
+- **I1** `/CreateHighway/CreateSidePosts/object_merge19` (`object_merge`): object merge from `../SUPPORT_CURVE_OUT_02`
+- **I1** `/CreateHighway/CreateSidePosts/object_merge28` (`object_merge`): object merge from `../RAIL_SUPPORT_01`
+- **I1** `/CreateHighway/CreateSidePosts/object_merge29` (`object_merge`): object merge from `../RAIL_SUPPORT_02`
+- **I1** `/CreateHighway/CreateMainRoad/object_merge1` (`object_merge`): object merge from `../../../MasterCurveIn`
+- **I1** `/CreateHighway/CreateMainRoad/object_merge2` (`object_merge`): object merge from `../ROAD_PROJECT_OUT1`
+- **I1** `/CreateHighway/CreateMainRoad/MainCurveIn1` (`object_merge`): object merge from `../MainCurveOut`
+- **I1** `/CreateHighway/CreateMainRoad/MainCurveIn2` (`object_merge`): object merge from `../MainCurveOut`
+- **I1** _[dead branch]_ `/CreateHighway/CreateMainRoad/MainCurveIn3` (`object_merge`): object merge from `../MainCurveOut`
+- **I1** `/CreateHighway/CreateFreewayDetails/object_merge5` (`object_merge`): object merge from `../../CreateMainRoad/OUT_NURBS_ROAD`
+- **R1** _[dead branch]_ `/CreateHighway/CreateFreewayDetails/transform2` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/CreateHighway/CreateFreewayDetails/transform5` (`xform`): orientation constant: ry=90
+- **R1** `/CreateHighway/CreateFreewayDetails/transform12` (`xform`): orientation constant: rx=-90
+- **R1** `/CreateHighway/CreateFreewayDetails/transform19` (`xform`): orientation constant: rx=-90
+- **I1** _[dead branch]_ `/CreateHighway/CreateMainRoad_02/object_merge6` (`object_merge`): object merge from `../../MainRoadOut`
+- **I1** `/CreateHighway/object_merge1` (`object_merge`): object merge from `../MainRoadOut`
+- **I1** `/CreateHighway/object_merge2` (`object_merge`): object merge from `../SideRailsOut`
+- **I1** `/CreateHighway/object_merge3` (`object_merge`): object merge from `../SidePostsOut`
+- **I1** `/CreateHighway/object_merge4` (`object_merge`): object merge from `../UtilityPolesOut`
+- **I1** `/CreateHighway/object_merge5` (`object_merge`): object merge from `../AddFreewayDetails`
+- **I1** `/CreateCityRail/InjestCurve/object_merge1` (`object_merge`): object merge from `../../../MasterCurveIn`
+- **I1** `/CreateCityRail/FreewayMasterIn` (`object_merge`): object merge from `../FreewayMasterOut`
+- **I1** `/CreateCityRail/FreewayMasterIn1` (`object_merge`): object merge from `../SideSupportsOut`
+- **I1** `/CreateCityRail/FreewayMasterIn2` (`object_merge`): object merge from `../UnderSupportsOut`
+- **I1** `/CreateCityRail/object_merge3` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** `/CreateCityRail/object_merge4` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** `/CreateCityRail/object_merge5` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** _[dead branch]_ `/CreateCityRail/object_merge6` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** `/CreateCityRail/object_merge7` (`object_merge`): object merge from `../OUT_NURBS_ROAD`
+- **I1** `/CreateCityRail/InjetCurve/MainCurveIn1` (`object_merge`): object merge from `../../MainCurveOut`
+- **I1** `/CreateCityRail/CreateSideSupports/object_merge9` (`object_merge`): object merge from `../../SideSupportCenterlinesOut`
+- **I1** `/CreateCityRail/CreateSideSupports/object_merge2` (`object_merge`): object merge from `../../../RailSupportOut_02`
+- **R1** `/CreateCityRail/CreateSideSupports/transform6` (`xform`): orientation constant: ry=180
+- **I1** `/CreateCityRail/CreateSideSupports/object_merge10` (`object_merge`): object merge from `../../../RailSupportOut_02`
+- **I1** _[dead branch]_ `/CreateCityRail/CreateUnderSupports/object_merge1` (`object_merge`): object merge from `../../FreewayUndersideCurve`
+- **I1** `/CreateCityRail/CreateUnderSupports/object_merge8` (`object_merge`): object merge from `../../UnderSideOut`
+- **I1** `/CreateCityRail/CreateTrack/object_merge1` (`object_merge`): object merge from `../../RoadCenterLineOut`
+- **I1** `/CreateCityRail/CreateTrack/object_merge8` (`object_merge`): object merge from `../../RoadEdgeCurvesOut`
+- **I1** `/CreateCityRail/CreateTrack/object_merge9` (`object_merge`): object merge from `../../RoadEdgeCurvesOut`
+- **I1** `/CreateCityRail/FreewayMasterIn3` (`object_merge`): object merge from `../TrackOut`
+- **I1** _[dead branch]_ `/CreateCityRail/CreateTunnel/object_merge1` (`object_merge`): object merge from `../../MainCurveOut`
+- **I1** `/TrainTracks/InjestCurve/object_merge1` (`object_merge`): object merge from `../../../MasterCurveIn`
+- **I1** `/TrainTracks/FreewayMasterIn2` (`object_merge`): object merge from `../TrackTerrainOut`
+- **I1** `/TrainTracks/InjetCurve/MainCurveIn1` (`object_merge`): object merge from `../../MainCurveOut`
+- **I1** `/TrainTracks/CreateTrack/object_merge9` (`object_merge`): object merge from `../../TrainTrackCenters`
+- **I1** `/TrainTracks/CreateTrack/object_merge1` (`object_merge`): object merge from `../RailCurvesOut`
+- **I1** `/TrainTracks/CreateTrack/object_merge2` (`object_merge`): object merge from `../RailroadTiePoints`
+- **I1** `/TrainTracks/FreewayMasterIn3` (`object_merge`): object merge from `../TrackOut`
+- **I1** `/TrainTracks/TrackTerrain/object_merge1` (`object_merge`): object merge from `../../CurveOut`
+- **I1** `/object_merge6` (`object_merge`): object merge from `../RoadOut`
+- **I1** `/object_merge7` (`object_merge`): object merge from `../HighwayOut`
+- **I1** `/object_merge8` (`object_merge`): object merge from `../FreewayOut`
+- **R1** _[dead branch]_ `/CreateRailSupport_01/subnet1/transform2` (`xform`): orientation constant: ry=90
+- **I1** `/object_merge9` (`object_merge`): object merge from `../CityRailOut`
+- **I1** `/object_merge10` (`object_merge`): object merge from `../TrainTracksOut`
+- **I1** `/object_merge11` (`object_merge`): object merge from `../RoadCurves`
+- **I1** `/object_merge12` (`object_merge`): object merge from `../HighwayCurves`
+- **I1** `/object_merge13` (`object_merge`): object merge from `../CityRailCurves`
+- **I1** `/object_merge14` (`object_merge`): object merge from `../FreewayCurves`
+- **I1** `/object_merge15` (`object_merge`): object merge from `../TrainCurves`

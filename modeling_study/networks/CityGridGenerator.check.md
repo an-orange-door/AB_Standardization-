@@ -1,0 +1,473 @@
+# CityGridGenerator — no-hand-edits check
+
+Source: `C:/abtmp/mx/CityGridGenerator_1.4` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 220 |
+| FAIL | H2 | 2 |
+| FAIL | H3 | 94 |
+| FAIL | H5 | 3 |
+| INFO | I1 | 17 |
+| REVIEW | R1 | 5 |
+| REVIEW | R3 | 9 |
+| REVIEW | R5 | 4 |
+| REVIEW | R6 | 3 |
+| REVIEW | R7 | 89 |
+
+## FAIL (319)
+
+- **H2** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2` (`subnet`): saved data files: subnet2.data
+- **H2** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1` (`subnet`): saved data files: subnet1.data
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `480-483`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `61 63 71 74 78 135 170 197 211 226 280 283`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `1251 1256-1259`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `1248-1249`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast10` (`blast`): literal component list in `group` = `15 20 28-30 44 54 106 125-126 128 139 149 153 159 196`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast11` (`blast`): literal component list in `group` = `15 20 28-30 44 54 106 125-126 128 139 149 153 159 196`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast12` (`blast`): literal component list in `group` = `68 84 87 166-167 169`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast13` (`blast`): literal component list in `group` = `68 84 87 166-167 169`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast14` (`blast`): literal component list in `group` = `85-95 97-101 103-105 107-109 111 113 172-175 178-183 204 207-208 218`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast15` (`blast`): literal component list in `group` = `85-95 97-101 103-105 107-109 111 113 172-175 178-183 204 207-208 218`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): literal component list in `group` = `115-116`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast16` (`blast`): literal component list in `group` = `32 34-35 40-41 43-44 46 116 161-162 166 168`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast17` (`blast`): literal component list in `group` = `32 34-35 40-41 43-44 46 116 161-162 166 168`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): literal component list in `group` = `111 115 186-187 190 212`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit7` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit7` (`edit`): literal component list in `group` = `58 60-61`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast21` (`blast`): literal component list in `group` = `61 63-64`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit8` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit8` (`edit`): literal component list in `group` = `270-273 434-435 437 440 447-448 754 757`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit9` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit10` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit12` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit12` (`edit`): literal component list in `group` = `55-56`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast25` (`blast`): literal component list in `group` = `1 7 9-10 17 20`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast26` (`blast`): literal component list in `group` = `1 7 9-10 17 20`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast27` (`blast`): literal component list in `group` = `0 2 5`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast28` (`blast`): literal component list in `group` = `0 2 5`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit13` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit14` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit14` (`edit`): literal component list in `group` = `637-638 643`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast30` (`blast`): literal component list in `group` = `637-638 643`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit15` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit15` (`edit`): literal component list in `group` = `5-6 10-11 80-83 124-125`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `637-638`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/blast3` (`blast`): literal component list in `group` = `0-8 11 15 18-19 22 24 27-30 33-34 36-37 39-43`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-8 11 15 18-19 22 24 27-30 33-34 36-37 39-43`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `0-4 14-15 20-21 28-29`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `0-4 14-15 20-21 28-29`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/blast7` (`blast`): literal component list in `group` = `115-116 177-178`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/edit2` (`edit`): literal component list in `group` = `685-686`
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/blast8` (`blast`): literal component list in `group` = `685-686`
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/subnet2/subnet1/edit3` (`edit`): literal component list in `group` = `284-285`
+- **H3** _[dead branch]_ `/CreatePattern_003/subnet1/subnet2/blast3` (`blast`): literal component list in `group` = `218 221-222`
+- **H3** `/CreatePattern_003/subnet1/subnet2/blast4` (`blast`): literal component list in `group` = `218 221-222`
+- **H3** `/CreatePattern_003/subnet1/subnet2/blast5` (`blast`): literal component list in `group` = `218 221-222`
+- **H1** `/CreatePattern_003/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/edit2` (`edit`): literal component list in `group` = `411 414 443-444 526-527 533 538 758-759`
+- **H1** `/CreatePattern_003/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/edit5` (`edit`): literal component list in `group` = `812-813 817-818`
+- **H3** `/CreatePattern_003/subnet1/blast7` (`blast`): literal component list in `group` = `812-813 817-818`
+- **H1** `/CreatePattern_003/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet1/edit6` (`edit`): literal component list in `group` = `248-249`
+- **H3** `/CreatePattern_003/blast7` (`blast`): literal component list in `group` = `2 7 30 121 140 179 182 187`
+- **H3** `/CreatePattern_003/blast8` (`blast`): literal component list in `group` = `14 74 77 119 139 141-143 171 173`
+- **H3** `/CreatePattern_003/subnet2/blast3` (`blast`): literal component list in `group` = `1-2 4-8 15 17 19-23 25 28-33 35 38-39 41-42 44 46 48`
+- **H1** `/CreatePattern_003/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet2/edit1` (`edit`): literal component list in `group` = `24-25 87 90`
+- **H1** `/CreatePattern_003/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet2/edit2` (`edit`): literal component list in `group` = `48-49`
+- **H3** `/CreatePattern_003/subnet2/blast10` (`blast`): literal component list in `group` = `6 10 14 20 22`
+- **H1** `/CreatePattern_003/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/subnet2/blast11` (`blast`): literal component list in `group` = `19 22-23 25 27`
+- **H1** `/CreatePattern_003/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet2/edit4` (`edit`): literal component list in `group` = `89-90`
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit5` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit6` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/subnet3/edit6` (`edit`): literal component list in `group` = `36-37`
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit7` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/subnet3/blast18` (`blast`): literal component list in `group` = `815-816`
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit8` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/subnet3/edit8` (`edit`): literal component list in `group` = `29-30`
+- **H3** `/CreatePattern_003/subnet4/subnet3/blast19` (`blast`): literal component list in `group` = `29-30`
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit9` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/subnet3/edit9` (`edit`): literal component list in `group` = `13-14`
+- **H3** `/CreatePattern_003/subnet4/subnet3/blast20` (`blast`): literal component list in `group` = `13-14`
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit10` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit12` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/subnet4/subnet3/blast24` (`blast`): literal component list in `group` = `248 253 255`
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit13` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/subnet3/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/subnet3/edit13` (`edit`): literal component list in `group` = `19-20`
+- **H1** `/CreatePattern_003/subnet4/edit1` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/edit1` (`edit`): literal component list in `group` = `47-48`
+- **H1** `/CreatePattern_003/subnet4/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/subnet4/blast1` (`blast`): literal component list in `group` = `8 16-18 252-253`
+- **H1** `/CreatePattern_003/subnet4/edit2` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet4/edit3` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/edit3` (`edit`): literal component list in `group` = `37-38 76-77`
+- **H1** `/CreatePattern_003/subnet4/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit4` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet4/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit5` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/edit5` (`edit`): literal component list in `group` = `p34-1132`
+- **H1** `/CreatePattern_003/subnet4/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/subnet4/blast9` (`blast`): literal component list in `group` = `252-253 255-256 258 261-263 265`
+- **H1** `/CreatePattern_003/subnet4/edit6` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet4/edit6` (`edit`): literal component list in `group` = `35 38-39 42 44-45 57-58 215-218 378-379 381 384 391-392`
+- **H1** `/CreatePattern_003/subnet4/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit7` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet4/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet4/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/edit1` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/edit2` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit2` (`edit`): literal component list in `group` = `584-585 1168-1169`
+- **H3** `/CreatePattern_003/blast4` (`blast`): literal component list in `group` = `29 100 163`
+- **H1** `/CreatePattern_003/edit3` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit3` (`edit`): literal component list in `group` = `1 3-4 7-9`
+- **H3** `/CreatePattern_003/blast10` (`blast`): literal component list in `group` = `13 17 116 120 168`
+- **H1** `/CreatePattern_003/edit4` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit4` (`edit`): literal component list in `group` = `0 3-5 9-10 12 15-16 19`
+- **H1** `/CreatePattern_003/edit5` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit5` (`edit`): literal component list in `group` = `37-38`
+- **H1** `/CreatePattern_003/edit6` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit6` (`edit`): literal component list in `group` = `1-2 5 7`
+- **H1** `/CreatePattern_003/edit7` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit7` (`edit`): literal component list in `group` = `821-822 874-875`
+- **H1** `/CreatePattern_003/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/blast12` (`blast`): literal component list in `group` = `270 273-274 277`
+- **H3** `/CreatePattern_003/blast13` (`blast`): literal component list in `group` = `189 193 200 224 227`
+- **H3** `/CreatePattern_003/blast14` (`blast`): literal component list in `group` = `189 193 200 224 227`
+- **H1** `/CreatePattern_003/subnet6/edit8` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet6/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit9` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet6/edit9` (`edit`): literal component list in `group` = `186-189 204`
+- **H3** `/CreatePattern_003/subnet6/blast18` (`blast`): literal component list in `group` = `61 67-71 79 130 132-133 135 172 174-175 178 180-181 260 262`
+- **H3** `/CreatePattern_003/subnet6/subnet5/blast19` (`blast`): literal component list in `group` = `61 67-71 79 130 132-133 135 172 174-175 178 180-181 260 262`
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/subnet6/subnet5/blast20` (`blast`): literal component list in `group` = `18 21-23 25`
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit24` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit25` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit26` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit27` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit28` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit29` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit30` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit31` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit32` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit33` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit34` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/subnet6/subnet5/blast21` (`blast`): literal component list in `group` = `20 22 24 31`
+- **H1** `/CreatePattern_003/subnet6/subnet5/edit10` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet6/subnet5/edit10` (`edit`): literal component list in `group` = `99-102 105-106`
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit35` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit36` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit37` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit38` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/edit11` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/edit11` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet6/subnet5/edit11` (`edit`): literal component list in `group` = `115-116`
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit39` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit40` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit41` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/polysplit42` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CreatePattern_003/subnet6/subnet5/blast23` (`blast`): literal component list in `group` = `31 34-36 38`
+- **H1** `/CreatePattern_003/subnet6/subnet5/edit12` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/subnet5/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet6/subnet5/edit12` (`edit`): literal component list in `group` = `61-62 119-120`
+- **H1** `/CreatePattern_003/subnet6/edit10` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet6/edit10` (`edit`): literal component list in `group` = `109-110`
+- **H1** `/CreatePattern_003/subnet6/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit11` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit11` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/subnet6/edit11` (`edit`): literal component list in `group` = `87-95 102 104 106`
+- **H1** `/CreatePattern_003/subnet6/edit12` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet6/edit13` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/subnet6/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit14` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/subnet6/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/blast15` (`blast`): literal component list in `group` = `39-40 69-70`
+- **H1** `/CreatePattern_003/edit8` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit8` (`edit`): literal component list in `group` = `0-3 8 11 13-14`
+- **H3** `/CreatePattern_003/blast16` (`blast`): literal component list in `group` = `0-1`
+- **H1** `/CreatePattern_003/edit9` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/edit10` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit10` (`edit`): literal component list in `group` = `613-614`
+- **H3** `/CreatePattern_003/blast17` (`blast`): literal component list in `group` = `613-614`
+- **H1** `/CreatePattern_003/edit11` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit11` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit11` (`edit`): literal component list in `group` = `669-670`
+- **H3** `/CreatePattern_003/blast18` (`blast`): literal component list in `group` = `669-670`
+- **H1** `/CreatePattern_003/edit12` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CreatePattern_003/edit13` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CreatePattern_003/edit14` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CreatePattern_003/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/blast19` (`blast`): literal component list in `group` = `21 248-251`
+- **H1** `/CreatePattern_003/edit15` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreatePattern_003/edit15` (`edit`): literal component list in `group` = `0 3-11`
+- **H1** `/CreatePattern_003/edit16` (`edit`): hand-edit node type
+- **H1** `/CreatePattern_003/edit16` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H5** `/ProcessPlanes/SubdivideLots1/BRUTE_FORCE_REMOVE_SHARED_EDGES/sop_delete_small_parts2` (`labs::delete_small_parts`): non-AB namespaced type (labs)
+- **H5** _[dead branch]_ `/ProcessPlanes/SubdivideLots1/sop_color_gradient1` (`labs::color_gradient`): non-AB namespaced type (labs)
+- **H5** _[dead branch]_ `/ProcessPlanes/SubdivideLots1/sop_color_adjustment1` (`labs::color_adjustment`): non-AB namespaced type (labs)
+
+## REVIEW (110)
+
+- **R3** `/CreatePattern_001/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R3** `/CreatePattern_002/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=10
+- **R5** `/CreatePattern_002/ManhattenDistance3` (`AB::ManhattenDistance::2.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R6** `/CreatePattern_002/ManhattenDistance3/carve2` (`carve`): keyframed channel `domainu2` (2 segments)
+- **R5** `/CreatePattern_003/ManhattenDistance3` (`AB::ManhattenDistance::2.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R6** `/CreatePattern_003/ManhattenDistance3/carve2` (`carve`): keyframed channel `domainu2` (2 segments)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `739` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast7` (`blast`): small literal index selection `group` = `739` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `138` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast9` (`blast`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): small literal index selection `group` = `241` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast18` (`blast`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast19` (`blast`): small literal index selection `group` = `26 29` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast20` (`blast`): small literal index selection `group` = `59` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit9` (`edit`): small literal index selection `group` = `1010` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast22` (`blast`): small literal index selection `group` = `1010` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit10` (`edit`): small literal index selection `group` = `397` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast23` (`blast`): small literal index selection `group` = `397` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast24` (`blast`): small literal index selection `group` = `507` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit13` (`edit`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast29` (`blast`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/edit1` (`edit`): small literal index selection `group` = `819` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/blast3` (`blast`): small literal index selection `group` = `819` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/blast4` (`blast`): small literal index selection `group` = `125` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/edit3` (`edit`): small literal index selection `group` = `895` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/blast5` (`blast`): small literal index selection `group` = `895` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/edit4` (`edit`): small literal index selection `group` = `551` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet1/blast6` (`blast`): small literal index selection `group` = `551` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/blast6` (`blast`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet2/blast4` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet2/blast5` (`blast`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet2/blast9` (`blast`): small literal index selection `group` = `7 21` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet2/edit3` (`edit`): small literal index selection `group` = `81` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet2/blast12` (`blast`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast13` (`blast`): small literal index selection `group` = `43` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/edit5` (`edit`): small literal index selection `group` = `201 210` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast14` (`blast`): small literal index selection `group` = `115 138` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast15` (`blast`): small literal index selection `group` = `113 137` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/edit7` (`edit`): small literal index selection `group` = `822` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast16` (`blast`): small literal index selection `group` = `822` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast17` (`blast`): small literal index selection `group` = `179` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/edit10` (`edit`): small literal index selection `group` = `13` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast21` (`blast`): small literal index selection `group` = `13` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/edit12` (`edit`): small literal index selection `group` = `86` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/polybevel1` (`polybevel::3.0`): small literal index selection `group` = `86` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast22` (`blast`): small literal index selection `group` = `248 251` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/subnet3/blast23` (`blast`): small literal index selection `group` = `87` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/edit2` (`edit`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/polybevel1` (`polybevel::3.0`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/blast2` (`blast`): small literal index selection `group` = `250` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/blast3` (`blast`): small literal index selection `group` = `250` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/edit4` (`edit`): small literal index selection `group` = `31 34` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/blast4` (`blast`): small literal index selection `group` = `252` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/blast10` (`blast`): small literal index selection `group` = `252` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/blast11` (`blast`): small literal index selection `group` = `257` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/edit7` (`edit`): small literal index selection `group` = `1122 1153` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet4/blast12` (`blast`): small literal index selection `group` = `258` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/blast1` (`blast`): small literal index selection `group` = `261` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/blast2` (`blast`): small literal index selection `group` = `258` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/edit1` (`edit`): small literal index selection `group` = `818` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/blast3` (`blast`): small literal index selection `group` = `260 262` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/blast11` (`blast`): small literal index selection `group` = `239 247` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CreatePattern_003/transform1` (`xform`): hand-typed transform: scale=0.01
+- **R1** _[dead branch]_ `/CreatePattern_003/transform18` (`xform`): hand-typed transform: scale=0.01
+- **R1** _[dead branch]_ `/CreatePattern_003/transform19` (`xform`): hand-typed transform: tx=-1.4533942341804504
+- **R1** _[dead branch]_ `/CreatePattern_003/transform20` (`xform`): hand-typed transform: tx=1.3518129587173462
+- **R1** _[dead branch]_ `/CreatePattern_003/transform21` (`xform`): hand-typed transform: tx=1497.5270385742188, tz=869.0588684082031, ry=-360.772639425706
+- **R7** `/CreatePattern_003/subnet6/blast15` (`blast`): small literal index selection `group` = `40` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/edit8` (`edit`): small literal index selection `group` = `1190` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/blast16` (`blast`): small literal index selection `group` = `279` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/blast17` (`blast`): small literal index selection `group` = `280` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/subnet5/blast22` (`blast`): small literal index selection `group` = `28` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/subnet5/blast24` (`blast`): small literal index selection `group` = `28` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/subnet5/blast25` (`blast`): small literal index selection `group` = `22` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/blast19` (`blast`): small literal index selection `group` = `32 35` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/edit12` (`edit`): small literal index selection `group` = `756` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/polybevel1` (`polybevel::3.0`): small literal index selection `group` = `756` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/edit13` (`edit`): small literal index selection `group` = `64` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/edit14` (`edit`): small literal index selection `group` = `1305` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/subnet6/polybevel2` (`polybevel::3.0`): small literal index selection `group` = `1305` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/edit9` (`edit`): small literal index selection `group` = `1 5` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/edit12` (`edit`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/polybevel1` (`polybevel::3.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/edit13` (`edit`): small literal index selection `group` = `1137` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreatePattern_003/polybevel2` (`polybevel::3.0`): small literal index selection `group` = `1137` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CreatePattern_003/edit14` (`edit`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/blast20` (`blast`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CreatePattern_003/edit16` (`edit`): small literal index selection `group` = `0 2` (holds only while upstream topology is fixed)
+- **R3** `/CreateBaseGrid/MAP_GRID_MASTER` (`grid`): family `size` part-expression, part-literal: size[0]=4096
+- **R3** `/CreateBaseGrid/MAP_GRID_MASTER1` (`grid`): family `size` part-expression, part-literal: size[0]=2048
+- **R3** `/CreateBaseGrid/MAP_GRID_MASTER2` (`grid`): family `size` part-expression, part-literal: size[0]=1024
+- **R3** `/CreateBaseGrid/MAP_GRID_MASTER3` (`grid`): family `size` part-expression, part-literal: size[0]=512
+- **R3** `/DivideSidewalks/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R7** _[dead branch]_ `/DivideSidewalks/color1` (`color`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/DivideSidewalks/color2` (`color`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/DivideSidewalks/color3` (`color`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/GenerateCurves/color1` (`color`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/GenerateCurves/color2` (`color`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/GenerateCurves/color3` (`color`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/GenerateCurves/OutsideCurve` (`groupcreate`): small literal index selection `basegroup` = `0` (holds only while upstream topology is fixed)
+- **R7** `/GenerateCurves/CenterCurve` (`groupcreate`): small literal index selection `basegroup` = `1` (holds only while upstream topology is fixed)
+- **R7** `/GenerateCurves/InsideCurve` (`groupcreate`): small literal index selection `basegroup` = `2` (holds only while upstream topology is fixed)
+- **R7** `/delete11` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R3** `/SidewalkPrep/divide2` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R5** `/ProcessPlanes/SubdivideLots1` (`AB::SubdivideLots::2.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R7** `/ProcessPlanes/SubdivideLots1/BRUTE_FORCE_REMOVE_SHARED_EDGES/cap_it` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R3** _[dead branch]_ `/CreatePattern_002_Copy/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=10
+- **R5** _[dead branch]_ `/CreatePattern_002_Copy/ManhattenDistance3` (`AB::ManhattenDistance::2.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R6** _[dead branch]_ `/CreatePattern_002_Copy/ManhattenDistance3/carve2` (`carve`): keyframed channel `domainu2` (2 segments)
+
+## INFO (17)
+
+- **I1** `/CreatePattern_001/object_merge1` (`object_merge`): object merge from `../../BaseGridOut`
+- **I1** _[dead branch]_ `/CreatePattern_002/object_merge1` (`object_merge`): object merge from `../../BaseGridOut`
+- **I1** _[dead branch]_ `/CreatePattern_003/object_merge1` (`object_merge`): object merge from `../../BaseGridOut`
+- **I1** _[dead branch]_ `/CreatePattern_003/file1` (`file`): File SOP reads `$JOB/bgeo/Honda_Accord_2002_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/CreatePattern_003/file2` (`file`): File SOP reads `$JOB/bgeo/Jaguar_XJ6_1978_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/CreatePattern_003/object_merge2` (`object_merge`): object merge from `../CarsOut`
+- **I1** _[dead branch]_ `/CreatePattern_003/object_merge3` (`object_merge`): object merge from `../../../../Road/color5`
+- **I1** `/object_merge1` (`object_merge`): object merge from `../BasePattern_001`
+- **I1** `/object_merge2` (`object_merge`): object merge from `../BasePattern_002`
+- **I1** `/object_merge3` (`object_merge`): object merge from `../BasePattern_003`
+- **I1** `/InPreProcessedBlocks` (`object_merge`): object merge from `../OutPreProcessedBlocks`
+- **I1** `/BasePatternIn1` (`object_merge`): object merge from `../BasePatternOut`
+- **I1** `/SidewalkCurbIn1` (`object_merge`): object merge from `../SidewalkCurbOut`
+- **I1** `/Vis/BasePatternIn2` (`object_merge`): object merge from `../../BasePatternOut`
+- **I1** `/Vis/BuildingPlanesIn1` (`object_merge`): object merge from `../../OutBuildingPlanes`
+- **I1** `/Vis/BuildingPlanesIn2` (`object_merge`): object merge from `../../FinalOutput`
+- **I1** _[dead branch]_ `/CreatePattern_002_Copy/object_merge1` (`object_merge`): object merge from `../../BaseGridOut`

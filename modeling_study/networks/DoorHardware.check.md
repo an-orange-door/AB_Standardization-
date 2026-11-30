@@ -1,0 +1,828 @@
+# DoorHardware — no-hand-edits check
+
+Source: `C:/abtmp/mx/DoorHardware_2.0` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 277 |
+| FAIL | H2 | 12 |
+| FAIL | H3 | 285 |
+| INFO | I1 | 23 |
+| INFO | R1 | 8 |
+| REVIEW | R1 | 139 |
+| REVIEW | R2 | 8 |
+| REVIEW | R7 | 51 |
+
+## FAIL (574)
+
+- **H2** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/curve2` (`curve`): saved data files: curve2.data
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/edit6` (`edit`): literal component list in `group` = `44-45`
+- **H3** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/subnet10/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p82-83-84-85-86-87-88-89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-120-121-122 p123-124-125-126-127-128-129-130-131-132-133-134-135-`
+- **H3** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/subnet10/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p139-138-137-136-135-134-133-132-131-130-129-128-127-126-125-124-123-122-121-120-159-158-157-156-155-154-153-152-151-150-149-148-147-146-145-144-143-142-141-140-139 p57-58-59-60-61-62-63-64-65-66-67-6`
+- **H3** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/subnet10/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p912-911-910-909-908-907-906-905-904-903-902-901-900-899-898-897-896-895-894-893-892-891-890-889-888-887-886-885-884-883-882-881-880-919-918-917-916-915-914-913-912`
+- **H3** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/subnet10/dissolve5` (`dissolve::2.0`): literal component list in `group` = `p950-951-952-953-954-955-956-957-958-959-920-921-922-923-924-925-926-927-928-929-930-931-932-933-934-935-936-937-938-939-940-941-942-943-944-945-946-947-948-949-950`
+- **H3** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/subnet10/dissolve6` (`dissolve::2.0`): literal component list in `group` = `p1032-1033-1034-1035-1036-1037-1038-1039-1000-1001-1002-1003-1004-1005-1006-1007-1008-1009-1010-1011-1012-1013-1014-1015-1016-1017-1018-1019-1020-1021-1022-1023-1024-1025-1026-1027-1028-1029-1030-1031`
+- **H3** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/subnet10/dissolve7` (`dissolve::2.0`): literal component list in `group` = `p129-128-127-126-125-124-123-122-121-120-159-158-157-156-155-154-153-152-151-150-149-148-147-146-145-144-143-142-141-140-139-138-137-136-135-134-133-132-131-130-129 p208-209-210-211-212-213-214-215-21`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/edit3` (`edit`): literal component list in `group` = `12-23`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p13-12 p14-13 p15-14 p16-15 p17-16 p18-17 p19-18 p20-19 p21-20 p22-21 p23-22 p12-23`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/edit4` (`edit`): literal component list in `group` = `97e2 98e2 99e2 100e2 101e2 102e2 103e2 104e2 105e2 106e2 107e2 108e2`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `97e2 98e2 99e2 100e2 101e2 102e2 103e2 104e2 105e2 106e2 107e2 108e2`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `109e2 110e2 111e2 112e2 113e2 114e2 115e2 116e2 117e2 118e2 119e2 120e2`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `121e2 122e2 123e2 124e2 125e2 126e2 127e2 128e2 129e2 130e2 131e2 132e2`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/edit3` (`edit`): hand-edit node type
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/edit3` (`edit`): literal component list in `group` = `0-11`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/edit4` (`edit`): hand-edit node type
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/edit4` (`edit`): literal component list in `group` = `p42-43-44-45-46-47-36-37-38-39-40-41-42`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p32-33-34-35-24-25-26-27-28-29-30-31-32 p3-2-1-0-11-10-9-8-7-6-5-4-3`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `296v2 298v2`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `314v9 314v1`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `314v7 314v1`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `315v5 315v1`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `316v3 316v1`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `55v2 57v2`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `319v9 319v1`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `319v7 319v1`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `320v5 320v1`
+- **H1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `321v3 321v1`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/blast1` (`blast`): literal component list in `group` = `312-323`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/blast2` (`blast`): literal component list in `group` = `312-323`
+- **H3** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/seam1` (`groupcreate`): literal component list in `basegroup` = `p129-117-105-93-9 p14-38-50-62-74-26 p9-8-7-6-5-4-3-2-1-0-11-10-9 p182-158 p218-326-314-302-290-278-266-254-242-230-194-206-182 p158-170-141-153 p3-87-99-111-123 p9-14`
+- **H3** `/Parts/DoorHandles/PullBars/PullBar_002/polybevel1` (`polybevel::3.0`): literal component list in `group` = `1 2 3 4`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/blast9` (`blast`): literal component list in `group` = `33-59 161-187`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/blast10` (`blast`): literal component list in `group` = `0-17 149-165`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/blast12` (`blast`): literal component list in `group` = `1-6 122-127`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast14` (`blast`): literal component list in `group` = `10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 74 76 78 80 82 84 86 88 90 92 94 96 98 100 102 104`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast23` (`blast`): literal component list in `group` = `2 4 6 8 58 60 62 64`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `0v4 0v54`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `0v1 0v49`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `1v16 1v32`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `2v7 2v9`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `4v9 4v6`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `0v8 0v5`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `6v3 6v6`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/seam2` (`groupcreate`): literal component list in `basegroup` = `p28-29 p66-29 p0-74 p58-79 p59-53 p54-60 p4-61 p5-62 p21-70 p37-69`
+- **H2** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/transform12` (`xform`): saved data files: transform12.data
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/blast1` (`blast`): literal component list in `group` = `2-220`
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/edit5` (`edit`): literal component list in `group` = `219-437`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p260-68 p261-67 p65-263 p64-264 p62-266 p61-267 p59-269 p58-270 p56-272 p55-273 p53-275 p52-276 p50-278 p49-279 p47-281 p46-282 p44-284 p43-285 p40-288 p41-287`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p227-61 p226-62 p225-63 p224-64 p223-65 p221-67 p222-66 p217-71 p216-72 p214-74 p213-75 p212-76 p211-77`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p198-64`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p228-32 p229-31 p230-30 p231-29 p232-28 p233-27`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/dissolve5` (`dissolve::2.0`): literal component list in `group` = `p228-20 p229-19 p231-17 p232-16 p235-13 p14-234`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/dissolve6` (`dissolve::2.0`): literal component list in `group` = `p126-1 p125-2`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/dissolve7` (`dissolve::2.0`): literal component list in `group` = `p112-11 p12-111`
+- **H3** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/polyfill1` (`polyfill`): literal component list in `group` = `p109-108-107-106-105-104-103-102-101-100-99-98-97-96-95-94-93-92-91-90-89-88-87-86-85-84-83-82-81-80-79-78-77-76-75-74-73-72-71-70-69-68-67-66-65-64-63-62-61-60-121-181-182-183-184-185-186-187-188-189`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polyfill1` (`polyfill`): literal component list in `group` = `p250-251-252-253-254-255-256-257-258-259-260-261-262-263-264-265-266-267-268-269-270-271-272-273-274-275-276-277-278-279-280-281-282-283-284-285-286-287-288-289-290-291-292-293-294-295-296-297-298-299`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `401-600`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p559-560-561-562-563-564-565-566-567-568-569-570-571-572-573-574-575-576-577 p578-579-580-581-582-583-584-585-586-587-588-589-590-591-592-593-594-595-596-597-598-599 p400-401-402-403-404-405-406-407-4`
+- **H2** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/blast5` (`blast`): saved data files: blast5.data
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/blast5` (`blast`): literal component list in `group` = `0-11 2569-2736`
+- **H2** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/merge1` (`merge`): saved data files: merge1.data
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/blast6` (`blast`): literal component list in `group` = `12-179`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `12-179`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `4v18 3v4`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `11v1 11v12`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `10v2 12v9`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `14v1 16v6`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `7v13 7v0`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `20v8 20v5`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `21v1 21v15`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `18v1 20v2 20v2`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `23v2 23v8`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `25v8 25v3`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17v12`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17v12 17v5`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/blast2` (`blast`): literal component list in `group` = `1 3-7`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polyfill1` (`polyfill`): literal component list in `group` = `p250-251-252-253-254-255-256-257-258-259-260-261-262-263-264-265-266-267-268-269-270-271-272-273-274-275-276-277-278-279-280-281-282-283-284-285-286-287-288-289-290-291-292-293-294-295-296-297-298-299`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `401-600`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p559-560-561-562-563-564-565-566-567-568-569-570-571-572-573-574-575-576-577 p578-579-580-581-582-583-584-585-586-587-588-589-590-591-592-593-594-595-596-597-598-599 p400-401-402-403-404-405-406-407-4`
+- **H2** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/blast5` (`blast`): saved data files: blast5.data
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/blast5` (`blast`): literal component list in `group` = `0-11 2569-2736`
+- **H2** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/merge1` (`merge`): saved data files: merge1.data
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/blast6` (`blast`): literal component list in `group` = `12-179`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `12-179`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `4v18 3v4`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `11v1 11v12`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `10v2 12v9`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `14v1 16v6`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `7v13 7v0`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `20v8 20v5`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `21v1 21v15`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `18v1 20v2 20v2`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `23v2 23v8`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `25v8 25v3`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17v12`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17v12 17v5`
+- **H3** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/blast2` (`blast`): literal component list in `group` = `1 3-7`
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Parts/DoorKnockers/CreateDoorKnocker_01/Seam1` (`groupcreate`): literal component list in `basegroup` = `p4-400-396-392-388-384-380-376-372-368-364-360-356-352-348-344-340-336-332-328-324-320-316-312-308-304-300-296-292-288-284-280-276-272-268-264-260-256-252-248-244-240-236-232-228-224-220-216-212-208-2`
+- **H2** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2` (`subnet`): saved data files: subnet2.data
+- **H2** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1` (`subnet`): saved data files: subnet1.data
+- **H2** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2` (`subnet`): saved data files: subnet2.data
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `1980-1991`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `1979-1980`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `15896v1574 15896v1012 15896v973 15896v414 15896v1575`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17887v115 17887v710 17887v524 17887v303 17887v115`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17890v132 17890v88 17890v30 17890v192`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17890v22 17890v167`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17897v20 17897v23`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17896v122 17896v17 17896v90 17896v122`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17901v1 17901v28`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17888v33 17888v199`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17905v4 17905v156`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17907v38 17909v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17910v443 17910v17`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17910v100 17910v13 17910v415 17910v345`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17914v244 17914v1`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17911v62 17911v77`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17917v67 17917v4 17917v17 17917v66`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17914v224 17914v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17920v203 17920v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17920v3 17920v36`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17920v184 17920v15`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17924v2 17924v29`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17923v167 17923v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17925v148 17925v18 17925v59`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17928v1 17928v88`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17928v41 17928v86`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17930v43 17930v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17927v30 17927v6`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17928v9 17928v40`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17928v36 17928v4`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17933v26 17933v7`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17912v28 17912v6`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17936v1 17936v47`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17937v3 17936v32 17936v45`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17937v1 17937v31`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17939v27 17939v13`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17891v12 17891v48`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17941v16 17941v31`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17941v14 17941v11`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17888v40 17888v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17944v28 17944v10`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17888v45 17888v10`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17886v22 17886v160`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17947v51 17947v121 17947v22`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17948v62 17948v42`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17952v50 17952v24`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17953v1 17953v25`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17951v1 17951v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17952v2 17952v23`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17900v37 17900v115`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17956v3 17956v75`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17956v72 17956v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17883v550 17883v514`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17960v525 17960v25`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17961v27 17961v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17961v1 17961v24`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17963v1 17960v36 17960v499`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/polysplit22` (`polysplit::2.0`): literal component list in `splitloc` = `17959v1 17959v35`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17963v448 17963v18`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17967v2 17967v32`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17966v427 17966v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17967v5 17967v86`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17975v28 17975v78 17975v2 17975v27`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17978v5 17978v15`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17976v13 17976v41`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17969v226 17969v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17982v3 17982v37`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17981v204 17981v4`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17983v187 17983v13`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17985v3 17985v24`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17984v171 17984v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17986v152 17986v107 17986v64 17986v18`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17990v7 17990v26`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17989v6 17989v33`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17992v4 17992v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17988v42 17988v1`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17994v38 17994v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17987v3 17987v42`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit22` (`polysplit::2.0`): literal component list in `splitloc` = `17996v34 17996v8`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit23` (`polysplit::2.0`): literal component list in `splitloc` = `17962v30 17962v9`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit24` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit24` (`polysplit::2.0`): literal component list in `splitloc` = `17998v19 17998v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit25` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit25` (`polysplit::2.0`): literal component list in `splitloc` = `17999v14 17999v11`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit26` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit26` (`polysplit::2.0`): literal component list in `splitloc` = `17960v2 17960v34`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit27` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit27` (`polysplit::2.0`): literal component list in `splitloc` = `18001v4 18001v17`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit28` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit28` (`polysplit::2.0`): literal component list in `splitloc` = `17966v41 17966v64 17966v9 17966v40`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit29` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit29` (`polysplit::2.0`): literal component list in `splitloc` = `18004v14 18004v4`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit30` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit30` (`polysplit::2.0`): literal component list in `splitloc` = `18004v1 18004v22`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit31` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit31` (`polysplit::2.0`): literal component list in `splitloc` = `18003v22 18003v1`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit32` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit32` (`polysplit::2.0`): literal component list in `splitloc` = `18008v19 18008v14`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit33` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit33` (`polysplit::2.0`): literal component list in `splitloc` = `17909v10 17909v35`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit34` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit34` (`polysplit::2.0`): literal component list in `splitloc` = `18010v5 18010v13`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit35` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/polysplit35` (`polysplit::2.0`): literal component list in `splitloc` = `17942v12 17942v31`
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet2/group1` (`groupcreate`): literal component list in `basegroup` = `p7930-7931-7932-7933-7934-7935-5949-5950-5951-5952-5953-5954-5955-5956-5957-5958-5959-5960-5961-5962-5963-5964-5965-5966-5967-5968-5969-5970-5971-5972-5973-5974-5975-5976-5977-5978-5979-5980-5981-5982`
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet2/edit1` (`edit`): literal component list in `group` = `1978-1981 3965-3968 3981-3983 7927-7930 9903-9905 9918-9921 11905-11908 15863-15866 17850-17853 17866-17869`
+- **H1** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p2-0`
+- **H3** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `1e2`
+- **H3** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `89-115`
+- **H3** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `335-361`
+- **H3** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p238-7 p239-6`
+- **H2** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2` (`subnet`): saved data files: subnet2.data
+- **H2** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1` (`subnet`): saved data files: subnet1.data
+- **H2** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2` (`subnet`): saved data files: subnet2.data
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `1980-1991`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `1979-1980`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `15896v1574 15896v1012 15896v973 15896v414 15896v1575`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17887v115 17887v710 17887v524 17887v303 17887v115`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17890v132 17890v88 17890v30 17890v192`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17890v22 17890v167`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17897v20 17897v23`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17896v122 17896v17 17896v90 17896v122`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17901v1 17901v28`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17888v33 17888v199`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17905v4 17905v156`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17907v38 17909v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17910v443 17910v17`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17910v100 17910v13 17910v415 17910v345`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17914v244 17914v1`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17911v62 17911v77`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17917v67 17917v4 17917v17 17917v66`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17914v224 17914v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17920v203 17920v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17920v3 17920v36`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17920v184 17920v15`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17924v2 17924v29`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17923v167 17923v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17925v148 17925v18 17925v59`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17928v1 17928v88`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17928v41 17928v86`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17930v43 17930v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17927v30 17927v6`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17928v9 17928v40`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17928v36 17928v4`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17933v26 17933v7`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17912v28 17912v6`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17936v1 17936v47`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17937v3 17936v32 17936v45`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17937v1 17937v31`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17939v27 17939v13`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17891v12 17891v48`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17941v16 17941v31`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17941v14 17941v11`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17888v40 17888v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17944v28 17944v10`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17888v45 17888v10`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17886v22 17886v160`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17947v51 17947v121 17947v22`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17948v62 17948v42`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17952v50 17952v24`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17953v1 17953v25`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17951v1 17951v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17952v2 17952v23`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17900v37 17900v115`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17956v3 17956v75`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17956v72 17956v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17883v550 17883v514`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17960v525 17960v25`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17961v27 17961v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17961v1 17961v24`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17963v1 17960v36 17960v499`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/polysplit22` (`polysplit::2.0`): literal component list in `splitloc` = `17959v1 17959v35`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17963v448 17963v18`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17967v2 17967v32`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17966v427 17966v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17967v5 17967v86`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17975v28 17975v78 17975v2 17975v27`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17978v5 17978v15`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17976v13 17976v41`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17969v226 17969v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17982v3 17982v37`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17981v204 17981v4`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17983v187 17983v13`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17985v3 17985v24`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17984v171 17984v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17986v152 17986v107 17986v64 17986v18`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17990v7 17990v26`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17989v6 17989v33`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17992v4 17992v19`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17988v42 17988v1`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17994v38 17994v3`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17987v3 17987v42`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit22` (`polysplit::2.0`): literal component list in `splitloc` = `17996v34 17996v8`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit23` (`polysplit::2.0`): literal component list in `splitloc` = `17962v30 17962v9`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit24` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit24` (`polysplit::2.0`): literal component list in `splitloc` = `17998v19 17998v2`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit25` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit25` (`polysplit::2.0`): literal component list in `splitloc` = `17999v14 17999v11`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit26` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit26` (`polysplit::2.0`): literal component list in `splitloc` = `17960v2 17960v34`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit27` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit27` (`polysplit::2.0`): literal component list in `splitloc` = `18001v4 18001v17`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit28` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit28` (`polysplit::2.0`): literal component list in `splitloc` = `17966v41 17966v64 17966v9 17966v40`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit29` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit29` (`polysplit::2.0`): literal component list in `splitloc` = `18004v14 18004v4`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit30` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit30` (`polysplit::2.0`): literal component list in `splitloc` = `18004v1 18004v22`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit31` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit31` (`polysplit::2.0`): literal component list in `splitloc` = `18003v22 18003v1`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit32` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit32` (`polysplit::2.0`): literal component list in `splitloc` = `18008v19 18008v14`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit33` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit33` (`polysplit::2.0`): literal component list in `splitloc` = `17909v10 17909v35`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit34` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit34` (`polysplit::2.0`): literal component list in `splitloc` = `18010v5 18010v13`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit35` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/polysplit35` (`polysplit::2.0`): literal component list in `splitloc` = `17942v12 17942v31`
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet2/group1` (`groupcreate`): literal component list in `basegroup` = `p7930-7931-7932-7933-7934-7935-5949-5950-5951-5952-5953-5954-5955-5956-5957-5958-5959-5960-5961-5962-5963-5964-5965-5966-5967-5968-5969-5970-5971-5972-5973-5974-5975-5976-5977-5978-5979-5980-5981-5982`
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet2/edit1` (`edit`): literal component list in `group` = `1978-1981 3965-3968 3981-3983 7927-7930 9903-9905 9918-9921 11905-11908 15863-15866 17850-17853 17866-17869`
+
+## REVIEW (198)
+
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/copy1` (`copyxform`): hand-typed transform: rz=36
+- **R2** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `-0.25,0,0 -0.25,0,0.075 -0.25,0,0.075 -0.25,0,0.075 -0.25,0,0.075 -0.25,0,0.125 -0.2,0,0.125 -0.1,0,0.125 -0.1,0,0.125 -`
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/edit5` (`edit`): small literal index selection `group` = `167` (holds only while upstream topology is fixed)
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/transform1` (`xform`): hand-typed transform: scale=0.1
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/transform10` (`xform`): hand-typed transform: tx=-0.5064381957054138, ty=1.0437554121017456, tz=0.10000000149011612, sx=0.6666594637460663, sy=0.6666594637460663, sz=0.6666594637460663, scale=0.858
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/transform1` (`xform`): hand-typed transform: tx=-0.5706788897514343, ty=1.0437554121017456, sx=0.6666594637460663, sy=0.6666594637460663, sz=0.6666594637460663
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `13` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `25` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/blast1` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/subnet2/transform5` (`xform`): hand-typed transform: tx=0.005187809467315674
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `13` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `37` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `49` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/blast1` (`blast`): small literal index selection `group` = `109` (holds only while upstream topology is fixed)
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/transform2` (`xform`): hand-typed transform: tx=0.0605397544503212, ty=-3.6213785409924815e-5
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/transform3` (`xform`): hand-typed transform: scale=0.1
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/transform4` (`xform`): hand-typed transform: tx=0.028
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/transform5` (`xform`): hand-typed transform: scale=2
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/transform6` (`xform`): hand-typed transform: scale=1.2
+- **R2** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_001/add1` (`add`): family `pt` part-expression, part-literal: pt2[0]=0.05
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_001/polybevel1` (`polybevel::3.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_001/polybevel2` (`polybevel::3.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_001/delete2` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_001/transform2` (`xform`): hand-typed transform: sx=1.2, sy=3
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_001/transform4` (`xform`): hand-typed transform: ty=-0.05
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform7` (`xform`): hand-typed transform: tz=-0.02232041279785335
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform8` (`xform`): hand-typed transform: tz=-0.005, scale=1.1
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform9` (`xform`): hand-typed transform: tz=-0.002, scale=1.3
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform10` (`xform`): hand-typed transform: scale=2
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform11` (`xform`): hand-typed transform: scale=1.1
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform12` (`xform`): hand-typed transform: tz=-0.0059561654925346375
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform13` (`xform`): hand-typed transform: tz=-0.005
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/transform1` (`xform`): hand-typed transform: scale=0.8
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/transform2` (`xform`): hand-typed transform: tz=-0.005
+- **R7** `/Parts/DoorHandles/PullBars/PullBar_001/polybevel1` (`polybevel::3.0`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/PullBars/PullBar_001/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/PullBars/PullBar_002/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Parts/DoorHandles/PullBars/PullBar_002/delete2` (`delete`): small literal index selection `group` = `0 5` (holds only while upstream topology is fixed)
+- **R2** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/curve1` (`curve`): hand-drawn Curve SOP coords `-2.5,0,0 -2.5,0.875,0 -2.5,0.875,0 -2.5,0.875,0 -2.5,0.875,0 -2.125,0.875,0 -2.125,0.875,0 -2.125,0.875,0 -2.125,0.875,0`
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/blast11` (`blast`): small literal index selection `group` = `64 66` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/edit7` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/blast13` (`blast`): small literal index selection `group` = `9 107` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast15` (`blast`): small literal index selection `group` = `26 56` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast16` (`blast`): small literal index selection `group` = `27 53` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast17` (`blast`): small literal index selection `group` = `28 50` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast18` (`blast`): small literal index selection `group` = `29 47` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast19` (`blast`): small literal index selection `group` = `30 44` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast20` (`blast`): small literal index selection `group` = `31 41` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast21` (`blast`): small literal index selection `group` = `32 38` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/subnet8/subnet7/blast22` (`blast`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/transform1` (`xform`): hand-typed transform: scale=0.1
+- **R1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/transform2` (`xform`): hand-typed transform: scale=0.1
+- **R1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/subnet3/transform12` (`xform`): hand-typed transform: tx=-0.46524812281131744, tz=-0.057313621044158936, sx=0.4170299110176176, sy=0.4170299110176176, sz=0.4170299110176176, scale=0.16
+- **R7** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_002/transform2` (`xform`): hand-typed transform: scale=0.1
+- **R2** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/curve1` (`curve`): hand-drawn Curve SOP coords `0,0.25,0 -0.0451607,0.202019,0 -0.15,0.2,0 -0.225,0.225,0 -0.225,0.225,0 -0.225,0.225,0 -0.275,0.175,0 -0.275,0.175,0 -0`
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/edit1` (`edit`): small literal index selection `group` = `12` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `200` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `200` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/blast1` (`blast`): small literal index selection `group` = `1200` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `207` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/subnet2/edit2` (`edit`): small literal index selection `group` = `108` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/DoorLocks/GT_DOOR_LOCK_001/transform1` (`xform`): hand-typed transform: scale=0.1
+- **R2** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/curve1` (`curve`): hand-drawn Curve SOP coords `0,0.25,0 -0.0451607,0.202019,0 -0.15,0.2,0 -0.225,0.225,0 -0.225,0.225,0 -0.225,0.225,0 -0.275,0.175,0 -0.275,0.175,0 -0`
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/edit1` (`edit`): small literal index selection `group` = `12` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `200` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `200` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/blast1` (`blast`): small literal index selection `group` = `1200` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `207` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/subnet2/edit2` (`edit`): small literal index selection `group` = `108` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/DoorLocks/GT_door_lock_001/transform1` (`xform`): hand-typed transform: scale=0.1
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform35` (`xform`): hand-typed transform: tx=-0.3787762224674225, ty=-0.5489367842674255, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform36` (`xform`): hand-typed transform: tx=-0.37574276328086853, ty=-0.6831220984458923, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform3` (`xform`): hand-typed transform: tx=-0.0038241443689912558, ty=-0.6120901107788086, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform4` (`xform`): hand-typed transform: tx=0.1691768765449524, ty=-0.6083500385284424, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform5` (`xform`): hand-typed transform: tx=-0.17980481684207916, ty=-0.6140245795249939, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform13` (`xform`): hand-typed transform: tx=-0.32153870165348053, ty=-0.6158243417739868, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform14` (`xform`): hand-typed transform: tx=-0.41827769577503204, ty=-0.6158243417739868, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform15` (`xform`): hand-typed transform: tx=0.3235093057155609, ty=-0.6083500385284424, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform16` (`xform`): hand-typed transform: tx=0.4299221932888031, ty=-0.6034005880355835, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform17` (`xform`): hand-typed transform: tx=0.32848069071769714, ty=-0.53789222240448, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform18` (`xform`): hand-typed transform: tx=0.2734721302986145, ty=-0.4613521695137024, rz=29.006384729289216, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform19` (`xform`): hand-typed transform: tx=0.19177044928073883, ty=-0.421386182308197, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform20` (`xform`): hand-typed transform: tx=0.12835577130317688, ty=-0.39262837171554565, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform21` (`xform`): hand-typed transform: tx=0.18764111399650574, ty=-0.3737514615058899, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform22` (`xform`): hand-typed transform: tx=0.23822537064552307, ty=-0.37832319736480713, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform23` (`xform`): hand-typed transform: tx=0.06113225594162941, ty=-0.3675682544708252, rz=29.006384729289216, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform24` (`xform`): hand-typed transform: tx=-0.017941294237971306, ty=-0.33851632475852966, rz=29.006384729289216, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform25` (`xform`): hand-typed transform: tx=-0.07857763022184372, ty=-0.319266676902771, rz=43.51473794881322, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform26` (`xform`): hand-typed transform: tx=-0.05039067193865776, ty=-0.38622790575027466, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform27` (`xform`): hand-typed transform: tx=-0.008866467513144016, ty=-0.28255489468574524, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform28` (`xform`): hand-typed transform: tx=-0.21923068165779114, ty=-0.6537566781044006, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform29` (`xform`): hand-typed transform: tx=-0.24261574447155, ty=-0.7123286128044128, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform30` (`xform`): hand-typed transform: tx=-0.21726371347904205, ty=-0.7596451640129089, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform31` (`xform`): hand-typed transform: tx=-0.18120262026786804, ty=-0.8152666091918945, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform32` (`xform`): hand-typed transform: tx=-0.15912887454032898, ty=-0.7703542113304138, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform33` (`xform`): hand-typed transform: tx=-0.1452508270740509, ty=-0.7319983243942261, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/subnet2/transform34` (`xform`): hand-typed transform: tx=-0.09957344830036163, ty=-0.7438001036643982, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform37` (`xform`): hand-typed transform: tx=-0.22083315253257751, ty=-0.6555651426315308, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform38` (`xform`): hand-typed transform: tx=-0.24287571012973785, ty=-0.7121933102607727, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform39` (`xform`): hand-typed transform: tx=0.36421728134155273, ty=-0.5113755464553833, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform40` (`xform`): hand-typed transform: tx=0.27197179198265076, ty=-0.5363651514053345, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform41` (`xform`): hand-typed transform: tx=0.2764464020729065, ty=-0.6768940091133118, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform42` (`xform`): hand-typed transform: tx=0.3673331141471863, ty=-0.6974949836730957, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform43` (`xform`): hand-typed transform: tx=0.17916375398635864, ty=-0.6952305436134338, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform44` (`xform`): hand-typed transform: tx=0.15443360805511475, ty=-0.768447995185852, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform45` (`xform`): hand-typed transform: tx=0.2469811886548996, ty=-0.8340315222740173, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform46` (`xform`): hand-typed transform: tx=0.19809797406196594, ty=-0.8413379192352295, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform47` (`xform`): hand-typed transform: tx=0.13752852380275726, ty=-0.8231446146965027, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform48` (`xform`): hand-typed transform: tx=-0.068389892578125, ty=-0.9081552624702454, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform49` (`xform`): hand-typed transform: tx=0.28033214807510376, ty=-0.7491729259490967, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform50` (`xform`): hand-typed transform: tx=0.33394500613212585, ty=-0.6671983599662781, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform51` (`xform`): hand-typed transform: tx=0.2028646022081375, ty=-0.7917829751968384, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform52` (`xform`): hand-typed transform: tx=-0.045805856585502625, ty=-0.8428289294242859, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform53` (`xform`): hand-typed transform: tx=-0.006406232248991728, ty=-0.8832080960273743, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform54` (`xform`): hand-typed transform: tx=0.002411069581285119, ty=-0.9388739466667175, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform55` (`xform`): hand-typed transform: tx=0.07133147120475769, ty=-0.852484405040741, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform56` (`xform`): hand-typed transform: tx=0.15055564045906067, ty=-0.4495161473751068, rz=56.66223018561477, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet3/transform57` (`xform`): hand-typed transform: tx=0.1773684322834015, ty=-0.5203592777252197, rz=56.66223018561477, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet1/transform6` (`xform`): hand-typed transform: tx=-0.21945814788341522, ty=-0.5753589272499084, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet1/transform7` (`xform`): hand-typed transform: tx=-0.2445414513349533, ty=-0.5214846730232239, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet1/transform8` (`xform`): hand-typed transform: tx=-0.21816346049308777, ty=-0.46589234471321106, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet1/transform9` (`xform`): hand-typed transform: tx=-0.18526189029216766, ty=-0.4134199917316437, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet1/transform10` (`xform`): hand-typed transform: tx=-0.16143660247325897, ty=-0.45582330226898193, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet1/transform11` (`xform`): hand-typed transform: tx=-0.10414247959852219, ty=-0.48305219411849976, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4/subnet1/transform12` (`xform`): hand-typed transform: tx=-0.1485312432050705, ty=-0.49666664004325867, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/transform2` (`xform`): hand-typed transform: tx=-0.037911366671323776, tz=0.008191633969545364
+- **R2** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0.463678,-0.577856,0 0.427281,-0.579194,0 0.39878,-0.579194,0 0.38018,-0.575849,0 0.364391,-0.566884,0 0.356496,-0.55912`
+- **R7** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `1980` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `19870` (holds only while upstream topology is fixed)
+- **R2** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/curve1` (`curve`): hand-drawn Curve SOP coords `-0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.6,0.075,0 0.6,0.175,0 0.55,0.225,0 0.45,0.175,0 0.4,0.15,`
+- **R7** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit1` (`edit`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/blast1` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit3` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform35` (`xform`): hand-typed transform: tx=-0.3787762224674225, ty=-0.5489367842674255, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform36` (`xform`): hand-typed transform: tx=-0.37574276328086853, ty=-0.6831220984458923, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform3` (`xform`): hand-typed transform: tx=-0.0038241443689912558, ty=-0.6120901107788086, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform4` (`xform`): hand-typed transform: tx=0.1691768765449524, ty=-0.6083500385284424, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform5` (`xform`): hand-typed transform: tx=-0.17980481684207916, ty=-0.6140245795249939, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform13` (`xform`): hand-typed transform: tx=-0.32153870165348053, ty=-0.6158243417739868, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform14` (`xform`): hand-typed transform: tx=-0.41827769577503204, ty=-0.6158243417739868, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform15` (`xform`): hand-typed transform: tx=0.3235093057155609, ty=-0.6083500385284424, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform16` (`xform`): hand-typed transform: tx=0.4299221932888031, ty=-0.6034005880355835, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform17` (`xform`): hand-typed transform: tx=0.32848069071769714, ty=-0.53789222240448, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform18` (`xform`): hand-typed transform: tx=0.2734721302986145, ty=-0.4613521695137024, rz=29.006384729289216, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform19` (`xform`): hand-typed transform: tx=0.19177044928073883, ty=-0.421386182308197, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform20` (`xform`): hand-typed transform: tx=0.12835577130317688, ty=-0.39262837171554565, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform21` (`xform`): hand-typed transform: tx=0.18764111399650574, ty=-0.3737514615058899, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform22` (`xform`): hand-typed transform: tx=0.23822537064552307, ty=-0.37832319736480713, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform23` (`xform`): hand-typed transform: tx=0.06113225594162941, ty=-0.3675682544708252, rz=29.006384729289216, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform24` (`xform`): hand-typed transform: tx=-0.017941294237971306, ty=-0.33851632475852966, rz=29.006384729289216, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform25` (`xform`): hand-typed transform: tx=-0.07857763022184372, ty=-0.319266676902771, rz=43.51473794881322, scale=0.25
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform26` (`xform`): hand-typed transform: tx=-0.05039067193865776, ty=-0.38622790575027466, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform27` (`xform`): hand-typed transform: tx=-0.008866467513144016, ty=-0.28255489468574524, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform28` (`xform`): hand-typed transform: tx=-0.21923068165779114, ty=-0.6537566781044006, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform29` (`xform`): hand-typed transform: tx=-0.24261574447155, ty=-0.7123286128044128, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform30` (`xform`): hand-typed transform: tx=-0.21726371347904205, ty=-0.7596451640129089, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform31` (`xform`): hand-typed transform: tx=-0.18120262026786804, ty=-0.8152666091918945, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform32` (`xform`): hand-typed transform: tx=-0.15912887454032898, ty=-0.7703542113304138, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform33` (`xform`): hand-typed transform: tx=-0.1452508270740509, ty=-0.7319983243942261, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/subnet2/transform34` (`xform`): hand-typed transform: tx=-0.09957344830036163, ty=-0.7438001036643982, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform37` (`xform`): hand-typed transform: tx=-0.22083315253257751, ty=-0.6555651426315308, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform38` (`xform`): hand-typed transform: tx=-0.24287571012973785, ty=-0.7121933102607727, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform39` (`xform`): hand-typed transform: tx=0.36421728134155273, ty=-0.5113755464553833, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform40` (`xform`): hand-typed transform: tx=0.27197179198265076, ty=-0.5363651514053345, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform41` (`xform`): hand-typed transform: tx=0.2764464020729065, ty=-0.6768940091133118, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform42` (`xform`): hand-typed transform: tx=0.3673331141471863, ty=-0.6974949836730957, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform43` (`xform`): hand-typed transform: tx=0.17916375398635864, ty=-0.6952305436134338, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform44` (`xform`): hand-typed transform: tx=0.15443360805511475, ty=-0.768447995185852, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform45` (`xform`): hand-typed transform: tx=0.2469811886548996, ty=-0.8340315222740173, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform46` (`xform`): hand-typed transform: tx=0.19809797406196594, ty=-0.8413379192352295, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform47` (`xform`): hand-typed transform: tx=0.13752852380275726, ty=-0.8231446146965027, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform48` (`xform`): hand-typed transform: tx=-0.068389892578125, ty=-0.9081552624702454, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform49` (`xform`): hand-typed transform: tx=0.28033214807510376, ty=-0.7491729259490967, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform50` (`xform`): hand-typed transform: tx=0.33394500613212585, ty=-0.6671983599662781, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform51` (`xform`): hand-typed transform: tx=0.2028646022081375, ty=-0.7917829751968384, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform52` (`xform`): hand-typed transform: tx=-0.045805856585502625, ty=-0.8428289294242859, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform53` (`xform`): hand-typed transform: tx=-0.006406232248991728, ty=-0.8832080960273743, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform54` (`xform`): hand-typed transform: tx=0.002411069581285119, ty=-0.9388739466667175, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform55` (`xform`): hand-typed transform: tx=0.07133147120475769, ty=-0.852484405040741, rz=43.51473794881322, scale=0.3
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform56` (`xform`): hand-typed transform: tx=0.15055564045906067, ty=-0.4495161473751068, rz=56.66223018561477, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform57` (`xform`): hand-typed transform: tx=0.1773684322834015, ty=-0.5203592777252197, rz=56.66223018561477, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet1/transform6` (`xform`): hand-typed transform: tx=-0.21945814788341522, ty=-0.5753589272499084, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet1/transform7` (`xform`): hand-typed transform: tx=-0.2445414513349533, ty=-0.5214846730232239, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet1/transform8` (`xform`): hand-typed transform: tx=-0.21816346049308777, ty=-0.46589234471321106, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet1/transform9` (`xform`): hand-typed transform: tx=-0.18526189029216766, ty=-0.4134199917316437, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet1/transform10` (`xform`): hand-typed transform: tx=-0.16143660247325897, ty=-0.45582330226898193, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet1/transform11` (`xform`): hand-typed transform: tx=-0.10414247959852219, ty=-0.48305219411849976, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet1/transform12` (`xform`): hand-typed transform: tx=-0.1485312432050705, ty=-0.49666664004325867, rz=17.102835764487782, scale=0.2
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/transform2` (`xform`): hand-typed transform: tx=-0.037911366671323776, tz=0.008191633969545364
+- **R2** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0.463678,-0.577856,0 0.427281,-0.579194,0 0.39878,-0.579194,0 0.38018,-0.575849,0 0.364391,-0.566884,0 0.356496,-0.55912`
+- **R7** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `1980` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `19870` (holds only while upstream topology is fixed)
+
+## INFO (31)
+
+- **I1** `/Handles/AssembleResidential/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandleOut_001`
+- **I1** `/Handles/AssembleResidential/object_merge3` (`object_merge`): object merge from `../../../Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandleOut_003`
+- **I1** `/Handles/AssembleResidential/object_merge4` (`object_merge`): object merge from `../../../Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandleOut_004`
+- **I1** `/Handles/AssembleResidential/object_merge5` (`object_merge`): object merge from `../../../Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandleOut_002`
+- **I1** `/Handles/AssemblePullBars/object_merge1` (`object_merge`): object merge from `../../../Parts/DoorHandles/PullBars/PB_OUT_01`
+- **I1** `/Handles/AssemblePullBars/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorHandles/PullBars/PB_OUT_02`
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/transform10` (`xform`): orientation constant: ry=90
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/XForm_FinalAdj` (`xform`): orientation constant: rz=180
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/object_merge1` (`object_merge`): object merge from `../../CreateHandleStem/CoreCircleout`
+- **I1** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge5` (`object_merge`): object merge from `../HandleStemOut`
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandleStem/transform1` (`xform`): orientation constant: rz=180
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandleStem/transform2` (`xform`): orientation constant: rz=180
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge1` (`object_merge`): object merge from `../HandleBackOut`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge4` (`object_merge`): object merge from `../HandleFrontOut`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/CreateHandleSides/object_merge2` (`object_merge`): object merge from `../../HandleBackOut`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/CreateHandleSides/object_merge3` (`object_merge`): object merge from `../../HandleFrontOut`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge6` (`object_merge`): object merge from `../../CreateHandleStem/HandleStemTerminator`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge7` (`object_merge`): object merge from `../../CreateHandleStem/HandleStemHandleStart`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge8` (`object_merge`): object merge from `../../CreateHandleStem/HandleStemTerminator`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge9` (`object_merge`): object merge from `../HandleKeyHole`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge1` (`object_merge`): object merge from `../HandleStemOut`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge2` (`object_merge`): object merge from `../HandleBackplateOut`
+- **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge6` (`object_merge`): object merge from `../CreateHandleOut`
+- **R1** `/Parts/DoorHandles/PullBars/PullBar_001/transform2` (`xform`): orientation constant: rz=90
+- **R1** `/Parts/DoorHandles/PullBars/PullBar_002/transform2` (`xform`): orientation constant: rz=90
+- **I1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/object_merge1` (`object_merge`): object merge from `../DoorPlateOut`
+- **I1** _[dead branch]_ `/Hardware/DoorPlates/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorPlates/DoorPlate_001`
+- **I1** _[dead branch]_ `/Hardware/DoorKnockers/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorKnockers/DoorKnocker_01`
+- **I1** _[dead branch]_ `/Hardware/DoorLocks/object_merge1` (`object_merge`): object merge from `../../../Parts/DoorLocks/GT_DOOR_LOCK_001`
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/transform2` (`xform`): orientation constant: ry=180
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/transform2` (`xform`): orientation constant: ry=180

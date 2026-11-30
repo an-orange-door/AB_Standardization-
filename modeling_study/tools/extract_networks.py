@@ -131,7 +131,8 @@ def extract(tool, ver, path, force=False, publish=False):
             shutil.rmtree(hp.L(short))
         r = subprocess.run([hp.HOTL, "-X", short, path], capture_output=True, text=True, timeout=900)
         log = (r.stdout or "") + (r.stderr or "")
-        if "0 blocks" in log and "Unable to create" not in log:
+        # whole-number match: a plain substring test also fired on "10 blocks", "20 blocks", ...
+        if re.search(r"(?<!\d)0 blocks", log) and "Unable to create" not in log:
             # non-commercial Contents: hotl cannot expand it; unpack ourselves
             nfiles = expand_hounc(short, path)
             log = "HouNC unpacked %d files" % nfiles

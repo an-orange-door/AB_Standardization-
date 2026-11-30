@@ -1,0 +1,2381 @@
+# ModulesGothic — no-hand-edits check
+
+Source: `C:/abtmp/mx/ModulesGothic_2.0` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 606 |
+| FAIL | H2 | 99 |
+| FAIL | H3 | 982 |
+| FAIL | H5 | 6 |
+| INFO | I1 | 105 |
+| INFO | R1 | 64 |
+| REVIEW | R1 | 207 |
+| REVIEW | R2 | 19 |
+| REVIEW | R3 | 14 |
+| REVIEW | R4 | 10 |
+| REVIEW | R5 | 2 |
+| REVIEW | R7 | 215 |
+| REVIEW | R9 | 22 |
+
+## FAIL (1693)
+
+- **H2** `/Towers/subnet8/arch_creator1` (`AOD::arch_creator::1.0`): saved data files: arch_creator1.data
+- **H5** `/Towers/subnet8/arch_creator1` (`AOD::arch_creator::1.0`): non-AB namespaced type (AOD)
+- **H5** `/Towers/subnet8/arch_creator1/fancy_curves1` (`AOD::fancy_curves::1.0`): non-AB namespaced type (AOD)
+- **H2** `/Towers/subnet8/arch_creator2` (`AOD::arch_creator::1.0`): saved data files: arch_creator2.data
+- **H5** `/Towers/subnet8/arch_creator2` (`AOD::arch_creator::1.0`): non-AB namespaced type (AOD)
+- **H5** `/Towers/subnet8/arch_creator2/fancy_curves1` (`AOD::fancy_curves::1.0`): non-AB namespaced type (AOD)
+- **H3** `/Towers/subnet8/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p1093-1170-1247-1324-1401-1478-1555-1632-1709-1786-1863-1940-996-885-808-731-654-577-500-423-346-269-192-115-38`
+- **H3** `/Towers/subnet8/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p912-913-914-915-916-917-918-919-920-921-922-923-924-925-926-927-928-963-962`
+- **H3** `/Towers/subnet8/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p929-930-931-932-933-934-935-936 p989-936`
+- **H3** `/Towers/subnet8/polybridge6` (`polybridge`): literal component list in `srcgroup` = `p852-988`
+- **H3** `/Towers/subnet8/polybridge6` (`polybridge`): literal component list in `dstgroup` = `p937-853`
+- **H3** `/Towers/subnet8/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p912-913-914-915-916-917-918-919-920 p979-912 p920-921-922-923-924-925-926-927-928`
+- **H3** `/Towers/subnet8/dissolve5` (`dissolve::2.0`): literal component list in `group` = `p919-918-917-916-915-914-913-912-980`
+- **H3** `/Towers/subnet8/seam1` (`groupcreate`): literal component list in `basegroup` = `p38-114-190-266-342-418-494-570-646-722-798-874-933 p932-873-797-721-645-569-493-417-341-265-189-113-37`
+- **H3** `/Towers/subnet8/dissolve7` (`dissolve::2.0`): literal component list in `group` = `p1352-1270-1193-1116-1039-962-885-808-731-654-577-500-423-346-269-192-115-38`
+- **H5** _[dead branch]_ `/Towers/stair_generator1` (`AOD::stair_generator::1.0`): non-AB namespaced type (AOD)
+- **H3** `/Towers/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p183-182-181-180-179-178-177-176-175-174-173-172-171-170-169-168-167-166-165-164-163-162-161-160-199-198-197-196-195-194-193-192-191-190-189-188-187-186-185-184-183`
+- **H3** `/Towers/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p145-146-147-148-149-150-151-152-153-154-155-156-157-158-159-120-121-122-123-124-125-126-127-128-129-130-131-132-133-134-135-136-137-138-139-140-141-142-143-144-145`
+- **H3** `/Towers/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `120e2 121e2 122e2 123e2 124e2 125e2 126e2 127e2 128e2 129e2 130e2 131e2 132e2 133e2 134e2 135e2 136e2 137e2 138e2 139e2 140e2 141e2 142e2 143e2 144e2 145e2 146e2 147e2 148e2 149e2 150e2 151e2 152e2 15`
+- **H3** `/Towers/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `160e2 161e2 162e2 163e2 164e2 165e2 166e2 167e2 168e2 169e2 170e2 171e2 172e2 173e2 174e2 175e2 176e2 177e2 178e2 179e2 180e2 181e2 182e2 183e2 184e2 185e2 186e2 187e2 188e2 189e2 190e2 191e2 192e2 19`
+- **H3** `/Towers/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `200e2 201e2 202e2 203e2 204e2 205e2 206e2 207e2 208e2 209e2 210e2 211e2 212e2 213e2 214e2 215e2 216e2 217e2 218e2 219e2 220e2 221e2 222e2 223e2 224e2 225e2 226e2 227e2 228e2 229e2 230e2 231e2 232e2 23`
+- **H3** `/Towers/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `240e2 241e2 242e2 243e2 244e2 245e2 246e2 247e2 248e2 249e2 250e2 251e2 252e2 253e2 254e2 255e2 256e2 257e2 258e2 259e2 260e2 261e2 262e2 263e2 264e2 265e2 266e2 267e2 268e2 269e2 270e2 271e2 272e2 27`
+- **H3** `/Towers/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `280e2 281e2 282e2 283e2 284e2 285e2 286e2 287e2 288e2 289e2 290e2 291e2 292e2 293e2 294e2 295e2 296e2 297e2 298e2 299e2 300e2 301e2 302e2 303e2 304e2 305e2 306e2 307e2 308e2 309e2 310e2 311e2 312e2 31`
+- **H3** `/Towers/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `320e2 321e2 322e2 323e2 324e2 325e2 326e2 327e2 328e2 329e2 330e2 331e2 332e2 333e2 334e2 335e2 336e2 337e2 338e2 339e2 340e2 341e2 342e2 343e2 344e2 345e2 346e2 347e2 348e2 349e2 350e2 351e2 352e2 35`
+- **H1** `/Towers/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Towers/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `361 363 365 367 369 371 373 375 377 379 381 383 385 387 389 391 393 395 397 399 401 403 405 407 409 411 413 415 417 419 421 423 425 427 429 431 433 435 437 439`
+- **H3** `/Towers/blast1` (`blast`): literal component list in `group` = `400-439`
+- **H3** `/Towers/blast2` (`blast`): literal component list in `group` = `400-439`
+- **H1** `/Towers/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Towers/blast4` (`blast`): literal component list in `group` = `90-99 130-139 609 611 613 615 617 619 621 623 625 627`
+- **H1** `/Towers/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Towers/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `570 572 574 576 578 580 582 584 586 588 590 592 594 596 598 600 602 604 606 608 610 612 614 616 618 620 622 624 626 628 630 632 634 636 638 640 642 644 646 648`
+- **H3** `/Towers/blast5` (`blast`): literal component list in `group` = `180-219`
+- **H3** `/Towers/blast6` (`blast`): literal component list in `group` = `180-219`
+- **H3** `/Towers/blast7` (`blast`): literal component list in `group` = `46 50 54 58 62 66 70`
+- **H1** `/Towers/edit1` (`edit`): hand-edit node type
+- **H1** `/Towers/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `p39-0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39 p385-384-383-382-421-420-419-418-417-416-415-414-413-412-411-410-409-408-407-406-405-4`
+- **H3** `/Towers/blast8` (`blast`): literal component list in `group` = `570-689`
+- **H1** `/Towers/edit2` (`edit`): hand-edit node type
+- **H1** `/Towers/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p646-162 p665-664-663-662-661-660-659-658-657-656-655 p161-647`
+- **H1** `/Towers/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Towers/edit3` (`edit`): hand-edit node type
+- **H1** `/Towers/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/blast9` (`blast`): literal component list in `group` = `720-729 790-793`
+- **H3** `/Towers/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p131-60-59-58-57-56-55-54-53-52-51-50-130`
+- **H3** `/Towers/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p824-823-822-821-820-819-818-817-816-815-814`
+- **H3** `/Towers/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p646-661-660-659-658-657-656-655-654-653-647`
+- **H3** `/Towers/blast11` (`blast`): literal component list in `group` = `40-259 300-639 720-801`
+- **H3** `/Towers/tower_top/blast10` (`blast`): literal component list in `group` = `40-259 300-639 720-801`
+- **H3** `/Towers/tower_top/polyextrude20` (`polyextrude::2.0`): literal component list in `group` = `209-210`
+- **H3** `/Towers/tower_top/blast15` (`blast`): literal component list in `group` = `669-670`
+- **H1** `/Towers/tower_top/edit4` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_top/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_top/edit4` (`edit`): literal component list in `group` = `40-78 301-340 746-747 749`
+- **H3** `/Towers/tower_top/polyextrude21` (`polyextrude::2.0`): literal component list in `group` = `p330-329-328-327-326-325-324-323-322-321-320-319-318-317-316-315-314-313-312-311-310-309-308-307-306-305-304-303-302-301-340-339-338-337-336-335-334-333-332 p70-71-72-73-74-75-76-77-78-40-41-42-43-44-`
+- **H1** `/Towers/tower_top/edit5` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_top/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_top/edit5` (`edit`): literal component list in `group` = `40-78 301-340 746-747 749`
+- **H3** `/Towers/tower_top/polyextrude25` (`polyextrude::2.0`): literal component list in `group` = `p331-330 p332-331`
+- **H3** `/Towers/tower_top/blast1` (`blast`): literal component list in `group` = `100-139 218-257 285 339 343 347 351 355 359 363 367 371 375 379 383 387 391 395 399 403 407 411 415 458-477`
+- **H3** `/Towers/tower_top/blast2` (`blast`): literal component list in `group` = `100-139 218-257 285 339 343 347 351 355 359 363 367 371 375 379 383 387 391 395 399 403 407 411 415 458-477`
+- **H3** `/Towers/tower_top/blast3` (`blast`): literal component list in `group` = `0-39 140-177 519-596 599 602-680`
+- **H3** `/Towers/tower_top/blast4` (`blast`): literal component list in `group` = `0-39 140-177 519-596 599 602-680`
+- **H3** `/Towers/tower_top/blast5` (`blast`): literal component list in `group` = `156-157`
+- **H3** `/Towers/tower_top/blast6` (`blast`): literal component list in `group` = `156-157`
+- **H3** `/Towers/tower_top/blast7` (`blast`): literal component list in `group` = `60-99`
+- **H3** `/Towers/tower_top/blast11` (`blast`): literal component list in `group` = `60-99`
+- **H3** `/Towers/tower_top/blast8` (`blast`): literal component list in `group` = `60-98 141 144 147 150 153 156 159 162 165 168 171 174 177 180 183 186 189 192 195 198-238 319-378 391-400`
+- **H3** `/Towers/tower_top/blast16` (`blast`): literal component list in `group` = `60-98 141 144 147 150 153 156 159 162 165 168 171 174 177 180 183 186 189 192 195 198-238 319-378 391-400`
+- **H3** `/Towers/tower_top/blast19` (`blast`): literal component list in `group` = `0-58 169`
+- **H3** `/Towers/tower_top/blast20` (`blast`): literal component list in `group` = `0-58 169`
+- **H3** `/Towers/tower_top/seam1` (`groupcreate`): literal component list in `basegroup` = `p59-75-131-0 p39-95 p111-95 p111-11`
+- **H1** `/Towers/tower_top/edit1` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_top/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_top/seam2` (`groupcreate`): literal component list in `basegroup` = `p317-238 p30-188 p228-109`
+- **H3** `/Towers/tower_top/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p228-109 p30-188 p317-238 p79-198-119-248 p307-40-158-0 p258-129-208-89 p10-168-50-297 p268-139-218-99 p20-178-60-287 p227-226-225-224-223-222-221-220-219-218-217-216-215-214-213-212-211-210-209-208-2`
+- **H3** `/Towers/tower_top/blast21` (`blast`): literal component list in `group` = `0-59 220-231`
+- **H3** `/Towers/tower_top/blast22` (`blast`): literal component list in `group` = `0-59 220-231`
+- **H3** `/Towers/tower_top/seam3` (`groupcreate`): literal component list in `basegroup` = `p51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-40-41-42-43-44-45-46-47-48-49-50 p20-51 p50-10 p51-82 p81-50 p10-102 p112-20`
+- **H3** `/Towers/tower_top/seam4` (`groupcreate`): literal component list in `basegroup` = `p50-10 p70-30`
+- **H2** `/Towers/tower_top/uvlayout3` (`uvlayout::3.0`): saved data files: uvlayout3.data
+- **H2** `/Towers/tower_top/merge4` (`merge`): saved data files: merge4.data
+- **H2** `/Towers/tower_top/uvlayout4` (`uvlayout::3.0`): saved data files: uvlayout4.data
+- **H2** `/Towers/tower_top/OUT` (`null`): saved data files: OUT.data
+- **H3** `/Towers/tower_top/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p1244-1243-1242-1241-1240-1239-1238-1237-1236-1235-1234-1233-1232-1231-1230-1229-1228-1227-1226-1225-1224-1223-1222-1221-1220-1219-1218-1217-1216-1215-1214-1213-1212-1211-1210-1209-1208-1207-1206`
+- **H3** `/Towers/tower_top/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p1283-1282-1281-1280-1279-1278-1277-1276-1275-1274-1273-1272-1271-1270-1269-1268-1267-1266-1265-1264-1263-1262-1261-1260-1259-1258-1257-1256-1255-1254-1253-1252-1251-1250-1249-1248-1247-1246-1245`
+- **H3** `/Towers/tower_top/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p494-493 p495-494`
+- **H3** `/Towers/tower_top/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p1245-1284-1283`
+- **H3** `/Towers/tower_top/blast23` (`blast`): literal component list in `group` = `804-843`
+- **H3** `/Towers/tower_top/blast24` (`blast`): literal component list in `group` = `804-843`
+- **H3** `/Towers/tower_top/seam5` (`groupcreate`): literal component list in `basegroup` = `p79-1 p21-59`
+- **H3** `/Towers/subnet1/blast12` (`blast`): literal component list in `group` = `0-79`
+- **H3** `/Towers/subnet1/seam1` (`groupcreate`): literal component list in `basegroup` = `p150-110 p70-30`
+- **H3** `/Towers/subnet1/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p10-50 p30-70 p90-130 p110-150 p20-60 p100-140 p40-0 p120-80`
+- **H3** `/Towers/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p90-91-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-80-81-82-83-84-85-86-87-88-89-90`
+- **H3** `/Towers/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p50-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-40-41-42-43-44-45-46-47-48-49-50`
+- **H3** `/Towers/subnet1/blast1` (`blast`): literal component list in `group` = `80-119`
+- **H3** `/Towers/subnet1/seam2` (`groupcreate`): literal component list in `basegroup` = `p0-40 p50-10 p60-20 p70-30`
+- **H3** `/Towers/subnet1/blast2` (`blast`): literal component list in `group` = `0-79`
+- **H3** `/Towers/subnet1/blast3` (`blast`): literal component list in `group` = `0-79`
+- **H3** `/Towers/subnet1/blast4` (`blast`): literal component list in `group` = `40-119`
+- **H3** `/Towers/tower_round_base/blast13` (`blast`): literal component list in `group` = `0-79`
+- **H3** `/Towers/tower_round_base/seam1` (`groupcreate`): literal component list in `basegroup` = `p150-70 p90-30`
+- **H3** `/Towers/tower_round_base/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p90-30 p110-10 p130-50 p150-70 p20-100 p60-140 p80-0 p120-40`
+- **H1** `/Towers/tower_round_base/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Towers/tower_round_base/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Towers/tower_round_base/edit1` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_round_base/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_round_base/blast3` (`blast`): literal component list in `group` = `155-156`
+- **H1** `/Towers/tower_round_base/edit2` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_round_base/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_round_base/edit2` (`edit`): literal component list in `group` = `p237-236 p157-156-195 p238-239`
+- **H3** `/Towers/tower_round_base/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p236-157-156-195-237`
+- **H1** `/Towers/tower_round_base/edit3` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_round_base/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_round_base/edit3` (`edit`): literal component list in `group` = `p155-154-153-152-151-150-149-148-147-146-145-144-143-142-141-140-139-138-137-136-135-134-133-132-131-130-129-128-127-126-125-124-123-122-121-120-119-118-117`
+- **H3** `/Towers/tower_round_base/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p155-154-153-152-151-150-149-148-147-146-145-144-143-142-141-140-139-138-137-136-135-134-133-132-131-130-129-128-127-126-125-124-123-122-121-120-119-118-117`
+- **H3** `/Towers/tower_round_base/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p236-80-81-82-83-84-85-86-87-88-89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-237`
+- **H3** `/Towers/tower_round_base/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-40-41-42-43-44-45-46-47-48-49-50-51-52-53-54-55-56-57-58-59-60-61-62-63`
+- **H1** `/Towers/tower_round_base/edit4` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_round_base/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_round_base/blast7` (`blast`): literal component list in `group` = `160-198`
+- **H3** `/Towers/tower_round_base/blast8` (`blast`): literal component list in `group` = `160-199`
+- **H1** `/Towers/tower_round_base/edit5` (`edit`): hand-edit node type
+- **H1** `/Towers/tower_round_base/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/tower_round_base/blast10` (`blast`): literal component list in `group` = `0-159`
+- **H3** `/Towers/tower_round_base/blast14` (`blast`): literal component list in `group` = `0-159`
+- **H3** `/Towers/tower_round_base/blast11` (`blast`): literal component list in `group` = `156-159`
+- **H3** `/Towers/tower_round_base/blast15` (`blast`): literal component list in `group` = `156-159`
+- **H3** `/Towers/tower_round_base/seam2` (`groupcreate`): literal component list in `basegroup` = `p40-196 p0-156`
+- **H3** `/Towers/tower_round_base/connSeam2` (`groupcreate`): literal component list in `basegroup` = `p40-196 p156-0 p98-176-20 p146-226-70 p88-166-30 p108-186-10 p126-206-50 p136-216-60 p235-234-233-232-231-230-229-228-227-226-225-224-223-222-221-220-219-218-217-216-215-214-213-212-211-210-209-208-20`
+- **H3** `/Towers/tower_round_base/seam3` (`groupcreate`): literal component list in `basegroup` = `p128-129 p0-7 p167-90 p10-50 p70-30 p109-148`
+- **H2** `/Towers/tower_round_base/transform8` (`xform`): saved data files: transform8.data
+- **H2** _[dead branch]_ `/Towers/end_to_rampart/polyextrude17` (`polyextrude::2.0`): saved data files: polyextrude17.data
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `p771-410-370 p775-414-374 p373-374 p370-371-372-373`
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/polyextrude19` (`polyextrude::2.0`): literal component list in `group` = `780e2 781e2 782e2 783e2 784e2 785e2 786e2 787e2`
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/blast14` (`blast`): literal component list in `group` = `780-787`
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/polyextrude23` (`polyextrude::2.0`): literal component list in `group` = `6-7`
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/polyextrude24` (`polyextrude::2.0`): literal component list in `group` = `p7-9-10-11`
+- **H1** _[dead branch]_ `/Towers/end_to_rampart/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Towers/end_to_rampart/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/edit6` (`edit`): literal component list in `group` = `0-4 11-15`
+- **H2** _[dead branch]_ `/Towers/end_to_rampart/object_merge1` (`object_merge`): saved data files: object_merge1.data
+- **H1** _[dead branch]_ `/Towers/end_to_rampart/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Towers/end_to_rampart/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/edit1` (`edit`): literal component list in `group` = `0-8 18-19 22-23 26-27 30-31`
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p13-2`
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p3-2-1-0 p13-12-11-10`
+- **H3** _[dead branch]_ `/Towers/end_to_rampart/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `23e2 24e2 25e2 26e2 27e2 28e2`
+- **H1** _[dead branch]_ `/Towers/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Towers/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Towers/edit4` (`edit`): literal component list in `group` = `8-15 18-19 22-23 26-27 30-31 36-39 44-47`
+- **H2** `/Towers/subnet7/subnet3` (`subnet`): saved data files: subnet3.data
+- **H1** `/Towers/subnet7/subnet3/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Towers/subnet7/subnet3/edit7` (`edit`): hand-edit node type
+- **H1** `/Towers/subnet7/subnet3/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/subnet7/subnet3/edit7` (`edit`): literal component list in `group` = `20-29`
+- **H1** `/Towers/subnet7/subnet3/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Towers/subnet7/subnet3/edit8` (`edit`): hand-edit node type
+- **H1** `/Towers/subnet7/subnet3/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/subnet7/subnet3/edit8` (`edit`): literal component list in `group` = `30-39`
+- **H3** `/Towers/subnet7/subnet3/blast14` (`blast`): literal component list in `group` = `15-16`
+- **H1** `/Towers/subnet7/subnet3/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Towers/subnet7/subnet3/blast15` (`blast`): literal component list in `group` = `2 4 6 8-14 25 27-33 35 37`
+- **H1** `/Towers/subnet7/subnet3/edit9` (`edit`): hand-edit node type
+- **H1** `/Towers/subnet7/subnet3/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/subnet7/subnet3/edit9` (`edit`): literal component list in `group` = `30-31`
+- **H3** `/Towers/subnet7/subnet3/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p12-11-29-28-27-20-19`
+- **H3** `/Towers/subnet7/subnet3/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p13-10-24-25-26-17-18`
+- **H1** `/Towers/subnet7/edit6` (`edit`): hand-edit node type
+- **H1** `/Towers/subnet7/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/subnet7/edit6` (`edit`): literal component list in `group` = `p23-30`
+- **H3** `/Towers/subnet7/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p23-30`
+- **H3** `/Towers/subnet7/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p31-16`
+- **H3** `/Towers/walls_detail_upper/mod_01/blast10` (`blast`): literal component list in `group` = `0-4 15-24 35-39`
+- **H3** `/Towers/walls_detail_upper/mod_01/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p22-23-24-25`
+- **H3** `/Towers/walls_detail_upper/mod_01/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p9-10 p8-9 p7-8`
+- **H3** `/Towers/walls_detail_upper/mod_01/polyextrude19` (`polyextrude::2.0`): literal component list in `group` = `p31-32 p30-31 p29-30 p0-1-2-3`
+- **H1** `/Towers/walls_detail_upper/mod_01/edit5` (`edit`): hand-edit node type
+- **H1** `/Towers/walls_detail_upper/mod_01/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/walls_detail_upper/mod_01/edit5` (`edit`): literal component list in `group` = `44-47`
+- **H3** `/Towers/walls_detail_upper/mod_01/polyextrude20` (`polyextrude::2.0`): literal component list in `group` = `p48-3-4-5-6-7-25-26-27-28-29-47`
+- **H1** `/Towers/walls_detail_upper/mod_01/edit6` (`edit`): hand-edit node type
+- **H1** `/Towers/walls_detail_upper/mod_01/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/walls_detail_upper/mod_01/edit6` (`edit`): literal component list in `group` = `29e2 30e2 31e2 32e2 33e2 34e2 35e2 36e2 37e2 38e2 39e2`
+- **H3** `/Towers/walls_detail_upper/mod_01/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p22-33`
+- **H3** `/Towers/walls_detail_upper/mod_01/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p21-10`
+- **H3** `/Towers/walls_detail_upper/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p0-11`
+- **H3** `/Towers/walls_detail_upper/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p107-96`
+- **H3** `/Towers/walls_detail_upper/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p64-75`
+- **H3** `/Towers/walls_detail_upper/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p166-155`
+- **H3** `/Towers/walls_detail_upper/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p123-134`
+- **H3** `/Towers/walls_detail_upper/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p225-214`
+- **H3** `/Towers/walls_detail_upper/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p32-59 p239-182`
+- **H3** `/Towers/walls_detail_upper/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p57-56-55-54-58 p121-120-119-118-122 p180-179-178-177-181`
+- **H3** `/Towers/wall_base/subnet8/subnet4/blast17` (`blast`): literal component list in `group` = `0 2-4`
+- **H1** `/Towers/wall_base/subnet8/subnet4/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Towers/wall_base/subnet8/subnet4/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Towers/wall_base/subnet8/subnet4/blast21` (`blast`): literal component list in `group` = `3 5-6 8`
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit9` (`edit`): hand-edit node type
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit12` (`edit`): hand-edit node type
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/wall_base/subnet8/subnet4/edit12` (`edit`): literal component list in `group` = `13-14`
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit13` (`edit`): hand-edit node type
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/wall_base/subnet8/subnet4/edit13` (`edit`): literal component list in `group` = `13-14`
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit14` (`edit`): hand-edit node type
+- **H1** `/Towers/wall_base/subnet8/subnet4/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/wall_base/subnet8/subnet4/edit14` (`edit`): literal component list in `group` = `0-37`
+- **H1** `/Towers/wall_base/subnet8/edit12` (`edit`): hand-edit node type
+- **H1** `/Towers/wall_base/subnet8/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/wall_base/subnet8/edit12` (`edit`): literal component list in `group` = `11-13 16 26-28 31`
+- **H3** `/Towers/wall_base/subnet8/polyextrude21` (`polyextrude::2.0`): literal component list in `group` = `p34-35 p19-30 p33-20 p4-15 p18-5 p0-1`
+- **H1** `/Towers/wall_base/subnet8/edit13` (`edit`): hand-edit node type
+- **H1** `/Towers/wall_base/subnet8/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/wall_base/subnet8/edit13` (`edit`): literal component list in `group` = `10-11 16`
+- **H3** `/Towers/wall_base/blast16` (`blast`): literal component list in `group` = `14-15`
+- **H3** `/Towers/wall_base/blast17` (`blast`): literal component list in `group` = `14-15`
+- **H3** `/Towers/wall_base/blast24` (`blast`): literal component list in `group` = `14-15`
+- **H3** `/Towers/subnet4/blast13` (`blast`): literal component list in `group` = `0-79`
+- **H3** `/Towers/subnet4/seam1` (`groupcreate`): literal component list in `basegroup` = `p150-70 p90-30`
+- **H3** `/Towers/subnet4/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p90-30 p110-10 p130-50 p150-70 p20-100 p60-140 p80-0 p120-40`
+- **H2** `/Towers/subnet4/uvlayout1` (`uvlayout::3.0`): saved data files: uvlayout1.data
+- **H3** `/Towers/subnet4/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-40-41-42-43-44-45-46-47-48-49-50-51-52-53-54-55-56`
+- **H1** `/Towers/subnet4/edit1` (`edit`): hand-edit node type
+- **H1** `/Towers/subnet4/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/subnet4/blast1` (`blast`): literal component list in `group` = `80-119`
+- **H3** `/Towers/subnet4/blast2` (`blast`): literal component list in `group` = `80-119`
+- **H3** `/Towers/subnet4/seam2` (`groupcreate`): literal component list in `basegroup` = `p20-59 p69-30 p0-39 p49-10`
+- **H2** `/Towers/subnet4/OUT` (`null`): saved data files: OUT.data
+- **H1** `/Towers/edit5` (`edit`): hand-edit node type
+- **H1** `/Towers/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/seam2` (`groupcreate`): literal component list in `basegroup` = `p360-320-280-240-200-160-120-80-40-0 p20-60-100-140-180-220-260-300-340-380`
+- **H1** `/Towers/edit6` (`edit`): hand-edit node type
+- **H1** `/Towers/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/blast10` (`blast`): literal component list in `group` = `9-10 49-50 89-90 129-130 169-170 209-210`
+- **H3** `/Towers/seam3` (`groupcreate`): literal component list in `basegroup` = `p224-185 p29-68-107-146-185 p224-263`
+- **H3** `/Towers/connseam1` (`groupcreate`): literal component list in `basegroup` = `p819-858-897-936-975-1014-1053 p420-460-500-540-580-620-660-700-740-780 p1034-995-956-917-878-839-800 p760-720-680-640-600-560-520-480-440-400 p20-60-100-140-180-220-260-300-340-380 p360-320-280-240-2`
+- **H3** `/Towers/color1` (`color`): literal component list in `group` = `1 41-79`
+- **H3** `/Towers/color2` (`color`): literal component list in `group` = `0 2-40`
+- **H1** `/Towers/edit8` (`edit`): hand-edit node type
+- **H1** `/Towers/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/edit8` (`edit`): literal component list in `group` = `0-75 988-1063 1900-1975 3278-3353`
+- **H1** `/Towers/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/blast12` (`blast`): literal component list in `group` = `0-73 854 900 937 1800-1873 3066 3083 3120 4442-4477 4479-4515 4592-4627 4629-4665`
+- **H1** `/Towers/uvedit2` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Towers/blast13` (`blast`): literal component list in `group` = `0-73 854 900 937 1800-1873 3066 3083 3120 4442-4477 4479-4515 4592-4627 4629-4665`
+- **H3** `/Towers/blast14` (`blast`): literal component list in `group` = `42-62`
+- **H3** `/Towers/blast15` (`blast`): literal component list in `group` = `42-62`
+- **H2** `/Towers/uvlayout6` (`uvlayout::3.0`): saved data files: uvlayout6.data
+- **H3** `/Towers/color8` (`color`): literal component list in `group` = `37-75 113-151`
+- **H3** `/Towers/color9` (`color`): literal component list in `group` = `0 76-112 154-155`
+- **H3** `/Towers/color10` (`color`): literal component list in `group` = `40-79`
+- **H3** `/Towers/color11` (`color`): literal component list in `group` = `0-39`
+- **H3** `/Towers/blast16` (`blast`): literal component list in `group` = `112-113 274-277`
+- **H3** `/Towers/blast17` (`blast`): literal component list in `group` = `112-113 274-277`
+- **H3** `/Towers/color12` (`color`): literal component list in `group` = `272-273 604-641 680-757`
+- **H3** `/Towers/color13` (`color`): literal component list in `group` = `564-603 642-679 758-797`
+- **H3** `/Towers/color14` (`color`): literal component list in `group` = `0-563`
+- **H3** `/Towers/color15` (`color`): literal component list in `group` = `0-563`
+- **H3** `/Towers/blast18` (`blast`): literal component list in `group` = `0-563 838-843`
+- **H3** `/Towers/blast19` (`blast`): literal component list in `group` = `0-563 838-843`
+- **H2** _[dead branch]_ `/RoofsInterior/create_modules_03/transform2` (`xform`): saved data files: transform2.data
+- **H3** _[dead branch]_ `/RoofsInterior/create_modules_03/blast1` (`blast`): literal component list in `group` = `704-736 1441-1473 2178-2210 2915-2947 3652-3684 4389-4421 5126-5158 5863-5895 6600-6632`
+- **H3** _[dead branch]_ `/RoofsInterior/create_modules_03/blast2` (`blast`): literal component list in `group` = `704-736 1441-1473 2178-2210 2915-2947 3652-3684 4389-4421 5126-5158 5863-5895 6600-6632`
+- **H2** _[dead branch]_ `/RoofsInterior/subnet1` (`subnet`): saved data files: subnet1.data
+- **H2** _[dead branch]_ `/RoofsInterior/subnet1/object_merge5` (`object_merge`): saved data files: object_merge5.data
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_ctr_star_trim/polybevel5` (`polybevel::3.0`): literal component list in `group` = `p233-235-237-239-241-243-245-247-249-251-253-255-257 p256-254-252-250-248-246-244-242-240-238-236-234-232 p231-233 p257-258-259-198-197-200-203-205-207-209-211-213-215-217-219-221-223-225-227-228-229-`
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_ctr_star_trim/seam1` (`groupcreate`): literal component list in `basegroup` = `p195-196-129-128-131-134-136-138-140-142-144-146-148-150-152-154-156-158-161-163-162-230-231-233-235-237-239-241-243-245-247-249-251-253-255-257-258-259-198-197-200-203-205-207-209-211-213-215-217-219`
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polyfill2` (`polyfill`): literal component list in `group` = `p209-390-391-392-393-394-395-396-397-398-399-400-401-402-403-584-585-586-587-588-589-590-591-592-593-594-595-596-1 p15-196-197-198-199-200-201-202-203-204-205-206-207-208-209 p1-2-3-4-5-6-7-8-9-10-11-`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `704v14 704v16`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `705v53 705v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `705v51 705v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `706v49 706v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `707v47 707v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `708v36 708v38`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `710v44 710v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `710v42 710v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `711v40 711v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `712v1 712v38`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `713v29 713v27`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `715v1 715v35`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `716v2 716v32`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `717v1 717v29`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `718v1 718v27`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `719v1 719v1 719v25`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `721v1 721v4 721v11 722v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `723v1 723v11`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `726v9`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit23` (`polysplit::2.0`): literal component list in `splitloc` = `727v1 729v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit24` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit24` (`polysplit::2.0`): literal component list in `splitloc` = `730v1 730v5`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit25` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit25` (`polysplit::2.0`): literal component list in `splitloc` = `731v1 731v3`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit26` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit26` (`polysplit::2.0`): literal component list in `splitloc` = `720v6 720v1`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit27` (`polysplit::2.0`): hand-edit node type
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polysplit27` (`polysplit::2.0`): literal component list in `splitloc` = `733v4 733v1`
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/blast5` (`blast`): literal component list in `group` = `702-724 726 728-735`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_walls/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p6-22 p34-22 p50-34 p50-6 p19-9 p16-12-11-10-9-8-7-6-5-4-3 p53-3 p55-1 p47-37 p44-40 p31-25 p27-29`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/edit6` (`edit`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_walls/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89 p142-141-140-139-138-137-136-135-134`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `208-259`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p413-415-315-314-317-319-321-323-325-327-329-331-333-335-337-339-341-343-345-347-349-351-353-355-357-359-361-363-365-367-369-371-373-375-377-379-381-383-385-387-389-391-393-395-397-399-401-403-405-407`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p83-84-85-86-87-88-89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83 p33-32-31-30-29-28-27-26-25-24-23-22`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/seam2` (`groupcreate`): literal component list in `basegroup` = `p26-650-703-115-390-597-546-339-234-441-494-287-167-806-755-78 p39-663-690-154-403-610-533-326-247-454-481-274-206-819-742-91 p0-624-677-141-364-623-520-313-208-467-468-261-193-780-729-53 p13-637-716-`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_ctr_trim_01/seam1` (`groupcreate`): literal component list in `basegroup` = `p38-37-36-35-34-22-23-24-25-26-27-28-29-30-31-32-33-43-42-41-40-39-38 p61-62-63-64-65-44-45-46-47-48-49-50-51-52-53-54-55-56-57-58-59-60-61 p70-69-68-67-66-87-86-85-84-83-82-81-80-79-78-77-76-75-74-73`
+- **H1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/blast2` (`blast`): literal component list in `group` = `191 193 302 304 413 415`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/blast3` (`blast`): literal component list in `group` = `54 56 163 165 272 274 381 383`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/blast4` (`blast`): literal component list in `group` = `26 28 133 135 240 242 347 349`
+- **H5** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/connect_and_partition1` (`AOD::connect_and_partition::1.0`): non-AB namespaced type (AOD)
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p419-418-417-416-415-414-413-412-411-410-409-408-407-406-405-404-403-402-401-400-399-398-397-396-395-394-393-392-391-390-389-388-387-386-385-384-383-382-381-380-379-378-377-376-375-374-373-372-371-370`
+- **H1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/edit1` (`edit`): literal component list in `group` = `315 419-420 524`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/polybevel4` (`polybevel::3.0`): literal component list in `group` = `p216-217-218-219-220-221-222-223-224-225-226-227-228-229-230-231-232-233-234-235-236-237-238-239-240-241-242-243-244-245-246-247-248-249-250-251-252-253-254-255-256-257-258-259-260-261-262-263-264-265`
+- **H3** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/seam1` (`groupcreate`): literal component list in `basegroup` = `p312-0-417-832-1039-520-625-1040-1247-728-104-208 p234-130-754-1169-1118-703-546-961-910-495-26-390 p260-156-780-1195-1092-677-572-987-884-469-52-364 p286-182-806-1221-1066-651-598-1013-858-443-78-338`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/edit4` (`edit`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p301-300-299`
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/edit5` (`edit`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p1135-1138-1141-1144-1147-1150-1153-1156-1159-1162-1165-1168-1171-1174-1177-1180-1183-1186-1189-1192-1195-1198-1201-1204-1207-1210-1213-1216-1219-1222-1225-1228-1231-1234-1237-1240-1243-1246-1249-1252`
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p99-97 p95-97`
+- **H3** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/seam2` (`groupcreate`): literal component list in `basegroup` = `p138-878-879-137 p47-790-791-46 p832-833-88 p832-837-96 p1638-744-0 p183-925-1494`
+- **H2** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/curve1` (`curve`): saved data files: curve1.data
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** `/Doors/Door_001/subnet1/file4` (`file`): saved data files: file4.data
+- **H2** `/Doors/Door_001/subnet1/uvlayout1` (`uvlayout::3.0`): saved data files: uvlayout1.data
+- **H2** _[dead branch]_ `/Doors/Door_001/subnet2/file6` (`file`): saved data files: file6.data
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): saved data files: edit3.data
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `132-159`
+- **H2** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): saved data files: blast2.data
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `54 161 268 375 482 589 696 803 910 1017 1124 1231 1338 1445 1552 1659 1766 1873 1980 2087 2194 2301 2408 2515 2622 2729 2836 2943 3050 3157 3264 3371 3478 3585 3692 3799 3906 4013 4120 4227 4334 4441 `
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p67-66 p0-1`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p66-67 p71-70 p75-74 p79-78 p83-82 p87-86 p91-90 p95-94 p99-98 p103-102 p107-106 p111-110 p115-114 p119-118 p123-122`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-30 32`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p35-34`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p70-71`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): literal component list in `group` = `p1-35-69-37-39-41-43-45-47-49-51-53-55-57-59-61-63-65-67-33-31-29-27-25-23-21-19-17-15-13-11-9-7-5-3-1`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `0-34`
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p18-51 p0-52`
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `132-159`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `65-66 95 97`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p127-126-97-68`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p123-125 p122-123 p124-122`
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p113-114 p122-121-120-119-118-117-116-115-114 p113-112-111-110 p123-110 p122-123 p97-98-99-100-101-102-103-104-105-106-107-108-109-125-97 p52-53-54-55-56-57-58-59-60-61-62-63-64-65-35-36-37-38-39-40-4`
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p17-97 p34-17 p98-34`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p318-238-255-319`
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `385-387`
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `385-387`
+- **H3** `/Doors/GT_door_single_002/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p97-17-34-98 p319-255-238-318`
+- **H1** `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): literal component list in `group` = `0 17 217 234`
+- **H3** `/Doors/GT_door_single_002/subnet2/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p449-447-444-445 p448-446-443-442`
+- **H2** `/Doors/GT_door_single_002/subnet2/normal5` (`normal`): saved data files: normal5.data
+- **H3** `/Doors/GT_door_single_002/subnet2/seam1` (`groupcreate`): literal component list in `basegroup` = `p309-310-297-298-299-300-301-302-303-304-305-306 p233-316 p331-218 p235-332 p234-457 p448-17 p114-115-116 p117-118-119-120-121-122-123-124-125-126-127-128-129-99-100-101-102-103-104-105-106-107-108-10`
+- **H3** `/Doors/GT_door_single_002/subnet2/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H3** `/Doors/GT_door_single_002/subnet2/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** `/Doors/GT_door_single_002/subnet2/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H1** `/Doors/GT_door_single_002/subnet2/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet2/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): saved data files: edit3.data
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `132-159`
+- **H2** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): saved data files: blast2.data
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `54 161 268 375 482 589 696 803 910 1017 1124 1231 1338 1445 1552 1659 1766 1873 1980 2087 2194 2301 2408 2515 2622 2729 2836 2943 3050 3157 3264 3371 3478 3585 3692 3799 3906 4013 4120 4227 4334 4441 `
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p67-66 p0-1`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p66-67 p71-70 p75-74 p79-78 p83-82 p87-86 p91-90 p95-94 p99-98 p103-102 p107-106 p111-110 p115-114 p119-118 p123-122`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-30 32`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p35-34`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p70-71`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): literal component list in `group` = `p1-35-69-37-39-41-43-45-47-49-51-53-55-57-59-61-63-65-67-33-31-29-27-25-23-21-19-17-15-13-11-9-7-5-3-1`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `0-34`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p18-51 p0-52`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `132-159`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `65-66 95 97`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p127-126-97-68`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p123-125 p122-123 p124-122`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p113-114 p122-121-120-119-118-117-116-115-114 p113-112-111-110 p123-110 p122-123 p97-98-99-100-101-102-103-104-105-106-107-108-109-125-97 p52-53-54-55-56-57-58-59-60-61-62-63-64-65-35-36-37-38-39-40-4`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p17-97 p34-17 p98-34`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p318-238-255-319`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `385-387`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `385-387`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p97-17-34-98 p319-255-238-318`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/edit1` (`edit`): literal component list in `group` = `0 17 217 234`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p449-447-444-445 p448-446-443-442`
+- **H2** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/normal5` (`normal`): saved data files: normal5.data
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/seam1` (`groupcreate`): literal component list in `basegroup` = `p309-310-297-298-299-300-301-302-303-304-305-306 p233-316 p331-218 p235-332 p234-457 p448-17 p114-115-116 p117-118-119-120-121-122-123-124-125-126-127-128-129-99-100-101-102-103-104-105-106-107-108-10`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `415 418-419 425 433-434`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/blast1` (`blast`): literal component list in `group` = `621 625 633 637 645 649 657 661 669 673 681 685 693 697`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `435-466 468 470-471 473 475-476 520 524 528 530 532 534 536 538 540 542 544 546 548 550 552 554 556 558 560 562 564 566 568 570 572 574 576 578 580 582 584 586 588 590 592 596 600 602`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/edit1` (`edit`): literal component list in `group` = `73 260 451 453 633-634 684-685 930-931 934-935`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/blast8` (`blast`): literal component list in `group` = `749 754 761 763 835 840 847 849`
+- **H3** `/Doors/GT_door_single_002/subnet3/subnet1/blast1` (`blast`): literal component list in `group` = `42 327 341 355`
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** `/Doors/GT_door_single_002/subnet3/subnet1/fuse1` (`fuse::2.0`): saved data files: fuse1.data
+- **H3** `/Doors/GT_door_single_002/subnet3/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `337-349`
+- **H3** `/Doors/GT_door_single_002/subnet3/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p413-411-408-407-431-429-427-425-423-421-419-417-415-413 p412-414-416-418-420-422-424-426-428-430-432-410-409-412`
+- **H3** `/Doors/GT_door_single_002/subnet3/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p361-362-363-364-365-366-367-368-369-359-360-361`
+- **H3** `/Doors/GT_door_single_002/subnet3/polybevel3` (`polybevel::3.0`): literal component list in `group` = `p339-125-148-173-209-184-124 p127-185-210-174-149-126-338 p341-129-152-177-213-188-130 p131-189-214-178-153-128-340 p354-318-316-314-312-310-308-306-304-302-300-298-296-294-292-290-247 p248-291-293-29`
+- **H3** `/Doors/GT_door_single_002/subnet3/polybevel4` (`polybevel::3.0`): literal component list in `group` = `p115-109-333 p108-334 p114-108 p331-105 p111-105 p332-106 p113-106 p107-324 p107-112`
+- **H3** `/Doors/GT_door_single_002/subnet3/blast1` (`blast`): literal component list in `group` = `78-81 105 113 136 208 227 264-266 305-307 321-322 666-667 670-671 734-735 738-739 742-743 746-750 753-754 757-758 760 763 842-845 869 877 900 972 991 1028-1030 1069-1071 1085-1086 1430-1431 1434-1435 `
+- **H3** `/Doors/GT_door_single_002/subnet3/blast2` (`blast`): literal component list in `group` = `78-81 105 113 136 208 227 264-266 305-307 321-322 666-667 670-671 734-735 738-739 742-743 746-750 753-754 757-758 760 763 842-845 869 877 900 972 991 1028-1030 1069-1071 1085-1086 1430-1431 1434-1435 `
+- **H3** `/Doors/GT_door_single_002/subnet3/blast3` (`blast`): literal component list in `group` = `0 15 29 42 47 63 76-81 156-157 176-177 295-296 299-302 306 308 321 333 335 346 359 383-385 432-433 458-459 462-463 506-507 510-511 540 551-552 563-564 575-576 587 716-726 741 755 768 773 789 802-807 8`
+- **H3** `/Doors/GT_door_single_002/subnet3/blast4` (`blast`): literal component list in `group` = `0 15 29 42 47 63 76-81 156-157 176-177 295-296 299-302 306 308 321 333 335 346 359 383-385 432-433 458-459 462-463 506-507 510-511 540 551-552 563-564 575-576 587 716-726 741 755 768 773 789 802-807 8`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p8-11 p5-8 p2-5 p3-0 p6-3 p9-6`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p16-0-1-2-15`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p9-19 p10-9 p11-10 p12-11`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p12-29 p13-12 p14-13 p15-14 p20-15 p16-24 p17-16 p18-17 p19-18 p25-19`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/blast3` (`blast`): literal component list in `group` = `0-19`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `0-5`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `14-19`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `38-43`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `62-67`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `86-91`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `110-115`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `134-139`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `158-163`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/blast6` (`blast`): literal component list in `group` = `0-13`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/blast7` (`blast`): literal component list in `group` = `0-13`
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/edit2` (`edit`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/edit2` (`edit`): literal component list in `group` = `64-87`
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H2** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/polysplit15` (`polysplit::2.0`): saved data files: polysplit15.data
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `222-226 233 235 237 239 241-254 256 258-260 262 264 266 268 270 277 279 282-291 297 299 302 304 306 308 310 312-314 316-318 320`
+- **H3** `/Doors/GT_door_single_002/subnet5/subnet1/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p40-43-42-41-40 p48-51-50-49-48 p56-59-58-57-56`
+- **H3** `/Doors/GT_door_single_002/subnet5/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p1065-1081-1073-955-637-636-759-767-751-743-635-738-776-783-741-631-630-629-628-794-801-815-808-634-749-757-773-765-633-632-952-1079-1087-1071-1063-953-1117-1123-1111-1105-948-949-950-951-1055-1096-10`
+- **H2** `/Doors/GT_door_single_002/subnet5/uvlayout2` (`uvlayout::3.0`): saved data files: uvlayout2.data
+- **H3** `/Doors/GT_door_single_002/subnet5/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p16-2 p7-125 p141-2 p133-149 p205-204 p219-218-141 p205-125 p204-133 p219-149 p323-16 p439-327 p323-455 p463-447 p512-513 p526-527 p455-526 p439-513 p447-512 p463-527 p624-638 p747-629 p624-763 p771-7`
+- **H3** `/Doors/GT_door_single_002/subnet5/blast1` (`blast`): literal component list in `group` = `1 3 5 7 9 11 101-118 121-123 125-127 129-146 148-154 156-157 159-165 167-181 184-186 189-195 198-200 203-249 299 303 307 399-416 419-421 423-425 427-444 446-452 454-455 457-463 465-479 482-484 487-493`
+- **H3** `/Doors/GT_door_single_002/subnet5/blast2` (`blast`): literal component list in `group` = `1 3 5 7 9 11 101-118 121-123 125-127 129-146 148-154 156-157 159-165 167-181 184-186 189-195 198-200 203-249 299 303 307 399-416 419-421 423-425 427-444 446-452 454-455 457-463 465-479 482-484 487-493`
+- **H3** `/Doors/GT_door_single_002/subnet5/blast3` (`blast`): literal component list in `group` = `0-6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 54 56 58 60 62 64 66 68 70 72 74 76 78-81 83 85 87 89 91 93-110 113-114 117-118 121-122 125-126 129-130 133-134 137-138 141-142 `
+- **H3** `/Doors/GT_door_single_002/subnet5/blast4` (`blast`): literal component list in `group` = `0-6 8 10 12 14 16 18 20 22 24 26 28 30 32 34 36 38 40 42 44 46 48 50 52 54 56 58 60 62 64 66 68 70 72 74 76 78-81 83 85 87 89 91 93-110 113-114 117-118 121-122 125-126 129-130 133-134 137-138 141-142 `
+- **H2** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/uvlayout1` (`uvlayout::3.0`): saved data files: uvlayout1.data
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p8-11 p5-8 p2-5 p3-0 p6-3 p9-6`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p16-0-1-2-15`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p9-19 p10-9 p11-10 p12-11`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p12-29 p13-12 p14-13 p15-14 p20-15 p16-24 p17-16 p18-17 p19-18 p25-19`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/blast3` (`blast`): literal component list in `group` = `0-19`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `0-5`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `14-19`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `38-43`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `62-67`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `86-91`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `110-115`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `134-139`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `158-163`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/blast6` (`blast`): literal component list in `group` = `0-13`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/blast7` (`blast`): literal component list in `group` = `0-13`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/edit2` (`edit`): literal component list in `group` = `64-87`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p23-24-25-26-27-10-11-12-13-18-19-20-21-22-14-15-16-17-23`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/blast1` (`blast`): literal component list in `group` = `212-229`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p223-224-225-226-227 p236-237-238-239-222-223 p227-228-229-230-231-232-233-234-235-236 p27-26-25-24-23 p18-13-12-11-10-27 p23-17-16-15-14-22-21-20-19-18 p227-23 p27-223 p18-236 p232-22`
+- **H2** `/RoofsExterior/ROOF_MOD_01_02/file1` (`file`): saved data files: file1.data
+- **H2** `/RoofsExterior/ROOF_MOD_01_03/file2` (`file`): saved data files: file2.data
+- **H2** `/RoofsExterior/ROOF_MOD_01_01/file1` (`file`): saved data files: file1.data
+- **H2** _[dead branch]_ `/RoofsExterior/roof_mod_01_02/file1` (`file`): saved data files: file1.data
+- **H2** _[dead branch]_ `/RoofsExterior/roof_mod_01_01/file1` (`file`): saved data files: file1.data
+- **H2** _[dead branch]_ `/RoofsExterior/roof_mod_01_03/file2` (`file`): saved data files: file2.data
+- **H2** `/Walls/WallStyle_01/LokedFile/file1` (`file`): saved data files: file1.data
+- **H2** `/Walls/WallStyle_01/LokedFile/stash1` (`stash`): stash SOP (stored geometry)
+- **H2** `/Walls/WallStyle_01/AddWindow/FileIn/file3` (`file`): saved data files: file3.data
+- **H2** `/Walls/WallStyle_02/GT_BS_wall_mod_001/object_merge7` (`object_merge`): saved data files: object_merge7.data
+- **H2** `/Walls/WallStyle_02/GT_BS_wall_mod_002/subnet1/object_merge7` (`object_merge`): saved data files: object_merge7.data
+- **H2** `/Walls/WallStyle_02/GT_BS_wall_mod_003/object_merge7` (`object_merge`): saved data files: object_merge7.data
+- **H2** `/Walls/WallStyle_02/GT_BS_wall_mod_004/subnet1/object_merge7` (`object_merge`): saved data files: object_merge7.data
+- **H2** `/Walls/WallStyle_02/GT_BS_wall_mod_005/object_merge7` (`object_merge`): saved data files: object_merge7.data
+- **H2** `/Walls/WallStyle_02/subnet2/file1` (`file`): saved data files: file1.data
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `116-118`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `159 182-183 188`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/blast1` (`blast`): literal component list in `group` = `152 158-160 169-172 180 186-197`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p1-0`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p2-3`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `20-21`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/blast2` (`blast`): literal component list in `group` = `152 158-160 169-172 180 186-197`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/blast3` (`blast`): literal component list in `group` = `151-176`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p114-115-116-117-118-119 p104-105-106-107-108-109-110-111-112-113-114 p99-100-101-102-103-104 p36-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21 p41-40-39-38-37-36 p20-19-18-17-16-15 p93-94-95-96-97-98 `
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyfill1` (`polyfill`): literal component list in `group` = `p0-114-115-177-178-36-0 p219-73-72-136-135-157-156-220-219 p47-11-94-93-199-198-47`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/group1` (`groupcreate`): literal component list in `basegroup` = `p156-197-196-195-194-193-192-191-190-189-188-187-186-185-184-183-182-181-180-179-178 p220-221-222-223-224-225-226-227-228-229-230-231-232-233-234-235-236-237-238-239-198 p114-155-154-153-152-151-150-1`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p19-18-21-23-19 p17-16-22-20-17`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polybevel3` (`polybevel::3.0`): literal component list in `group` = `p5-12-44-41-32-37-9-2 p4-15-47-42-35-38-8-0 p7-14-46-43-34-39-11-1 p6-13-45-40-33-36-10-3`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polybevel4` (`polybevel::3.0`): literal component list in `group` = `p3-0-1-2-3 p9-8-11-10-9`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyfill2` (`polyfill`): literal component list in `group` = `p46-47-54-50-51-57-56-62-66-67-63-45 p48-46 p45-44-61-70-71-65-64-69-68-60-58-59-53-52-55-49-48`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/blast4` (`blast`): literal component list in `group` = `116-150 238 326-328 383 389-398 453 459-467`
+- **H3** `/Walls/WallStyle_03/open_arched_wall_mod_01/seam1` (`groupcreate`): literal component list in `basegroup` = `p54-188-167-125-146-18 p65-230-209-83-104-29`
+- **H2** `/Walls/WallStyle_03/open_arched_wall_mod_01/subnet1/delete1` (`delete`): saved data files: delete1.data
+- **H2** `/Walls/WallStyle_03/GT_arched_opening_001/file2` (`file`): saved data files: file2.data
+- **H3** `/Walls/WallStyle_03/GT_arched_opening_001/blast2` (`blast`): literal component list in `group` = `16256-16275`
+- **H3** `/Walls/WallStyle_03/GT_arched_opening_001/blast3` (`blast`): literal component list in `group` = `16256-16275`
+- **H1** `/Walls/WallStyle_03/GT_arched_opening_001/edit1` (`edit`): hand-edit node type
+- **H1** `/Walls/WallStyle_03/GT_arched_opening_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Walls/WallStyle_03/GT_arched_opening_001/edit1` (`edit`): literal component list in `group` = `22-43`
+- **H1** `/Walls/WallStyle_03/GT_arched_opening_001/edit2` (`edit`): hand-edit node type
+- **H1** `/Walls/WallStyle_03/GT_arched_opening_001/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Walls/WallStyle_03/GT_arched_opening_001/edit2` (`edit`): literal component list in `group` = `p12863-12862-12861-12860-12859-12858-12857-12856-12855-12854-12853-12852-12851-12850-12849-12848-12847-12846-12845-12844-12843-12842-12841-12840-12839-12838-12837-12836-12835-12834-12833-12832-12831-1`
+- **H2** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/mirror4` (`mirror`): saved data files: mirror4.data
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/blast1` (`blast`): literal component list in `group` = `3 16-26 30 43-53`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit6` (`edit`): literal component list in `group` = `1-2 6-7 10-11 14-15 18-19 22-23 25-26 30-31 33 36-37 40-41 43`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit7` (`edit`): literal component list in `group` = `8-11 13-14 17-18 21-22 32-33 35-36 39-40 42-43`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p24-22 p23-25 p26-22 p23-27 p19-22 p23-18 p48-22 p23-49 p50-22 p23-51 p20-19-46 p18-47`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p18-20`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `40v1 40v9`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `41v1 41v7`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `42v1 42v5`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p14-20-50`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/dissolve5` (`dissolve::2.0`): literal component list in `group` = `p4-3 p7-10 p12-7-14`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/dissolve6` (`dissolve::2.0`): literal component list in `group` = `p28-29 p35-32-37 p32-39`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/blast6` (`blast`): literal component list in `group` = `0-28`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit8` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/edit8` (`edit`): literal component list in `group` = `3-4 15-16`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p4-3-15`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `15e2 16e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `17e2 18e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `19e2 20e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `21e2 22e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `23e2 24e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `25e2 26e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `27e2 28e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `29e2 30e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/blast1` (`blast`): literal component list in `group` = `31-32`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/blast5` (`blast`): literal component list in `group` = `31-32`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/edit5` (`edit`): literal component list in `group` = `40-57 95-112`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/group1` (`groupcreate`): literal component list in `basegroup` = `p26-15 p8-30 p29-20 p70-81 p85-63 p75-84`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p21-34-35-36-29-19-18-20-22-23-24-28-27-26-25-14-15-16-17-13-12-11-8-6-7-30-31-32-33-10`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/edit5` (`edit`): literal component list in `group` = `64e2 65e2 66e2 67e2 68e2 69e2 70e2 71e2 72e2 73e2 74e2 75e2 76e2 77e2 78e2 79e2 80e2 81e2 82e2 83e2 84e2 85e2 86e2 87e2 88e2 89e2 90e2 91e2 92e2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p40-37 p107-3`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p0-55 p89-92`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p5-109 p57-2`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p94-91 p39-42`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polyfill1` (`polyfill`): literal component list in `group` = `p40-55-52-49-46-43-40 p107-92-95-98-101-104-107 p57-42-45-48-51-54-57 p94-109-106 p97-94 p106-103-100-97`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p56-57 p106-105 p109-108 p53-52 p56-55 p92-93 p104-105 p107-108 p53-54`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p38-39 p37-38 p85-84-83`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast1` (`blast`): literal component list in `group` = `2-16 33-47 64-90 95-100 110-117`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast5` (`blast`): literal component list in `group` = `2-16 33-47 64-90 95-100 110-117`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast6` (`blast`): literal component list in `group` = `0-1`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast7` (`blast`): literal component list in `group` = `0-1`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit5` (`edit`): literal component list in `group` = `0-37 506-544 974-1012 1469-1506 1925-1962 2431-2469 2899-2937 3394-3431`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/uvedit1` (`uvedit`): literal component list in `group` = `0-37 506-544 974-1012 1469-1506 1925-1962 2431-2469 2899-2937 3394-3431`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit6` (`edit`): literal component list in `group` = `0-493 507-962 1925-2418 2432-2887`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/blast1` (`blast`): literal component list in `group` = `56 85 114 143 172 201 230 259 288 453-455 512 541 570 599 628 657 686 715 744 909-911 1880 1909 1938 1967 1996 2025 2054 2083 2112 2277-2279 2336 2365 2394 2423 2452 2481 2510 2539 2568 2733-2735`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/blast5` (`blast`): literal component list in `group` = `56 85 114 143 172 201 230 259 288 453-455 512 541 570 599 628 657 686 715 744 909-911 1880 1909 1938 1967 1996 2025 2054 2083 2112 2277-2279 2336 2365 2394 2423 2452 2481 2510 2539 2568 2733-2735`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/group2` (`groupcreate`): literal component list in `basegroup` = `p12-14 p62-64`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/edit1` (`edit`): literal component list in `group` = `2 4 12-15 18 20 28-36 38 40 42 45-46 48 50 52 55-56 58 60 62-63 66-67 70-72 75-76 79-80 83 86-87 90-91 94-95 98-99 102-105 108-110`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast2` (`blast`): literal component list in `group` = `39 47 55-56 66-67 72-73 75 78`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast8` (`blast`): literal component list in `group` = `4 6 15 37`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast9` (`blast`): literal component list in `group` = `29-31`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p31-30-32-33-34`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p35-36 p37-35 p38-37 p39-38`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p34-5-11-29 p25-19-39-34`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/edit2` (`edit`): literal component list in `group` = `24-26 36-38 51-52`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/edit3` (`edit`): literal component list in `group` = `20-21`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/blast10` (`blast`): literal component list in `group` = `0 6-7 13 16 34-35 37-42`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p23-26 p45-44`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p16-15 p39-42`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p42-41-1`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p46-45 p21-46`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p21-1`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p16-26`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polyfill1` (`polyfill`): literal component list in `group` = `p1-3-5-7-17-29-28-16 p1-16 p26-37-36-25-13-11-9-22-33-32-21-26`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/blast11` (`blast`): literal component list in `group` = `10-15 27-29`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge5` (`polybridge`): literal component list in `srcgroup` = `p39-38 p0-39`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge5` (`polybridge`): literal component list in `dstgroup` = `p43-42-19`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge6` (`polybridge`): literal component list in `srcgroup` = `p0-19`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polybridge6` (`polybridge`): literal component list in `dstgroup` = `p22-15`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/polyfill1` (`polyfill`): literal component list in `group` = `p15-26-29-14-6-4-2-0-15 p22-37-34-23-12-10-8-18-33-30-19 p22-19`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast10` (`blast`): literal component list in `group` = `16-29 31-36 39`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast11` (`blast`): literal component list in `group` = `16-29 31-36 39`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast12` (`blast`): literal component list in `group` = `21-22 42`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit1` (`uvedit`): literal component list in `group` = `40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55`
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast13` (`blast`): literal component list in `group` = `21-22 42`
+- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit2` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit2` (`uvedit`): literal component list in `group` = `0 1 2`
+- **H3** `/Walls/WallStyle_03/arched_wall_03/blast1` (`blast`): literal component list in `group` = `0-177`
+- **H3** `/Walls/WallStyle_03/arched_wall_03/blast2` (`blast`): literal component list in `group` = `0-177`
+- **H2** `/Walls/WallStyle_03/arched_wall_03/subnet1/file1` (`file`): saved data files: file1.data
+- **H2** `/Walls/WallStyle_03/arched_wall_02/subnet2/file2` (`file`): saved data files: file2.data
+- **H2** `/Walls/WallStyle_03/arched_wall_03_ruin/subnet2/file2` (`file`): saved data files: file2.data
+- **H2** `/Trim/Trim_01/subnet1/file5` (`file`): saved data files: file5.data
+- **H2** `/Trim/Trim_02/file2` (`file`): saved data files: file2.data
+- **H2** `/Trim/Trim_03/file3` (`file`): saved data files: file3.data
+- **H3** `/Trim/Trim_03/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p2732-2676-2677-2678-2679-2680-2681-2682-2683-2684-2685-2686-2687-2688-2689-2690-2691-2692-2693-2694-2695-2696-2697-2698-2699-2700-2701-2702-2703-2704-2705-2706-2707-2708-2709-2710-2711-2712-2713-2714`
+- **H1** `/Trim/Trim_03/edit5` (`edit`): hand-edit node type
+- **H1** `/Trim/Trim_03/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Trim/Trim_03/edit5` (`edit`): literal component list in `group` = `4360-8719`
+- **H2** `/Trim/trim_crown_create_002/subnet1/file1` (`file`): saved data files: file1.data
+- **H1** `/Trim/trim_crown_create_002/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Trim/trim_crown_create_002/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Trim/trim_crown_create_002/subnet1/edit1` (`edit`): literal component list in `group` = `10-19`
+- **H2** `/Trim/trim_crown_create_001/subnet1/file1` (`file`): saved data files: file1.data
+- **H3** `/Trim/trim_crown_create_001/subnet1/blast1` (`blast`): literal component list in `group` = `4-6`
+- **H3** `/Trim/trim_crown_create_001/subnet1/blast2` (`blast`): literal component list in `group` = `4-6`
+- **H2** `/PlantOns/Rectangular/file1` (`file`): saved data files: file1.data
+- **H1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/seam1` (`groupcreate`): literal component list in `basegroup` = `p339-327-315-303-291-279-267-255-243-231-219-207-195-183-171-159-147-135-123-111-99-87-75-63-51-39-27-15-3 p206-207-208-209-210-211-212-213-214-215-204-205-206 p122-123-124-125-126-127-128-129-130-131`
+- **H2** _[dead branch]_ `/PlantOns/rosettes/rosette_001/uvlayout4` (`uvlayout::3.0`): saved data files: uvlayout4.data
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p337-336-347-346-345-344-343-342-341-340-339-338-337`
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/blast1` (`blast`): literal component list in `group` = `336-347`
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/blast2` (`blast`): literal component list in `group` = `12-23`
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p10-9-8-7-6-5-4-3-2-1-0-11-10`
+- **H1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/seam2` (`groupcreate`): literal component list in `basegroup` = `p30-31-9-57-69-81-93-105-117-129-45 p18-19-3-51-63-75-87-99-111-123-39 p5-6-7-8-9-10-11-0-1-2-3-4-5`
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/seam3` (`groupcreate`): literal component list in `basegroup` = `p9-21-33-45-57-69-81-93-105`
+- **H3** _[dead branch]_ `/PlantOns/rosettes/rosette_001/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p96-84-72-60-48-36-24-12-0 p6-18-30-42-54-66-78-90-102 p3-15-27-39-51-63-75-87-99 p9-21-33-45-57-69-81-93-105`
+- **H3** `/PlantOns/round/CreateRoundPlantOn_01/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `40-159`
+- **H3** `/PlantOns/round/CreateRoundPlantOn_01/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `120-159`
+- **H3** `/PlantOns/round/CreateRoundPlantOn_01/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `p40-79-78-77-76-75-74-73-72-71-70-69-68-67-66-65-64-63-62-61-60-59-58-57-56-55-54-53-52-51-50-49-48-47-46-45-44-43-42-41-40 p39-0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-2`
+- **H3** `/PlantOns/round/CreateRoundPlantOn_01/polybevel8` (`polybevel::3.0`): literal component list in `group` = `p37-38-39-0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37 p238-236-234-232-230-228-226-224-222-220-218-216-214-212-210-208-206-204-202-200-198-1`
+- **H3** `/PlantOns/round/CreateRoundPlantOn_01/seam8` (`groupcreate`): literal component list in `basegroup` = `p190-390-869-810-331-70-550-1029-970-491-150-710-1189-1130-651-590-1069-1090-611-110-430-909-930-451-30-270-749-770-291-210`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/group1` (`groupcreate`): literal component list in `basegroup` = `12-19 32-39 0-11 40-51 59 52-58 72-79 20-31 60-71`
+- **H1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/edit1` (`edit`): literal component list in `group` = `280-379`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `32-63`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/blast1` (`blast`): literal component list in `group` = `24-44 69-89 114-134 159-179 182-183 185 187 237-240`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/blast2` (`blast`): literal component list in `group` = `24-44 69-89 114-134 159-179 182-183 185 187 237-240`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/blast3` (`blast`): literal component list in `group` = `100-148`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/blast4` (`blast`): literal component list in `group` = `100-148`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/seam1` (`groupcreate`): literal component list in `basegroup` = `p134-64-229-356 p111-89-204-381 p157-39-254 p331-254 p14-180 p279-14 p279-306`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-0 p192-195-197-199-201-203-205-207-209-211-213-215-217-219-221-223-225-227-229-231-233-235-237-239-241-243-245-24`
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/seam2` (`groupcreate`): literal component list in `basegroup` = `p104-249-200-40-313-264-345-360-8-153-168-72 p120-233-216-56-297-280-329-376-24-137-184-88`
+- **H2** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/file3` (`file`): saved data files: file3.data
+- **H1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/edit2` (`edit`): saved data files: edit2.data
+- **H3** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/edit2` (`edit`): literal component list in `group` = `380-479`
+- **H2** `/PlantOns/Square/subnet3/file2` (`file`): saved data files: file2.data
+- **H2** _[dead branch]_ `/PlantOns/Square/subnet4/file3` (`file`): saved data files: file3.data
+- **H2** `/SetDressing/Fountains/subnet13/subnet9/subnet2` (`subnet`): saved data files: subnet2.data
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/blast3` (`blast`): literal component list in `group` = `162-164 166-197`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/blast4` (`blast`): literal component list in `group` = `0-2 7-8`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p8-1 p0-5`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p61-8-55-56-57-58-59-54-36-42-41-40-39-38-9-4-31-32-33-34-35-30-12-18-17-16-15-14-5-62`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p65-8 p66-55 p67-56 p68-57 p69-58 p70-59 p71-54 p72-36 p73-42 p74-41 p75-40 p76-39 p77-38 p78-9 p79-4 p80-31 p81-32 p82-33 p83-34 p84-35 p85-30 p86-12 p87-18 p88-17 p89-16 p90-15 p91-14 p92-5`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit3` (`edit`): literal component list in `group` = `64-65 96-97`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit4` (`edit`): literal component list in `group` = `p194-193`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `34 36-37 144-146 153-154`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet2/edit5` (`edit`): literal component list in `group` = `p206-195-196-200-199`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p21-20 p18-17 p15-14 p12-11`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit2` (`edit`): literal component list in `group` = `0-29`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit3` (`edit`): literal component list in `group` = `112-181 183 186 188 191 193`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p0-1 p9-10`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `112-181 183 186 188 191 193`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit4` (`edit`): literal component list in `group` = `105-108 111 130-131 181 188-189 198 201-203 207`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/blast1` (`blast`): literal component list in `group` = `106-109 141-142`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit5` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit5` (`edit`): literal component list in `group` = `0-1 4-5 8-9 12 14-18 30-36 38-42 54-98 100 102-105 107-109 179 183-184 186`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit6` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p222-211 p219-208 p216-205`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `174-176`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `164-171`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `166-168 181-188`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `202-212`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit7` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/blast9` (`blast`): literal component list in `group` = `104-105`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit12` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit12` (`edit`): literal component list in `group` = `208-223 230-231 234-235 238-239 242-245 248-251 254-257 260-263 266-267 270-271 274-275 278-281 284-287 290-293 296-299`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit16` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit16` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit17` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit17` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit17` (`edit`): literal component list in `group` = `2788-2789`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/blast24` (`blast`): literal component list in `group` = `138-139`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/blast25` (`blast`): literal component list in `group` = `138-139`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit18` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit18` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit18` (`edit`): literal component list in `group` = `1-4`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `p2-1 p4-3`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit19` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit19` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit19` (`edit`): literal component list in `group` = `8-11`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p2-6-19-20-21-22-23-13-24-29-28-27-26 p25-26`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p3-11-49-50-51-52-53-48-37-47-46-45-44-43`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit14` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p136-169`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p7-166-4-79-122 p10-137-9-78-116`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p21-39`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p89-94`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit15` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `136-137`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/blast23` (`blast`): literal component list in `group` = `2599-2600`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `p95-2780 p2784-92`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet3/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p95-2780 p2784-92`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit20` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit20` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit20` (`edit`): literal component list in `group` = `248-273 522-547 796-821 1070-1095`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit21` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit21` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit24` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit24` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit24` (`edit`): literal component list in `group` = `177-2776`
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit28` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet9/edit28` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/edit28` (`edit`): literal component list in `group` = `p39-31-30-29-28-27-26-25-24-23-22-21-20-243-496`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude19` (`polyextrude::2.0`): literal component list in `group` = `p194-193-191-190-196-195-189-188-198-197-187-186-200-199`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p4905-4904 p4901-4900`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p4907-4906 p4903-4902`
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude20` (`polyextrude::2.0`): literal component list in `group` = `p4909-4908`
+- **H2** `/SetDressing/Fountains/subnet13/subnet9/polyextrude21` (`polyextrude::2.0`): saved data files: polyextrude21.data
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/polyextrude21` (`polyextrude::2.0`): literal component list in `group` = `p4898-4897`
+- **H2** `/SetDressing/Fountains/subnet13/subnet9/subnet1/polyextrude14` (`polyextrude::2.0`): saved data files: polyextrude14.data
+- **H3** `/SetDressing/Fountains/subnet13/subnet9/subnet1/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `p0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24 p25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-48-49 p501-500 p502-501 p503-502 p504-503 p505-504 p506-505 p507`
+- **H3** `/SetDressing/Fountains/subnet13/blast1` (`blast`): literal component list in `group` = `2607-3590`
+- **H3** `/SetDressing/Fountains/subnet13/blast23` (`blast`): literal component list in `group` = `2607-3590`
+- **H3** `/SetDressing/Fountains/subnet13/blast27` (`blast`): literal component list in `group` = `0-2606 3607-3629`
+- **H3** `/SetDressing/Fountains/subnet13/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p2823-2824 p2809-2810-2813-2814-2817-2818 p2821-2818`
+- **H1** `/SetDressing/Fountains/subnet13/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/edit2` (`edit`): literal component list in `group` = `177-184 2825-2833`
+- **H3** `/SetDressing/Fountains/subnet13/subnet10/blast24` (`blast`): literal component list in `group` = `0-2606 3607-3629`
+- **H3** `/SetDressing/Fountains/subnet13/subnet10/blast30` (`blast`): literal component list in `group` = `0-431 864-872 882-890 900-949`
+- **H3** `/SetDressing/Fountains/subnet13/subnet10/seam1` (`groupcreate`): literal component list in `basegroup` = `p48-450-400-350-300-250-200-150-100-50-500`
+- **H3** `/SetDressing/Fountains/subnet13/blast24` (`blast`): literal component list in `group` = `138-2571 2607-2610 2612-2636`
+- **H3** `/SetDressing/Fountains/subnet13/blast32` (`blast`): literal component list in `group` = `138-2571 2607-2610 2612-2636`
+- **H3** `/SetDressing/Fountains/subnet13/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p27-154-153-152-151-150-149-148-147-146-145-144-143-142`
+- **H3** `/SetDressing/Fountains/subnet13/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p34-129-130-131-132-133-134-135-136-137-138-139-140-141`
+- **H2** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11` (`subnet`): saved data files: subnet11.data
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p57-62 p6-62`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p22-23 p22-62-88`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit4` (`edit`): literal component list in `group` = `p110-109`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/polyextrude19` (`polyextrude::2.0`): literal component list in `group` = `p110-109`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit12` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit12` (`edit`): literal component list in `group` = `88e2`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p110-114`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p112-111`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/edit4` (`edit`): literal component list in `group` = `43-48 62 69 72-74 77 80 110`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p41-27 p2-41`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/edit3` (`edit`): literal component list in `group` = `41-42 60-61 102-103`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p98-99-95-94-93-92-91-90-89-88-87-86-85-84-83`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/dissolve5` (`dissolve::2.0`): literal component list in `group` = `p85-82`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p87-29 p27-87 p28-27`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `p117-166-115-116`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/edit4` (`edit`): literal component list in `group` = `160-161 171-174`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/polyextrude19` (`polyextrude::2.0`): literal component list in `group` = `139 141 143 145 147 149 151 153 155 157 159 161 171 173 175 177 179 181 183 185 187 189 191 193 195 197 199 201 215 217 227 229 231 233 235 237`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/blast35` (`blast`): literal component list in `group` = `15-16 18-21 24-26 58-64 67-69 119-122 151-158 177-180 189-196 251 269 301 309`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/blast36` (`blast`): literal component list in `group` = `15-16 18-21 24-26 58-64 67-69 119-122 151-158 177-180 189-196 251 269 301 309`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/polybevel4` (`polybevel::3.0`): literal component list in `group` = `p256-254-252-250-248-246-244-242-240-238-236-234-233-259-261 p260-258-232-235-237-239-241-243-245-247-249-251-253-255-257 p296-294-293-299-301 p300-298-292-295-297 p290-288-286-284-282-280-278-276-274`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/polybevel5` (`polybevel::3.0`): literal component list in `group` = `p39-40-41-42-45 p46-30-31 p39-38-37-36-35-34-33-32-31 p121-105-106-107-108-109-110-111-112-113-114-115-116-117-120`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit12` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/blast39` (`blast`): literal component list in `group` = `3 6 13 16 20-47`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit14` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/edit14` (`edit`): literal component list in `group` = `5 12-13 21 24`
+- **H3** `/SetDressing/Fountains/subnet13/subnet12/blast40` (`blast`): literal component list in `group` = `3-4 11-12`
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit15` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet12/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet13/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet13/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-24-25`
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `24e2 25e2 26e2 27e2 28e2 29e2 30e2 31e2 32e2 33e2 34e2 35e2 36e2 37e2 38e2 39e2 40e2 41e2 42e2 43e2 44e2 45e2 46e2 47e2`
+- **H1** `/SetDressing/Fountains/subnet13/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet13/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/edit4` (`edit`): literal component list in `group` = `48e2 49e2 50e2 51e2 52e2 53e2 54e2 55e2 56e2 57e2 58e2 59e2 60e2 61e2 62e2 63e2 64e2 65e2 66e2 67e2 68e2 69e2 70e2 71e2`
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/blast2` (`blast`): literal component list in `group` = `0-11 24-35 48-59`
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p0-13 p40-27`
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p26-39 p14-1`
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p14-15-16-17-18-19-20-21-22-23-24-25-13 p26-13 p0-13 p39-26-38-37-36-35-34-33-32-31-30-29-28-27 p14-27 p40-27 p1-14`
+- **H3** `/SetDressing/Fountains/subnet13/subnet1/seam1` (`groupcreate`): literal component list in `basegroup` = `p5-53-130-145-66-79-162-103-34-16 p26-25-90-170-85-84-83-82-81-80-79-78-77-76-75-74-73-154-116-43-42 p45-44-117-153-72-71-70-69-68-67-66-65-64-63-62-61-60-171-89-24-23 p41-40-109-156-73-72-151-124-47-`
+- **H3** `/SetDressing/Fountains/subnet13/blast3` (`blast`): literal component list in `group` = `2436 2463 2467-2470 2473 2479-2482`
+- **H3** `/SetDressing/Fountains/subnet13/blast4` (`blast`): literal component list in `group` = `2436 2463 2467-2470 2473 2479-2482`
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `9-12`
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p72-8-5-1 p78-11-4-0 p73-9-6-2 p76-10-7-3`
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `78-89`
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `79-80 82-83 85-86 88-89`
+- **H1** `/SetDressing/Fountains/subnet10/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/edit1` (`edit`): literal component list in `group` = `p155-152`
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p157-153 p158-154`
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `85 93 101 109 124 130 136 142`
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `172-179`
+- **H1** `/SetDressing/Fountains/subnet10/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet1/edit2` (`edit`): literal component list in `group` = `p66-79 p129-130-99-71-82-112-141-142-115-87-90-120-147-148-123-95-74-104-135-136-107-79 p66-96-129`
+- **H3** `/SetDressing/Fountains/subnet10/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p5-1 p6-2 p0-4 p7-3`
+- **H1** `/SetDressing/Fountains/subnet10/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet10/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/SetDressing/Fountains/subnet10/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p312-315`
+- **H3** `/SetDressing/Fountains/subnet10/blast5` (`blast`): literal component list in `group` = `162-164 166-197`
+- **H3** `/SetDressing/Fountains/subnet10/blast2` (`blast`): literal component list in `group` = `32 93 97 99-100`
+- **H3** `/SetDressing/Fountains/subnet10/blast3` (`blast`): literal component list in `group` = `0-25`
+- **H3** `/SetDressing/Fountains/subnet10/blast4` (`blast`): literal component list in `group` = `0 2-3 5 63 65-66 68`
+- **H3** `/SetDressing/Fountains/subnet10/blast7` (`blast`): literal component list in `group` = `0-1 59-60`
+- **H3** `/SetDressing/Fountains/subnet10/blast10` (`blast`): literal component list in `group` = `145-147 149-156 158-161`
+- **H3** `/SetDressing/Fountains/subnet10/blast11` (`blast`): literal component list in `group` = `145-147 149-156 158-161`
+- **H1** `/SetDressing/Fountains/subnet10/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** `/SetDressing/Fountains/subnet10/blast12` (`blast`): literal component list in `group` = `0-2 4-6 11-12 16`
+- **H3** `/SetDressing/Fountains/subnet10/blast14` (`blast`): literal component list in `group` = `1-8`
+- **H3** `/SetDressing/Fountains/subnet10/blast16` (`blast`): literal component list in `group` = `0-58`
+- **H3** `/SetDressing/Fountains/subnet10/blast18` (`blast`): literal component list in `group` = `86-88`
+- **H3** `/SetDressing/Fountains/subnet10/blast19` (`blast`): literal component list in `group` = `1 11-17 34-35 45-49 62-63 74-79 120`
+- **H3** `/SetDressing/Fountains/subnet10/blast20` (`blast`): literal component list in `group` = `1-2 4-5`
+- **H1** `/SetDressing/Fountains/subnet10/edit8` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/edit8` (`edit`): literal component list in `group` = `20-21 26-27`
+- **H3** `/SetDressing/Fountains/subnet10/blast21` (`blast`): literal component list in `group` = `24-26`
+- **H1** `/SetDressing/Fountains/subnet10/edit9` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/edit9` (`edit`): literal component list in `group` = `8-21 24-27`
+- **H1** `/SetDressing/Fountains/subnet10/edit10` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/edit10` (`edit`): literal component list in `group` = `37-38`
+- **H1** `/SetDressing/Fountains/subnet10/edit13` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/edit13` (`edit`): literal component list in `group` = `40-43`
+- **H1** `/SetDressing/Fountains/subnet10/edit22` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit22` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/edit22` (`edit`): literal component list in `group` = `44-47`
+- **H1** `/SetDressing/Fountains/subnet10/edit23` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit23` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast30` (`blast`): literal component list in `group` = `8-15`
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit26` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit26` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/edit26` (`edit`): literal component list in `group` = `7 16 18-19`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p7-6 p8-7 p16-15 p17-16 p19-17 p6-19 p18-8 p15-18`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast32` (`blast`): literal component list in `group` = `4-15 18-23`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/polyextrude19` (`polyextrude::2.0`): literal component list in `group` = `4-5`
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit27` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit27` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast33` (`blast`): literal component list in `group` = `0 2 4 6 9-10`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/polyextrude21` (`polyextrude::2.0`): literal component list in `group` = `p1-3-5-12-13-7-6`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast35` (`blast`): literal component list in `group` = `0-1`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast36` (`blast`): literal component list in `group` = `0-1`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast37` (`blast`): literal component list in `group` = `9-10`
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit28` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit28` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p3-10 p2-3`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p4-1 p5-4 p9-5`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/polyextrude22` (`polyextrude::2.0`): literal component list in `group` = `2 11 14 23 26 35 38 47`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/polyextrude23` (`polyextrude::2.0`): literal component list in `group` = `40-47`
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit29` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet7/edit29` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/edit29` (`edit`): literal component list in `group` = `88-103`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast39` (`blast`): literal component list in `group` = `40-47`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast40` (`blast`): literal component list in `group` = `41-42 45-46 49-50 53-54`
+- **H3** `/SetDressing/Fountains/subnet10/subnet7/blast41` (`blast`): literal component list in `group` = `2 7 12 17 22 27 32 37`
+- **H1** `/SetDressing/Fountains/subnet10/edit27` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit27` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p61-60-62-63-64-65-66-67-61`
+- **H1** `/SetDressing/Fountains/subnet10/edit29` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit29` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/edit29` (`edit`): literal component list in `group` = `p61-60-62-63-64-65-66-67-61`
+- **H1** `/SetDressing/Fountains/subnet10/edit30` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/edit30` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/edit30` (`edit`): literal component list in `group` = `6-7 11 21-22 26 36-37 41 51-52 56`
+- **H2** `/SetDressing/Fountains/subnet10/subnet9/polyextrude18` (`polyextrude::2.0`): saved data files: polyextrude18.data
+- **H3** `/SetDressing/Fountains/subnet10/subnet9/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24 p25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-48-49 p501-500 p502-501 p503-502 p504-503 p505-504 p506-505 p507`
+- **H3** `/SetDressing/Fountains/subnet10/subnet9/seam1` (`groupcreate`): literal component list in `basegroup` = `p599-499-449-399-349-299-249-199-149-99-49-501`
+- **H3** `/SetDressing/Fountains/subnet10/subnet9/blast1` (`blast`): literal component list in `group` = `500-549`
+- **H3** `/SetDressing/Fountains/subnet10/seam1` (`groupcreate`): literal component list in `basegroup` = `p21-15-17-18-28-63 p29-28-27 p14-13-12 p19-18-24 p4-3-9 p49-48-54 p59-58-57 p55-47-50 p34-33-39 p40-32-35 p51-45-47-48-58-67-71-79-87-95-103-111-119-127-135 p44-43-42 p81-80-79-78-77-84-83-82-81 p68-1`
+- **H3** `/SetDressing/Fountains/subnet10/seam2` (`groupcreate`): literal component list in `basegroup` = `p119-111-103-95-87-79-71-63-55-43-23-17-16-15-18 p38-35-36-37-39-47-51-59-67-75-83-91-99-107-115 p31-36-5-2-10-16-21-26-31 p37-30-27-20-17-9-3-4-37 p39-34-33-24-23-14-13-12-39 p48-115 p48-119`
+- **H3** `/SetDressing/Fountains/subnet10/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p2-1 p3-2 p4-3`
+- **H3** `/SetDressing/Fountains/subnet10/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p0-7-6-5`
+- **H1** `/SetDressing/Fountains/subnet10/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fountains/subnet10/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet10/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet10/subnet2/edit3` (`edit`): literal component list in `group` = `17-18`
+- **H3** `/SetDressing/Fountains/subnet10/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p14-22 p23-22 p23-15`
+- **H3** `/SetDressing/Fountains/subnet10/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p557-556-561-568-572-578-582-588-557`
+- **H3** `/SetDressing/Fountains/subnet10/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `740e2 741e2 742e2 743e2 744e2 745e2 746e2 747e2`
+- **H3** `/SetDressing/Fountains/subnet10/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `748e2 749e2 750e2 751e2 752e2 753e2 754e2 755e2`
+- **H3** `/SetDressing/Fountains/subnet10/blast1` (`blast`): literal component list in `group` = `502 506 510 514 518 522 526 530 740-763`
+- **H3** `/SetDressing/Fountains/subnet10/blast22` (`blast`): literal component list in `group` = `502 506 510 514 518 522 526 530 740-763`
+- **H2** `/SetDressing/Fountains/subnet1/blast6` (`blast`): saved data files: blast6.data
+- **H3** `/SetDressing/Fountains/subnet1/blast6` (`blast`): literal component list in `group` = `0-25`
+- **H3** `/SetDressing/Fountains/subnet1/blast28` (`blast`): literal component list in `group` = `6 14 16 23`
+- **H2** `/SetDressing/Fountains/subnet1/subnet4/blast27` (`blast`): saved data files: blast27.data
+- **H3** `/SetDressing/Fountains/subnet1/subnet4/blast27` (`blast`): literal component list in `group` = `138-2571`
+- **H3** `/SetDressing/Fountains/subnet1/subnet4/blast32` (`blast`): literal component list in `group` = `12-35 39-46 59-82 520-779 1217-1476 1914-2433`
+- **H3** `/SetDressing/Fountains/subnet1/subnet4/blast33` (`blast`): literal component list in `group` = `12-35 39-46 59-82 520-779 1217-1476 1914-2433`
+- **H1** `/SetDressing/Fountains/subnet1/subnet4/edit25` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet1/subnet4/edit25` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet1/subnet4/edit25` (`edit`): literal component list in `group` = `0-7 24-25 30-31 36-37 42-43 48-49 54-55 60-61 66-67 320-343 592-615 864-887 1136-1159`
+- **H1** `/SetDressing/Fountains/subnet1/subnet6/edit25` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet1/subnet6/edit25` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet1/subnet6/edit25` (`edit`): literal component list in `group` = `6-7`
+- **H1** `/SetDressing/Fountains/subnet1/edit25` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet1/edit25` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet1/edit25` (`edit`): literal component list in `group` = `1452 1460 1474`
+- **H1** `/SetDressing/Fountains/subnet1/edit26` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet1/edit26` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet1/edit26` (`edit`): literal component list in `group` = `p7-6`
+- **H2** `/SetDressing/Fountains/subnet2/blast17` (`blast`): saved data files: blast17.data
+- **H3** `/SetDressing/Fountains/subnet2/blast17` (`blast`): literal component list in `group` = `0-58`
+- **H3** `/SetDressing/Fountains/subnet2/blast22` (`blast`): literal component list in `group` = `57-58`
+- **H3** `/SetDressing/Fountains/subnet3/polybevel3` (`polybevel::3.0`): literal component list in `group` = `p5-1 p6-2 p0-4 p7-3`
+- **H2** `/SetDressing/Fountains/subnet4/subnet8/blast30` (`blast`): saved data files: blast30.data
+- **H3** `/SetDressing/Fountains/subnet4/subnet8/blast30` (`blast`): literal component list in `group` = `1402-1842`
+- **H3** `/SetDressing/Fountains/subnet4/subnet8/blast32` (`blast`): literal component list in `group` = `188-236 341-440 629-677 782-881`
+- **H3** `/SetDressing/Fountains/subnet4/subnet8/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p737-729-728-727-726-725-724-723-722-721-720-719-718-758-759-760-761-762-763-764-765-766-767-768-769-777`
+- **H3** `/SetDressing/Fountains/subnet4/subnet8/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p59-51-50-49-48-47-46-45-44-43-42-41-40-0-1-2-3-4-5-6-7-8-9-10-11-19`
+- **H1** `/SetDressing/Fountains/subnet4/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet4/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet4/edit1` (`edit`): literal component list in `group` = `7-18 26 34-45 53 699-710 718 726-737 745 1185-1186 1189-1190 1193-1194 1197-1198`
+- **H2** `/SetDressing/Fountains/subnet5/blast1` (`blast`): saved data files: blast1.data
+- **H3** `/SetDressing/Fountains/subnet5/blast1` (`blast`): literal component list in `group` = `2441-2449 2499 2941-2949 2999`
+- **H1** `/SetDressing/Fountains/subnet5/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fountains/subnet5/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fountains/subnet5/edit1` (`edit`): literal component list in `group` = `0-1 4 6 8 10 12 14 16 18 21-22 25 27 29 31 33 35 37 39-40`
+- **H3** `/SetDressing/Fountains/subnet5/blast2` (`blast`): literal component list in `group` = `9-10`
+- **H2** `/SetDressing/Fountains/CreateWaterPlane/curve1` (`curve`): saved data files: curve1.data
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast1` (`blast`): literal component list in `group` = `152-155 308-311 464-467 620-623 776-779 818 971-974`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast3` (`blast`): literal component list in `group` = `1 3 5 7 9 11 13 15 17 19-20 22 24`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast4` (`blast`): literal component list in `group` = `1 3 5 7 9 11 13 15 17 19-20 22 24`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast6` (`blast`): literal component list in `group` = `8-12`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast7` (`blast`): literal component list in `group` = `8-12`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/group1` (`groupcreate`): literal component list in `basegroup` = `p18-19 p16-17 p19-16 p17-18 p24-27-26-25-24`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast12` (`blast`): literal component list in `group` = `0-26`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polybevel5` (`polybevel::3.0`): literal component list in `group` = `p19-18 p17-16 p14-15 p9-8`
+- **H1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/edit1` (`edit`): literal component list in `group` = `p30-29`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast15` (`blast`): literal component list in `group` = `44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 112 116 120 124`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast16` (`blast`): literal component list in `group` = `42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 99 102`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast17` (`blast`): literal component list in `group` = `42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 99 102`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polybevel6` (`polybevel::3.0`): literal component list in `group` = `p16-17-18-19-16`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast18` (`blast`): literal component list in `group` = `7-12 15 17`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast19` (`blast`): literal component list in `group` = `0-2`
+- **H1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/edit2` (`edit`): literal component list in `group` = `1-2 27-28 318-321 766-767 794-795 822-823 850-851 878-879 906-907 934-935`
+- **H3** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast8` (`blast`): literal component list in `group` = `1 3 7 10 29`
+- **H2** `/SetDressing/WoodPaneling/GT_wood_paneling_001/Locked/object_merge1` (`object_merge`): saved data files: object_merge1.data
+- **H2** `/SetDressing/ArchitecturalPlantOns/GT_plant_on_001/Locked/file1` (`file`): saved data files: file1.data
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit2` (`edit`): literal component list in `group` = `10-13 30-33`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `10-13 30-33`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast3` (`blast`): literal component list in `group` = `10-11 26-27`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `50-52`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `51-65`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `1-8 15-22`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p32-31-30-29-28-27-26-25-24`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p19-18-17-16-15-14-13-12`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p3-2 p9-8 p2-1 p8-7`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit4` (`edit`): literal component list in `group` = `p19-82 p85-84 p88-87 p84-83 p87-86 p0-38 p6-44`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p19-82 p85-84 p88-87 p84-83 p87-86 p0-38 p6-44`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p24-23-22-21-20-19`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast9` (`blast`): literal component list in `group` = `30-44 49 56-60`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p86-87-88 p82-83 p88-89 p83-84 p89-90 p84-143 p90-145 p37-38`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit1` (`edit`): literal component list in `group` = `153-164`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit2` (`edit`): literal component list in `group` = `0-329`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast1` (`blast`): literal component list in `group` = `25 30 75-76 82-83 87-88 121 166-167 173-174 178-179`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit3` (`edit`): literal component list in `group` = `58-62 121-125`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit4` (`edit`): literal component list in `group` = `p59-60-61 p58-59 p61-62`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p59-60-61 p58-59 p61-62`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p50-51`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p109-108`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p79-80`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p22-21`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p114-112-82-109-51-24-54-56`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `160e2 161e2 162e2 163e2 164e2 165e2 166e2`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `167e2 168e2 169e2 170e2 171e2 172e2 173e2`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `174e2 175e2 176e2 177e2 178e2 179e2 180e2`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit8` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit9` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p20-22`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p53-48`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p106-111`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p80-78`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit1` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit1` (`edit`): literal component list in `group` = `0-5`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit2` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit2` (`edit`): literal component list in `group` = `21-22 52-53 56-57 79-80 110-111 114-116 123-124 131-132 139-140 145`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast1` (`blast`): literal component list in `group` = `0-5`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p0-7 p8-1`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p149-146-80 p22-149`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast2` (`blast`): literal component list in `group` = `0-1 10-17`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast3` (`blast`): literal component list in `group` = `0-7`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast4` (`blast`): literal component list in `group` = `0-1`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit3` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit3` (`edit`): literal component list in `group` = `p1-2 p9-8 p2-3 p10-9 p3-4 p11-10 p4-5 p12-11 p5-6 p13-12 p6-0 p7-13`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p1-2 p9-8 p2-3 p10-9 p3-4 p11-10 p4-5 p12-11 p5-6 p13-12 p6-0 p7-13`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit4` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p22-153`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit5` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p0-15 p6-0 p5-6`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p16-1-2-3`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p14-7-13-12`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p8-17 p9-8 p10-9`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p5-3 p10-12`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit7` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast5` (`blast`): literal component list in `group` = `180-182`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast6` (`blast`): literal component list in `group` = `180-182`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `23 28 30 32`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p98-226-228-225`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit9` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit9` (`edit`): literal component list in `group` = `226-229`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit10` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit10` (`edit`): literal component list in `group` = `241-248 251 254-255`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit11` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit11` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit11` (`edit`): literal component list in `group` = `239-241`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast8` (`blast`): literal component list in `group` = `239-241`
+- **H3** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/Locked/blast9` (`blast`): literal component list in `group` = `239-241`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast11` (`blast`): literal component list in `group` = `236-238`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit12` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit12` (`edit`): literal component list in `group` = `234-241 244 247-248`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `242-244 246`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast13` (`blast`): literal component list in `group` = `239-241 261-293`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast14` (`blast`): literal component list in `group` = `239-241 261-293`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `p32-20 p41-32 p21-41 p49-21 p19-28-37-18-48 p20-19`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast17` (`blast`): literal component list in `group` = `51-256`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/blast18` (`blast`): literal component list in `group` = `51-256`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `p143-140`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit14` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit14` (`edit`): literal component list in `group` = `179-180`
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `p143-180 p179-140`
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit15` (`edit`): hand-edit node type
+- **H1** `/SetDressing/Fireplaces/fireplace/Locked/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/SetDressing/Fireplaces/fireplace/Locked/edit15` (`edit`): literal component list in `group` = `p143-180 p179-140`
+- **H2** `/SetDressing/Fireplaces/fireplace/Locked/fuse1` (`fuse`): saved data files: fuse1.data
+- **H1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p222-216-219 p225-219 p225-222 p218-224-223 p217-218 p223-217 p16-22 p17-16 p23-17 p22-23 p15-18-24-21-15`
+- **H3** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/blast3` (`blast`): literal component list in `group` = `0-7 171-176 340-395`
+- **H3** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/blast4` (`blast`): literal component list in `group` = `114-157 276-319`
+- **H3** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/blast5` (`blast`): literal component list in `group` = `114-157 276-319`
+- **H3** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/blast6` (`blast`): literal component list in `group` = `0-7 171-176 340-395`
+- **H1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/edit2` (`edit`): literal component list in `group` = `100 114 215 259-268 277 314-323 332`
+- **H3** _[dead branch]_ `/Columns/column_cathedral_001/seam1` (`groupcreate`): literal component list in `basegroup` = `p102-59`
+- **H3** _[dead branch]_ `/Columns/column_cathedral_001/seam2` (`groupcreate`): literal component list in `basegroup` = `p144-39 p65-144 p65-66 p65-64-63-62-61-60-59-58-57-56-55-54-53-52-103-102-101-100-99-98-97-96-95-94-93-92-91-90-89-88-87-86-85-84-83-82-81-80-79-78-77-76-75-74-73-72-71-70-69-68-67-66`
+- **H3** _[dead branch]_ `/Columns/column_cathedral_001/seam3` (`groupcreate`): literal component list in `basegroup` = `p7-16-9-10 p9-8-15-14-13-12-11-10`
+- **H2** _[dead branch]_ `/Floors/FloorModule_001/subnet1/file1` (`file`): saved data files: file1.data
+- **H2** _[dead branch]_ `/Floors/FloorModule_002/subnet1/file3` (`file`): saved data files: file3.data
+- **H2** _[dead branch]_ `/Floors/FloorModule_003/subnet1/file2` (`file`): saved data files: file2.data
+- **H3** _[dead branch]_ `/Windows/subnet1/blast3` (`blast`): literal component list in `group` = `249-273 378-402 507-531 55532-55534 55537-55539 55542-55544`
+- **H1** _[dead branch]_ `/Windows/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/subnet1/edit3` (`edit`): literal component list in `group` = `0-3`
+- **H1** _[dead branch]_ `/Windows/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/subnet1/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p61886-61887`
+- **H3** _[dead branch]_ `/Windows/subnet1/blast4` (`blast`): literal component list in `group` = `270-539 1350-1619 2970-3239 5130-5399 7830-8099 11070-11339 14850-15119 19170-19439`
+- **H3** _[dead branch]_ `/Windows/subnet2/blast1` (`blast`): literal component list in `group` = `249-273 378-402 507-524 531 2882-2884 2887-2889 2892-2893`
+- **H3** _[dead branch]_ `/Windows/subnet2/blast2` (`blast`): literal component list in `group` = `457-462 2817`
+- **H1** _[dead branch]_ `/Windows/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/subnet2/edit1` (`edit`): literal component list in `group` = `0-3`
+- **H1** _[dead branch]_ `/Windows/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p3386-3387`
+- **H2** _[dead branch]_ `/Windows/GH_win_large_001_HR/file1` (`file`): saved data files: file1.data
+- **H2** _[dead branch]_ `/Windows/GH_win_large_001_MR/file2` (`file`): saved data files: file2.data
+- **H2** _[dead branch]_ `/Windows/GH_win_large_001_LR/file3` (`file`): saved data files: file3.data
+- **H3** _[dead branch]_ `/Windows/subnet6/blast1` (`blast`): literal component list in `group` = `249-273 378-402 507-531 1076-1078 1081-1083 1086-1088`
+- **H3** _[dead branch]_ `/Windows/subnet6/blast2` (`blast`): literal component list in `group` = `0-5 138`
+- **H1** _[dead branch]_ `/Windows/subnet6/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/subnet6/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** _[dead branch]_ `/Windows/win_rossette_001/file1` (`file`): saved data files: file1.data
+- **H1** _[dead branch]_ `/Windows/win_rossette_001/attribpaint1` (`attribpaint`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit19` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit19` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit6` (`edit`): literal component list in `group` = `0-123`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p66-65`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `40e2`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast1` (`blast`): literal component list in `group` = `236-241 265-268 309-312`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H2** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/fuse4` (`fuse::2.0`): saved data files: fuse4.data
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `296 298 300 302 304 306 308 310 312 314 316 318 320 322 324 326 328 330 332 334 336 338 340 342 344 346 348 350 352 354 356 358 360 362 364 366 368 370 372 374 376 378 380 382 384 386 388 390 392 394 `
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast6` (`blast`): literal component list in `group` = `128-131 170-173 251 292 333 374 814 816 818 820`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast7` (`blast`): literal component list in `group` = `118-157`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/seam_01` (`groupcreate`): literal component list in `basegroup` = `p11-278-466-467-318-32-536 p97-98 p96-97 p12-11-96 p12-13-14 p83-11-163 p145-98 p553-98 p14-552 p441-440 p3-265-440 p441-305-24-497 p3-233-381-380-192-51 p569-64 p63-64 p3-532 p525-10-258-426-427-298-`
+- **H2** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/uvlayout1` (`uvlayout::3.0`): saved data files: uvlayout1.data
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p1063-1061-1059-1057-1055-1053-1051-1049-1047-1045-1043-1041-1039-1037-1035-1033-1031-1029-1027-1025-1023-1021-1019-1017-1015-1013-1010-1089-1087-1085-1083-1081-1079-1077-1075-1073-1071-1069-1067-1065`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/subnet2/blast2` (`blast`): literal component list in `group` = `1922-2017`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/subnet2/blast3` (`blast`): literal component list in `group` = `1795-1796 1798-1800 1802-1803 1805 1807-1808 1810-1813 1815 1817 1819 1821 1824-1828 1830 1836-1837 1839 1841 1843-1844 1846-1847 1849 1858-1867 1869-1870 1874-1921 2130-2209`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/subnet2/blast4` (`blast`): literal component list in `group` = `1794-2116`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/subnet2/blast5` (`blast`): literal component list in `group` = `0-1829`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/edit3` (`edit`): literal component list in `group` = `318 331-356`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/blast2` (`blast`): literal component list in `group` = `256-261`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p16-15`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p47-48`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p14-15-17-23-22-19-13-12-18-20-21-16-14`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/blast2` (`blast`): literal component list in `group` = `432 463 900 931`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p336-302-301-300-299-297-298`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p631-614`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p278-295`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p613-277`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p278-614`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/blast3` (`blast`): literal component list in `group` = `432-459 892-927`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/blast4` (`blast`): literal component list in `group` = `432-459 892-927`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/blast2` (`blast`): literal component list in `group` = `864-873`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/blast3` (`blast`): literal component list in `group` = `864-873`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet4/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet4/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p108-107-106-105-104-103-102-101-100-99-127-125-123-75-76-77-78-79-80-81-82-83-25-24-23-22-21-20-19-18-17-117-119-121-41-42-43-44-45-46-47-48-49-50`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `64e2 65e2 66e2 67e2 68e2 69e2 70e2 71e2 72e2 73e2 74e2 75e2 76e2 77e2 78e2 79e2 80e2 81e2 82e2 83e2 84e2 85e2 86e2 87e2 88e2 89e2 90e2 91e2 92e2 93e2 94e2 95e2 96e2 97e2 98e2 99e2 100e2 101e2 102e2 10`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `107e2 108e2 109e2 110e2 111e2 112e2 113e2 114e2 115e2 116e2 117e2 118e2 119e2 120e2 121e2 122e2 123e2 124e2 125e2 126e2 127e2 128e2 129e2 130e2 131e2 132e2 133e2 134e2 135e2 136e2 137e2 138e2 139e2 14`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `150e2 151e2 152e2 153e2 154e2 155e2 156e2 157e2 158e2 159e2 160e2 161e2 162e2 163e2 164e2 165e2 166e2 167e2 168e2 169e2 170e2 171e2 172e2 173e2 174e2 175e2 176e2 177e2 178e2 179e2 180e2 181e2 182e2 18`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `193e2 194e2 195e2 196e2 197e2 198e2 199e2 200e2 201e2 202e2 203e2 204e2 205e2 206e2 207e2 208e2 209e2 210e2 211e2 212e2 213e2 214e2 215e2 216e2 217e2 218e2 219e2 220e2 221e2 222e2 223e2 224e2 225e2 22`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/edit3` (`edit`): literal component list in `group` = `0-847`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/edit5` (`edit`): literal component list in `group` = `0-303`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p304-305-306-307-308-309-310-311-312-313-314-315-316-317-318-319-320-321-322-323-324-325-326-327-328-329-330-331-332-333-334-335-336-337-338-339-340-341-342-343-344-345-346-347`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit4` (`edit`): literal component list in `group` = `0-543`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p20-21-53 p80-20 p88-101 p117-114 p101-117 p114-88 p161-160 p191-161 p160-216 p236-224 p248-251-236 p224-248 p293-292 p325-293 p292-352 p373-360 p386-389-373 p360-386 p432-433-463 p488-432 p496-508 p5`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p455-421`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p420-484 p480-444 p306-343 p348-280 p281-317 p333-307`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p445-470`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/blast6` (`blast`): literal component list in `group` = `0-215 425-446`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p8-9`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p7-6`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p274-156-154-153-151-148-146-144-142-141-137-136-175-172-170-168-166-164-162-160-159-23-25-26-28-30-32-34-36-38-41-0-1-5-6-8-10-12-15-17-18-20-265 p273-157-155-152-150-149-147-145-143-140-138-139-174-`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/bev1` (`groupcreate`): literal component list in `basegroup` = `p276-216-217-218-219-220-221-222-223-224-225-226-227-96-95-94-93-92-91-90-89-88-87-86-85-84-268 p266-21-19-16-14-13-11-9-7-4-2-3-40-39-37-35-33-31-29-27-24-22-158-161-163-165-167-169-171-173-174-139-1`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/seam1` (`groupcreate`): literal component list in `basegroup` = `p277-240-241-244-246-248-250-252-254-256-258-260-262-134-132-130-128-126-124-122-120-118-116-114-111-110-271 p274-156-154-153-151-148-146-144-142-141-137-136-175-172-170-168-166-164-162-160-159-23-25-`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p475-474-473-472-471-470-469-468-467-466-465-464-463-462-461-460-459-458-457-456-455-454-453-452-451-450-449-448-447-446-445-444-443-442-441-440-439-438-437-436-435-434-433-432 p607-606-605-604-603-60`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p59-110 p414-363 p0-58 p362-304 p52-1 p305-356`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/seam1` (`groupcreate`): literal component list in `basegroup` = `515e2 516e2 517e2 518e2 519e2 520e2 p50-49-48-47-46-45-44-43-42-41-121-119-117-17-18-19-20-21-22-23-24-25-83-82-81-80-79-78-77-76-75-123-125-127-99-100-101-102-103-104-105-106-107-108 p412-411-410-409`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p141-108-110-111-112-113-114-115-116-117-118-119-120-121-122-123-124-97-125-126-127-128-129-130-131-132-133-134-135-136-137-138-139-109-140-141`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/uvedit2` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/uvedit2` (`uvedit`): literal component list in `group` = `64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 `
+- **H2** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/Locked/uvlayout1` (`uvlayout::3.0`): saved data files: uvlayout1.data
+- **H2** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/Locked/uvlayout2` (`uvlayout::3.0`): saved data files: uvlayout2.data
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/bev1` (`groupcreate`): literal component list in `basegroup` = `p393-246-163-164-166-168-170-172-174-176-178-180-182-184-186-188-190-192-194-196-423-421-419-417-415-413-411-409-407-405-403-401-399-397-395-393 p245-394-396-398-400-402-404-406-408-410-412-414-416-41`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1` (`subnet`): saved data files: subnet1.data
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/subnet2/edit2` (`edit`): literal component list in `group` = `0 32-33 65 71 103 106 138 141 173 176 208 211 243 246 278 281 313 317-318 381-382`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/edit1` (`edit`): literal component list in `group` = `p33-66-67-65-64-63-62-61-60-59-58-57-56-55-54-53-52-51-50-49-48-47-46-45-44-43-42-41-40-39-38-37-36-35-34-33`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p33-66-67-65-64-63-62-61-60-59-58-57-56-55-54-53-52-51-50-49-48-47-46-45-44-43-42-41-40-39-38-37-36-35-34-33`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `349e2 350e2 351e2 352e2 353e2 354e2 355e2 356e2 357e2 358e2 359e2 360e2 361e2 362e2 363e2 364e2 365e2 366e2 367e2 368e2 369e2 370e2 371e2 372e2 373e2 374e2 375e2 376e2 377e2 378e2 379e2 380e2 381e2 38`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/edit1` (`edit`): literal component list in `group` = `p421-387-388-389-390-391-392-393-394-395-396-397-398-399-400-401-402-403-404-405-406-407-408-409-410-411-412-413-414-415-416-417-418-419-420-421`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/blast1` (`blast`): literal component list in `group` = `381 414 416-417 419 422`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/edit2` (`edit`): literal component list in `group` = `0 32-33 65 71 103 106 138 141 173 176 208 211 243 246 278 281 313 317-318 381-382 387 419-420 452`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p455-454-67-66-453-456`
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/edit1` (`edit`): literal component list in `group` = `66-67 70 104 245 279-280 314 385 453-456`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/group1` (`groupcreate`): literal component list in `basegroup` = `p49-297-350-349-262-87-157-227-192-122-16 p49-401 p434-401`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/blast1` (`blast`): literal component list in `group` = `340-348 419`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/blast2` (`blast`): literal component list in `group` = `340-348 419`
+- **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/blast3` (`blast`): literal component list in `group` = `16-32 51-84 119-152 187-203 221-237 255-271 289-305 307-323 356-371 388-403 405-406 408-409`
+- **H2** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/uvtransform2` (`uvtransform::2.0`): saved data files: uvtransform2.data
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** _[dead branch]_ `/Windows/win_bas_arch_001_LR/Locked/file1` (`file`): saved data files: file1.data
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-0-1-2 p51-50-49-48-95-94-93-92-91-90-89-88-87-86-85-84-83-82-81-80-79`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `48-95 192-239`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/polybevel4` (`polybevel::3.0`): literal component list in `group` = `p855-857-859-861-863-768-771-773-775-777-779-781-783-785-787-789-791-793-795-797-799-801-803-805-807-809-811-813-815-817-819-821-823-825-827-829-831-833-835-837-839-841-843-845-847-849-851-853-855 p85`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/seam4` (`groupcreate`): literal component list in `basegroup` = `p516-180-1021-840-996-1069-841-1140-132-397-36-468-637-264-612-265-1213-936-1188-1261-937-1332-324-685-372-756-541-84-516 p638-637-636-635-634-633-632-631-630-629-628-627-626-625-624-671-670-669-668-6`
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/edit9` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/edit9` (`edit`): literal component list in `group` = `0-11`
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p43-26-25-42-43`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `40e2 41e2 42e2 43e2`
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/edit10` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/edit10` (`edit`): literal component list in `group` = `48-59`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/polybevel5` (`polybevel::3.0`): literal component list in `group` = `p1-3-5 p0-2-4 p10-8-6 p11-9-7`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/seam5` (`groupcreate`): literal component list in `basegroup` = `p31-32 p30-31 p26-47 p32-33 p26-33 p49-17 p49-34-79-102-10-107-78-27-24-76-99-5-98-75-41-55-12-61-84-4-89-60-18-33-70-93-11-92-69-17 p50-15 p36-50 p15-67-90-7-95-66-31-20 p14-52-39 p14-63-86-0-87-64-2`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `48-95 192-239`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/polybevel6` (`polybevel::3.0`): literal component list in `group` = `p2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-0-1-2 p51-50-49-48-95-94-93-92-91-90-89-88-87-86-85-84-83-82-81-80-79`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/polybevel7` (`polybevel::3.0`): literal component list in `group` = `p855-857-859-861-863-768-771-773-775-777-779-781-783-785-787-789-791-793-795-797-799-801-803-805-807-809-811-813-815-817-819-821-823-825-827-829-831-833-835-837-839-841-843-845-847-849-851-853-855 p85`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/seam7` (`groupcreate`): literal component list in `basegroup` = `p516-180-1021-840-996-1069-841-1140-132-397-36-468-637-264-612-265-1213-936-1188-1261-937-1332-324-685-372-756-541-84-516 p638-637-636-635-634-633-632-631-630-629-628-627-626-625-624-671-670-669-668-6`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/blast1` (`blast`): literal component list in `group` = `1319-1425 1933-2072 2797-2866`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/blast2` (`blast`): literal component list in `group` = `1319-1425 1933-2072 2797-2866`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/blast3` (`blast`): literal component list in `group` = `1319-1532 1826-2105 2550-2689`
+- **H3** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/blast4` (`blast`): literal component list in `group` = `1319-1532 1826-2105 2550-2689`
+- **H2** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/Locked/file2` (`file`): saved data files: file2.data
+- **H2** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet3/object_merge3` (`object_merge`): saved data files: object_merge3.data
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-0-1-2 p51-50-49-48-95-94-93-92-91-90-89-88-87-86-85-84-83-82-81-80-79`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `48-95 192-239`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/polybevel4` (`polybevel::3.0`): literal component list in `group` = `p855-857-859-861-863-768-771-773-775-777-779-781-783-785-787-789-791-793-795-797-799-801-803-805-807-809-811-813-815-817-819-821-823-825-827-829-831-833-835-837-839-841-843-845-847-849-851-853-855 p85`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/seam4` (`groupcreate`): literal component list in `basegroup` = `p516-180-1021-840-996-1069-841-1140-132-397-36-468-637-264-612-265-1213-936-1188-1261-937-1332-324-685-372-756-541-84-516 p638-637-636-635-634-633-632-631-630-629-628-627-626-625-624-671-670-669-668-6`
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/edit9` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/edit9` (`edit`): literal component list in `group` = `0-11`
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p43-26-25-42-43`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `40e2 41e2 42e2 43e2`
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/edit10` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/edit10` (`edit`): literal component list in `group` = `48-59`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/polybevel5` (`polybevel::3.0`): literal component list in `group` = `p1-3-5 p0-2-4 p10-8-6 p11-9-7`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/seam5` (`groupcreate`): literal component list in `basegroup` = `p31-32 p30-31 p26-47 p32-33 p26-33 p49-17 p49-34-79-102-10-107-78-27-24-76-99-5-98-75-41-55-12-61-84-4-89-60-18-33-70-93-11-92-69-17 p50-15 p36-50 p15-67-90-7-95-66-31-20 p14-52-39 p14-63-86-0-87-64-2`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `48-95 192-239`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/polybevel6` (`polybevel::3.0`): literal component list in `group` = `p2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-0-1-2 p51-50-49-48-95-94-93-92-91-90-89-88-87-86-85-84-83-82-81-80-79`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/polybevel7` (`polybevel::3.0`): literal component list in `group` = `p855-857-859-861-863-768-771-773-775-777-779-781-783-785-787-789-791-793-795-797-799-801-803-805-807-809-811-813-815-817-819-821-823-825-827-829-831-833-835-837-839-841-843-845-847-849-851-853-855 p85`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/seam7` (`groupcreate`): literal component list in `basegroup` = `p516-180-1021-840-996-1069-841-1140-132-397-36-468-637-264-612-265-1213-936-1188-1261-937-1332-324-685-372-756-541-84-516 p638-637-636-635-634-633-632-631-630-629-628-627-626-625-624-671-670-669-668-6`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/blast1` (`blast`): literal component list in `group` = `1319-1425 1933-2072 2797-2866`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/blast2` (`blast`): literal component list in `group` = `1319-1425 1933-2072 2797-2866`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/blast3` (`blast`): literal component list in `group` = `1319-1532 1826-2105 2550-2689`
+- **H3** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/blast4` (`blast`): literal component list in `group` = `1319-1532 1826-2105 2550-2689`
+- **H2** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/Locked/file2` (`file`): saved data files: file2.data
+- **H2** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet3/object_merge3` (`object_merge`): saved data files: object_merge3.data
+- **H2** _[dead branch]_ `/Windows/win_arch_casing_001_LR/Locked/uvlayout3` (`uvlayout::3.0`): saved data files: uvlayout3.data
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast10` (`blast`): literal component list in `group` = `10-12`
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit1` (`edit`): literal component list in `group` = `16-19`
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `7-8 10-11 13-14`
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast11` (`blast`): literal component list in `group` = `1-4 6`
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit2` (`edit`): literal component list in `group` = `p42-2-3-33`
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p33-3-2-42 p34-1-0-41 p23-22`
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p29-28-33-35-34-47-46-32-31-30-29 p38-26-25-24-23-22-27-43-42-39-38`
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/edit3` (`edit`): literal component list in `group` = `18-21 110-113`
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast1` (`blast`): literal component list in `group` = `0-6 10 12 15 22-30 32-44 85-90 94 96 99 106-114 116-128`
+- **H3** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast2` (`blast`): literal component list in `group` = `0-6 10 12 15 22-30 32-44 85-90 94 96 99 106-114 116-128`
+- **H2** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/curve2` (`curve`): saved data files: curve2.data
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/edit4` (`edit`): literal component list in `group` = `6-7`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/blast2` (`blast`): literal component list in `group` = `1-9 38-46`
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/edit5` (`edit`): literal component list in `group` = `1-27 29-54`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p546-617-618-619-620-621-622-623-624-625-626-627-628-629-630-631-632-633-634-635-636-637-638-639-640-663-662-661-660-659-658-657-656-655-654-653-652-651-650-649-648-647-646-645-644-643-642-641-310-381`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p804-803-802-801-800-799-798-797-796-795-794`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p807-806 p808-807 p809-808 p810-809 p811-810 p812-811 p813-812 p814-813 p815-814 p816-815`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p476-475-474-473-472-471-470-469-468-467-466`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p479-478 p480-479 p481-480 p482-481 p483-482 p484-483 p485-484 p486-485 p487-486 p488-487`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p382-381 p383-382 p384-383 p385-384 p386-385 p387-386 p388-387 p389-388 p390-389 p391-390`
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/edit1` (`edit`): literal component list in `group` = `453e2 454e2 455e2 456e2 457e2 458e2 459e2 460e2 461e2 462e2`
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p525-524 p523-522 p524-523 p522-521-520-519-518-517-516-515`
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/roof/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/roof/subnet2/edit2` (`edit`): literal component list in `group` = `463e2 464e2 465e2 466e2 467e2 468e2 469e2 470e2 471e2 472e2`
+- **H3** _[dead branch]_ `/Collonades/roof/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p537-391-392-393-394-395-396-397-398-399-400-401-402-403-404-405-406-407-408-409-410-411-412-413-414-415-416-417-418-440-441-442-443-444-445-446-447-448-449-450-451-452-453-454-455-456-457-458-459-460`
+- **H1** _[dead branch]_ `/Collonades/roof/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/roof/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/roof/edit1` (`edit`): literal component list in `group` = `472e2 473e2 474e2 475e2 476e2 477e2 478e2 479e2 480e2 481e2 482e2 483e2 484e2 485e2 486e2 487e2 488e2 489e2 490e2 491e2 492e2 493e2 494e2 495e2 496e2 497e2 498e2 499e2 500e2 501e2 502e2 503e2 504e2 50`
+- **H3** _[dead branch]_ `/Collonades/roof/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `472e2 473e2 474e2 475e2 476e2 477e2 478e2 479e2 480e2 481e2 482e2 483e2 484e2 485e2 486e2 487e2 488e2 489e2 490e2 491e2 492e2 493e2 494e2 495e2 496e2 497e2 498e2 499e2 500e2 501e2 502e2 503e2 504e2 50`
+- **H3** _[dead branch]_ `/Collonades/roof/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p263-264-265-266-267-268-269-270-271-272-273-274-275-276-277-278-279-280-281-282-283-284-285-286-262`
+- **H3** _[dead branch]_ `/Collonades/roof/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `640e2 641e2 642e2 643e2 644e2 645e2 646e2 647e2 648e2 649e2 650e2 651e2 652e2 653e2 654e2 655e2 656e2 657e2 658e2 659e2 660e2 661e2 662e2 663e2`
+- **H3** _[dead branch]_ `/Collonades/roof/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p528-527 p529-528 p530-529 p531-530 p532-531 p533-532 p534-533 p535-534 p536-535 p537-536`
+- **H3** _[dead branch]_ `/Collonades/roof/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p743-742-741-740-739-738-737-736-735-734-733`
+- **H3** _[dead branch]_ `/Collonades/roof/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p733-732-731-730-729-728-727-726-725-724-723-722-721-720-719`
+- **H1** _[dead branch]_ `/Collonades/roof/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/roof/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/roof/edit2` (`edit`): literal component list in `group` = `674e2 675e2 676e2 677e2 678e2 679e2 680e2 681e2 682e2 683e2 684e2 685e2 686e2 687e2`
+- **H3** _[dead branch]_ `/Collonades/roof/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p733-758`
+- **H3** _[dead branch]_ `/Collonades/roof/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p549-537`
+- **H1** _[dead branch]_ `/Collonades/roof/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/roof/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/roof/edit3` (`edit`): literal component list in `group` = `381-525 527-633`
+- **H2** _[dead branch]_ `/Collonades/floor/subnet1/blast1` (`blast`): saved data files: blast1.data
+- **H3** _[dead branch]_ `/Collonades/floor/subnet1/blast1` (`blast`): literal component list in `group` = `0-4`
+- **H1** _[dead branch]_ `/Collonades/floor/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/floor/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/floor/subnet1/edit1` (`edit`): literal component list in `group` = `0-8`
+- **H1** _[dead branch]_ `/Collonades/floor/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/floor/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/floor/subnet1/edit2` (`edit`): literal component list in `group` = `4-7 13-16`
+- **H1** _[dead branch]_ `/Collonades/floor/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Collonades/floor/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Collonades/floor/edit1` (`edit`): literal component list in `group` = `3-4 12-13`
+- **H2** _[dead branch]_ `/Collonades/Stairs/curve2` (`curve`): saved data files: curve2.data
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit6` (`edit`): literal component list in `group` = `14-18`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast6` (`blast`): literal component list in `group` = `14-18`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast7` (`blast`): literal component list in `group` = `30-44`
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p61-30`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p60-121`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p13-12-11-10-9-8-7-6-5-4`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p15-14 p16-15 p17-16 p18-17 p19-18 p20-19 p21-20 p22-21 p23-22`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p4-3-2-1-0`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p24-23 p25-24 p26-25 p27-26`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast8` (`blast`): literal component list in `group` = `31-55`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast9` (`blast`): literal component list in `group` = `31-34`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast11` (`blast`): literal component list in `group` = `28-29 33-34`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p44-43-42-41-40-39-38-37-36-35-34-33-32-31`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p46-45 p47-46 p48-47 p49-48 p50-49 p51-50 p52-51 p53-52 p54-53 p55-54 p56-55 p57-56 p58-57`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p31-27 p0-58 p27-0 p58-31`
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit8` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit9` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit9` (`edit`): literal component list in `group` = `128-130`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast14` (`blast`): literal component list in `group` = `53-76 80-107 110-114 119-120`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast15` (`blast`): literal component list in `group` = `53-55`
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit10` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit10` (`edit`): literal component list in `group` = `68-69 71-72`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p71-28 p27-68`
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `64v2`
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `64v2 64v4`
+- **H1** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `64v3 64v1`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge5` (`polybridge`): literal component list in `srcgroup` = `p68-63 p69-68 p67-69`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge5` (`polybridge`): literal component list in `dstgroup` = `p60-71-72-64`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge6` (`polybridge`): literal component list in `srcgroup` = `p57-70-56-136-128`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/polybridge6` (`polybridge`): literal component list in `dstgroup` = `p73-58 p59-73 p139-59 p129-139`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p66-57 p14-15-16-17-18-19-20-21-22-23-24-25-26-27-62-66 p57-70-56-136-128-133-131-100-99-98-97-96-95-94-93-92-91-90-89-88-87 p0-1-2-3-4-5-6-7-8-9-10-11-12-13 p42-43-44-45-46-47-48-49-50-51-52-53-54-55`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p7-5 p2-0 p1-3 p6-4`
+- **H3** _[dead branch]_ `/Furniture/GH_bench_001/polybevel5` (`polybevel::2.0`): literal component list in `group` = `p13-16-32-3-33-17-20-36-6-37-21-8-24-7-25-9-12-28-2-29-13 p10-15-31-0-30-14-19-35-1-34-18-23-39-4-38-22-11-27-5-26-10`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p6-7`
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit1` (`edit`): literal component list in `group` = `8-11`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p10-31 p16-10 p17-16 p14-17 p15-14 p19-15 p18-19 p11-18 p6-11`
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit3` (`edit`): literal component list in `group` = `32-41`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p22-21-12-9 p20-22 p23-20 p24-25 p13-24 p30-13 p25-23`
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p35-34`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p33-32`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p24-35`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p32-25`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p32-35`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/blast4` (`blast`): literal component list in `group` = `42-43`
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit5` (`edit`): literal component list in `group` = `30-31`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p42-38 p35-42 p39-43-35`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p37-41-32 p40-36 p32-40`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p49-36`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p33-6`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p39-48`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p5-34`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge5` (`polybridge`): literal component list in `srcgroup` = `p44-38`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge5` (`polybridge`): literal component list in `dstgroup` = `p30-4`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge6` (`polybridge`): literal component list in `srcgroup` = `p37-53`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/subnet1/polybridge6` (`polybridge`): literal component list in `dstgroup` = `p7-31`
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/edit1` (`edit`): literal component list in `group` = `41-42`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p24-3-2-25-24`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p40-41-38-39-40 p25-0-40-44 p25-6-12-13-10-11-15-14-7-2-26-72-48-53-60-61-57-56-59-58-52-71-46-86-90-91-87-49-79-83-75-82-78-32-36-29-37-33-3-41-45-44 p24-1-39-43 p9-24 p43-42-38-4-30-34-28-35-31-77-8`
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/edit2` (`edit`): literal component list in `group` = `p11-8-9-10-11`
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GT_table_01/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/edit3` (`edit`): literal component list in `group` = `0 3-4 7 10-13`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p0-3 p2-1 p5-6 p7-4 p9-8 p9-5 p10-9 p10-4 p11-10 p0-1-8-11-0 p13-12 p13-7 p14-13 p14-6 p15-14 p2-3-12-15-2`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p5-1 p6-2 p0-4 p7-3 p4-5-6-7-4 p2-1-0 p9-1 p0-3 p10-0 p2-8 p3-2 p11-3 p8-9 p13-12 p9-10 p13-9 p14-13 p10-11 p14-10 p15-14 p8-12 p11-8 p12-15-11`
+- **H3** _[dead branch]_ `/Furniture/GT_table_01/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p5-1 p6-2 p0-4 p7-3 p0-3 p1-0 p2-1 p3-2 p4-5-6-7-4`
+- **H2** _[dead branch]_ `/Furniture/GH_goblet/curve1` (`curve`): saved data files: curve1.data
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p165-166-167-168-169-170-171-172-173-174-175-176-177-178-179-160-161-162-163-164-165 p185-186-187-188-189-190-191-192-193-194-195-196-197-198-199-180-181-182-183-184-185 p205-206-207-208-209-210-211-2`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p527-528-529-530-531-532-533-534-535-536-537-538-539-520-521-522-523-524-525-526-527 p547-548-549-550-551-552-553-554-555-556-557-558-559-540-541-542-543-544-545-546-547 p627-628-629-630-631-632-633-6`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p470-469-468-467-466-465-464-463-462-461-460-479-478-477-476-475-474-473-472-471-470 p489-490-491-492-493-494-495-496-497-498-499-480-481-482-483-484-485-486-487-488-489 p769-770-771-772-773-774-775-7`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p827-828-829-830-831-832-833-834-835-836-837-838-839-820-821-822-823-824-825-826-827`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve5` (`dissolve::2.0`): literal component list in `group` = `p257-256-255-254-253-252-251-250-249-248-247-246-245-244-243-242-241-240-259-258-257 p55-56-57-58-59-40-41-42-43-44-45-46-47-48-49-50-51-52-53-54-55 p35-36-37-38-39-20-21-22-23-24-25-26-27-28-29-30-31`
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/edit2` (`edit`): literal component list in `group` = `780-799`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/group1` (`groupcreate`): literal component list in `basegroup` = `p8-28-48-68-88-108-128-148-168-188-208-228-248-268-288-308-328-348-368-388-408-428-448-468-488-508-528-548-568-588-608-628-648-668-688-708-728-748-768-788 p728-727-726-725-724-723-722-721-720-739-738-`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve6` (`dissolve::2.0`): literal component list in `group` = `p83-82-81-80-99-98-97-96-95-94-93-92-91-90-89-88-87-86-85-84-83 p163-162-161-160-179-178-177-176-175-174-173-172-171-170-169-168-167-166-165-164-163 p242-241-240-259-258-257-256-255-254-253-252-251-25`
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve7` (`dissolve::2.0`): literal component list in `group` = `p404-405-406-407-408-409-410-411-412-413-414-415-416-417-418-419-400-401-402-403-404 p385-384-383-382-381-380-399-398-397-396-395-394-393-392-391-390-389-388-387-386-385`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve8` (`dissolve::2.0`): literal component list in `group` = `p424-423-422-421-420-439-438-437-436-435-434-433-432-431-430-429-428-427-426-425-424`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve9` (`dissolve::2.0`): literal component list in `group` = `p544-543-542-541-540-559-558-557-556-555-554-553-552-551-550-549-548-547-546-545-544 p626-625-624-623-622-621-620-639-638-637-636-635-634-633-632-631-630-629-628-627-626`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/blast1` (`blast`): literal component list in `group` = `400-419`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/dissolve10` (`dissolve::2.0`): literal component list in `group` = `p489-488-487-486-485-484-483-482-481-480-499-498-497-496-495-494-493-492-491-490-489`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/blast2` (`blast`): literal component list in `group` = `160-179`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/blast3` (`blast`): literal component list in `group` = `520-539`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/blast4` (`blast`): literal component list in `group` = `520-539`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p34-35`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p31-32`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p35-36-37-38-39-20-21-22`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p30-31 p29-30 p28-29 p27-28 p26-27 p25-26 p24-25`
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p34-32`
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_goblet/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p24-22`
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_goblet/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p2-3`
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p5-6`
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p1-2 p0-1 p15-0 p14-15 p13-14`
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p6-7-8-9-10-11`
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p13-11`
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/edit1` (`edit`): literal component list in `group` = `p5-3`
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p5-3`
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p75-74-73-72-71-70-69`
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p78-77 p79-78 p64-79 p65-64 p66-65 p67-66`
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p75-77`
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p69-67`
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/edit4` (`edit`): literal component list in `group` = `86-87`
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p17-16-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17 p48-63-62-61-60-59-58-57-56-55-54-53-52-51-50-49-48`
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Furniture/GH_plate_metal/edit5` (`edit`): literal component list in `group` = `p64-65 p67-66-65 p64-79-78-77 p67-68-69-70-71-72-73-74-75-76-77`
+
+## REVIEW (489)
+
+- **R5** `/Towers/subnet8/arch_creator1` (`AOD::arch_creator::1.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R1** `/Towers/subnet8/arch_creator1/transform1` (`xform`): hand-typed transform: scale=0.614
+- **R2** `/Towers/subnet8/arch_creator1/add1` (`add`): family `pt` part-expression, part-literal: pt0[1]=4, pt2[0]=-2, pt2[1]=1, pt3[0]=-2
+- **R7** `/Towers/subnet8/arch_creator1/attribcopy_A` (`attribcopy`): small literal index selection `srcgroup` = `0` (holds only while upstream topology is fixed)
+- **R1** `/Towers/subnet8/arch_creator1/transform3` (`xform`): hand-typed transform: tx=-1, tz=2
+- **R5** `/Towers/subnet8/arch_creator2` (`AOD::arch_creator::1.0`): nested HDA instance is UNLOCKED (edited in place)
+- **R1** `/Towers/subnet8/arch_creator2/transform1` (`xform`): hand-typed transform: scale=0.614
+- **R2** `/Towers/subnet8/arch_creator2/add1` (`add`): family `pt` part-expression, part-literal: pt0[1]=4, pt2[0]=-2, pt2[1]=1, pt3[0]=-2
+- **R7** `/Towers/subnet8/arch_creator2/attribcopy_A` (`attribcopy`): small literal index selection `srcgroup` = `0` (holds only while upstream topology is fixed)
+- **R1** `/Towers/subnet8/arch_creator2/transform3` (`xform`): hand-typed transform: tx=-1, tz=2
+- **R1** `/Towers/subnet8/transform25` (`xform`): hand-typed transform: tz=-20
+- **R1** _[dead branch]_ `/Towers/transform1` (`xform`): hand-typed transform: ry=199.3476730848305
+- **R7** `/Towers/edit1` (`edit`): small literal index selection `group` = `90` (holds only while upstream topology is fixed)
+- **R7** `/Towers/edit2` (`edit`): small literal index selection `group` = `192 461` (holds only while upstream topology is fixed)
+- **R7** `/Towers/edit3` (`edit`): small literal index selection `group` = `859` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_top/blast17` (`blast`): small literal index selection `group` = `80` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_top/blast18` (`blast`): small literal index selection `group` = `80` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_top/edit1` (`edit`): small literal index selection `group` = `153` (holds only while upstream topology is fixed)
+- **R1** `/Towers/subnet1/transform1` (`xform`): hand-typed transform: ty=-9.999996185302734, px=1.1380562782287598, py=20, pz=-7.1854047775268555
+- **R7** `/Towers/tower_round_base/blast1` (`blast`): small literal index selection `group` = `1 38` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_round_base/blast2` (`blast`): small literal index selection `group` = `1 38` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_round_base/edit1` (`edit`): small literal index selection `group` = `240` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_round_base/edit4` (`edit`): small literal index selection `group` = `282` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_round_base/blast9` (`blast`): small literal index selection `group` = `200 239` (holds only while upstream topology is fixed)
+- **R7** `/Towers/tower_round_base/edit5` (`edit`): small literal index selection `group` = `360` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Towers/transform3` (`xform`): hand-typed transform: ty=10
+- **R1** _[dead branch]_ `/Towers/copy2` (`copyxform`): hand-typed transform: ty=10
+- **R7** _[dead branch]_ `/Towers/end_to_rampart/polyextrude22` (`polyextrude::2.0`): small literal index selection `group` = `2 5` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Towers/transform9` (`xform`): hand-typed transform: tz=10
+- **R1** `/Towers/copy5` (`copyxform`): hand-typed transform: tx=2.5
+- **R7** `/Towers/subnet7/subnet3/blast13` (`blast`): small literal index selection `group` = `40` (holds only while upstream topology is fixed)
+- **R7** `/Towers/subnet7/subnet3/blast16` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/Towers/subnet7/transform11` (`xform`): hand-typed transform: tz=2.5
+- **R1** `/Towers/walls_detail_upper/copy4` (`copyxform`): hand-typed transform: tz=-5
+- **R1** `/Towers/walls_detail_upper/mod_01/copy1` (`copyxform`): hand-typed transform: tz=2.5
+- **R1** `/Towers/walls_detail_upper/mod_01/transform10` (`xform`): hand-typed transform: tx=2.75, tz=15, py=19, pz=15
+- **R7** `/Towers/wall_base/subnet8/subnet4/blast19` (`blast`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform17` (`xform`): hand-typed transform: tx=2.151978015899658
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform18` (`xform`): hand-typed transform: tz=-20
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform19` (`xform`): hand-typed transform: tz=-60
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform20` (`xform`): hand-typed transform: sx=-0
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform21` (`xform`): hand-typed transform: tx=2.200000047683716
+- **R7** `/Towers/wall_base/blast10` (`blast`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
+- **R7** `/Towers/wall_base/blast12` (`blast`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
+- **R7** `/Towers/wall_base/blast25` (`blast`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
+- **R7** `/Towers/subnet4/edit1` (`edit`): small literal index selection `group` = `164` (holds only while upstream topology is fixed)
+- **R1** `/Towers/transform18` (`xform`): hand-typed transform: ty=10
+- **R1** `/Towers/transform19` (`xform`): hand-typed transform: ty=20
+- **R2** `/Towers/curve1` (`curve`): hand-drawn Curve SOP coords `0,20.1,7.3 0,20.1,7.4 0,20,7.4 0,20,7.6 0,19.9,7.7 0,19.5,7.7 0,19.4,7.6 0,19.4,7.4 0,19,7.4 0,19,7.3 `
+- **R7** `/Towers/edit5` (`edit`): small literal index selection `group` = `0 9` (holds only while upstream topology is fixed)
+- **R1** `/Towers/transform6` (`xform`): hand-typed transform: ty=-10
+- **R2** `/Towers/curve2` (`curve`): hand-drawn Curve SOP coords `0,1,7.3 0,1,7.4 0,0.9,7.5 0,0.5,7.5 0,0.4,7.6 0,-0.5,7.6 0,-0.5,7.3 `
+- **R7** `/Towers/edit6` (`edit`): small literal index selection `group` = `0 6` (holds only while upstream topology is fixed)
+- **R1** `/Towers/transform7` (`xform`): hand-typed transform: tx=60
+- **R1** `/Towers/transform8` (`xform`): hand-typed transform: tx=30, ty=28.99679183959961
+- **R1** `/Towers/transform20` (`xform`): hand-typed transform: tx=-10
+- **R1** `/Towers/copy1` (`copyxform`): hand-typed transform: tx=20
+- **R1** `/Towers/transform21` (`xform`): hand-typed transform: tx=70, ty=10
+- **R2** `/Towers/curve3` (`curve`): hand-drawn Curve SOP coords `20,30.6,1 40,30.6,1 `
+- **R1** `/Towers/transform23` (`xform`): hand-typed transform: tz=0.3999999761581421
+- **R1** `/Towers/transform24` (`xform`): hand-typed transform: ty=0.4, tz=0.3999999761581421
+- **R1** `/Towers/transform25` (`xform`): hand-typed transform: ty=0.39999961853027344, tz=-1
+- **R1** `/Towers/transform26` (`xform`): hand-typed transform: ty=-0.39999961853027344, tz=-1
+- **R1** `/Towers/copy6` (`copyxform`): hand-typed transform: tx=20
+- **R1** `/Towers/copy7` (`copyxform`): hand-typed transform: tx=20
+- **R1** `/Towers/transform27` (`xform`): hand-typed transform: tz=-2.207520365715027
+- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/copy11` (`copyxform`): hand-typed transform: tx=10
+- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/transform34` (`xform`): hand-typed transform: scale=5
+- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/subnet1/transform2` (`xform`): hand-typed transform: scale=0
+- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/transform2` (`xform`): hand-typed transform: scale=5
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/circGuides/transform21` (`xform`): hand-typed transform: px=1, pz=1, scale=0.4
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/circGuides/transform25` (`xform`): hand-typed transform: px=1, pz=1, scale=0.9
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/circGuides/transform26` (`xform`): hand-typed transform: px=1, pz=1, scale=0.95
+- **R1** `/RoofsInterior/roof_fancy_create_001/diagGuides/transform1` (`xform`): hand-typed transform: tx=1, tz=1
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/diagGuides/transform3` (`xform`): hand-typed transform: ry=22.5, px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/diagGuides/transform4` (`xform`): hand-typed transform: ry=11.25, px=1, pz=1
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/diagGuides/transform5` (`xform`): hand-typed transform: ry=5.625, px=1, pz=1
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/diagGuides/transform6` (`xform`): hand-typed transform: ry=16.874, px=1, pz=1
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/diagGuides/transform16` (`xform`): hand-typed transform: tx=1, tz=1
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_ctr_star_trim/delete6` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/subnet1/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/edit2` (`edit`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_walls/subnet2/edit3` (`edit`): small literal index selection `group` = `70` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_walls/edit6` (`edit`): small literal index selection `group` = `58` (holds only while upstream topology is fixed)
+- **R1** `/RoofsInterior/roof_fancy_create_001/creat_walls_base/transform17` (`xform`): hand-typed transform: px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/creat_walls_base/transform18` (`xform`): hand-typed transform: ty=-0.20000000298023224, px=1, pz=1, scale=0.5
+- **R1** `/RoofsInterior/roof_fancy_create_001/creat_walls_base/transform19` (`xform`): hand-typed transform: ty=-0.800000011920929, px=1, pz=1, scale=0.2
+- **R1** `/RoofsInterior/roof_fancy_create_001/creat_walls_base/transform20` (`xform`): hand-typed transform: ty=-1.5, px=1, pz=1, scale=0.1
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_circ_trim_01/transform22` (`xform`): hand-typed transform: ty=0.01
+- **R2** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_ctr_trim_01/curve2` (`curve`): hand-drawn Curve SOP coords `0,0,0 0,0,-0.1 0.1,0,-0.1 `
+- **R7** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_ctr_trim_01/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform7` (`xform`): hand-typed transform: px=0.3
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform8` (`xform`): hand-typed transform: px=0.3
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform9` (`xform`): hand-typed transform: px=0.3
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform11` (`xform`): hand-typed transform: px=0.3
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform12` (`xform`): hand-typed transform: px=0.3
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform13` (`xform`): hand-typed transform: px=0.3
+- **R7** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/edit1` (`edit`): small literal index selection `group` = `193` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/blast1` (`blast`): small literal index selection `group` = `82 84` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/clean_up_sweep/transform16` (`xform`): hand-typed transform: ty=0.01
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform15` (`xform`): hand-typed transform: ry=-11.25, px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/copy3` (`copyxform`): hand-typed transform: ry=11.25, px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/copy1` (`copyxform`): hand-typed transform: ry=11.25, px=1, pz=1
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/edit4` (`edit`): small literal index selection `group` = `143 161` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/blast1` (`blast`): small literal index selection `group` = `98 100` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/edit5` (`edit`): small literal index selection `group` = `1442` (holds only while upstream topology is fixed)
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform28` (`xform`): hand-typed transform: px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform29` (`xform`): hand-typed transform: ty=-0.20000000298023224, px=1, pz=1, scale=0.5
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform30` (`xform`): hand-typed transform: ty=-0.800000011920929, px=1, pz=1, scale=0.2
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform31` (`xform`): hand-typed transform: ty=-1.5, px=1, pz=1, scale=0.1
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/copy8` (`copyxform`): hand-typed transform: ry=22.5, px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform33` (`xform`): hand-typed transform: px=1, pz=1, scale=0.977
+- **R2** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/curve1` (`curve`): hand-drawn Curve SOP coords `0.828218,0,0.110766 0.843778,0,0.0671057 0.870337,0,0.0326326 0.901983,0,0.00481527 0.901983,0,0.00481527 0.901983,0,0.0`
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit2` (`edit`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/blast5` (`blast`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit3` (`edit`): small literal index selection `group` = `1 9` (holds only while upstream topology is fixed)
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/copy11` (`copyxform`): hand-typed transform: tx=10
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet1/transform2` (`xform`): hand-typed transform: scale=0
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/transform2` (`xform`): hand-typed transform: scale=5
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_02/transform35` (`xform`): hand-typed transform: scale=5
+- **R1** `/RoofsInterior/roof_fancy_create_001/subnet1/copy8` (`copyxform`): hand-typed transform: ry=22.5, px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/subnet1/copy9` (`copyxform`): hand-typed transform: px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/copy6` (`copyxform`): hand-typed transform: px=1, pz=1
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/transform1` (`xform`): hand-typed transform: sy=0
+- **R7** `/RoofsInterior/roof_fancy_create_001/create_walls1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/transform1` (`xform`): hand-typed transform: tx=5
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_LR/transform1` (`xform`): hand-typed transform: tx=5
+- **R1** `/RoofsInterior/roof_fancy_create_001/transform34` (`xform`): hand-typed transform: scale=5
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-0.0027780532836914063, tz=-0.3988618850708008, px=6.24647331237793, py=3, pz=10.098861694335938
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): small literal index selection `group` = `97` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `64 95` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): small literal index selection `group` = `160` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `101` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-0.0027780532836914063, tz=-0.3988618850708008, px=6.24647331237793, py=3, pz=10.098861694335938
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/blast4` (`blast`): small literal index selection `group` = `97` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `64 95` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/edit3` (`edit`): small literal index selection `group` = `160` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `101` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/blast4` (`blast`): small literal index selection `group` = `609 613` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/polyextrude16` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `325` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/polyextrude18` (`polyextrude::2.0`): small literal index selection `group` = `367` (holds only while upstream topology is fixed)
+- **R7** `/Doors/GT_door_single_002/subnet3/subnet1/edit1` (`edit`): small literal index selection `group` = `409` (holds only while upstream topology is fixed)
+- **R1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/transform14` (`xform`): hand-typed transform: tx=5, ty=0.4000000059604645, tz=9.699999809265137
+- **R1** `/Doors/GT_door_single_002/subnet5/subnet1/subnet5/subnet4/transform1` (`xform`): hand-typed transform: tz=0.17500019073486328
+- **R1** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/transform14` (`xform`): hand-typed transform: tx=5, ty=0.4000000059604645, tz=9.699999809265137
+- **R1** _[dead branch]_ `/Doors/GT_door_single_002/subnet1/subnet4/subnet1/transform1` (`xform`): hand-typed transform: tz=0.17500019073486328
+- **R1** `/Doors/GT_door_single_002/subnet4/transform10` (`xform`): hand-typed transform: tx=5.400000095367432, ty=0.800000011920929, tz=9.865354537963867, sz=0.78, scale=0.07
+- **R1** `/Doors/GT_door_single_002/subnet4/copy1` (`copyxform`): hand-typed transform: ty=0.8
+- **R1** `/Doors/GT_door_single_002/subnet4/copy2` (`copyxform`): hand-typed transform: tx=-0.8
+- **R1** `/Doors/GT_door_single_002/transform4` (`xform`): hand-typed transform: scale=3
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box2` (`box`): family `size` part-expression, part-literal: size[0]=1.3127517700195313, size[1]=6
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box3` (`box`): family `size` part-expression, part-literal: size[0]=1.3500003814697266, size[1]=6
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box4` (`box`): family `size` part-expression, part-literal: size[0]=13.44027042388916, size[1]=3.603403091430664
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box5` (`box`): family `size` part-expression, part-literal: size[0]=1.7750003337860107, size[1]=1.3250000476837158
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box6` (`box`): family `size` part-expression, part-literal: size[0]=1.7999999523162842, size[1]=1.3250000476837158
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_002/CreateUnrealCollisonGeo/box2` (`box`): family `size` part-expression, part-literal: size[0]=1.3127517700195313, size[1]=6
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_002/CreateUnrealCollisonGeo/box3` (`box`): family `size` part-expression, part-literal: size[0]=1.3500003814697266, size[1]=6
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_002/CreateUnrealCollisonGeo/box4` (`box`): family `size` part-expression, part-literal: size[0]=13.44027042388916, size[1]=3.603403091430664
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_002/CreateUnrealCollisonGeo/box5` (`box`): family `size` part-expression, part-literal: size[0]=1.7750003337860107, size[1]=1.3250000476837158
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_002/CreateUnrealCollisonGeo/box6` (`box`): family `size` part-expression, part-literal: size[0]=1.7999999523162842, size[1]=1.3250000476837158
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_002/CreateUnrealCollisonGeo/box8` (`box`): family `size` part-expression, part-literal: size[0]=1.7750000357627869, size[1]=1.3250000476837158
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_003/CreateUnrealCollisonGeo/box2` (`box`): family `size` part-expression, part-literal: size[0]=13.436219215393066, size[1]=4.613673210144043
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_004/CreateUnrealCollisonGeo/box2` (`box`): family `size` part-expression, part-literal: size[0]=13.436219215393066, size[1]=2.6886730194091797
+- **R3** `/Walls/WallStyle_01/GH_wall_mod_004/CreateUnrealCollisonGeo/box3` (`box`): family `size` part-expression, part-literal: size[0]=1.7750000953674316, size[1]=1.3708772659301758
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/transform3` (`xform`): hand-typed transform: px=-5.000009536743164, pz=-0.12125015258789063
+- **R4** `/Walls/WallStyle_02/GT_BS_wall_mod_001/object_merge1` (`object_merge`): absolute node path in `objpath1`: `/obj/geo1/ModulesGothic1/Windows/WIN_BAS_ARCH_001_HR`
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/transform4` (`xform`): hand-typed transform: tx=-2.5, ty=3.470116376876831, tz=0.435740202665329
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_002/transform3` (`xform`): hand-typed transform: px=-5.000424385070801, pz=-0.0934152603149414
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_003/transform3` (`xform`): hand-typed transform: px=-5.000009059906006, pz=-0.07352638244628906
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_004/transform3` (`xform`): hand-typed transform: px=-5.000009536743164, pz=-0.22211456298828125
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_005/transform3` (`xform`): hand-typed transform: px=-5, pz=-4.373818874359131
+- **R7** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `3 8` (holds only while upstream topology is fixed)
+- **R1** `/Walls/WallStyle_03/open_arched_wall_mod_01/transform3` (`xform`): hand-typed transform: tx=-9
+- **R7** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/blast5` (`blast`): small literal index selection `group` = `14 29` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/edit7` (`edit`): small literal index selection `group` = `3 15` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/edit5` (`edit`): small literal index selection `group` = `110` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/edit6` (`edit`): small literal index selection `group` = `115` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform4` (`xform`): hand-typed transform: ty=3, tz=11.199999809265137, sx=0.9592758387779666, sy=0.9592758387779666, sz=0.9592758387779666, scale=8.59
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform5` (`xform`): hand-typed transform: ty=3, tz=17.399999618530273, sx=0.9592758387779666, sy=0.9592758387779666, sz=0.9592758387779666, scale=8.59
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/transform2` (`xform`): hand-typed transform: tx=-0.7776222229003906, ty=0.10207557678222656, tz=-9.24066174030304, sx=1.1911613030977437, sy=1.1911613030977437, sz=1.1911613030977437, px=-3.1249989867081123, py=11.457662963606058, pz=1.2514352966843587
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast3` (`blast`): small literal index selection `group` = `33` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast4` (`blast`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R4** _[dead branch]_ `/Trim/trim_crown_create_002/GT_trim_002` (`rop_geometry`): absolute node path in `soppath`: `/obj/trim/trim_crown_create_002/uvunwrap2`
+- **R2** _[dead branch]_ `/PlantOns/rosettes/rosette_001/curve1` (`curve`): hand-drawn Curve SOP coords `-2,13,0 -1.4,12.8,0 -0.3,12,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.4,11.3,0 -0.4,11.2,0 -0.3,11.2,0 -0.3,1`
+- **R1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/transform3` (`xform`): hand-typed transform: ty=-0.7859878540039063
+- **R1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/copy1` (`copyxform`): hand-typed transform: ry=30
+- **R7** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit1` (`edit`): small literal index selection `group` = `225` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit3` (`edit`): small literal index selection `group` = `121` (holds only while upstream topology is fixed)
+- **R2** _[dead branch]_ `/PlantOns/rosettes/rosette_001/curve2` (`curve`): hand-drawn Curve SOP coords `-1.9,13,0 -1.9,12.875,0 -1.925,12.875,0 -1.925,12.85,0 -2,12.85,0 -2,12.825,0 -2.05,12.825,0 -2.1,12.875,0 -2.1,13,0 `
+- **R7** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit4` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/transform1` (`xform`): hand-typed transform: tz=0.125
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/transform4` (`xform`): hand-typed transform: ry=-45
+- **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude9` (`polyextrude::2.0`): small literal index selection `group` = `32` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude10` (`polyextrude::2.0`): small literal index selection `group` = `32 67` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude11` (`polyextrude::2.0`): small literal index selection `group` = `143 150` (holds only while upstream topology is fixed)
+- **R4** `/SetDressing/Fountains/subnet13/subnet9/object_merge1` (`object_merge`): absolute node path in `objpath1`: `/obj/trim/TILE_RECT_01_LR`
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform8` (`xform`): hand-typed transform: tx=1.7800413370132446, ty=5.547596454620361, tz=-1.9873167276382446, sx=0.5182097985901356, sy=0.5182097985901356, sz=0.5182097985901356
+- **R4** `/SetDressing/Fountains/subnet13/subnet9/object_merge2` (`object_merge`): absolute node path in `objpath1`: `/obj/trim/TILE_SQ_01_LR`
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform9` (`xform`): hand-typed transform: tx=1.0191680192947388, ty=5.547758549451828, tz=-1.9873167276382446, sx=0.6018086385430753, sy=0.6018086385430753, sz=0.6018086385430753
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/copy3` (`copyxform`): hand-typed transform: tx=-1.022
+- **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit14` (`edit`): small literal index selection `group` = `177` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit15` (`edit`): small literal index selection `group` = `129` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform10` (`xform`): hand-typed transform: tx=0.8769962787628174, ty=12.000050604343414, tz=-1.9873167276382446, sx=0.5182097985901356, sy=0.5182097985901356, sz=0.5182097985901356
+- **R4** `/SetDressing/Fountains/subnet13/subnet9/object_merge6` (`object_merge`): absolute node path in `objpath1`: `/obj/trim/TILE_RECT_01_LR`
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/copy5` (`copyxform`): hand-typed transform: tx=-0.259
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform11` (`xform`): hand-typed transform: tx=-0.0064945220947265625, sx=1.44783, sy=1.44783, sz=1.44783
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform12` (`xform`): hand-typed transform: tx=0.00022074580192565918, tz=0.9123164415359497
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform21` (`xform`): hand-typed transform: tz=-0.08
+- **R7** `/SetDressing/Fountains/subnet13/dissolve3` (`dissolve::2.0`): small literal index selection `group` = `108` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/blast34` (`blast`): small literal index selection `group` = `116` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/blast33` (`blast`): small literal index selection `group` = `116` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/edit3` (`edit`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/blast35` (`blast`): small literal index selection `group` = `170` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/subnet11/blast36` (`blast`): small literal index selection `group` = `70 86` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/subnet12/blast35` (`blast`): small literal index selection `group` = `54` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/subnet11/subnet13/blast35` (`blast`): small literal index selection `group` = `34` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/edit3` (`edit`): small literal index selection `group` = `82` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/edit12` (`edit`): small literal index selection `group` = `603 619` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/blast37` (`blast`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/blast38` (`blast`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/subnet12/edit15` (`edit`): small literal index selection `group` = `22` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/edit1` (`edit`): small literal index selection `group` = `496 1037` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet13/subnet1/transform1` (`xform`): hand-typed transform: ty=2.5, tz=-1.65165376663208
+- **R7** `/SetDressing/Fountains/subnet13/blast2` (`blast`): small literal index selection `group` = `2438` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet13/blast5` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet10/transform1` (`xform`): hand-typed transform: ry=22.5, scale=1.31
+- **R7** `/SetDressing/Fountains/subnet10/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `9` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet1/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet1/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `9` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet1/polyextrude10` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet1/blast1` (`blast`): small literal index selection `group` = `3 149` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet1/polyextrude11` (`polyextrude::2.0`): small literal index selection `group` = `144` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `9` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet10/transform2` (`xform`): hand-typed transform: ry=45
+- **R2** `/SetDressing/Fountains/subnet10/curve1` (`curve`): hand-drawn Curve SOP coords `0,6.15,2.6 0,7.5,2.6 0,7.5,2.6 0,7.5,2.6 0,7.5,2.6 0,7.7,2.6 0,8.19021,2.59862 0,8.79737,2.0576 0,9.20355,1.67389 0,9.22`
+- **R1** `/SetDressing/Fountains/subnet10/transform3` (`xform`): hand-typed transform: ry=-45
+- **R7** `/SetDressing/Fountains/subnet10/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `259` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/blast8` (`blast`): small literal index selection `group` = `119` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/blast15` (`blast`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet10/transform4` (`xform`): hand-typed transform: ry=45
+- **R1** `/SetDressing/Fountains/subnet10/transform7` (`xform`): hand-typed transform: ry=45
+- **R1** `/SetDressing/Fountains/subnet10/transform14` (`xform`): hand-typed transform: ry=45
+- **R1** `/SetDressing/Fountains/subnet10/transform16` (`xform`): hand-typed transform: ry=45
+- **R7** `/SetDressing/Fountains/subnet10/edit23` (`edit`): small literal index selection `group` = `27` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet7/polyextrude20` (`polyextrude::2.0`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet7/blast34` (`blast`): small literal index selection `group` = `6` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet10/subnet7/transform18` (`xform`): hand-typed transform: tz=-0.05686008930206299, px=-0.5, py=0.5, pz=0.5
+- **R7** `/SetDressing/Fountains/subnet10/subnet7/blast38` (`blast`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet10/subnet7/edit28` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet10/subnet7/copy8` (`copyxform`): hand-typed transform: py=1.0918906927108765, pz=-0.26396602392196655
+- **R1** `/SetDressing/Fountains/subnet10/subnet7/transform19` (`xform`): hand-typed transform: sx=1.4158998815663224, py=1.0918906927108765, pz=-0.26396602392196655
+- **R1** `/SetDressing/Fountains/subnet10/transform18` (`xform`): hand-typed transform: tx=-3.4577959179878235, ty=9.258419036865234, tz=0.807596892118454, sx=0.23315745649900338, sy=0.23315745649900338, sz=0.23315745649900338, px=0.7071059346199036, pz=-0.9719159603118896
+- **R1** `/SetDressing/Fountains/subnet10/transform19` (`xform`): hand-typed transform: tx=-1.7071059346199036, ty=12.250936508178711, tz=0.7469159066677094, sx=0.3532629323885846, sy=0.3532629323885846, sz=0.3532629323885846, px=0.7071059346199036, pz=-0.9719159603118896
+- **R1** `/SetDressing/Fountains/subnet10/transform20` (`xform`): hand-typed transform: ty=1.5
+- **R1** `/SetDressing/Fountains/subnet10/subnet9/transform15` (`xform`): hand-typed transform: tx=-1.9134790897369385, ty=-4.749555587768555, tz=1.0789363384246826, sx=1.4440409715467195, sy=1.4440409715467195, sz=0.9173299865615242, scale=1.034
+- **R7** `/SetDressing/Fountains/subnet10/subnet2/edit2` (`edit`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet1/blast26` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet1/subnet4/transform18` (`xform`): hand-typed transform: tx=0.0030711889266967773, ty=-4.797545909881592, tz=-2.8175466060638428, sx=1.05305149232852, sy=1.05305149232852, sz=1.05305149232852, scale=1.06
+- **R1** `/SetDressing/Fountains/subnet1/subnet4/transform19` (`xform`): hand-typed transform: ty=-0.08371829986572266, px=-1.5196330547332764, py=1.0556235313415527, pz=-4.82546329498291
+- **R7** `/SetDressing/Fountains/subnet1/subnet6/blast30` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fountains/subnet1/polyextrude15` (`polyextrude::2.0`): small literal index selection `group` = `12` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fountains/subnet2/transform17` (`xform`): hand-typed transform: ty=-0.4084186553955078, scale=0.69
+- **R1** `/SetDressing/Fountains/subnet2/transform1` (`xform`): hand-typed transform: ty=0.2
+- **R1** `/SetDressing/Fountains/subnet4/subnet8/transform22` (`xform`): hand-typed transform: tx=1.4257362857460978, ty=7.32724142074585, tz=0.8793323040008545
+- **R1** `/SetDressing/Fountains/subnet4/subnet8/transform23` (`xform`): hand-typed transform: tx=0.8239275217056272, ty=7.327241420745849, tz=0.8793323040008545, px=-0.7239274978637693, py=5.649567127227784, pz=-1.9674072265625
+- **R1** `/SetDressing/Fountains/subnet4/subnet8/transform25` (`xform`): hand-typed transform: tx=-0.12456460297107697, ty=0.0744333267211914, tz=-0.06058603525161743, scale=1.3
+- **R1** `/SetDressing/Fountains/subnet4/transform1` (`xform`): hand-typed transform: tx=-0.02043221890926361, ty=0.1
+- **R1** `/SetDressing/Fountains/subnet5/transform1` (`xform`): hand-typed transform: ty=-0.141668
+- **R1** `/SetDressing/Fountains/copy7` (`copyxform`): hand-typed transform: ry=45
+- **R2** `/SetDressing/Fountains/CreateWaterPlane/curve1` (`curve`): hand-drawn Curve SOP coords `4.44113,0.25,1.83958 1.83958,0.25,4.44113 -1.83958,0.25,4.44113 -4.44113,0.25,1.83958 -4.44113,0.25,-1.83958 -1.83958,0.`
+- **R1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/transform2` (`xform`): hand-typed transform: sx=0.909, sy=0.993
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude13` (`polyextrude::2.0`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/transform3` (`xform`): hand-typed transform: scale=0.5
+- **R1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/transform4` (`xform`): hand-typed transform: ty=0.6000000238418579, tz=-0.15000000596046448
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast13` (`blast`): small literal index selection `group` = `26` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast14` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/transform5` (`xform`): hand-typed transform: ty=0.005000114440917969, tz=-0.018999814987182617, pz=-0.08100000023841858
+- **R1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/transform6` (`xform`): hand-typed transform: tx=0.0012044906616210938, ty=0.004863858222961426, px=-0.0012044906616210938, py=1.9999998807907104, pz=-0.10000000149011612
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude14` (`polyextrude::2.0`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude15` (`polyextrude::2.0`): small literal index selection `group` = `13` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude16` (`polyextrude::2.0`): small literal index selection `group` = `17` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude8` (`polyextrude::2.0`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast20` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R2** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0,175.565,-526.694 0,175.565,-438.912 0,113.386,-438.912 0,113.386,-453.542 0,102.413,-453.542 0,102.413,-453.542 `
+- **R2** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,102.413,-453.542 0,102.413,-471.83 0,91.44,-490.118 0,74.5577,-490.273 `
+- **R2** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/curve3` (`curve`): hand-drawn Curve SOP coords `0,73.152,-490.118 0,73.152,-515.722 0,175.565,-515.722 `
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `18 39` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast7` (`blast`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R1** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-31.105342864990234, px=1.6666374206542969, py=102.41279602050781, pz=-457.1999816894531
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast2` (`blast`): small literal index selection `group` = `108` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast3` (`blast`): small literal index selection `group` = `66` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast4` (`blast`): small literal index selection `group` = `182` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit6` (`edit`): small literal index selection `group` = `141` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast5` (`blast`): small literal index selection `group` = `182` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit7` (`edit`): small literal index selection `group` = `145` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast6` (`blast`): small literal index selection `group` = `184` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit8` (`edit`): small literal index selection `group` = `138` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast7` (`blast`): small literal index selection `group` = `183` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/edit9` (`edit`): small literal index selection `group` = `143` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `159` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/blast8` (`blast`): small literal index selection `group` = `189` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/edit5` (`edit`): small literal index selection `group` = `194` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/blast7` (`blast`): small literal index selection `group` = `231` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/Locked/transform1` (`xform`): hand-typed transform: sx=0.6254158533018676
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/blast12` (`blast`): small literal index selection `group` = `288` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/blast15` (`blast`): small literal index selection `group` = `239` (holds only while upstream topology is fixed)
+- **R7** `/SetDressing/Fireplaces/fireplace/Locked/blast16` (`blast`): small literal index selection `group` = `239` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/transform1` (`xform`): hand-typed transform: tx=32.63623046875
+- **R7** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/blast1` (`blast`): small literal index selection `group` = `308` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/blast2` (`blast`): small literal index selection `group` = `308` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/edit1` (`edit`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/transform2` (`xform`): hand-typed transform: ty=-67.85708618164063, scale=0.81
+- **R1** _[dead branch]_ `/SetDressing/Fireplaces/fireplace/transform3` (`xform`): hand-typed transform: scale=0.01
+- **R1** _[dead branch]_ `/Columns/column_cathedral_001/transform4` (`xform`): hand-typed transform: scale=0.86
+- **R1** _[dead branch]_ `/Columns/column_cathedral_001/transform5` (`xform`): hand-typed transform: ty=-2.5
+- **R7** _[dead branch]_ `/Columns/column_cathedral_001/blast1` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Columns/column_cathedral_001/blast2` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Columns/column_cathedral_001/blast3` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Columns/column_cathedral_001/blast4` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R4** _[dead branch]_ `/Columns/column_cathedral_001/GT_cath_colum_001_v002` (`rop_geometry`): absolute node path in `soppath`: `/obj/columns/column_cathedral_001/uvlayout1`
+- **R1** _[dead branch]_ `/Windows/subnet1/transform4` (`xform`): hand-typed transform: tx=7.192903995513916, ty=4.094346046447754, tz=10.028266668319702
+- **R7** _[dead branch]_ `/Windows/subnet1/edit4` (`edit`): small literal index selection `group` = `55312` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/subnet2/transform1` (`xform`): hand-typed transform: tx=7.192903995513916, ty=4.094346046447754, tz=10.028266668319702
+- **R7** _[dead branch]_ `/Windows/subnet2/edit2` (`edit`): small literal index selection `group` = `2662` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/subnet2/transform3` (`xform`): hand-typed transform: tx=-1.8930819928646088
+- **R4** _[dead branch]_ `/Windows/subnet2/windows_great_hall_small_MR` (`rop_geometry`): absolute node path in `soppath`: `/obj/windows/subnet2/transform2`
+- **R1** _[dead branch]_ `/Windows/subnet6/transform1` (`xform`): hand-typed transform: tx=7.192903995513916, ty=4.094346046447754, tz=10.028266668319702
+- **R1** _[dead branch]_ `/Windows/subnet6/transform3` (`xform`): hand-typed transform: tx=-1.8930819928646088
+- **R7** _[dead branch]_ `/Windows/subnet6/edit1` (`edit`): small literal index selection `group` = `0 7` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/subnet6/blast3` (`blast`): small literal index selection `group` = `0 7` (holds only while upstream topology is fixed)
+- **R4** _[dead branch]_ `/Windows/subnet6/material1` (`material`): absolute node path in `shop_materialpath1`: `/mat/mat_1001`
+- **R4** _[dead branch]_ `/Windows/subnet6/material1` (`material`): absolute node path in `shop_materialpath2`: `/mat/mat_1002`
+- **R1** _[dead branch]_ `/Windows/subnet6/transform5` (`xform`): hand-typed transform: scale=100
+- **R2** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/curve1` (`curve`): hand-drawn Curve SOP coords `6.09547e-07,29.2501,-0.625648 1.87361,28.3935,-0.625648 3.7215,26.819,-0.625648 4.79333,25.4253,-0.625648 5.58457,24.060`
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit19` (`edit`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/transform3` (`xform`): hand-typed transform: ty=22, sx=5.735630434296085, sy=5.735630434296085, sz=5.735630434296085, scale=0.9339
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/transform7` (`xform`): hand-typed transform: ty=22, sx=5.735630434296085, sy=5.735630434296085, sz=5.735630434296085, scale=0.8
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit7` (`edit`): small literal index selection `group` = `77` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/transform1` (`xform`): hand-typed transform: ty=-0.000400543212890625, tz=-1.6871759593486786
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast2` (`blast`): small literal index selection `group` = `214 270` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast3` (`blast`): small literal index selection `group` = `201 285` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast4` (`blast`): small literal index selection `group` = `117 161` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast5` (`blast`): small literal index selection `group` = `96 145` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/transform1` (`xform`): hand-typed transform: ty=19.727523803710938, tz=-2.528806835412979, sx=4.001756151012957, sy=4.001756151012957, sz=4.001756151012957, py=7.543153762817383, pz=0.4360407888889313
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/subnet2/transform2` (`xform`): hand-typed transform: ty=0.75, tz=1.3376948833465576, sx=1.27561, sy=1.27561, sz=1.27561
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/transform1` (`xform`): hand-typed transform: ty=2.75, sx=0.823919, sy=0.823919, sz=0.823919
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/edit3` (`edit`): small literal index selection `group` = `49` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/blast2` (`blast`): small literal index selection `group` = `8 25` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/edit4` (`edit`): small literal index selection `group` = `73 77` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/transform3` (`xform`): hand-typed transform: ty=-0.7798948287963867, tz=-0.4402024745941162
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/transform1` (`xform`): hand-typed transform: ty=-0.01515960693359375, tz=0.4999997615814209
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/blast5` (`blast`): small literal index selection `group` = `812` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit1` (`edit`): small literal index selection `group` = `471` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/edit6` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/blast1` (`blast`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/copy1` (`copyxform`): hand-typed transform: tx=7
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet1/transform2` (`xform`): hand-typed transform: ty=22, tz=-2.5, sx=-0.9999999735090468, sy=-0.9999999735090468, scale=0.9
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet1/transform5` (`xform`): hand-typed transform: sz=2.5
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/edit3` (`edit`): small literal index selection `group` = `153` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/edit2` (`edit`): small literal index selection `group` = `231` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/transform15` (`xform`): hand-typed transform: tz=-0.0038867993280291557
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/copy1` (`copyxform`): hand-typed transform: ty=0.162
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/copy2` (`copyxform`): hand-typed transform: tx=0.164
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/copy3` (`copyxform`): hand-typed transform: ty=-0.162
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform8` (`xform`): hand-typed transform: tx=0.0819067731499672, ty=-0.08101814240217209
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform9` (`xform`): hand-typed transform: tx=-0.0819068, ty=-0.08101814240217209
+- **R7** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/subnet4/blast1` (`blast`): small literal index selection `group` = `29 39` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform10` (`xform`): hand-typed transform: tx=-0.45
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/copy4` (`copyxform`): hand-typed transform: tx=0.45
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform11` (`xform`): hand-typed transform: tx=-0.45
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform12` (`xform`): hand-typed transform: tx=-0.5011688843369484, ty=0.07462584972381592, rz=68.24045908118238
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform13` (`xform`): hand-typed transform: tx=-0.39882088452577596, ty=0.07529016584157944, rz=-69
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform14` (`xform`): hand-typed transform: tx=0.45
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/transform1` (`xform`): hand-typed transform: tx=-0.0021
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/transform15` (`xform`): hand-typed transform: tz=-0.0038867993280291557
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/copy1` (`copyxform`): hand-typed transform: ty=0.162
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/copy2` (`copyxform`): hand-typed transform: tx=0.164
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/copy3` (`copyxform`): hand-typed transform: ty=-0.162
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform8` (`xform`): hand-typed transform: tx=0.0819067731499672, ty=-0.08101814240217209
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform9` (`xform`): hand-typed transform: tx=-0.0819068, ty=-0.08101814240217209
+- **R7** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/subnet4/blast1` (`blast`): small literal index selection `group` = `29 39` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform10` (`xform`): hand-typed transform: tx=-0.45
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/copy4` (`copyxform`): hand-typed transform: tx=0.45
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform11` (`xform`): hand-typed transform: tx=-0.45
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform12` (`xform`): hand-typed transform: tx=-0.5011688843369484, ty=0.07462584972381592, rz=68.24045908118238
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform13` (`xform`): hand-typed transform: tx=-0.39882088452577596, ty=0.07529016584157944, rz=-69
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform14` (`xform`): hand-typed transform: tx=0.45
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/transform1` (`xform`): hand-typed transform: tx=-0.0021
+- **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `8 14` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `17` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast12` (`blast`): small literal index selection `group` = `8 15` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/transform3` (`xform`): hand-typed transform: tz=0.02618694305419922, px=11, py=1.5, pz=9.975000381469727
+- **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast13` (`blast`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast5` (`blast`): small literal index selection `group` = `11 42` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast6` (`blast`): small literal index selection `group` = `11 42` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Collonades/roof/subnet2/transform4` (`xform`): hand-typed transform: tz=-6
+- **R1** _[dead branch]_ `/Collonades/roof/subnet2/copy3` (`copyxform`): hand-typed transform: tz=6
+- **R2** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/curve2` (`curve`): hand-drawn Curve SOP coords `-3,3,0 -3,5,0 -3,5,0 -3,5,0 -3,5,0 -3,6,0 0,8,0 1.4,8.9,0 `
+- **R1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/transform3` (`xform`): hand-typed transform: tz=3
+- **R1** _[dead branch]_ `/Collonades/roof/transform1` (`xform`): hand-typed transform: ty=-2.5
+- **R1** _[dead branch]_ `/Collonades/copy2` (`copyxform`): hand-typed transform: tz=-6
+- **R1** _[dead branch]_ `/Collonades/columns/transform1` (`xform`): hand-typed transform: tx=-3.2, ty=2.424, tz=9
+- **R1** _[dead branch]_ `/Collonades/columns/copy1` (`copyxform`): hand-typed transform: tz=-6
+- **R2** _[dead branch]_ `/Collonades/Stairs/curve2` (`curve`): hand-drawn Curve SOP coords `0,0,10 0,0,11.2 0,-0.1,11.2 0,-0.1,11.1 0,-0.35,11.1 `
+- **R1** _[dead branch]_ `/Collonades/Stairs/copy3` (`copyxform`): hand-typed transform: ty=-0.35, tz=1.1
+- **R1** _[dead branch]_ `/Collonades/Stairs/transform3` (`xform`): hand-typed transform: tx=-2.954423259036624, ty=0.520944533000791, prz=10
+- **R2** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0,18.288,0 0,14.6304,0 0,10.9728,3.6576 0,7.3152,7.3152 0,0,7.3152 0,0,7.3152 0,0,7.3152 0,0,18.288 0,0,18.288 0,0,18.28`
+- **R7** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit7` (`edit`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast10` (`blast`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast12` (`blast`): small literal index selection `group` = `27` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast13` (`blast`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/edit8` (`edit`): small literal index selection `group` = `56 59` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_bench_001/subnet1/blast16` (`blast`): small literal index selection `group` = `57 60` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Furniture/GH_bench_001/transform4` (`xform`): hand-typed transform: tx=-85.8172378540039
+- **R1** _[dead branch]_ `/Furniture/GH_bench_001/transform5` (`xform`): hand-typed transform: tx=90.15523529052734
+- **R1** _[dead branch]_ `/Furniture/GH_bench_001/transform1` (`xform`): hand-typed transform: scale=0.01
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/subnet1/blast1` (`blast`): small literal index selection `group` = `15 21` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/subnet1/blast2` (`blast`): small literal index selection `group` = `0 42` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/subnet1/blast3` (`blast`): small literal index selection `group` = `37 39` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/subnet1/blast5` (`blast`): small literal index selection `group` = `39 41` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/subnet1/edit6` (`edit`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/subnet1/blast6` (`blast`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `53` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GT_table_01/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `0 2` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Furniture/GT_table_01/transform1` (`xform`): hand-typed transform: scale=0.01
+- **R2** _[dead branch]_ `/Furniture/GH_goblet/curve1` (`curve`): hand-drawn Curve SOP coords `0,131.674,0 -43.8912,131.674,0 -47.5488,131.674,0 -51.2064,131.674,0 -51.2064,135.331,0 -47.5488,135.331,0 -43.8912,135.`
+- **R7** _[dead branch]_ `/Furniture/GH_goblet/edit1` (`edit`): small literal index selection `group` = `39` (holds only while upstream topology is fixed)
+- **R4** _[dead branch]_ `/Furniture/GH_goblet/HP_GH_goblet` (`rop_geometry`): absolute node path in `soppath`: `/obj/furniture/Furniture/GH_goblet/OUT`
+- **R7** _[dead branch]_ `/Furniture/GH_goblet/edit3` (`edit`): small literal index selection `group` = `41` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `32` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_plate_metal/edit2` (`edit`): small literal index selection `group` = `83` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_plate_metal/blast1` (`blast`): small literal index selection `group` = `48` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Furniture/GH_plate_metal/edit3` (`edit`): small literal index selection `group` = `84` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Furniture/GH_plate_metal/transform1` (`xform`): hand-typed transform: scale=0.2
+- **R9** `/Towers/uvtransform13` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform13` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform14` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform14` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform18` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform18` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform19` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform19` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform20` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform20` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform21` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform21` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform22` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform22` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform23` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform23` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform24` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform24` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform25` (`uvtransform::2.0`): `tandeg` references `begintandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** `/Towers/uvtransform25` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
+- **R9** _[dead branch]_ `/RoofsExterior/switch1` (`switch`): `input` references asset parm `roofType` (via `../../roofType`) which is NOT on the interface - evaluates to 0
+- **R9** _[dead branch]_ `/Floors/switch2` (`switch`): `input` references asset parm `newparameter` (via `../../newparameter`) which is NOT on the interface - evaluates to 0
+
+## INFO (169)
+
+- **R1** `/Towers/subnet8/arch_creator1/transform1` (`xform`): orientation constant: ry=180
+- **R1** `/Towers/subnet8/arch_creator1/transform13` (`xform`): orientation constant: ry=90
+- **R1** `/Towers/subnet8/arch_creator2/transform1` (`xform`): orientation constant: ry=180
+- **R1** `/Towers/subnet8/arch_creator2/transform13` (`xform`): orientation constant: ry=90
+- **I1** _[dead branch]_ `/Towers/object_merge1` (`object_merge`): object merge from `../TOWER_BOTTOM_01`
+- **I1** _[dead branch]_ `/Towers/object_merge2` (`object_merge`): object merge from `../TOWER_MID_01`
+- **I1** _[dead branch]_ `/Towers/object_merge3` (`object_merge`): object merge from `../TOWER_TOP_01`
+- **I1** _[dead branch]_ `/Towers/object_merge4` (`object_merge`): object merge from `../TOWER_BOT_assemble`
+- **I1** _[dead branch]_ `/Towers/object_merge5` (`object_merge`): object merge from `../TOWER_MID_assemble`
+- **I1** _[dead branch]_ `/Towers/object_merge6` (`object_merge`): object merge from `../TOWER_TOP_assemble`
+- **R1** _[dead branch]_ `/Towers/end_to_rampart/copy1` (`copyxform`): orientation constant: ry=90
+- **I1** _[dead branch]_ `/Towers/end_to_rampart/object_merge1` (`object_merge`): object merge from `../edit6`
+- **R1** `/Towers/subnet7/transform2` (`xform`): orientation constant: ry=-90
+- **R1** `/Towers/walls_detail_upper/transform2` (`xform`): orientation constant: ry=-90
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform27` (`xform`): orientation constant: ry=90
+- **R1** `/Towers/wall_base/transform26` (`xform`): orientation constant: ry=180
+- **I1** _[dead branch]_ `/Towers/object_merge7` (`object_merge`): object merge from `../TOWER_LOWER_01`
+- **I1** _[dead branch]_ `/Towers/object_merge8` (`object_merge`): object merge from `../TOWER_BOT_assemble1`
+- **I1** `/Towers/object_merge9` (`object_merge`): object merge from `../TOWER_LOWER_01`
+- **I1** `/Towers/object_merge10` (`object_merge`): object merge from `../TOWER_BOTTOM_01`
+- **I1** `/Towers/object_merge11` (`object_merge`): object merge from `../TOWER_MID_01`
+- **I1** `/Towers/object_merge12` (`object_merge`): object merge from `../TOWER_TOP_01`
+- **R1** `/Towers/transform21` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/transform2` (`xform`): orientation constant: rx=-90
+- **I1** _[dead branch]_ `/RoofsInterior/subnet1/object_merge5` (`object_merge`): object merge from `../../../../../WALLS_OUT`
+- **I1** `/RoofsInterior/roof_fancy_create_001/object_merge1` (`object_merge`): object merge from `../WALLS_OUT`
+- **I1** `/RoofsInterior/roof_fancy_create_001/object_merge2` (`object_merge`): object merge from `../TRIIM_CIRC`
+- **I1** `/RoofsInterior/roof_fancy_create_001/object_merge3` (`object_merge`): object merge from `../CTR_DETAILS`
+- **I1** `/RoofsInterior/roof_fancy_create_001/object_merge4` (`object_merge`): object merge from `../FLUTED_DETAILS`
+- **R1** `/RoofsInterior/roof_fancy_create_001/diagGuides/transform1` (`xform`): orientation constant: ry=-180
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/diagGuides/transform16` (`xform`): orientation constant: ry=-180
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_ctr_star_trim/copy13` (`copyxform`): orientation constant: ry=90
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls/copy6` (`copyxform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/transform23` (`xform`): orientation constant: rx=180
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/copy7` (`copyxform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform7` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform8` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform9` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform11` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform12` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform13` (`xform`): orientation constant: ry=-90
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/object_merge1` (`object_merge`): object merge from `../../TRIIM_CIRC`
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/copy4` (`copyxform`): orientation constant: ry=-90
+- **I1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet1/object_merge5` (`object_merge`): object merge from `../../../diagGuides/MAIN_CTR_DIAG`
+- **I1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/object_merge1` (`object_merge`): object merge from `../../../ROOF_FLAT_ROUND`
+- **I1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/object_merge2` (`object_merge`): object merge from `../../../FLAT_ROUND_DETAILS`
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/transform2` (`xform`): orientation constant: rx=-90
+- **I1** `/RoofsInterior/roof_fancy_create_001/subnet1/object_merge9` (`object_merge`): object merge from `../../create_fluted_details/PRE_RAY_OUT`
+- **R1** `/RoofsInterior/roof_fancy_create_001/subnet1/copy9` (`copyxform`): orientation constant: ry=90
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/copy6` (`copyxform`): orientation constant: ry=-90
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge5` (`object_merge`): object merge from `../../WALLS_OUT`
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge7` (`object_merge`): object merge from `../../CTR_DETAILS`
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge8` (`object_merge`): object merge from `../../FLUTED_DETAILS`
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge9` (`object_merge`): object merge from `../../FLAT_ROUND_DETAILS`
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge10` (`object_merge`): object merge from `../../ROOF_FLAT_ROUND`
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_LR/object_merge5` (`object_merge`): object merge from `../../WALLS_OUT`
+- **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_LR/object_merge10` (`object_merge`): object merge from `../../ROOF_FLAT_ROUND`
+- **I1** `/Doors/Door_001/subnet1/file4` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/doors/AB_gothic_door_001/GT_door_001_LR.bgeo.sc`
+- **I1** _[dead branch]_ `/Doors/Door_001/subnet2/file6` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/doors/AB_gothic_door_001/GT_door_001_HR.bgeo.sc`
+- **I1** `/Doors/GT_door_single_002/object_merge2` (`object_merge`): object merge from `../ARCH_TOP_LR_OUT`
+- **R1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/transform2` (`xform`): orientation constant: ry=180
+- **I1** `/Doors/GT_door_single_002/object_merge3` (`object_merge`): object merge from `../ARCH_TOP_HR_OUT`
+- **I1** _[dead branch]_ `/Doors/GT_door_single_002/object_merge4` (`object_merge`): object merge from `../DOOR_OUT_LR`
+- **I1** `/Doors/GT_door_single_002/object_merge5` (`object_merge`): object merge from `../DOOR_OUT_HR`
+- **I1** `/Doors/GT_door_single_002/subnet4/object_merge1` (`object_merge`): object merge from `../../../../../parts/rivets/RIV_02`
+- **I1** `/RoofsExterior/ROOF_MOD_01_02/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_02_v005.bgeo.sc`
+- **I1** `/RoofsExterior/ROOF_MOD_01_03/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_03_v005.bgeo.sc`
+- **I1** `/RoofsExterior/ROOF_MOD_01_01/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_01_v005.bgeo.sc`
+- **I1** _[dead branch]_ `/RoofsExterior/roof_mod_01_02/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_02_v005.bgeo.sc`
+- **I1** _[dead branch]_ `/RoofsExterior/roof_mod_01_01/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_01_v005.bgeo.sc`
+- **I1** _[dead branch]_ `/RoofsExterior/roof_mod_01_03/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_03_v005.bgeo.sc`
+- **I1** `/Walls/WallStyle_01/LokedFile/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/walls/GT_GH_wall_modules_v002.bgeo.sc`
+- **I1** `/Walls/WallStyle_01/AddWindow/FileIn/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/windows_great_hall_small/windows_great_hall_small_MR.bgeo.sc`
+- **I1** `/Walls/WallStyle_01/WallModsIn1` (`object_merge`): object merge from `../WallModsOut`
+- **I1** `/Walls/WallStyle_01/WallModsIn2` (`object_merge`): object merge from `../WallModsOut`
+- **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/object_merge7` (`object_merge`): object merge from `../../../../GT_BS_wall_mod_001/ENDS_OUT`
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/transform2` (`xform`): orientation constant: ry=180
+- **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/object_merge1` (`object_merge`): object merge from `/obj/geo1/ModulesGothic1/Windows/WIN_BAS_ARCH_001_HR`
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_002/transform2` (`xform`): orientation constant: ry=180
+- **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_002/subnet1/object_merge7` (`object_merge`): object merge from `../../../../../GT_BS_wall_mod_002/ENDS_OUT`
+- **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_003/object_merge7` (`object_merge`): object merge from `../../../../GT_BS_wall_mod_003/ENDS_OUT`
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_003/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_004/transform2` (`xform`): orientation constant: ry=180
+- **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_004/subnet1/object_merge7` (`object_merge`): object merge from `../../../../../GT_BS_wall_mod_004/ENDS_OUT`
+- **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_005/object_merge7` (`object_merge`): object merge from `../../../../GT_BS_wall_mod_005/ENDS_OUT`
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_005/transform2` (`xform`): orientation constant: ry=180
+- **I1** `/Walls/WallStyle_02/subnet2/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/wall_modules/GT_basilica_mods/GT_basilica_mods_v006.bgeo.sc`
+- **I1** `/Walls/WallStyle_03/GT_arched_opening_001/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/arches/GT_arched_opening_001_LR_v004.bgeo.sc`
+- **I1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/object_merge1` (`object_merge`): object merge from `../../../../../../../arch_create_001/ARCH_01_LR`
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform4` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform5` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/transform1` (`xform`): orientation constant: ry=90
+- **R1** `/Walls/WallStyle_03/arched_wall_03/transform1` (`xform`): orientation constant: ry=90
+- **I1** `/Walls/WallStyle_03/arched_wall_03/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/walls/GT_open_arched_wall_mod_03_v001.bgeo.sc`
+- **I1** `/Walls/WallStyle_03/arched_wall_02/subnet2/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/arches/arched_col_wall_003_lr_v001.bgeo.sc`
+- **I1** `/Walls/WallStyle_03/arched_wall_03_ruin/subnet2/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/walls/GT_open_arched_wall_mod_03_ruins_v001.bgeo.sc`
+- **I1** `/Trim/Trim_01/subnet1/file5` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_straight_v001.bgeo.sc`
+- **R1** `/Trim/Trim_01/subnet1/transform1` (`xform`): orientation constant: rz=-90
+- **R1** `/Trim/Trim_01/subnet1/transform3` (`xform`): orientation constant: ry=180
+- **I1** `/Trim/Trim_02/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_arch_v001.bgeo.sc`
+- **R1** `/Trim/Trim_02/transform1` (`xform`): orientation constant: ry=180
+- **I1** `/Trim/Trim_03/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_round_v001.bgeo.sc`
+- **I1** `/Trim/trim_crown_create_002/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/GT_trim_002.bgeo.sc`
+- **I1** `/Trim/trim_crown_create_001/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/crown/GT_trim_crown_001_LR_v001.bgeo.sc`
+- **R1** `/Trim/trim_crown_create_001/subnet1/transform2` (`xform`): orientation constant: ry=180
+- **I1** `/PlantOns/Rectangular/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_rect_tile_01_LR.bgeo.sc`
+- **R1** `/PlantOns/Rectangular/transform1` (`xform`): orientation constant: ry=180
+- **R1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/transform1` (`xform`): orientation constant: rz=90
+- **I1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
+- **R1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/transform3` (`xform`): orientation constant: ry=180
+- **I1** `/PlantOns/Square/subnet3/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_HR.bgeo.sc`
+- **R1** `/PlantOns/Square/subnet3/transform1` (`xform`): orientation constant: ry=180
+- **I1** _[dead branch]_ `/PlantOns/Square/subnet4/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
+- **R1** _[dead branch]_ `/PlantOns/Square/subnet4/transform1` (`xform`): orientation constant: ry=180
+- **I1** `/SetDressing/Fountains/subnet13/subnet9/object_merge1` (`object_merge`): object merge from `/obj/trim/TILE_RECT_01_LR`
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform8` (`xform`): orientation constant: ry=180
+- **I1** `/SetDressing/Fountains/subnet13/subnet9/object_merge2` (`object_merge`): object merge from `/obj/trim/TILE_SQ_01_LR`
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform9` (`xform`): orientation constant: ry=180
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform10` (`xform`): orientation constant: ry=180
+- **I1** `/SetDressing/Fountains/subnet13/subnet9/object_merge6` (`object_merge`): object merge from `/obj/trim/TILE_RECT_01_LR`
+- **R1** `/SetDressing/Fountains/subnet10/transform5` (`xform`): orientation constant: ry=-90
+- **R1** `/SetDressing/Fountains/subnet10/transform6` (`xform`): orientation constant: ry=-90
+- **R1** `/SetDressing/Fountains/subnet10/transform13` (`xform`): orientation constant: ry=-90
+- **R1** `/SetDressing/Fountains/subnet10/subnet7/copy8` (`copyxform`): orientation constant: ry=90
+- **R1** `/SetDressing/Fountains/subnet5/copy9` (`copyxform`): orientation constant: ry=90
+- **R1** `/SetDressing/Fountains/copy1` (`copyxform`): orientation constant: ry=90
+- **R1** `/SetDressing/Fountains/copy4` (`copyxform`): orientation constant: ry=90
+- **I1** `/SetDressing/Fountains/object_merge3` (`object_merge`): object merge from `../MAIN_FRONT`
+- **I1** `/SetDressing/Fountains/object_merge4` (`object_merge`): object merge from `../MAIN_FRONT1`
+- **R1** `/SetDressing/Fountains/copy8` (`copyxform`): orientation constant: ry=90
+- **I1** `/SetDressing/Fountains/object_merge1` (`object_merge`): object merge from `../MAIN_FRONT2`
+- **I1** `/SetDressing/Fountains/object_merge5` (`object_merge`): object merge from `../MAIN_FRONT3`
+- **I1** `/SetDressing/Fountains/object_merge6` (`object_merge`): object merge from `../MAIN_FRONT4`
+- **I1** `/SetDressing/Fountains/object_merge7` (`object_merge`): object merge from `../MAIN_FRONT5`
+- **I1** `/SetDressing/Fountains/object_merge8` (`object_merge`): object merge from `../MAIN_FRONT6`
+- **I1** `/SetDressing/Fountains/FountainIn` (`object_merge`): object merge from `../FountainOut`
+- **I1** `/SetDressing/Fountains/WaterPlaneIn` (`object_merge`): object merge from `../WaterPlane`
+- **I1** `/SetDressing/WoodPaneling/GT_wood_paneling_001/Locked/object_merge1` (`object_merge`): object merge from `../../../../../trim/TRIM_BASE_001`
+- **I1** `/SetDressing/ArchitecturalPlantOns/GT_plant_on_001/Locked/file1` (`file`): File SOP reads ``chs("../../GT_fancy_column_001_v002/sopoutput")``
+- **I1** _[dead branch]_ `/Columns/column_cathedral_001/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/columns/GT_cath_colum_001_v002.bgeo.sc`
+- **I1** _[dead branch]_ `/Floors/FloorModule_001/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/floors/great_hall/GT_GH_floor_modules_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/Floors/FloorModule_002/subnet1/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/floors/great_hall/GT_GH_floor_modules_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/Floors/FloorModule_003/subnet1/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/floors/great_hall/GT_GH_floor_modules_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/subnet1/object_merge2` (`object_merge`): object merge from `../../GT_WIN_LARGE_HR_01`
+- **I1** _[dead branch]_ `/Windows/subnet2/object_merge1` (`object_merge`): object merge from `../../GT_WIN_LARGE_MR_01`
+- **I1** _[dead branch]_ `/Windows/subnet2/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/windows_great_hall_small/windows_great_hall_small_MR.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/GH_win_large_001_HR/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/window_great_hall_large/window_great_hall_large_HR.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/GH_win_large_001_MR/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/window_great_hall_large/window_great_hall_large_MR.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/GH_win_large_001_LR/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/window_great_hall_large/window_great_hall_large_LR.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/subnet6/object_merge1` (`object_merge`): object merge from `../../GT_WIN_LARGE_LR_01`
+- **I1** _[dead branch]_ `/Windows/subnet6/object_merge2` (`object_merge`): object merge from `../../WIN_SMALL_01_MR`
+- **I1** _[dead branch]_ `/Windows/win_rossette_001/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/window_rossette_001/window_rossette_001_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/arches/GT_arched_opening_001_LR_v001.bgeo.sc`
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet1/transform2` (`xform`): orientation constant: rz=180
+- **I1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/subnet2/file4` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_main_cath_upper_molding_PCU_v001/GT_main_cath_upper_molding_PCU_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/win_bas_arch_001_LR/Locked/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_win_basillica_001/GT_win_basillica_001_LR_v001.bgeo.sc`
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform8` (`xform`): orientation constant: rz=90
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform9` (`xform`): orientation constant: rz=90
+- **I1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/object_merge2` (`object_merge`): object merge from `../null3`
+- **I1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/Locked/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_arched_window_frame_001/GT_arched_window_frame_001_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet3/object_merge3` (`object_merge`): object merge from `../../../../../plant_ons/round/PO_ROUND_OUT_01`
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform8` (`xform`): orientation constant: rz=90
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform9` (`xform`): orientation constant: rz=90
+- **I1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/object_merge2` (`object_merge`): object merge from `../null3`
+- **I1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/Locked/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_arched_window_frame_001/GT_arched_window_frame_001_v001.bgeo.sc`
+- **I1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet3/object_merge3` (`object_merge`): object merge from `../../../../../plant_ons/round/PO_ROUND_OUT_01`
+- **R1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/copy2` (`copyxform`): orientation constant: ry=90
+- **I1** _[dead branch]_ `/Collonades/columns/object_merge2` (`object_merge`): object merge from `../../../../columns/col_collonade_001/OUT`

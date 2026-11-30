@@ -2,146 +2,120 @@
 
 - source: `U:/Git/AssetBashTools/Sops/Signs/AB.CommercialSignGenerator.4.8.hda`
 - extracted: `C:/abtmp/mx/CommercialSignGenerator_4.8/AB_8_8Sop_1CommercialSignGenerator_8_84.8`
-- operator: `AB::CommercialSignGenerator::4.8` label "AB Commercial Signs"
+- operator: `AB::CommercialSignGenerator::4.8` label "Commercial Signs"
 - inputlabel 1 Sub-Network Input #1
 - inputlabel 2 Sub-Network Input #2
 - inputlabel 3 Sub-Network Input #3
 - inputlabel 4 Sub-Network Input #4
 - sections: `DialogScript`, `TypePropertiesOptions`, `Help`, `Tools.shelf`, `Contents.gz`, `CreateScript`, `InternalFileOptions`, `IconSVG`, `ViewerStateName.orig`, `ExtraFileOptions`, `HDA_SignMaker.svg`
-- node count (incl. root, excl. locked nested HDA contents): 1301
+- node count (incl. root, excl. locked nested HDA contents): 1294
 - defaults: non-default values are listed per node; `[defaults: consensus(n=..)]` marks native ops whose defaults are INFERRED from library-wide consensus (see extractor docstring).
 
 ## Parameter interface (DialogScript)
 
-- `CreateType` "Sign Type" ordinal · default `0` · menu: 0 `0` Sign, 1 `1` Neon Text, 2 `2` Arrows
-- `MaterialStyle` "Material Style" ordinal · default `0` · menu: 0 `0` Principled, 1 `1` Unreal
+- `MaterialStyle` "Material Style" ordinal · default `0` · menu: 0 `0` Principled, 1 `1` Unreal, 2 `2` Unity
+- `CreateType` "Create Type" ordinal · default `0` · menu: 0 `0` Sign, 1 `1` Neon Text, 2 `2` Arrows
 - `AddUVLayout` "UV Layout" toggle · default `0`
+- `AddUVLayoutSepBBFront` "UV Layout Front Sign" toggle · default `0`
+- `AddLightmapUVs` "Add Lightmaps" toggle · default `0`
+- `DCCEngine` "Engine" ordinal · default `0` · hidewhen `{ AddLightmapUVs != 1 }` · menu: 0 `0` Unreal Engine, 1 `1` Unity, 2 `2` USD
 - `VisUVs` "UV Quickshade" toggle · default `0`
-- `AddNameAndPack` "Pack" toggle · default `0`
+- `AddNameAndPack` "Name & Pack" toggle · default `0`
+- `PrepUSD` "USD Prep" toggle · default `0`
+- `DelMatPaths` "Delete Material Paths" toggle · default `0`
+- `ColorMaterialID` "Material ID Color" toggle · default `0`
 - `ToolModeOn` "Tool Mode On" toggle · default `0`
 - `sepparm16` "Separator" separator · default ``
-- `SignOptions` "Sign Options" label · default `Sign Options`
-- `CommercialSignType` "Sign Type" ordinal · default `0` · hidewhen `{ CreateType != 0 }` · menu: 0 `0` Side Mounted, 1 `1` Pole Mounted
-- `SignShapeStyle` "Sign Shape Style" ordinal · default `0` · hidewhen `{ CreateType != 0 }` · menu: 0 `0` Rectangle with Circle, 1 `1` Circle, 2 `2` Chevron, 3 `3` Rectangular
-- `PoleShape` "Pole Shape" ordinal · default `0` · hidewhen `{ CreateType != 0 } { CommercialSignType != 1 }` · menu: 0 `0` Circle, 1 `1` Square, 2 `1` Ibeam
-- `SideSupportYAdj` "Adj Height" float · default `0` · range `0 10`
-- `SideSupportLength` "Side Support Length" float · default `1.5` · range `0.1 4` · hidewhen `{ CreateType != 0 } { CommercialSignType != 0 }`
-- `SideSupportSize` "Side Support Size" float · default `0.1` · range `0.0001! 1` · hidewhen `{ CreateType != 0 } { CommercialSignType != 0 }`
-- `AddBracketBolts` "Add Bolts" toggle · default `1` · hidewhen `{ CreateType != 0 } { CommercialSignType != 0 }`
-- `PoleHeight` "Pole Height" float · default `6` · range `0.01! 10` · hidewhen `{ CommercialSignType != 1 } { CreateType != 1 }`
-- `PoleSize` "Pole Size" float · default `0.25` · range `0 10` · hidewhen `{ CommercialSignType != 1 } { CommercialSignType != 1 }`
-- `NeonRadius` "Neon Radius" float · default `0.02` · range `0 10` · hidewhen `{ CreateType != 1 }`
-- `NeonDiv` "Neon Div" integer · default `12` · range `3! 10` · hidewhen `{ CreateType != 1 }`
-- `NeonSegnents` "Neon Segnents" integer · default `2` · range `1! 10` · hidewhen `{ CreateType != 1 }`
-- `sepparm17` "Separator" separator · default `` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 1 }`
-- `TextOptions` "Text Options" label · default `Text Options`
-- `AddMainText` "Add Main Text" toggle · default `1` · hidewhen `{ CreateType != 0 }`
-- `NeonText` "Neon Text" toggle · default `1` · hidewhen `{ AddMainText != 1 } { CreateType != 0 }`
-- `MainTextFont` "Font" file · default `Arial Bold` · hidewhen `{ AddMainText != 1 } { CreateType != 0 } { SignShapeStyle == = 3 == "" }` · scripted menureplace: `opmenu -l -a SignShapes/Shape_001/font1 file`
+- `labelparm3` "Heading" label · default `Sign Options`
+- `CommercialSignType` "Sign Type" ordinal · default `0` · menu: 0 `0` Side Mounted, 1 `1` Pole Mounted
+- `SignShapeStyle` "Sign Shape Style" ordinal · default `0` · menu: 0 `0` Rectangle with Circle, 1 `1` Circle, 2 `2` Chevron, 3 `3` Rectangular
+- `PoleShape` "Pole Shape" ordinal · default `0` · hidewhen `{ CommercialSignType != 1 }` · menu: 0 `0` Circle, 1 `1` Square, 2 `1` Ibeam
+- `SideSupportLength` "Side Support Length" float · default `1.5` · range `0.1 4`
+- `SideSupportSize` "Side Support Size" float · default `0.14` · range `0.0001! 1`
+- `AddBracketBolts` "Add Bolts" toggle · default `1`
+- `PoleHeight` "Pole Height" float · default `6` · range `0.01! 10` · hidewhen `{ CommercialSignType != 1 }`
+- `PoleSize` "Pole Size" float · default `0.25` · range `0 10` · hidewhen `{ CommercialSignType != 1 }`
+- `sepparm17` "Separator" separator · default `` · hidewhen `{ SignShapeStyle != 0 }`
+- `TextOptions` "Text Options" label · default ``
+- `AddMainText` "Add Main Text" toggle · default `1`
+- `NeonText` "Neon Text" toggle · default `1` · hidewhen `{ AddMainText != 1 }`
+- `AddCasingNeon` "Add Casing Neon" toggle · default `1`
+- `MainTextFont` "Font" file · default `Arial Bold` · hidewhen `{ AddMainText != 1 }` · scripted menureplace: `opmenu -l -a SignShapes/Shape_001/font1 file`
 - `SignMainText` "Text" string · default `OPEN
-` · hidewhen `{ AddMainText != 1 } { CreateType != 0 } { SignShapeStyle == = 3 == "" }`
-- `MainFontLOD` "Font Detail" float · default `1` · range `0.001! 5` · hidewhen `{ AddMainText != 1 } { CreateType != 0 } { SignShapeStyle == = 3 == "" }`
-- `TextScale` "Text Scale" float · default `1` · range `0 2` · hidewhen `{ AddMainText != 1 } { CreateType != 0 } { SignShapeStyle == = 3 == "" }`
-- `sepparm` "Separator" separator · default `` · hidewhen `{ CreateType != 0 }`
-- `ShapeOneOptions` "Rectangle with Circle" label · default `Rectangle with Circle` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `CircleRadius` "Circle Radius" float · default `1` · range `0 10` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `SideExtend` "Extend Sides" float · default `2` · range `0! 4` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `Sign001CornerRadius` "Corner Radius" float · default `0.2` · range `0! 1` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `Sign001Depth` "Sign Depth" float · default `0.3` · range `0.0001! 1` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `Sign001CasingEdge` "Casing Edge" float · default `0.1` · range `0.0001! 1` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `Sign001CasingInset` "Casing Inset" float · default `-0.06` · range `-0.5 0.5` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `AddCasingNeon` "Add Casing Neon" toggle · default `1` · hidewhen `{ CreateType != 0 }`
-- `Sign001SignFace` "Sign Face" color size 3 · default `0.75 0.75 0.75` · range `0 1` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `Sign001CasingColor` "Casing Color" color size 3 · default `0.4 0.4 0.4` · range `0 1` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 }`
-- `Sign001NeonColor` "Neon Color" color size 3 · default `1 0.317 0` · range `0 1` · hidewhen `{ SignShapeStyle != 0 } { CreateType != 0 } { AddCasingNeon != 1 }`
-- `sepparm18` "Separator" separator · default `` · hidewhen `{ SignShapeStyle != 1 } { CreateType != 1 }`
-- `AddNeon` "Add Neon" toggle · default `1` · hidewhen `{ SignShapeStyle != 1 }`
+` · hidewhen `{ AddMainText != 1 }`
+- `MainFontLOD` "Font Detail" float · default `1` · range `0.001! 5` · hidewhen `{ AddMainText != 1 }`
+- `TextScale` "Text Scale" float · default `1` · range `0 2` · hidewhen `{ AddMainText != 1 }`
+- `sepparm` "Separator" separator · default ``
+- `ShapeOneOptions` "Rectangle with Circle" label · default `Rectangle with Circle` · hidewhen `{ SignShapeStyle != 0 }`
+- `CircleRadius` "Circle Radius" float · default `1` · range `0 10` · hidewhen `{ SignShapeStyle != 0 }`
+- `SideExtend` "Extend Sides" float · default `2` · range `0! 4` · hidewhen `{ SignShapeStyle != 0 }`
+- `Sign001CornerRadius` "Corner Radius" float · default `0.2` · range `0! 1` · hidewhen `{ SignShapeStyle != 0 }`
+- `Sign001Depth` "Sign Depth" float · default `0.2` · range `0.0001! 1` · hidewhen `{ SignShapeStyle != 0 }`
+- `Sign001CasingEdge` "Casing Edge" float · default `0.1` · range `0.0001! 1` · hidewhen `{ SignShapeStyle != 0 }`
+- `Sign001CasingInset` "Casing Inset" float · default `-0.06` · range `-0.5 0.5` · hidewhen `{ SignShapeStyle != 0 }`
+- `Sign001SignFace` "Sign Face" color size 3 · default `0.75 0.75 0.75` · range `0 1` · hidewhen `{ SignShapeStyle != 0 }`
+- `Sign001CasingColor` "Casing Color" color size 3 · default `0.4 0.4 0.4` · range `0 1` · hidewhen `{ SignShapeStyle != 0 }`
+- `Sign001NeonColor` "Neon Color" color size 3 · default `1 0.317 0` · range `0 1` · hidewhen `{ SignShapeStyle != 0 }`
+- `sepparm18` "Separator" separator · default ``
+- `AddNeon` "Add Neon" toggle · default `1`
 - `ShapeTwoOptions` "Circle" label · default `Circle` · hidewhen `{ SignShapeStyle != 1 }`
 - `Sign002Resolution` "Sign Resolution" integer · default `100` · range `3! 100` · hidewhen `{ SignShapeStyle != 1 }`
 - `Sign002Scale` "Sign Scale" float · default `1` · range `0.001! 10` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignCircleThickness` "Sign Thickness" float · default `0.4` · range `-1 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignCircleCasingEdge` "Casing Edge" float · default `0.05` · range `1e-06! 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `CentruCutsOn` "Center Cuts On" toggle · default `1` · hidewhen `{ SignShapeStyle != 1 }`
-- `CenterCutSize` "Center Cut Size" float · default `0.1` · range `0 10` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignRoundFaceColor` "Main Sign" color size 3 · default `0.5 0.5 0.5` · range `0 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignRoundCasinColor` "Casing" color size 3 · default `0.1 0.1 0.1` · range `0 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignRoundCasinNeonColor` "Casing Neon" color size 3 · default `0 1 1` · range `0 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignCircleGraphicBand1` "Graphic Band One" color size 3 · default `0.049 0.1225 0.196` · range `0 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignCircleGraphicBand2` "Graphic Band Two" color size 3 · default `0 0.25 0.5` · range `0 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `SignCircleGraphicBand3` "Graphic Band Three" color size 3 · default `0 0.5 1` · range `0 1` · hidewhen `{ SignShapeStyle != 1 }`
-- `sepparm20` "Separator" separator · default `` · hidewhen `{ SignShapeStyle != 1 } { CreateType != 1 }`
-- `CH_ShapeThreeOptions` "Chevron" label · default `Chevron` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_SignThickness` "Sign Thickness" float · default `0.4` · range `0.0001! 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_SignHeignt` "Sign Height" float · default `0.4` · range `0.0001! 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_TransformTopSign003` "Transform Top" float · default `0.5` · range `0! 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_TransformBottomSign003` "Transform Bottom" float · default `0.5` · range `-1! 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_NeonRad` "Neon Radius" float · default `0.01` · range `0 10`
-- `CH_Invert` "Invert Y" toggle · default `0`
-- `CH_SignChevronFaceColor` "Main Sign" color size 3 · default `0.5 0.5 0.5` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_SignChevronCasingColor` "Casing" color size 3 · default `0.05 0.05 0.05` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_SignTextSolidColor` "Text Color" color size 3 · default `0.05 0.05 0.05` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `CH_SignTextNeonColor` "Text Color" color size 3 · default `1 0.317 0` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
-- `sepparm22` "Separator" separator · default `` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `RectangularSignOptions` "Rectangular Sign Options" label · default `Rectangular Sign Options` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `AddSupport` "Add Support" toggle · default `1`
-- `AddTopSign` "Add Top Sign" toggle · default `1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `AddTopDetails2` "Add Top Details" toggle · default `1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `AddBottomSign` "Add Bottom Sign" toggle · default `1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `Rec_MainSignWidth` "Main Sign Width" float · default `2` · range `0 10` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `Rec_MainSignHeight` "Main Sign Height" float · default `1` · range `0 10` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `Rec_SignTopHeight` "Top Sign Height" float · default `1` · range `0 10` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `Rec_SignLowerHeight` "Lower Sign Height" float · default `1` · range `0 10` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_SignDepth` "Sign Depth" float · default `1` · range `1e-05! 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_SignCasingEdge` "Casing Edge" float · default `0.02` · range `0.0001! 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_SignCasingDepth` "Sign Casing Depth" float · default `0.02` · range `1e-05! 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_MainSignCasing` "Main Sign Casing" color size 3 · default `0.5 0.5 0.5` · range `0 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_MainSign` "Main Sign" color size 3 · default `0 0.5 1` · range `0 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_TopCenter` "Top Center" color size 3 · default `0.274 0.637 1` · range `0 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_TopSides` "Top Sides" color size 3 · default `0.5 1 0` · range `0 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `REC_Bottom` "Bottom" color size 3 · default `0.5 0.5 0` · range `0 1` · hidewhen `{ SignShapeStyle != 3 } { CreateType != 0 }`
-- `sepparm23` "Separator" separator · default `` · hidewhen `{ SignShapeStyle != 2 } { CreateType != 0 }`
-- `NeonTextFont` "Neon Text Font" file · default `Helvetica` · hidewhen `{ CreateType != 1 }` · scripted menureplace: `opmenu -l -a CreateNeonText/font1 file`
-- `NeonText2` "Neon Text" string · default `SLAB CITY   ` · hidewhen `{ CreateType != 1 }`
-- `sepparm19` "Separator" separator · default `` · hidewhen `{ AddArrowHead != 1 }`
-- `AddArrowHead` "Add Arrow Head" toggle · default `1` · hidewhen `{ CreateType != 0 }`
-- `ArrowStyle` "Arrow Style" ordinal · default `0` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }` · menu: 0 `0` Elbow, 1 `1` Straight
-- `AddNeon2` "Add Neon" toggle · default `1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowSide` "Arrow Side" ordinal · default `0` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }` · menu: 0 `0` left, 1 `1` Right
-- `ArrowLegHeight` "Arrow Leg Height" float · default `2` · range `0.1! 6` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowLegDepth` "Arrow Leg Depth" float · default `1` · range `0.1! 6` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowLegWidth` "Arrow Leg Width" float · default `0.5` · range `0.1! 2` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowHeadDepth` "Arrow Head Depth" float · default `0.5` · range `0.1! 6` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `NeonDiam` "Arrow Neon Tube Diam" float · default `0.02` · range `0.001! 1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowSignDepth` "Arrow Depth" float · default `0.2` · range `0.01! 1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowCasingEdge` "Arrow Casing Edge" float · default `0.02` · range `0.001! 1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowInnerRadius` "Arrow Inner Radius" float · default `0.25` · range `0 2` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowRadiusDivs` "Arrow Rad Div" integer · default `12` · range `1! 20` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowSheer` "Arrow Sheer" float · default `0` · range `0! 0.4` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowScale` "Arrow Scale" float · default `1` · range `0 10` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `AddCasingBevels` "Add Casing Bevels" toggle · default `1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `CasingBevelDist` "Casing Bevel Dist" float · default `0.01` · range `0! 1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `CasingBevelShape` "Casing Bevel Shape" ordinal · default `chamfer` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }` · menu: 0 `none` None, 1 `solid` Solid, 2 `crease` Crease, 3 `chamfer` Chamfer, 4 `round` Round
-- `CasingBevelsDivisions` "Casing Bevel Div" integer · default `1` · range `1! 20` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowNeonColor` "Arrow Neon Color" color size 3 · default `1 0 0` · range `0 1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowFaceColor` "Arrow Face Color" color size 3 · default `1 0 0` · range `0 1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowStraightMidLength` "Arrow Mid Length" float · default `2` · range `0 10` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowFinHeight` "Arrow Fin Height" float · default `0.4` · range `0 10` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowHeadLength` "Arrow Head Length" float · default `1.5` · range `0 10` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `ArrowStraightCasingColor` "Casing" color size 3 · default `0.333 0.333 0.333` · range `0 1` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" }`
-- `StraightArrowColor` "Arrow Faces" ramp_rgb · default `2` · range `1! 10` · hidewhen `{ AddArrowHead != 1 } { CreateType == = 2 == "" } { ArrowStyle != 1 }`
-- `UnrealMaterials` "Unreal Materials" label · default `Unreal Materials` · hidewhen `{ MaterialStyle != 1 }`
+- `SignCircleThickness` "Sign Thickness" float · default `0.4` · range `-1 1`
+- `SignCircleCasingEdge` "Casing Edge" float · default `0.05` · range `1e-06! 1`
+- `CentruCutsOn` "Center Cuts On" toggle · default `1`
+- `CenterCutSize` "Center Cut Size" float · default `0.1` · range `0 10`
+- `SignRoundFaceColor` "Main Sign" color size 3 · default `0.5 0.5 0.5` · range `0 1`
+- `SignRoundCasinColor` "Casing" color size 3 · default `0.1 0.1 0.1` · range `0 1`
+- `SignRoundCasinNeonColor` "Casing Neon" color size 3 · default `0 1 1` · range `0 1`
+- `SignCircleGraphicBand1` "Graphic Band One" color size 3 · default `0.049 0.1225 0.196` · range `0 1`
+- `SignCircleGraphicBand2` "Graphic Band Two" color size 3 · default `0 0.25 0.5` · range `0 1`
+- `SignCircleGraphicBand3` "Graphic Band Three" color size 3 · default `0 0.5 1` · range `0 1`
+- `sepparm20` "Separator" separator · default ``
+- `ShapeThreeOptions` "Chevron" label · default `Chevron` · hidewhen `{ SignShapeStyle != 2 }`
+- `SignThickness` "Sign Thickness" float · default `0.4` · range `-1 1` · hidewhen `{ SignShapeStyle != 2 }`
+- `TransformTopSign003` "Transform Top" float · default `0.5` · range `-1 1` · hidewhen `{ SignShapeStyle != 2 }`
+- `TransformBottomSign003` "Transform Bottom" float · default `0.5` · range `-1 1` · hidewhen `{ SignShapeStyle != 2 }`
+- `SignChevronFaceColor` "Main Sign" color size 3 · default `0.5 0.5 0.5` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
+- `SignChevronCasingColor` "Casing" color size 3 · default `0.05 0.05 0.05` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
+- `SignTextSolidColor` "Text Color" color size 3 · default `0.05 0.05 0.05` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
+- `SignTextNeonColor` "Text Color" color size 3 · default `1 0.317 0` · range `0 1` · hidewhen `{ SignShapeStyle != 2 }`
+- `sepparm22` "Separator" separator · default ``
+- `sepparm21` "Separator" separator · default ``
+- `font1_file` "font1 Font" file · default `BankGothic Lt BT` · hidewhen `{ CreateType != 1 }` · scripted menureplace: `opmenu -l -a CreateNeonText/font1 file`
+- `font1_text` "font1 Text" string · default `SLAB CITY   ` · hidewhen `{ CreateType != 1 }`
+- `sepparm19` "Separator" separator · default ``
+- `AddArrowHead` "Add Arrow Head" toggle · default `1`
+- `ArrowStyle` "Arrow Style" ordinal · default `0` · menu: 0 `0` Elbow, 1 `1` Straight
+- `AddNeon2` "Add Neon" toggle · default `1` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowSide` "Arrow Side" ordinal · default `0` · hidewhen `{ ArrowStyle != 0 }` · menu: 0 `0` left, 1 `1` Right
+- `ArrowLegHeight` "Arrow Leg Height" float · default `2` · range `0.1! 6` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowLegDepth` "Arrow Leg Depth" float · default `1` · range `0.1! 6` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowLegWidth` "Arrow Leg Width" float · default `0.5` · range `0.1! 6` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowHeadDepth` "Arrow Head Depth" float · default `0.5` · range `0.1! 6` · hidewhen `{ ArrowStyle != 0 }`
+- `NeonDiam` "Arrow Neon Tube Diam" float · default `0.02` · range `0.001! 1` · hidewhen `{ ArrowStyle != 0 }`
+- `MainSignDepth` "Sign Depth" float · default `0.2` · range `0.01! 1` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowCasingEdge` "Arrow Casing Edge" float · default `0.02` · range `0.001! 1` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowInnerRadius` "Arrow Inner Radius" float · default `0.25` · range `0 2` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowRadiusDivs` "Arrow Rad Div" integer · default `12` · range `1! 20` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowSheer` "Arrow Sheer" float · default `0` · range `0! 0.4` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowScale` "Arrow Scale" float · default `1` · range `0 10` · hidewhen `{ ArrowStyle != 0 }`
+- `AddCasingBevels` "Add Casing Bevels" toggle · default `1` · hidewhen `{ ArrowStyle != 0 }`
+- `CasingBevelDist` "Casing Bevel Dist" float · default `0.01` · range `0! 1` · hidewhen `{ ArrowStyle != 0 }`
+- `CasingBevelShape` "Casing Bevel Shape" ordinal · default `chamfer` · hidewhen `{ ArrowStyle != 0 }` · menu: 0 `none` None, 1 `solid` Solid, 2 `crease` Crease, 3 `chamfer` Chamfer, 4 `round` Round
+- `CasingBevelsDivisions` "Casing Bevel Div" integer · default `1` · range `1! 20` · hidewhen `{ ArrowStyle != 0 }`
+- `ArrowNeonColor` "Arrow Neon Color" color size 3 · default `1 0 0` · range `0 1` · hidewhen `{ ArrowStyle != 0 }`
+- `sepparm2` "Separator" separator · default `` · hidewhen `{ ArrowStyle != 1 }`
+- `ArrowStraightMidLength` "Arrow Mid Length" float · default `2` · range `0 10` · hidewhen `{ ArrowStyle != 1 }`
+- `ArrowFinHeight` "Arrow Fin Height" float · default `0.4` · range `0 10`
+- `ArrowHeadLength` "Arrow Head Length" float · default `1.5` · range `0 10`
+- `ArrowStraightCasingColor` "Casing" color size 3 · default `0.333 0.333 0.333` · range `0 1` · hidewhen `{ ArrowStyle != 1 }`
+- `StraightArrowColor` "Arrow Faces" ramp_rgb · default `2` · range `1! 10` · hidewhen `{ ArrowStyle != 1 }`
 - `second_angle_translater` "Translate Scalar" float · default `0.5` · range `0 2` · invisible `yes`
-- `UE_MAT_MetalGalvinized_01` "Metal Galvinized" string · default `/Script/Engine.MaterialInstanceConstant'/Game/Material/Signage/MAT_Signs_Metal_Galv.MAT_Signs_Metal_Galv'` · hidewhen `{ MaterialStyle != 1 } { CreateType != 0 }`
-- `UE_MAT_Neon_01` "Neon" string · default `/Script/Engine.MaterialInstanceConstant'/Game/Material/Signage/MAT_Signs_Neon.MAT_Signs_Neon'` · hidewhen `{ MaterialStyle != 1 } { CreateType != 0 }`
-- `UE_MAT_SignFaces_01` "SignFaces" string · default `/Script/Engine.MaterialInstanceConstant'/Game/Material/Signage/MAT_Signs_FaceColors.MAT_Signs_FaceColors'` · hidewhen `{ MaterialStyle != 1 } { CreateType != 0 }`
-- `UE_MAT_Neon_02` "Neon" string · default `/Script/Engine.MaterialInstanceConstant'/Game/Material/Signage/MAT_Signs_Neon.MAT_Signs_Neon'` · hidewhen `{ MaterialStyle != 1 } { CreateType != 1 }`
-- `UE_MAT_MetalGalvinized_02` "Metal Galvinized" string · default `/Script/Engine.MaterialInstanceConstant'/Game/Material/Signage/MAT_Signs_Metal_Galv.MAT_Signs_Metal_Galv'` · hidewhen `{ MaterialStyle != 1 } { CreateType != 2 }`
-- `UE_MAT_Neon_03` "Neon" string · default `/Script/Engine.MaterialInstanceConstant'/Game/Material/Signage/MAT_Signs_Neon.MAT_Signs_Neon'` · hidewhen `{ MaterialStyle != 1 } { CreateType != 2 }`
-- `UE_MAT_SignFaces_02` "Sign Faces" string · default `/Script/Engine.MaterialInstanceConstant'/Game/Material/Signage/MAT_Signs_FaceColors.MAT_Signs_FaceColors'` · hidewhen `{ MaterialStyle != 1 } { CreateType != 2 }`
 
 ## Node type census
 
-`xform` 125, `delete` 104, `merge` 93, `null` 86, `groupcreate` 75, `polyextrude::2.0` 67, `attribcreate::2.0` 53, `switch` 52, `color` 47, `uvunwrap` 44, `subnet` 40, `output` 37, `groupdelete` 36, `object_merge` 35, `add` 26, `fuse::2.0` 22, `polybevel::3.0` 21, `knife` 20, `attribwrangle` 19, `convert` 17, `fuse` 17, `normal` 13, `uvtransform::2.0` 13, `reverse` 11, `carve` 11, `polybevel::2.0` 11, `polywire` 10, `skin` 10, `grid` 9, `divide` 9, `ends` 9, `resample` 9, `uvlayout::3.0` 9, `copytopoints::2.0` 8, `blast` 8, `circle` 7, `edit` 7, `boolean::2.0` 6, `attribdelete` 6, `curve` 6, `box` 6, `polysplit::2.0` 6, `mirror` 5, `polyfill` 5, `texture` 5, `attribpromote` 4, `block_end` 4, `block_begin` 4, `material` 4, `bound` 3, `font` 3, `AB::HardwareMaker::2.0` 3, `copyxform` 2, `attribvop` 2, `geometryvopglobal::2.0` 2, `geometryvopoutput` 2, `uvcoords::2.0` 2, `shape` 2, `uvquickshade` 2, `uvflatten::3.0` 2, `tube` 2, `dissolve::2.0` 2, `connectivity` 2, `polybridge` 2, `grouprename` 1, `rampparm` 1, `sphere` 1, `cop2net` 1, `over` 1, `multiply` 1, `line` 1, `copytopoints` 1, `grouprange` 1, `polyexpand2d` 1, `sweep` 1, `polystitch` 1, `join` 1, `labs::straight_skeleton_2D` 1, `polypath` 1, `pack` 1
+`xform` 125, `delete` 95, `merge` 90, `null` 86, `groupcreate` 74, `polyextrude::2.0` 64, `color` 55, `switch` 47, `attribcreate::2.0` 47, `uvunwrap` 40, `groupdelete` 36, `object_merge` 35, `subnet` 34, `output` 31, `add` 26, `fuse::2.0` 22, `knife` 20, `polybevel::3.0` 19, `attribwrangle` 19, `convert` 17, `fuse` 17, `normal` 13, `uvtransform::2.0` 13, `reverse` 11, `carve` 11, `polybevel::2.0` 11, `polywire` 10, `skin` 10, `material` 10, `ends` 9, `grid` 8, `copytopoints::2.0` 8, `resample` 8, `blast` 8, `divide` 7, `circle` 7, `font` 7, `edit` 7, `principledshader::2.0` 7, `boolean::2.0` 6, `over` 6, `curve` 6, `box` 6, `polysplit::2.0` 6, `polyfill` 5, `attribdelete` 5, `uvlayout::3.0` 5, `geometry` 5, `composite` 5, `mirror` 4, `texture` 4, `attribpromote` 4, `block_end` 4, `block_begin` 4, `bound` 3, `AB::HardwareMaker::2.0` 3, `file` 3, `copyxform` 2, `attribvop` 2, `geometryvopglobal::2.0` 2, `geometryvopoutput` 2, `uvcoords::2.0` 2, `cop2net` 2, `shape` 2, `multiply` 2, `uvflatten::3.0` 2, `tube` 2, `dissolve::2.0` 2, `connectivity` 2, `polybridge` 2, `grouprename` 1, `rampparm` 1, `sphere` 1, `line` 1, `copytopoints` 1, `grouprange` 1, `polyexpand2d` 1, `sweep` 1, `polystitch` 1, `join` 1, `blur` 1, `edge` 1, `dilateerode` 1, `cornerramp` 1, `matnet` 1, `surfacecolor::3.0` 1, `labs::straight_skeleton_2D` 1, `refine` 1, `polypath` 1
 
 ## Nested HDA types used
 
@@ -150,14 +124,14 @@
 
 ## Networks
 
-### Network `/ (asset root)` (25 nodes, context Sop)
+### Network `/ (asset root)` (16 nodes, context Sop)
 
 
 #### `/CONTROL` — `null`
-- parms: `copyinput` = "on" · `cacheinput` = "off" · `metal_ext_thickness` = 0.18
+- parms: `copyinput` = "on" · `cacheinput` = "off" · `metal_ext_thickness` = 0.17999999999999999
 - spare parms: `copyinput`, `cacheinput`, `metal_ext_thickness`, `chamfer_size`
 
-#### `/CommercialSigns` — `subnet` [display, render]
+#### `/CommercialSigns` — `subnet`
 
 #### `/CreateNeonText` — `subnet`
 
@@ -167,52 +141,8 @@
 - inputs: 0 ← `CommercialSigns`; 1 ← `CreateNeonText`; 2 ← `Arrows`
 - parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../CreateType")`
 
-#### `/color1` — `color`
+#### `/output0` — `output` [display, render]
 - inputs: 0 ← `switch1`
-- parms: `group` = @name=Metal_Galvinized · `color` = 1 0 0 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/color2` — `color`
-- inputs: 0 ← `color1`
-- parms: `group` = @name=Neon · `color` = 0 1 0 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/color3` — `color`
-- inputs: 0 ← `color2`
-- parms: `group` = @name=SignFaces · `color` = 0 0 1 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/switch2` — `switch`
-- inputs: 0 ← `switch1`; 1 ← `color3`
-- parms [defaults: consensus(n=1222)]: `input` = 1
-
-#### `/null1` — `null`
-- inputs: 0 ← `switch2`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/uvlayout1` — `uvlayout::3.0`
-- inputs: 0 ← `null1`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "on" · `axisalignislands` = "extrinsic" · `padding` = 1 · `paddingboundary` = "on" · `packingadvanced` = 0 · `resolution` = "res3" · `udimtilemethod` = "range"
-
-#### `/switch_UVLayout` — `switch`
-- inputs: 0 ← `null1`; 1 ← `uvlayout1`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../AddUVLayout")`
-
-#### `/uvquickshade1` — `uvquickshade`
-- inputs: 0 ← `switch_UVLayout`
-- parms: `g0` = 0
-
-#### `/switch_VisUV` — `switch`
-- inputs: 0 ← `switch_UVLayout`; 1 ← `uvquickshade1`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../VisUVs")`
-
-#### `/pack1` — `pack`
-- inputs: 0 ← `switch_VisUV`
-- parms [defaults: consensus(n=42)]: `createpath` = "off" · `packbyname` = "on" · `packedfragments` = "off" · `transfer_attributes` = "" · `transfer_groups` = ""
-
-#### `/switch_Pack` — `switch`
-- inputs: 0 ← `switch_VisUV`; 1 ← `pack1`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../AddNameAndPack")`
-
-#### `/output0` — `output`
-- inputs: 0 ← `switch_Pack`
 - parms: `outputidx` = 0
 
 #### `/CurveTypes` — `subnet`
@@ -227,6 +157,11 @@
 - inputs: 0 ← `CreatePoles`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
+#### `/ImageProcessing` — `cop2net`
+- parms [defaults: consensus(n=3)]: `usecoppath` = "off" · `coppath` = "" · `frame` = ƒ`$F` · `planemask` = * · `method` = "mesh" · `plane` = "xy" · `sampling` = "center" · `t` = 0 0 0 · `scale` = 1 · `visualize` = "on" · `visrange` = 0 1
+
+#### `/mats` — `matnet`
+
 #### `/PoleAttachPtOut` — `null`
 - inputs: 0 ← `CreatePoles` (out 1)
 - parms: `copyinput` = "on" · `cacheinput` = "off"
@@ -237,10 +172,10 @@
 - inputs: 0 ← `CreateSideMount`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-### Network `/CommercialSigns` (11 nodes, context Sop)
+### Network `/CommercialSigns` (7 nodes, context Sop)
 
 
-#### `/CommercialSigns/AssembleSidemountedSign` — `subnet` [display, render]
+#### `/CommercialSigns/AssembleSidemountedSign` — `subnet`
 
 #### `/CommercialSigns/SideMountedSignsOut` — `null`
 - inputs: 0 ← `AssembleSidemountedSign`
@@ -256,27 +191,13 @@
 - inputs: 0 ← `SideMountedSignsOut`; 1 ← `PoleMountedSignsOut`
 - parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../CommercialSignType")`
 
-#### `/CommercialSigns/SignOut` — `null`
+#### `/CommercialSigns/output0` — `output` [display, render]
 - inputs: 0 ← `switch1`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/CommercialSigns/CreatePrincipledMaterials` — `subnet`
-- inputs: 0 ← `SignOut`
-
-#### `/CommercialSigns/CreateUnrealMaterials` — `subnet`
-- inputs: 0 ← `SignOut`
-
-#### `/CommercialSigns/switch2` — `switch`
-- inputs: 0 ← `CreatePrincipledMaterials`; 1 ← `CreateUnrealMaterials`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../MaterialStyle")`
-
-#### `/CommercialSigns/output0` — `output`
-- inputs: 0 ← `switch2`
 - parms: `outputidx` = 0
 
 #### `/CommercialSigns/subnet1` — `subnet`
 
-### Network `/CommercialSigns/AssembleSidemountedSign` (44 nodes, context Sop)
+### Network `/CommercialSigns/AssembleSidemountedSign` (43 nodes, context Sop)
 
 - dots: __dot1 ← Injest 0 1; __dot2 ← Injest 0 1; __dot3 ← (__dot2) 0 1; __dot4 ← Injest 0 1
 
@@ -321,7 +242,7 @@
 
 #### `/CommercialSigns/AssembleSidemountedSign/transform6` — `xform`
 - inputs: 0 ← `AddArrow`
-- parms [defaults: consensus(n=3618)]: `t` = 0 -0.3 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = 0 -0.29999999999999999 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CommercialSigns/AssembleSidemountedSign/switch3` — `switch`
 - inputs: 0 ← `transform4`; 1 ← `transform5`; 2 ← `transform6`
@@ -336,7 +257,7 @@
 
 #### `/CommercialSigns/AssembleSidemountedSign/transform8` — `xform`
 - inputs: 0 ← `switchAddArrow`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0.2 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0.20000000000000001 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
 #### `/CommercialSigns/AssembleSidemountedSign/object_merge1` — `object_merge`
 - parms [defaults: consensus(n=1703)]: `xformtype` = "object" · `objpath1` = ../../../SideMountOut
@@ -355,95 +276,90 @@
 
 #### `/CommercialSigns/AssembleSidemountedSign/transform7` — `xform`
 - inputs: 0 ← `copytopoints1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`ch("../../../SideSupportYAdj")` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CommercialSigns/AssembleSidemountedSign/merge2` — `merge`
 - inputs: 0 ← `transform8`; 1 ← `transform7`
 
-#### `/CommercialSigns/AssembleSidemountedSign/switch4` — `switch`
-- inputs: 0 ← `transform8`; 1 ← `merge2`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddSupport")`
-
 #### `/CommercialSigns/AssembleSidemountedSign/fuse1` — `fuse::2.0`
-- inputs: 0 ← `switch4`
+- inputs: 0 ← `merge2`
 - parms [defaults: consensus(n=879)]: `deldegenpoints` = "on"
 
 #### `/CommercialSigns/AssembleSidemountedSign/delete2` — `delete`
 - inputs: 0 ← `fuse1`
 - parms [defaults: consensus(n=3347)]: `group` = "PointBottom PointLeft PointRight PointTop" · `negate` = "dele" · `entity` = "point" · `range` = 0 ƒ`$N`
 
-#### `/CommercialSigns/AssembleSidemountedSign/transform3` — `xform`
+#### `/CommercialSigns/AssembleSidemountedSign/groupdelete2` — `groupdelete`
 - inputs: 0 ← `delete2`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/CommercialSigns/AssembleSidemountedSign/transform3` — `xform`
+- inputs: 0 ← `groupdelete2`
 - parms [defaults: consensus(n=3618)]: `t` = ƒ`-$CEX` ƒ`-$CEY` ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
 #### `/CommercialSigns/AssembleSidemountedSign/transform1` — `xform`
 - inputs: 0 ← `transform3`
 - parms [defaults: consensus(n=3618)]: `t` = ƒ`-$XMAX` 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/CommercialSigns/AssembleSidemountedSign/delete9` — `delete`
+#### `/CommercialSigns/AssembleSidemountedSign/delete3` — `delete`
 - inputs: 0 ← `transform1`
-- parms [defaults: consensus(n=3347)]: `group` = "@name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure @name=SignArrowCasing @name=SignCasing @name=SignFrame" · `negate` = "dele" · `range` = 0 ƒ`$N`
+- parms [defaults: consensus(n=3347)]: `group` = "@name=SignBack @name=SignFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
 
-#### `/CommercialSigns/AssembleSidemountedSign/delete11` — `delete`
-- inputs: 0 ← `delete9`
-- parms [defaults: consensus(n=3347)]: `group` = @name=*Neon* · `negate` = "dele" · `range` = 0 ƒ`$N`
+#### `/CommercialSigns/AssembleSidemountedSign/delete8` — `delete`
+- inputs: 0 ← `delete3`
+- parms [defaults: consensus(n=3347)]: `group` = @name=*Neon · `negate` = "keep" · `range` = 0 ƒ`$N`
 
-#### `/CommercialSigns/AssembleSidemountedSign/divide1` — `divide`
-- inputs: 0 ← `delete11`
-- parms [defaults: consensus(n=182)]: `convex` = "off" · `numsides` = 4 · `brick` = "on" · `size` = 0.5 0.5 0.5 · `removesh` = "off"
+#### `/CommercialSigns/AssembleSidemountedSign/delete7` — `delete`
+- inputs: 0 ← `delete3`
+- parms [defaults: consensus(n=3347)]: `group` = @name=*Neon · `negate` = "dele" · `range` = 0 ƒ`$N`
 
-#### `/CommercialSigns/AssembleSidemountedSign/divide2` — `divide`
-- inputs: 0 ← `divide1`
-- parms [defaults: consensus(n=182)]: `convex` = "on" · `numsides` = 3 · `brick` = "off" · `size` = 0.5 0.5 0.5 · `removesh` = "off"
+#### `/CommercialSigns/AssembleSidemountedSign/delete5` — `delete`
+- inputs: 0 ← `delete3`
+- parms [defaults: consensus(n=3347)]: `group` = @name=*Neon · `negate` = "dele" · `range` = 0 ƒ`$N`
 
 #### `/CommercialSigns/AssembleSidemountedSign/uvlayout1` — `uvlayout::3.0`
-- inputs: 0 ← `divide2`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "off" · `axisalignislands` = "extrinsic" · `padding` = 1 · `paddingboundary` = "off" · `packingadvanced` = 0 · `resolution` = "res3" · `udimtilemethod` = "range"
+- inputs: 0 ← `delete5`
+- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "on" · `axisalignislands` = "none" · `padding` = 2 · `paddingboundary` = "on" · `packingadvanced` = 0 · `resolution` = "res3"
 
-#### `/CommercialSigns/AssembleSidemountedSign/SignFaces` — `attribcreate::2.0`
-- inputs: 0 ← `uvlayout1`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
+#### `/CommercialSigns/AssembleSidemountedSign/switch4` — `switch`
+- inputs: 0 ← `delete7`; 1 ← `uvlayout1`
+- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddUVLayout")`
 
-#### `/CommercialSigns/AssembleSidemountedSign/delete12` — `delete`
-- inputs: 0 ← `delete9`
-- parms [defaults: consensus(n=3347)]: `group` = @name=*Neon* · `negate` = "keep" · `range` = 0 ƒ`$N`
+#### `/CommercialSigns/AssembleSidemountedSign/merge4` — `merge`
+- inputs: 0 ← `delete8`; 1 ← `switch4`
 
-#### `/CommercialSigns/AssembleSidemountedSign/uvunwrap1` — `uvunwrap`
-- inputs: 0 ← `delete12`
-- parms [defaults: consensus(n=702)]: `spacing` = 0.01
-
-#### `/CommercialSigns/AssembleSidemountedSign/uvlayout3` — `uvlayout::3.0`
-- inputs: 0 ← `uvunwrap1`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "on" · `axisalignislands` = "extrinsic" · `padding` = 1 · `paddingboundary` = "on" · `packingadvanced` = 0 · `resolution` = "res3" · `udimtilemethod` = "range" · `rect_center0` = 0.5 0.9220965802669525 · `rect_size0` = 1 0.15247583389282227
-
-#### `/CommercialSigns/AssembleSidemountedSign/Neon` — `attribcreate::2.0`
-- inputs: 0 ← `uvlayout3`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
-
-#### `/CommercialSigns/AssembleSidemountedSign/delete10` — `delete`
+#### `/CommercialSigns/AssembleSidemountedSign/delete4` — `delete`
 - inputs: 0 ← `transform1`
-- parms [defaults: consensus(n=3347)]: `group` = "@name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure @name=SignArrowCasing @name=SignCasing @name=SignFrame" · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/CommercialSigns/AssembleSidemountedSign/uvlayout2` — `uvlayout::3.0`
-- inputs: 0 ← `delete10`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "on" · `axisalignislands` = "extrinsic" · `padding` = 1 · `paddingboundary` = "on" · `packingadvanced` = 0 · `resolution` = "res3" · `udimtilemethod` = "range" · `rect_center0` = 0.5 0.41977056860923767 · `rect_size0` = 1 0.8395411372184753
-
-#### `/CommercialSigns/AssembleSidemountedSign/Metal_Galvinized` — `attribcreate::2.0`
-- inputs: 0 ← `uvlayout2`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
-
-#### `/CommercialSigns/AssembleSidemountedSign/merge6` — `merge`
-- inputs: 0 ← `Neon`; 1 ← `Metal_Galvinized`
+- parms [defaults: consensus(n=3347)]: `group` = "@name=SignBack @name=SignFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
 
 #### `/CommercialSigns/AssembleSidemountedSign/uvtransform1` — `uvtransform::2.0`
-- inputs: 0 ← `merge6`
+- inputs: 0 ← `delete4`
 - parms [defaults: consensus(n=301)]: `t` = 1 0 0 · `s` = 1 1 1
 
-#### `/CommercialSigns/AssembleSidemountedSign/merge5` — `merge`
-- inputs: 0 ← `SignFaces`; 1 ← `uvtransform1`
+#### `/CommercialSigns/AssembleSidemountedSign/uvtransform2` — `uvtransform::2.0`
+- inputs: 0 ← `uvtransform1`
+- parms [defaults: consensus(n=301)]: `group` = @name=SignBack · `t` = 1 0 0 · `s` = 1 1 1
+
+#### `/CommercialSigns/AssembleSidemountedSign/merge3` — `merge`
+- inputs: 0 ← `merge4`; 1 ← `uvtransform2`
+
+#### `/CommercialSigns/AssembleSidemountedSign/null2` — `null`
+- inputs: 0 ← `merge3`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/CommercialSigns/AssembleSidemountedSign/material1` — `material`
+- inputs: 0 ← `null2`
+- parms [defaults: consensus(n=77)]: `num_materials` = 4 · `group1` = "@name=SignBack @name=SignFront" · `shop_materialpath1` = ../../../mats/SignFaces · `group2` = "@name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure @name=SignArrowCasing @name=SignFrame" · `shop_materialpath2` = ../../../mats/SignMetal · `group3` = "@name=Neon @name=SignArrowNeon" · `shop_materialpath3` = ../../../mats/Emits · `group4` = "" · `shop_materialpath4` = ""
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials` — `subnet`
+- inputs: 0 ← `null2`
+
+#### `/CommercialSigns/AssembleSidemountedSign/switch2` — `switch`
+- inputs: 0 ← `material1`; 1 ← `CreateUnrealMaterials`
+- parms [defaults: consensus(n=1222)]: `input` = 0
 
 #### `/CommercialSigns/AssembleSidemountedSign/output0` — `output` [display, render]
-- inputs: 0 ← `merge5`
+- inputs: 0 ← `switch2`
 - parms: `outputidx` = 0
 
 ### Network `/CommercialSigns/AssembleSidemountedSign/AddArrow` (15 nodes, context Sop)
@@ -455,7 +371,7 @@
 
 #### `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform2` — `xform` [display, render]
 - inputs: 0 ← `(__dot1)`
-- parms [defaults: consensus(n=3618)]: `t` = 0 -0.4 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = ƒ`ch("../../../../ArrowScale")`
+- parms [defaults: consensus(n=3618)]: `t` = 0 -0.40000000000000002 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = ƒ`ch("../../../../ArrowScale")`
 
 #### `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform3` — `xform`
 - inputs: 0 ← `ArrowIn`
@@ -463,7 +379,7 @@
 
 #### `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform5` — `xform`
 - inputs: 0 ← `transform3`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 180 0 · `s` = 1 1 1 · `scale` = 0.4
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 180 0 · `s` = 1 1 1 · `scale` = 0.40000000000000002
 
 #### `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform4` — `xform`
 - inputs: 0 ← `transform5`
@@ -509,8 +425,48 @@
 - inputs: 0 ← `transform1`
 - parms: `outputidx` = 0
 
-### Network `/CommercialSigns/AssemblePoleMountedSigns` (25 nodes, context Sop)
+### Network `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials` (9 nodes, context Sop)
 
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/unreal_material` — `attribcreate::2.0`
+- inputs: 0 ← `(0)`
+- parms [defaults: consensus(n=1005)]: `group` = "@name=SignArrowCasing @name=SignFrame @name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure" · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Metals/Metal_Galvanized_03.Metal_Galvanized_03'
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/unreal_material1` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material`
+- parms [defaults: consensus(n=1005)]: `group` = @name=SignArrowNeon · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Emits/Emit_001.Emit_001'
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/unreal_material3` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material1`
+- parms [defaults: consensus(n=1005)]: `group` = "@name=SignBack @name=SignFront" · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Emits/Emit_001.Emit_001'
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/unreal_material2` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material`
+- parms [defaults: consensus(n=1005)]: `group` = @name=SignArrowNeon · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Emits/Emit_001.Emit_001'
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/unreal_material4` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material2`
+- parms [defaults: consensus(n=1005)]: `group` = "@name=SignBack @name=SignFront" · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Signs/Emit_SignFacesRound_001.Emit_SignFacesRound_001'
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/unreal_material6` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material`
+- parms [defaults: consensus(n=1005)]: `group` = @name=SignArrowNeon · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Emits/Emit_001.Emit_001'
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/unreal_material5` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material6`
+- parms [defaults: consensus(n=1005)]: `group` = "@name=SignBack @name=SignFront" · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Emits/Emit_001.Emit_001'
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/switch1` — `switch`
+- inputs: 0 ← `unreal_material3`; 1 ← `unreal_material4`; 2 ← `unreal_material5`
+- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../../SignShapeStyle")`
+
+#### `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/output0` — `output` [display, render]
+- inputs: 0 ← `switch1`
+- parms: `outputidx` = 0
+
+### Network `/CommercialSigns/AssemblePoleMountedSigns` (19 nodes, context Sop)
+
+- dots: __dot1 ← (__dot2) 0 1; __dot2 ← merge1 0 1
 
 #### `/CommercialSigns/AssemblePoleMountedSigns/object_merge1` — `object_merge`
 - parms [defaults: consensus(n=1703)]: `xformtype` = "object" · `objpath1` = ../../../SignShapes/ShapeOut_001
@@ -561,76 +517,24 @@
 #### `/CommercialSigns/AssemblePoleMountedSigns/merge1` — `merge`
 - inputs: 0 ← `switch1`; 1 ← `object_merge7`
 
-#### `/CommercialSigns/AssemblePoleMountedSigns/delete9` — `delete`
+#### `/CommercialSigns/AssemblePoleMountedSigns/unreal_material` — `attribcreate::2.0`
 - inputs: 0 ← `merge1`
-- parms [defaults: consensus(n=3347)]: `group` = "@name=PoleMetalRound @name=SignCasing" · `negate` = "dele" · `range` = 0 ƒ`$N`
+- parms [defaults: consensus(n=1005)]: `group` = "@name=SignArrowCasing @name=SignFrame" · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Metals/Metal_Galvanized_03.Metal_Galvanized_03'
 
-#### `/CommercialSigns/AssemblePoleMountedSigns/delete11` — `delete`
-- inputs: 0 ← `delete9`
-- parms [defaults: consensus(n=3347)]: `group` = @name=*Neon* · `negate` = "dele" · `range` = 0 ƒ`$N`
+#### `/CommercialSigns/AssemblePoleMountedSigns/unreal_material1` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material`
+- parms [defaults: consensus(n=1005)]: `group` = "@name=*Neon @name=SignBack @name=SignFront" · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Emits/Emit_001.Emit_001'
 
-#### `/CommercialSigns/AssemblePoleMountedSigns/SignFaces` — `attribcreate::2.0`
-- inputs: 0 ← `delete11`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
+#### `/CommercialSigns/AssemblePoleMountedSigns/unreal_material2` — `attribcreate::2.0`
+- inputs: 0 ← `unreal_material1`
+- parms [defaults: consensus(n=1005)]: `group` = @name=PoleMetalRound · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Metals/MetalOld_001.MetalOld_001'
 
-#### `/CommercialSigns/AssemblePoleMountedSigns/delete12` — `delete`
-- inputs: 0 ← `delete9`
-- parms [defaults: consensus(n=3347)]: `group` = @name=*Neon* · `negate` = "keep" · `range` = 0 ƒ`$N`
+#### `/CommercialSigns/AssemblePoleMountedSigns/switch3` — `switch`
+- inputs: 0 ← `(__dot1)`; 1 ← `unreal_material2`
+- parms [defaults: consensus(n=1222)]: `input` = 1
 
-#### `/CommercialSigns/AssemblePoleMountedSigns/Neon` — `attribcreate::2.0`
-- inputs: 0 ← `delete12`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
-
-#### `/CommercialSigns/AssemblePoleMountedSigns/delete13` — `delete`
-- inputs: 0 ← `merge1`
-- parms [defaults: consensus(n=3347)]: `group` = "@name=PoleMetalRound @name=SignCasing" · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/CommercialSigns/AssemblePoleMountedSigns/Metal_Galvinized` — `attribcreate::2.0`
-- inputs: 0 ← `delete13`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
-
-#### `/CommercialSigns/AssemblePoleMountedSigns/merge5` — `merge`
-- inputs: 0 ← `SignFaces`; 1 ← `Neon`; 2 ← `Metal_Galvinized`
-
-#### `/CommercialSigns/AssemblePoleMountedSigns/delete1` — `delete` [display, render]
-- inputs: 0 ← `merge5`
-- parms [defaults: consensus(n=3347)]: `group` = Point* · `negate` = "dele" · `entity` = "point" · `range` = 0 ƒ`$N`
-
-#### `/CommercialSigns/AssemblePoleMountedSigns/output0` — `output`
-- inputs: 0 ← `delete1`
-- parms: `outputidx` = 0
-
-#### `/CommercialSigns/AssemblePoleMountedSigns/delete10` — `delete`
-- parms [defaults: consensus(n=3347)]: `group` = "@name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure @name=SignArrowCasing @name=SignCasing" · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-### Network `/CommercialSigns/CreatePrincipledMaterials` (2 nodes, context Sop)
-
-
-#### `/CommercialSigns/CreatePrincipledMaterials/material1` — `material`
-- inputs: 0 ← `(0)`
-- parms [defaults: consensus(n=77)]: `num_materials` = 4 · `group1` = "@name=SignBack @name=SignFront" · `shop_materialpath1` = ../../../../mats/SignFaces · `group2` = "@name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure @name=SignArrowCasing @name=SignFrame" · `shop_materialpath2` = ../../../../mats/SignMetal · `group3` = "@name=Neon @name=SignArrowNeon" · `shop_materialpath3` = ../../../../mats/Emits · `group4` = "" · `shop_materialpath4` = ""
-
-#### `/CommercialSigns/CreatePrincipledMaterials/output0` — `output` [display, render]
-- inputs: 0 ← `material1`
-- parms: `outputidx` = 0
-
-### Network `/CommercialSigns/CreateUnrealMaterials` (4 nodes, context Sop)
-
-
-#### `/CommercialSigns/CreateUnrealMaterials/UE_MAT_Metal_Galvinized` — `attribcreate::2.0`
-- inputs: 0 ← `(0)`
-- parms [defaults: consensus(n=1005)]: `group` = @name=Metal_Galvinized · `name1` = unreal_material · `type1` = "index" · `string1` = ƒ`chs("../../../UE_MAT_MetalGalvinized_01")`
-
-#### `/CommercialSigns/CreateUnrealMaterials/UE_MAT_Neon` — `attribcreate::2.0`
-- inputs: 0 ← `UE_MAT_Metal_Galvinized`
-- parms [defaults: consensus(n=1005)]: `group` = @name=Neon · `name1` = unreal_material · `type1` = "index" · `string1` = ƒ`chs("../../../UE_MAT_Neon_01")`
-
-#### `/CommercialSigns/CreateUnrealMaterials/UE_MAT_SignFaces` — `attribcreate::2.0`
-- inputs: 0 ← `UE_MAT_Neon`
-- parms [defaults: consensus(n=1005)]: `group` = @name=SignFaces · `name1` = unreal_material · `type1` = "index" · `string1` = ƒ`chs("../../../UE_MAT_SignFaces_01")`
-
-#### `/CommercialSigns/CreateUnrealMaterials/output0` — `output` [display, render]
-- inputs: 0 ← `UE_MAT_SignFaces`
+#### `/CommercialSigns/AssemblePoleMountedSigns/output0` — `output` [display, render]
+- inputs: 0 ← `switch3`
 - parms: `outputidx` = 0
 
 ### Network `/CommercialSigns/subnet1` (2 nodes, context Sop)
@@ -660,7 +564,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/polybevel2` — `polybevel::2.0`
 - inputs: 0 ← `polybeve5l1`
-- parms [defaults: consensus(n=259)]: `group` = 3 · `grouptype` = "points" · `offset` = 0.2 · `filletshape` = "chamfer" · `divisions` = 12 · `allowvertexsplits` = "on"
+- parms [defaults: consensus(n=259)]: `group` = 3 · `grouptype` = "points" · `offset` = 0.20000000000000001 · `filletshape` = "chamfer" · `divisions` = 12 · `allowvertexsplits` = "on"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/fuse1` — `fuse`
 - inputs: 0 ← `polybevel2`
@@ -696,11 +600,11 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/XformHeight_01` — `groupcreate`
 - inputs: 0 ← `merge7`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "off" · `groupbounding` = "on" · `size` = 3.315927505493164 2.2957448959350586 1 · `t` = 1.157963752746582 1.8992998600006104 0 · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "off" · `groupbounding` = "on" · `size` = 3.3159275054931641 2.2957448959350586 1 · `t` = 1.157963752746582 1.8992998600006104 0 · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/transform4` — `xform`
 - inputs: 0 ← `XformHeight_01`
-- parms [defaults: consensus(n=3618)]: `group` = XformHeight_01 · `t` = 0 2.1 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `group` = XformHeight_01 · `t` = 0 2.1000000000000001 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/foreach_begin1` — `block_begin`
 - inputs: 0 ← `transform4`
@@ -712,7 +616,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/polyextrude2` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude1`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = -0.2 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = -0.20000000000000001 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/delete3` — `delete`
 - inputs: 0 ← `polyextrude2`
@@ -724,7 +628,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/polyextrude3` — `polyextrude::2.0`
 - inputs: 0 ← `delete4`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.005 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.0050000000000000001 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/merge2` — `merge`
 - inputs: 0 ← `delete3`; 1 ← `polyextrude3`
@@ -765,7 +669,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/transform2` — `xform`
 - inputs: 0 ← `create_supports`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 -0.09589556604623795 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updateaffectednmls` = "off"
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 -0.095895566046237946 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updateaffectednmls` = "off"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/merge6` — `merge`
 - inputs: 0 ← `attribdelete8`; 1 ← `transform2`
@@ -780,13 +684,13 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/uvlayout4` — `uvlayout::3.0`
 - inputs: 0 ← `transform1`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "off" · `axisalignislands` = "none" · `padding` = 1 · `paddingboundary` = "on" · `expandpadding` = "on" · `packingadvanced` = 1 · `resolution` = "res5" · `udimtilemethod` = "grid"
+- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "off" · `axisalignislands` = "none" · `padding` = 1 · `paddingboundary` = "on" · `expandpadding` = "on" · `packingadvanced` = 1 · `resolution` = "res5"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon` — `subnet`
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/uvtransform2` — `uvtransform::2.0`
 - inputs: 0 ← `create_neon`
-- parms [defaults: consensus(n=301)]: `t` = 0.3258016853729248 0.898878276348114 0 · `s` = 0.463 0.095 0.095
+- parms [defaults: consensus(n=301)]: `t` = 0.32580168537292481 0.89887827634811401 0 · `s` = 0.46300000000000002 0.095000000000000001 0.095000000000000001
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/merge4` — `merge`
 - inputs: 0 ← `uvlayout4`; 1 ← `uvtransform2`
@@ -813,7 +717,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/uvlayout5` — `uvlayout::3.0`
 - inputs: 0 ← `sign_wall_001`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "off" · `axisalignislands` = "none" · `padding` = 4 · `paddingboundary` = "on" · `packingadvanced` = 1 · `resolution` = "custom" · `customresolution` = 8192 · `udimtilemethod` = "grid"
+- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "off" · `axisalignislands` = "none" · `padding` = 4 · `paddingboundary` = "on" · `packingadvanced` = 1 · `resolution` = "custom" · `customresolution` = 8192
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/output0` — `output`
 - inputs: 0 ← `uvlayout5`
@@ -917,7 +821,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_sides/uvunwrap3` — `uvunwrap`
 - inputs: 0 ← `merge1`
-- parms [defaults: consensus(n=702)]: `spacing` = 0.1
+- parms [defaults: consensus(n=702)]: `spacing` = 0.10000000000000001
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_sides/group1` — `groupcreate`
 - inputs: 0 ← `uvunwrap3`
@@ -925,7 +829,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_sides/uvlayout3` — `uvlayout::3.0`
 - inputs: 0 ← `group1`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `connectivityoverrides` = 1 · `separatoredges` = group1 · `correctareas` = "on" · `axisalignislands` = "none" · `padding` = 1 · `paddingboundary` = "off" · `packingadvanced` = 0 · `resolution` = "res3" · `udimtilemethod` = "grid"
+- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `connectivityoverrides` = 1 · `separatoredges` = group1 · `correctareas` = "on" · `axisalignislands` = "none" · `padding` = 1 · `paddingboundary` = "off" · `packingadvanced` = 0 · `resolution` = "res3"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_sides/sign_wall_sides` — `groupcreate`
 - inputs: 0 ← `uvlayout3`
@@ -944,7 +848,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/polyextrude4` — `polyextrude::2.0`
 - inputs: 0 ← `delete3`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.029 · `divs` = 2 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.029000000000000001 · `divs` = 2 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/blast1` — `blast`
 - inputs: 0 ← `polyextrude4`
@@ -956,7 +860,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/color1` — `color`
 - inputs: 0 ← `blast3`
-- parms: `color` = 0 0.9 0 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `color` = 0 0.90000000000000002 0 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/blast4` — `blast`
 - inputs: 0 ← `blast1`
@@ -964,7 +868,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/color2` — `color`
 - inputs: 0 ← `blast4`
-- parms: `color` = 0.9 0.9 0 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `color` = 0.90000000000000002 0.90000000000000002 0 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/blast2` — `blast`
 - inputs: 0 ← `polyextrude4`
@@ -972,18 +876,18 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/color3` — `color`
 - inputs: 0 ← `blast2`
-- parms: `color` = 0 0.9 0.9 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `color` = 0 0.90000000000000002 0.90000000000000002 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/merge5` — `merge`
 - inputs: 0 ← `color1`; 1 ← `color2`; 2 ← `color3`
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/uvunwrap2` — `uvunwrap`
 - inputs: 0 ← `merge5`
-- parms [defaults: consensus(n=702)]: `spacing` = 0.1
+- parms [defaults: consensus(n=702)]: `spacing` = 0.10000000000000001
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/uvlayout2` — `uvlayout::3.0`
 - inputs: 0 ← `uvunwrap2`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "on" · `axisalignislands` = "none" · `padding` = 1 · `paddingboundary` = "off" · `packingadvanced` = 0 · `resolution` = "res3" · `udimtilemethod` = "grid"
+- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "on" · `axisalignislands` = "none" · `padding` = 1 · `paddingboundary` = "off" · `packingadvanced` = 0 · `resolution` = "res3"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/clean_up_fronts/sign_wall_fronts` — `groupcreate`
 - inputs: 0 ← `uvlayout2`
@@ -997,7 +901,7 @@
 
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/box1` — `box`
-- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 1 0.05 0.05 · `t` = 0 0 0 · `divrate` = 4 4 4
+- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 1 0.050000000000000003 0.050000000000000003 · `t` = 0 0 0 · `divrate` = 4 4 4
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/polyextrude5` — `polyextrude::2.0`
 - inputs: 0 ← `box1`
@@ -1005,11 +909,11 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/polyextrude6` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude5`
-- parms [defaults: consensus(n=2149)]: `group` = 5 · `dist` = 0.01452016830444336 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = 5 · `dist` = 0.014520168304443359 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/polyextrude7` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude6`
-- parms [defaults: consensus(n=2149)]: `group` = 2 · `dist` = 0 · `inset` = -0.03 · `xformfront` = "on" · `xformspace` = "local" · `translate` = 0 -0.08163481692283255 0 · `scale` = 3.3 5.6 1 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "on" · `sidegrp` = BoltSide
+- parms [defaults: consensus(n=2149)]: `group` = 2 · `dist` = 0 · `inset` = -0.029999999999999999 · `xformfront` = "on" · `xformspace` = "local" · `translate` = 0 -0.081634816922832545 0 · `scale` = 3.2999999999999998 5.5999999999999996 1 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "on" · `sidegrp` = BoltSide
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/polyextrude8` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude7`
@@ -1017,7 +921,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/transform4` — `xform`
 - inputs: 0 ← `polyextrude8`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 -0.05 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 -0.050000000000000003 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/transform2` — `xform`
 - inputs: 0 ← `transform4`
@@ -1031,43 +935,43 @@
 - inputs: 0 ← `transform2`; 1 ← `transform3`
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/box2` — `box`
-- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 1 0.05 0.05 · `t` = 0 0 -0.05000000074505806 · `divrate` = 4 4 4
+- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 1 0.050000000000000003 0.050000000000000003 · `t` = 0 0 -0.05000000074505806 · `divrate` = 4 4 4
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/transform5` — `xform`
 - inputs: 0 ← `box2`
-- parms [defaults: consensus(n=3618)]: `t` = -0.3499999940395355 1.899999976158142 0 · `r` = 0 0 34.831731577841175 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = -0.34999999403953552 1.8999999761581421 0 · `r` = 0 0 34.831731577841175 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/transform6` — `xform`
 - inputs: 0 ← `box2`
-- parms [defaults: consensus(n=3618)]: `t` = 0.6500000357627869 0.675000011920929 0 · `r` = 0 0 34.831731577841175 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = 0.65000003576278687 0.67500001192092896 0 · `r` = 0 0 34.831731577841175 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/transform7` — `xform`
 - inputs: 0 ← `box2`
-- parms [defaults: consensus(n=3618)]: `t` = -0.7750000357627869 1 0 · `r` = 0 0 133.74082062952425 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = -0.77500003576278687 1 0 · `r` = 0 0 133.74082062952425 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/knife1` — `knife`
 - inputs: 0 ← `transform7`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -0.550000011920929 0.7750000357627869 0 · `dir` = 0 1 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -0.55000001192092896 0.77500003576278687 0 · `dir` = 0 1 0
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/knife2` — `knife`
 - inputs: 0 ← `transform6`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -0.550000011920929 0.7750000357627869 0 · `dir` = 0 1 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -0.55000001192092896 0.77500003576278687 0 · `dir` = 0 1 0
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/knife3` — `knife`
 - inputs: 0 ← `transform5`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "below" · `origin` = 0 1.850000023841858 0 · `dir` = 1 0 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "below" · `origin` = 0 1.8500000238418579 0 · `dir` = 1 0 0
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/knife4` — `knife`
 - inputs: 0 ← `knife1`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -1.024999976158142 1.1750000715255737 0 · `dir` = 1 0 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -1.0249999761581421 1.1750000715255737 0 · `dir` = 1 0 0
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/knife5` — `knife`
 - inputs: 0 ← `knife2`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "below" · `origin` = -1.024999976158142 1.1750000715255737 0 · `dist` = 2.0250000953674316 · `dir` = 1 0 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "below" · `origin` = -1.0249999761581421 1.1750000715255737 0 · `dist` = 2.0250000953674316 · `dir` = 1 0 0
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/knife6` — `knife`
 - inputs: 0 ← `knife3`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -0.5 1.850000023841858 0 · `dir` = 0 1 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = -0.5 1.8500000238418579 0 · `dir` = 0 1 0
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/merge8` — `merge` [display, render]
 - inputs: 0 ← `knife4`; 1 ← `knife5`; 2 ← `knife6`
@@ -1077,7 +981,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/bev` — `groupcreate`
 - inputs: 0 ← `merge9`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".")` · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 60.8 · `domaxedgeangle` = "on" · `maxedgeangle` = 115.8
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".")` · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 60.799999999999997 · `domaxedgeangle` = "on" · `maxedgeangle` = 115.8
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/fuse1` — `fuse`
 - inputs: 0 ← `bev`
@@ -1088,7 +992,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/uvunwrap1` — `uvunwrap`
 - inputs: 0 ← `polybevel1`
-- parms [defaults: consensus(n=702)]: `spacing` = 0.1
+- parms [defaults: consensus(n=702)]: `spacing` = 0.10000000000000001
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/sign_wall_supports` — `groupcreate`
 - inputs: 0 ← `uvunwrap1`
@@ -1096,7 +1000,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/color1` — `color`
 - inputs: 0 ← `sign_wall_supports`
-- parms: `color` = 0.9 0 0.45 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `color` = 0.90000000000000002 0 0.45000000000000001 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/delete1` — `delete`
 - inputs: 0 ← `merge6`
@@ -1123,7 +1027,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/transform15` — `xform`
 - inputs: 0 ← `delete2`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1.18 1 · `scale` = 0.675 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1.1799999999999999 1 · `scale` = 0.67500000000000004 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_supports/foreach_end1` — `block_end`
 - inputs: 0 ← `transform15`
@@ -1164,7 +1068,7 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/polyexpand2d1` — `polyexpand2d`
 - inputs: 0 ← `dissolve2`
-- parms [defaults: consensus(n=1)]: `group` = "" · `planepossrc` = "fitplane" · `planeorigin` = 0 0 0 · `planedist` = 0 · `planenormal` = 0 1 0 · `output` = "curves" · `offset` = 0.02 · `divs` = 1 · `sidedetermination` = "simplereach" · `outputinside` = "off" · `outputoutside` = "on" · `keepinput` = "off" · `omitendcaps` = "on" · `localattribssection` = 0 · `uselocalinsidescale` = "off" · `localinsidescale` = offsetscale · `uselocaloutsidescale` = "off" · `localoutsidescale` = offsetscale · `newg` = "off" · `insidegroup` = inside · `outsidegroup` = outside · `doedgedistattrib` = "off" · `edgedistattrib` = edgedist · `doedgespeedattrib` = "off" · `edgespeedattrib` = edgespeed · `coincidencetol` = 0.003 · `parallelismtol` = 0.01 · `skeletonfailure` = "error" · `cacheskeleton` = "on" · `updatenmls` = "on"
+- parms [defaults: consensus(n=1)]: `group` = "" · `planepossrc` = "fitplane" · `planeorigin` = 0 0 0 · `planedist` = 0 · `planenormal` = 0 1 0 · `output` = "curves" · `offset` = 0.02 · `divs` = 1 · `sidedetermination` = "simplereach" · `outputinside` = "off" · `outputoutside` = "on" · `keepinput` = "off" · `omitendcaps` = "on" · `localattribssection` = 0 · `uselocalinsidescale` = "off" · `localinsidescale` = offsetscale · `uselocaloutsidescale` = "off" · `localoutsidescale` = offsetscale · `newg` = "off" · `insidegroup` = inside · `outsidegroup` = outside · `doedgedistattrib` = "off" · `edgedistattrib` = edgedist · `doedgespeedattrib` = "off" · `edgespeedattrib` = edgespeed · `coincidencetol` = 0.0030000000000000001 · `parallelismtol` = 0.01 · `skeletonfailure` = "error" · `cacheskeleton` = "on" · `updatenmls` = "on"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/delete5` — `delete`
 - inputs: 0 ← `polyexpand2d1`
@@ -1186,12 +1090,12 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/polybevel3` — `polybevel::2.0`
 - inputs: 0 ← `fuse9`
-- parms [defaults: consensus(n=259)]: `group` = group4 · `grouptype` = "points" · `offset` = 0.03 · `filletshape` = "chamfer" · `divisions` = 6 · `allowvertexsplits` = "on"
+- parms [defaults: consensus(n=259)]: `group` = group4 · `grouptype` = "points" · `offset` = 0.029999999999999999 · `filletshape` = "chamfer" · `divisions` = 6 · `allowvertexsplits` = "on"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/edit6` — `edit`
 - inputs: 0 ← `polybevel3`
 - extra files (locked/stashed data?): edit6.gdelta
-- parms [defaults: consensus(n=786)]: `group` = 43 · `grouptype` = "points" · `t` = -0.006933756172657013 0.005547001026570797 0 · `s` = 1 1 1 · `p` = -0.05616360902786255 -0.01664113998413086 0 · `leadislandhint` = "" · `distmetric` = "surface"
+- parms [defaults: consensus(n=786)]: `group` = 43 · `grouptype` = "points" · `t` = -0.0069337561726570129 0.005547001026570797 0 · `s` = 1 1 1 · `p` = -0.056163609027862549 -0.016641139984130859 0 · `leadislandhint` = "" · `distmetric` = "surface"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/fuse10` — `fuse`
 - inputs: 0 ← `edit6`
@@ -1203,7 +1107,7 @@
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/edit7` — `edit`
 - inputs: 0 ← `dissolve3`
 - extra files (locked/stashed data?): edit7.gdelta
-- parms [defaults: consensus(n=786)]: `group` = "0 26" · `grouptype` = "points" · `t` = 0 -0.09703969955444336 0 · `s` = 1 1 1 · `p` = 1.25 1.7949999570846558 0 · `leadislandhint` = "" · `distmetric` = "surface"
+- parms [defaults: consensus(n=786)]: `group` = "0 26" · `grouptype` = "points" · `t` = 0 -0.097039699554443359 0 · `s` = 1 1 1 · `p` = 1.25 1.7949999570846558 0 · `leadislandhint` = "" · `distmetric` = "surface"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/fuse1` — `fuse`
 - inputs: 0 ← `edit7`
@@ -1261,37 +1165,37 @@
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/transform3` — `xform`
 - inputs: 0 ← `color1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0.06692238338291645 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0.066922383382916451 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
 
 #### `/CommercialSigns/subnet1/SideMountedSigns/create_neon/OUT` — `null` [display, render]
 - inputs: 0 ← `transform3`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-### Network `/CreateNeonText` (24 nodes, context Sop)
+### Network `/CreateNeonText` (16 nodes, context Sop)
 
 
 #### `/CreateNeonText/font1` — `font`
-- parms: `type` = "poly" · `file` = ƒ`chs("../../NeonTextFont")` · `text` = ƒ`chs("../../NeonText2")` · `t` = 0 0 0 · `r` = 0 0 0 · `fontsize` = 1 · `autokern` = "on" · `hole` = "on" · `addattrib` = "off"
+- parms: `type` = "poly" · `file` = ƒ`chs("../../font1_file")` · `text` = ƒ`chs("../../font1_text")` · `t` = 0 0 0 · `r` = 0 0 0 · `fontsize` = 1 · `autokern` = "on" · `hole` = "on" · `addattrib` = "off"
 
 #### `/CreateNeonText/straight_skeleton_2D1` — `labs::straight_skeleton_2D`
 - nested HDA instance, locked (matches definition)
 - inputs: 0 ← `font1`
-- parms: `threshold` = 0.1
+- parms: `threshold` = 0.10000000000000001
 
 #### `/CreateNeonText/convert1` — `convert`
 - inputs: 0 ← `straight_skeleton_2D1`
 - parms [defaults: consensus(n=785)]: `totype` = "nurbCurve" · `divu` = 0 · `divv` = 0 · `orderu` = 2
 
-#### `/CreateNeonText/uvtexture3` — `texture`
+#### `/CreateNeonText/refine1` — `refine`
 - inputs: 0 ← `convert1`
+- parms [defaults: consensus(n=19)]: `group` = "" · `firstu` = "on" · `domainu1` = 0 · `secondu` = "on" · `domainu2` = 1 · `divsu` = 2 · `firstv` = "off" · `domainv1` = 0.25 · `secondv` = "off" · `domainv2` = 0.75 · `divsv` = 2 · `refineu` = 1 · `refinev` = 1 · `refinespace` = "domain" · `unrefineu` = 1 · `unrefinev` = 1 · `tolu` = 0.0001 · `tolv` = 0.01 · `subdivspace` = "domain"
+
+#### `/CreateNeonText/uvtexture3` — `texture`
+- inputs: 0 ← `refine1`
 - parms [defaults: consensus(n=204)]: `uvattrib` = uv · `type` = "texture" · `axis` = "y" · `coord` = "vertex" · `s` = 1 1 1
 
-#### `/CreateNeonText/resample1` — `resample`
-- inputs: 0 ← `uvtexture3`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "on" · `length` = 0.04 · `dosegs` = "off" · `segs` = 10
-
 #### `/CreateNeonText/convert6` — `convert`
-- inputs: 0 ← `resample1`
+- inputs: 0 ← `uvtexture3`
 - parms [defaults: consensus(n=785)]: `totype` = "poly" · `divu` = 0 · `divv` = 0 · `orderu` = 4
 
 #### `/CreateNeonText/polypath1` — `polypath`
@@ -1303,144 +1207,48 @@
 
 #### `/CreateNeonText/polywire2` — `polywire`
 - inputs: 0 ← `connectivity1`
-- parms [defaults: consensus(n=68)]: `radius` = ƒ`ch("../../NeonRadius")` · `jointcorrect` = "on" · `maxscale` = 1 · `maxvalence` = 100 · `div` = ƒ`ch("../../NeonDiv")` · `segs` = ƒ`ch("../../NeonSegnents")` · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
+- parms [defaults: consensus(n=68)]: `radius` = 0.02 · `jointcorrect` = "on" · `maxscale` = 1 · `smooth` = 6 · `maxvalence` = 100 · `div` = 12 · `segs` = 2 · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
 
-#### `/CreateNeonText/EdgeBev1` — `groupcreate`
+#### `/CreateNeonText/color1` — `color`
 - inputs: 0 ← `polywire2`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
+- parms: `class` = 3 · `color` = 0 0.5 1 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
-#### `/CreateNeonText/polybevel1` — `polybevel::3.0`
-- inputs: 0 ← `EdgeBev1`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = "guess" · `offset` = ƒ`ch("../polywire2/radius")` · `filletshape` = "round" · `divisions` = 6
+#### `/CreateNeonText/unreal_material` — `attribcreate::2.0`
+- inputs: 0 ← `color1`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = unreal_material · `type1` = "index" · `string1` = MaterialInstanceConstant'/Game/Materials/Emits/Emit_001.Emit_001'
 
 #### `/CreateNeonText/attribdelete1` — `attribdelete`
-- inputs: 0 ← `polybevel1`
+- inputs: 0 ← `unreal_material`
 - parms: `ptdel` = N · `vtxdel` = edgedist · `primdel` = *
 
 #### `/CreateNeonText/uvunwrap1` — `uvunwrap`
 - inputs: 0 ← `attribdelete1`
 - parms [defaults: consensus(n=702)]: `nplanes` = "planes8" · `spacing` = 0
 
-#### `/CreateNeonText/uvlayout1` — `uvlayout::3.0`
+#### `/CreateNeonText/normal1` — `normal` [display, render]
 - inputs: 0 ← `uvunwrap1`
-- parms [defaults: consensus(n=405)]: `uvattrib` = uv · `correctareas` = "off" · `axisalignislands` = "extrinsic" · `padding` = 1 · `paddingboundary` = "off" · `packingadvanced` = 0 · `resolution` = "res3" · `udimtilemethod` = "range"
-
-#### `/CreateNeonText/normal1` — `normal`
-- inputs: 0 ← `uvlayout1`
 - parms [defaults: consensus(n=907)]: `type` = "typevertex" · `cuspangle` = 33 · `origifzero` = "on"
 
-#### `/CreateNeonText/color1` — `color`
+#### `/CreateNeonText/attribcreate1` — `attribcreate::2.0`
 - inputs: 0 ← `normal1`
-- parms: `class` = 3 · `color` = 0 0.5 1 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/CreateNeonText/NeonText` — `attribcreate::2.0`
-- inputs: 0 ← `color1`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
-
-#### `/CreateNeonText/attribdelete2` — `attribdelete`
-- inputs: 0 ← `NeonText`
-- parms: `dtldel` = "coverage numnonpacked"
-
-#### `/CreateNeonText/groupdelete1` — `groupdelete`
-- inputs: 0 ← `attribdelete2`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/CreateNeonText/SignOut` — `null`
-- inputs: 0 ← `groupdelete1`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/CreateNeonText/CreatePrincipledMaterials` — `subnet`
-- inputs: 0 ← `SignOut`
-
-#### `/CreateNeonText/CreateUnrealMaterials` — `subnet`
-- inputs: 0 ← `SignOut`
-
-#### `/CreateNeonText/switch2` — `switch` [display, render]
-- inputs: 0 ← `CreatePrincipledMaterials`; 1 ← `CreateUnrealMaterials`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../MaterialStyle")`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = NeonText
 
 #### `/CreateNeonText/output0` — `output`
-- inputs: 0 ← `switch2`
+- inputs: 0 ← `attribcreate1`
 - parms: `outputidx` = 0
 
-### Network `/CreateNeonText/CreatePrincipledMaterials` (2 nodes, context Sop)
-
-
-#### `/CreateNeonText/CreatePrincipledMaterials/material1` — `material`
-- inputs: 0 ← `(0)`
-- parms [defaults: consensus(n=77)]: `num_materials` = 4 · `group1` = "@name=SignBack @name=SignFront" · `shop_materialpath1` = ../../../../mats/SignFaces · `group2` = "@name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure @name=SignArrowCasing @name=SignFrame" · `shop_materialpath2` = ../../../../mats/SignMetal · `group3` = "@name=Neon @name=SignArrowNeon" · `shop_materialpath3` = ../../../../mats/Emits · `group4` = "" · `shop_materialpath4` = ""
-
-#### `/CreateNeonText/CreatePrincipledMaterials/output0` — `output` [display, render]
-- inputs: 0 ← `material1`
-- parms: `outputidx` = 0
-
-### Network `/CreateNeonText/CreateUnrealMaterials` (2 nodes, context Sop)
-
-
-#### `/CreateNeonText/CreateUnrealMaterials/UE_MAT_Neon` — `attribcreate::2.0`
-- inputs: 0 ← `(0)`
-- parms [defaults: consensus(n=1005)]: `group` = @name=NeonText · `name1` = unreal_material · `type1` = "index" · `string1` = ƒ`chs("../../../UE_MAT_Neon_02")`
-
-#### `/CreateNeonText/CreateUnrealMaterials/output0` — `output` [display, render]
-- inputs: 0 ← `UE_MAT_Neon`
-- parms: `outputidx` = 0
-
-### Network `/Arrows` (7 nodes, context Sop)
+### Network `/Arrows` (3 nodes, context Sop)
 
 
 #### `/Arrows/object_merge1` — `object_merge`
 - parms [defaults: consensus(n=1703)]: `xformtype` = "object" · `objpath1` = ../../SignShapes/ArrowOut
 
-#### `/Arrows/transform1` — `xform`
+#### `/Arrows/transform1` — `xform` [display, render]
 - inputs: 0 ← `object_merge1`
 - parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 90 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/Arrows/SignOut` — `null`
-- inputs: 0 ← `transform1`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/Arrows/CreatePrincipledMaterials` — `subnet`
-- inputs: 0 ← `SignOut`
-
-#### `/Arrows/CreateUnrealMaterials` — `subnet`
-- inputs: 0 ← `SignOut`
-
-#### `/Arrows/switch2` — `switch` [display, render]
-- inputs: 0 ← `CreatePrincipledMaterials`; 1 ← `CreateUnrealMaterials`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../MaterialStyle")`
-
 #### `/Arrows/output0` — `output`
-- inputs: 0 ← `switch2`
-- parms: `outputidx` = 0
-
-### Network `/Arrows/CreatePrincipledMaterials` (2 nodes, context Sop)
-
-
-#### `/Arrows/CreatePrincipledMaterials/material1` — `material`
-- inputs: 0 ← `(0)`
-- parms [defaults: consensus(n=77)]: `num_materials` = 4 · `group1` = "@name=SignBack @name=SignFront" · `shop_materialpath1` = ../../../../mats/SignFaces · `group2` = "@name=HW_Bolt @name=HW_Nut @name=HW_Washer @name=SideMountStructure @name=SignArrowCasing @name=SignFrame" · `shop_materialpath2` = ../../../../mats/SignMetal · `group3` = "@name=Neon @name=SignArrowNeon" · `shop_materialpath3` = ../../../../mats/Emits · `group4` = "" · `shop_materialpath4` = ""
-
-#### `/Arrows/CreatePrincipledMaterials/output0` — `output` [display, render]
-- inputs: 0 ← `material1`
-- parms: `outputidx` = 0
-
-### Network `/Arrows/CreateUnrealMaterials` (4 nodes, context Sop)
-
-
-#### `/Arrows/CreateUnrealMaterials/UE_MAT_Metal_Galvinized` — `attribcreate::2.0`
-- inputs: 0 ← `(0)`
-- parms [defaults: consensus(n=1005)]: `group` = @name=SignArrowCasing · `name1` = unreal_material · `type1` = "index" · `string1` = ƒ`chs("../../../UE_MAT_MetalGalvinized_02")`
-
-#### `/Arrows/CreateUnrealMaterials/UE_MAT_Neon` — `attribcreate::2.0`
-- inputs: 0 ← `UE_MAT_Metal_Galvinized`
-- parms [defaults: consensus(n=1005)]: `group` = "@name=Neon @name=SignArrowNeon" · `name1` = unreal_material · `type1` = "index" · `string1` = ƒ`chs("../../../UE_MAT_Neon_03")`
-
-#### `/Arrows/CreateUnrealMaterials/UE_MAT_SignFaces` — `attribcreate::2.0`
-- inputs: 0 ← `UE_MAT_Neon`
-- parms [defaults: consensus(n=1005)]: `group` = "@name=SignFaces @name=SignArrows" · `name1` = unreal_material · `type1` = "index" · `string1` = ƒ`chs("../../../UE_MAT_SignFaces_02")`
-
-#### `/Arrows/CreateUnrealMaterials/output0` — `output` [display, render]
-- inputs: 0 ← `UE_MAT_SignFaces`
+- inputs: 0 ← `transform1`
 - parms: `outputidx` = 0
 
 ### Network `/CurveTypes` (18 nodes, context Sop)
@@ -1528,7 +1336,7 @@
 - dots: __dot1 ← polybevel1 0 1
 
 #### `/Parts/LightSign_001/grid1` — `grid`
-- parms [defaults: consensus(n=220)]: `orient` = "zx" · `size` = 0.3 0.4 · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
+- parms [defaults: consensus(n=220)]: `orient` = "zx" · `size` = 0.29999999999999999 0.40000000000000002 · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
 
 #### `/Parts/LightSign_001/polybevel1` — `polybevel::3.0`
 - inputs: 0 ← `grid1`
@@ -1536,7 +1344,7 @@
 
 #### `/Parts/LightSign_001/polyextrude3` — `polyextrude::2.0`
 - inputs: 0 ← `polybevel1`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.005 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off" · `outputbackseamgrp` = "on"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.0050000000000000001 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off" · `outputbackseamgrp` = "on"
 
 #### `/Parts/LightSign_001/polyext_InsetTop` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude3`
@@ -1548,7 +1356,7 @@
 
 #### `/Parts/LightSign_001/polyextrude2` — `polyextrude::2.0`
 - inputs: 0 ← `polybevel3`
-- parms [defaults: consensus(n=2149)]: `group` = extrudeFront · `dist` = 0.04 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = LightTop · `outputback` = "off" · `outputsidegrp` = "on" · `sidegrp` = LightTop
+- parms [defaults: consensus(n=2149)]: `group` = extrudeFront · `dist` = 0.040000000000000001 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = LightTop · `outputback` = "off" · `outputsidegrp` = "on" · `sidegrp` = LightTop
 
 #### `/Parts/LightSign_001/reverse1` — `reverse`
 - inputs: 0 ← `(__dot1)`
@@ -1601,10 +1409,10 @@
 
 #### `/Parts/LightSign_001/grouprename1` — `grouprename`
 - inputs: 0 ← `merge2`
-- parms [defaults: consensus(n=17)]: `renames` = 1 · `enable1` = "on" · `grouptype1` = "any" · `group1` = Emit · `newname1` = LightEmit · `conflict1` = "warn"
+- parms [defaults: consensus(n=17)]: `renames` = 1 · `enable1` = "on" · `grouptype1` = "any" · `group1` = Emit · `newname1` = LightEmit
 
 #### `/Parts/LightSign_001/circle1` — `circle`
-- parms [defaults: consensus(n=289)]: `type` = "poly" · `orient` = "xy" · `t` = 0 0 0 · `r` = 0 0 0 · `scale` = 0.026 · `order` = 4 · `divs` = 24 · `arc` = "closed" · `angle` = 0 360
+- parms [defaults: consensus(n=289)]: `type` = "poly" · `orient` = "xy" · `t` = 0 0 0 · `r` = 0 0 0 · `scale` = 0.025999999999999999 · `order` = 4 · `divs` = 24 · `arc` = "closed" · `angle` = 0 360
 
 #### `/Parts/LightSign_001/transform3` — `xform`
 - inputs: 0 ← `circle1`
@@ -1616,11 +1424,11 @@
 
 #### `/Parts/LightSign_001/polyextrude1` — `polyextrude::2.0`
 - inputs: 0 ← `reverse2`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.1 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.10000000000000001 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/Parts/LightSign_001/polyextrude5` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude1`
-- parms [defaults: consensus(n=2149)]: `group` = extrudeFront · `dist` = 0 · `inset` = 0.004 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = extrudeFront · `dist` = 0 · `inset` = 0.0040000000000000001 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/Parts/LightSign_001/polyextrude6` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude5`
@@ -1655,7 +1463,7 @@
 
 #### `/Parts/LightSign_001/CreateTopDetails/knife1` — `knife`
 - inputs: 0 ← `(0)`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "both" · `origin` = 0.03999999910593033 0 0 · `dir` = 1 0 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "both" · `origin` = 0.039999999105930328 0 0 · `dir` = 1 0 0
 
 #### `/Parts/LightSign_001/CreateTopDetails/IN` — `null`
 - inputs: 0 ← `knife1`
@@ -1733,7 +1541,7 @@
 - inputs: 0 ← `merge4`
 - parms: `outputidx` = 0
 
-### Network `/SignShapes` (15 nodes, context Sop)
+### Network `/SignShapes` (12 nodes, context Sop)
 
 
 #### `/SignShapes/Shape_001` — `subnet`
@@ -1754,12 +1562,6 @@
 - inputs: 0 ← `InsetTopBottom`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-#### `/SignShapes/Rectangular` — `subnet`
-
-#### `/SignShapes/ShapeOut_004` — `null`
-- inputs: 0 ← `Rectangular`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
 #### `/SignShapes/CreateArrows` — `subnet`
 
 #### `/SignShapes/ArrowOut` — `null`
@@ -1767,29 +1569,22 @@
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
 #### `/SignShapes/switch1` — `switch`
-- inputs: 0 ← `ShapeOut_001`; 1 ← `ShapeOut_002`; 2 ← `ShapeOut_003`; 3 ← `ShapeOut_004`; 4 ← `ArrowOut`
-- parms [defaults: consensus(n=1222)]: `input` = 0
+- inputs: 0 ← `ShapeOut_001`; 1 ← `ShapeOut_002`; 2 ← `ShapeOut_003`; 3 ← `ArrowOut`
+- parms [defaults: consensus(n=1222)]: `input` = 2
 
 #### `/SignShapes/output0` — `output`
 - inputs: 0 ← `switch1`
 - parms: `outputidx` = 0
 
-#### `/SignShapes/subnet1` — `subnet` [display, render]
+#### `/SignShapes/Rectangular` — `subnet` [display, render]
 
-#### `/SignShapes/uvquickshade1` — `uvquickshade`
-- inputs: 0 ← `subnet1`
-- parms: `g0` = 0
-
-#### `/SignShapes/ShapeOut_005` — `null`
-- inputs: 0 ← `uvquickshade1`
+#### `/SignShapes/ShapeOut_004` — `null`
+- inputs: 0 ← `Rectangular`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
 ### Network `/SignShapes/Shape_001` (163 nodes, context Sop)
 
 - dots: __dot1 ← delete17 0 1; __dot2 ← delete19 0 1; __dot3 ← (__dot4) 0 1; __dot4 ← transform3 0 1; __dot5 ← polyextrude3 0 1
-- sticky note `__stickynote1`: type = postitnote
-matchesdef = 0
-
 - network boxes: `__netbox1`, `__netbox2`, `__netbox3`, `__netbox4`, `__netbox5`, `__netbox6`, `__netbox7`
 
 #### `/SignShapes/Shape_001/sphere1` — `sphere`
@@ -1855,7 +1650,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/bound1` — `bound`
 - inputs: 0 ← `transform3`
-- parms [defaults: consensus(n=101)]: `minsize` = 0 0 1 · `minpad` = -0.1 1 -0.1 · `maxpad` = -0.1 1 -0.1
+- parms [defaults: consensus(n=101)]: `minsize` = 0 0 1 · `minpad` = -0.10000000000000001 1 -0.10000000000000001 · `maxpad` = -0.10000000000000001 1 -0.10000000000000001
 
 #### `/SignShapes/Shape_001/DelPts1` — `groupcreate`
 - inputs: 0 ← `transform3`; 1 ← `bound1`
@@ -1919,7 +1714,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/delete14` — `delete`
 - inputs: 0 ← `delete1`
-- parms [defaults: consensus(n=3347)]: `group` = "@name=Neon @name=MainText" · `negate` = "dele" · `range` = 0 ƒ`$N`
+- parms [defaults: consensus(n=3347)]: `group` = Neon · `negate` = "dele" · `range` = 0 ƒ`$N`
 
 #### `/SignShapes/Shape_001/EdgeBev1` — `groupcreate`
 - inputs: 0 ← `delete14`
@@ -1927,7 +1722,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/polybevel1` — `polybevel::3.0`
 - inputs: 0 ← `EdgeBev1`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = 4 · `offset` = 0.005 · `filletshape` = "round" · `divisions` = 3 · `convexity` = 3
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = 4 · `offset` = 0.0050000000000000001 · `filletshape` = "round" · `divisions` = 3 · `convexity` = 3
 
 #### `/SignShapes/Shape_001/delete4` — `delete`
 - inputs: 0 ← `delete18`
@@ -1998,12 +1793,8 @@ matchesdef = 0
 - inputs: 0 ← `uvunwrap4`
 - parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
 
-#### `/SignShapes/Shape_001/SignFacesBackOut` — `null`
-- inputs: 0 ← `uvtransform2`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
 #### `/SignShapes/Shape_001/merge1` — `merge`
-- inputs: 0 ← `SignFacesFrontOut`; 1 ← `SignFacesBackOut`
+- inputs: 0 ← `SignFacesFrontOut`; 1 ← `uvtransform2`
 
 #### `/SignShapes/Shape_001/AttachPointRight` — `add`
 - parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`bbox("../CasingOut", D_XMIN)` 0 0
@@ -2016,12 +1807,8 @@ matchesdef = 0
 - inputs: 0 ← `color3`
 - parms [defaults: consensus(n=702)]: `spacing` = 2
 
-#### `/SignShapes/Shape_001/SignCasing` — `attribcreate::2.0`
-- inputs: 0 ← `uvunwrap1`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
-
 #### `/SignShapes/Shape_001/CasingOut` — `null`
-- inputs: 0 ← `SignCasing`
+- inputs: 0 ← `uvunwrap1`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
 #### `/SignShapes/Shape_001/font1` — `font`
@@ -2037,15 +1824,15 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/transform10` — `xform`
 - inputs: 0 ← `transform9`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0.001 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.8 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0.001 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.80000000000000004 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
 #### `/SignShapes/Shape_001/transform12` — `xform`
 - inputs: 0 ← `transform10`
 - parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = ƒ`ch("../../../TextScale")`
 
-#### `/SignShapes/Shape_001/MainText` — `attribcreate::2.0`
+#### `/SignShapes/Shape_001/MainText` — `groupcreate`
 - inputs: 0 ← `transform12`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
 
 #### `/SignShapes/Shape_001/BaseSignOut` — `null`
 - inputs: 0 ← `polyextrude5`
@@ -2081,7 +1868,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/resample2` — `resample`
 - inputs: 0 ← `ends2`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 300
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 300
 
 #### `/SignShapes/Shape_001/polywire1` — `polywire`
 - inputs: 0 ← `resample2`
@@ -2109,7 +1896,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/resample1` — `resample`
 - inputs: 0 ← `ends1`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 300
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 300
 
 #### `/SignShapes/Shape_001/polywire2` — `polywire`
 - inputs: 0 ← `resample1`
@@ -2122,12 +1909,16 @@ matchesdef = 0
 #### `/SignShapes/Shape_001/merge4` — `merge`
 - inputs: 0 ← `transform6`; 1 ← `transform5`
 
-#### `/SignShapes/Shape_001/Neon` — `attribcreate::2.0`
+#### `/SignShapes/Shape_001/Neon` — `groupcreate`
 - inputs: 0 ← `merge4`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Shape_001/attribcreate7` — `attribcreate::2.0`
+- inputs: 0 ← `Neon`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = Neon
 
 #### `/SignShapes/Shape_001/merge5` — `merge`
-- inputs: 0 ← `BaseSignOut`; 1 ← `Neon`
+- inputs: 0 ← `BaseSignOut`; 1 ← `attribcreate7`
 
 #### `/SignShapes/Shape_001/merge7` — `merge`
 - inputs: 0 ← `MainText`; 1 ← `merge5`
@@ -2184,13 +1975,9 @@ matchesdef = 0
 - parms: `copyinput` = "on" · `cacheinput` = "off" · `SideExtend` = ƒ`ch("../../../SideExtend")`
 - spare parms: `copyinput`, `cacheinput`, `SideExtend`
 
-#### `/SignShapes/Shape_001/groupcreate` — `groupcreate`
-- inputs: 0 ← `merge4`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
 #### `/SignShapes/Shape_001/delete15` — `delete`
 - inputs: 0 ← `delete1`
-- parms [defaults: consensus(n=3347)]: `group` = @name=Neon · `negate` = "keep" · `range` = 0 ƒ`$N`
+- parms [defaults: consensus(n=3347)]: `group` = Neon · `negate` = "keep" · `range` = 0 ƒ`$N`
 
 #### `/SignShapes/Shape_001/color4` — `color`
 - inputs: 0 ← `delete15`
@@ -2241,7 +2028,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/polyextrude1` — `polyextrude::2.0`
 - inputs: 0 ← `knife3`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.06 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputside` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.059999999999999998 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputside` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/Shape_001/fuse4` — `fuse::2.0`
 - inputs: 0 ← `polyextrude1`
@@ -2249,7 +2036,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/polyextrude9` — `polyextrude::2.0`
 - inputs: 0 ← `fuse4`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.04 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.040000000000000001 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/Shape_001/color5` — `color`
 - inputs: 0 ← `polyextrude9`
@@ -2322,7 +2109,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/delete19` — `delete`
 - inputs: 0 ← `SignToCleanUpIn2`
-- parms [defaults: consensus(n=3347)]: `group` = @name=MainText · `negate` = "keep" · `range` = 0 ƒ`$N`
+- parms [defaults: consensus(n=3347)]: `group` = MainText · `negate` = "keep" · `range` = 0 ƒ`$N`
 
 #### `/SignShapes/Shape_001/divide1` — `divide`
 - inputs: 0 ← `delete19`
@@ -2330,7 +2117,7 @@ matchesdef = 0
 
 #### `/SignShapes/Shape_001/polywire3` — `polywire`
 - inputs: 0 ← `divide1`
-- parms [defaults: consensus(n=68)]: `radius` = 0.006 · `jointcorrect` = "on" · `maxscale` = 2 · `div` = 4 · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
+- parms [defaults: consensus(n=68)]: `radius` = 0.0060000000000000001 · `jointcorrect` = "on" · `maxscale` = 2 · `div` = 4 · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
 
 #### `/SignShapes/Shape_001/color9` — `color`
 - inputs: 0 ← `(__dot2)`
@@ -2339,6 +2126,14 @@ matchesdef = 0
 #### `/SignShapes/Shape_001/uvunwrap6` — `uvunwrap`
 - inputs: 0 ← `color9`
 - parms [defaults: consensus(n=702)]: `spacing` = 2
+
+#### `/SignShapes/Shape_001/groupdelete5` — `groupdelete`
+- inputs: 0 ← `uvunwrap6`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Shape_001/attribcreate6` — `attribcreate::2.0`
+- inputs: 0 ← `groupdelete5`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = MainText
 
 #### `/SignShapes/Shape_001/color8` — `color`
 - inputs: 0 ← `polywire3`
@@ -2355,12 +2150,16 @@ matchesdef = 0
 #### `/SignShapes/Shape_001/merge8` — `merge`
 - inputs: 0 ← `uvunwrap5`; 1 ← `transform11`
 
-#### `/SignShapes/Shape_001/NeonText` — `attribcreate::2.0`
+#### `/SignShapes/Shape_001/groupdelete4` — `groupdelete`
 - inputs: 0 ← `merge8`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Shape_001/attribcreate4` — `attribcreate::2.0`
+- inputs: 0 ← `groupdelete4`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = Neon
 
 #### `/SignShapes/Shape_001/switch1` — `switch`
-- inputs: 0 ← `uvunwrap6`; 1 ← `NeonText`
+- inputs: 0 ← `attribcreate6`; 1 ← `attribcreate4`
 - parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../NeonText")`
 
 #### `/SignShapes/Shape_001/NeonTextMainOut` — `null`
@@ -2386,12 +2185,8 @@ matchesdef = 0
 - inputs: 0 ← `merge9`; 1 ← `merge10`
 - parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddCasingNeon")`
 
-#### `/SignShapes/Shape_001/SignFaces` — `attribcreate::2.0`
-- inputs: 0 ← `merge1`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
-
 #### `/SignShapes/Shape_001/SignFacesOut` — `null`
-- inputs: 0 ← `SignFaces`
+- inputs: 0 ← `merge1`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
 #### `/SignShapes/Shape_001/SignFacesIn4` — `object_merge`
@@ -2436,7 +2231,7 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/polyextrude5` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude3`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = -0.034 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = -0.034000000000000002 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/Circular_01/transform1` — `xform`
 - inputs: 0 ← `polyextrude5`
@@ -2513,7 +2308,7 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/polybevel1` — `polybevel::3.0`
 - inputs: 0 ← `EdgeBev1`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = 4 · `offset` = 0.005 · `filletshape` = "round" · `divisions` = 3 · `convexity` = 3
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = 4 · `offset` = 0.0050000000000000001 · `filletshape` = "round" · `divisions` = 3 · `convexity` = 3
 
 #### `/SignShapes/Circular_01/groupdelete3` — `groupdelete`
 - inputs: 0 ← `polybevel1`
@@ -2543,7 +2338,7 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/transform7` — `xform`
 - inputs: 0 ← `circle3`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.95
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.94999999999999996
 
 #### `/SignShapes/Circular_01/merge6` — `merge`
 - inputs: 0 ← `circle3`; 1 ← `transform7`
@@ -2558,11 +2353,11 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/transform8` — `xform`
 - inputs: 0 ← `transform7`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.95
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.94999999999999996
 
 #### `/SignShapes/Circular_01/transform9` — `xform`
 - inputs: 0 ← `transform8`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.95
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.94999999999999996
 
 #### `/SignShapes/Circular_01/merge7` — `merge`
 - inputs: 0 ← `transform8`; 1 ← `transform9`
@@ -2580,11 +2375,11 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/transform10` — `xform`
 - inputs: 0 ← `transform9`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.95
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.94999999999999996
 
 #### `/SignShapes/Circular_01/transform11` — `xform`
 - inputs: 0 ← `transform10`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.95
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.94999999999999996
 
 #### `/SignShapes/Circular_01/merge9` — `merge`
 - inputs: 0 ← `transform10`; 1 ← `transform11`
@@ -2690,7 +2485,7 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/resample2` — `resample`
 - inputs: 0 ← `ends2`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 300
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 300
 
 #### `/SignShapes/Circular_01/polywire1` — `polywire`
 - inputs: 0 ← `resample2`
@@ -2718,7 +2513,7 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/resample1` — `resample`
 - inputs: 0 ← `ends1`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 300
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 300
 
 #### `/SignShapes/Circular_01/polywire2` — `polywire`
 - inputs: 0 ← `resample1`
@@ -2826,7 +2621,7 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/RoundGraphics/shape1` — `shape` [display]
 - extra files (locked/stashed data?): shape1.cop2
-- parms [defaults: consensus(n=2)]: `shape` = "circle" · `numsides` = 3 · `numpoints` = 5 · `innerrad` = 0.3840000033378601 · `cornerangle` = 90 · `openarc` = "off" · `sweepangles` = 0 360 · `keepaspect` = "on" · `fill` = "closed" · `antialias` = 3 3 · `lod` = 2 · `fillout` = "off" · `thickness` = 0.004999999888241291 · `color` = 1 0 0 0 · `translate` = 0 0 · `scale` = 1 1 · `rotate` = 0 · `pivot` = 0.5 0.5 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../color1/size1")` ƒ`ch("../color1/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+- parms [defaults: consensus(n=2)]: `shape` = "circle" · `numsides` = 3 · `numpoints` = 5 · `innerrad` = 0.38400000333786011 · `cornerangle` = 90 · `openarc` = "off" · `sweepangles` = 0 360 · `keepaspect` = "on" · `fill` = "closed" · `antialias` = 3 3 · `lod` = 2 · `fillout` = "off" · `thickness` = 0.004999999888241291 · `color` = 1 0 0 0 · `translate` = 0 0 · `scale` = 1 1 · `rotate` = 0 · `pivot` = 0.5 0.5 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../color1/size1")` ƒ`ch("../color1/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
 
 #### `/SignShapes/Circular_01/RoundGraphics/color1` — `color`
 - extra files (locked/stashed data?): color1.cop2
@@ -2839,32 +2634,32 @@ matchesdef = 0
 
 #### `/SignShapes/Circular_01/RoundGraphics/shape2` — `shape` [display, render]
 - extra files (locked/stashed data?): shape2.cop2
-- parms [defaults: consensus(n=2)]: `shape` = "circle" · `numsides` = 3 · `numpoints` = 5 · `innerrad` = 0.3840000033378601 · `cornerangle` = 90 · `openarc` = "off" · `sweepangles` = 0 360 · `keepaspect` = "on" · `fill` = "hollow" · `antialias` = 3 3 · `lod` = 2 · `fillout` = "on" · `thickness` = 0.0819 · `color` = 1 1 1 1 · `translate` = 0 0 · `scale` = 0.7 0.7 · `rotate` = 0 · `pivot` = 0.5 0.5 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../color1/size1")` ƒ`ch("../color1/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+- parms [defaults: consensus(n=2)]: `shape` = "circle" · `numsides` = 3 · `numpoints` = 5 · `innerrad` = 0.38400000333786011 · `cornerangle` = 90 · `openarc` = "off" · `sweepangles` = 0 360 · `keepaspect` = "on" · `fill` = "hollow" · `antialias` = 3 3 · `lod` = 2 · `fillout` = "on" · `thickness` = 0.081900000000000001 · `color` = 1 1 1 1 · `translate` = 0 0 · `scale` = 0.69999999999999996 0.69999999999999996 · `rotate` = 0 · `pivot` = 0.5 0.5 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../color1/size1")` ƒ`ch("../color1/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
 
 #### `/SignShapes/Circular_01/RoundGraphics/multiply1` — `multiply`
 - inputs: 0 ← `over1`; 1 ← `shape2`
 - extra files (locked/stashed data?): multiply1.cop2
 - parms: `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
 
-### Network `/SignShapes/InsetTopBottom` (115 nodes, context Sop)
+### Network `/SignShapes/InsetTopBottom` (113 nodes, context Sop)
 
 - dots: __dot1 ← transform7 0 1; __dot2 ← delete19 0 1
 - network boxes: `__netbox1`, `__netbox2`, `__netbox3`, `__netbox4`, `__netbox5`, `__netbox6`
 
 #### `/SignShapes/InsetTopBottom/grid1` — `grid`
-- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = 2 ƒ`ch("../../../CH_SignHeignt")` · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 3
+- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = 2 1 · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 3
 
 #### `/SignShapes/InsetTopBottom/transform3` — `xform`
 - inputs: 0 ← `grid1`
-- parms [defaults: consensus(n=3618)]: `group` = 1 · `grouptype` = "points" · `t` = 0 ƒ`ch("../../../CH_TransformBottomSign003")` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `group` = 1 · `grouptype` = "points" · `t` = 0 ƒ`ch("../../../TransformBottomSign003")` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/SignShapes/InsetTopBottom/transform4` — `xform`
 - inputs: 0 ← `transform3`
-- parms [defaults: consensus(n=3618)]: `group` = 4 · `grouptype` = "points" · `t` = 0 ƒ`ch("../../../CH_TransformTopSign003")` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `group` = 4 · `grouptype` = "points" · `t` = 0 ƒ`ch("../../../TransformTopSign003")` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/SignShapes/InsetTopBottom/polyextrude1` — `polyextrude::2.0`
 - inputs: 0 ← `transform4`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.4 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.40000000000000002 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/InsetTopBottom/fuse1` — `fuse::2.0`
 - inputs: 0 ← `polyextrude1`
@@ -2892,29 +2687,21 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/polyextrude4` — `polyextrude::2.0`
 - inputs: 0 ← `polybevel2`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../../../CH_SignThickness")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../../../SignThickness")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
 
 #### `/SignShapes/InsetTopBottom/polyextrude3` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude4`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = 0.04 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "on"
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = 0.040000000000000001 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "on"
 
 #### `/SignShapes/InsetTopBottom/SignBaseIn2` — `object_merge`
 - parms [defaults: consensus(n=1703)]: `xformtype` = "object" · `objpath1` = ../SignBaseOut
 
 #### `/SignShapes/InsetTopBottom/polyextrude5` — `polyextrude::2.0`
 - inputs: 0 ← `SignBaseIn2`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = -0.034 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = -0.034000000000000002 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/InsetTopBottom/object_merge2` — `object_merge`
 - parms [defaults: consensus(n=1703)]: `xformtype` = "object" · `objpath1` = ../SignOut
-
-#### `/SignShapes/InsetTopBottom/mirror1` — `mirror`
-- inputs: 0 ← `object_merge2`
-- parms: `group` = "" · `operation` = "all" · `dirtype` = "direction" · `t` = 0 0 0 · `r` = 0 0 0 · `origin` = 0 0 0 · `dir` = 0 1 0 · `dist` = 0 · `reversenml` = "reverse" · `keepOriginal` = "off" · `consolidatepts` = "on" · `consolidatetol` = 0.0001 · `consolidateunshared` = "on" · `createoutputgroup` = "off" · `outputgroup` = mirror
-
-#### `/SignShapes/InsetTopBottom/switch5` — `switch`
-- inputs: 0 ← `object_merge2`; 1 ← `mirror1`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../CH_Invert")`
 
 #### `/SignShapes/InsetTopBottom/AttachPointRight` — `add`
 - parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`bbox("../CasingOut", D_XMIN)` 0 0
@@ -2942,7 +2729,7 @@ matchesdef = 0
 - inputs: 0 ← `PointRight`; 1 ← `PointLeft`
 
 #### `/SignShapes/InsetTopBottom/merge3` — `merge`
-- inputs: 0 ← `switch5`; 1 ← `merge2`
+- inputs: 0 ← `object_merge2`; 1 ← `merge2`
 
 #### `/SignShapes/InsetTopBottom/transform6` — `xform`
 - inputs: 0 ← `merge3`
@@ -2962,7 +2749,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/polybevel1` — `polybevel::3.0`
 - inputs: 0 ← `EdgeBev1`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = 4 · `offset` = 0.005 · `filletshape` = "round" · `divisions` = 3 · `convexity` = 3
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = 4 · `offset` = 0.0050000000000000001 · `filletshape` = "round" · `divisions` = 3 · `convexity` = 3
 
 #### `/SignShapes/InsetTopBottom/delete4` — `delete`
 - inputs: 0 ← `polyextrude5`
@@ -3025,7 +2812,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/color1` — `color`
 - inputs: 0 ← `attribcreate1`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../CH_SignChevronFaceColorr")` ƒ`ch("../../../CH_SignChevronFaceColorg")` ƒ`ch("../../../CH_SignChevronFaceColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `class` = 3 · `color` = ƒ`ch("../../../SignChevronFaceColorr")` ƒ`ch("../../../SignChevronFaceColorg")` ƒ`ch("../../../SignChevronFaceColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/SignShapes/InsetTopBottom/fuse3` — `fuse::2.0`
 - inputs: 0 ← `color1`
@@ -3062,7 +2849,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/color3` — `color`
 - inputs: 0 ← `attribcreate3`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../CH_SignChevronCasingColorr")` ƒ`ch("../../../CH_SignChevronCasingColorg")` ƒ`ch("../../../CH_SignChevronCasingColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `class` = 3 · `color` = ƒ`ch("../../../SignChevronCasingColorr")` ƒ`ch("../../../SignChevronCasingColorg")` ƒ`ch("../../../SignChevronCasingColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/SignShapes/InsetTopBottom/uvunwrap1` — `uvunwrap`
 - inputs: 0 ← `color3`
@@ -3111,7 +2898,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/resample1` — `resample`
 - inputs: 0 ← `ends1`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 300
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 300
 
 #### `/SignShapes/InsetTopBottom/delete13` — `delete`
 - inputs: 0 ← `group4`
@@ -3131,7 +2918,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/resample2` — `resample`
 - inputs: 0 ← `ends2`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 300
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 300
 
 #### `/SignShapes/InsetTopBottom/polywire1` — `polywire`
 - inputs: 0 ← `resample2`
@@ -3151,7 +2938,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/polywire2` — `polywire`
 - inputs: 0 ← `fuse5`
-- parms [defaults: consensus(n=68)]: `radius` = ƒ`ch("../../../CH_NeonRad")` · `jointcorrect` = "off" · `maxscale` = 2 · `div` = 8 · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
+- parms [defaults: consensus(n=68)]: `radius` = 0.02 · `jointcorrect` = "off" · `maxscale` = 2 · `div` = 8 · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
 
 #### `/SignShapes/InsetTopBottom/transform8` — `xform`
 - inputs: 0 ← `polywire2`
@@ -3198,7 +2985,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/polywire3` — `polywire`
 - inputs: 0 ← `divide1`
-- parms [defaults: consensus(n=68)]: `radius` = 0.005 · `jointcorrect` = "on" · `maxscale` = 2 · `div` = 4 · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
+- parms [defaults: consensus(n=68)]: `radius` = 0.0050000000000000001 · `jointcorrect` = "on" · `maxscale` = 2 · `div` = 4 · `segscale` = ƒ`1.0 / $NSEG` ƒ`1.0 - 1.0 / $NSEG`
 
 #### `/SignShapes/InsetTopBottom/transform1` — `xform`
 - inputs: 0 ← `(__dot2)`
@@ -3206,7 +2993,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/divide2` — `divide`
 - inputs: 0 ← `transform1`
-- parms [defaults: consensus(n=182)]: `convex` = "off" · `numsides` = 34 · `noslivers` = "on" · `avoidsmallangles` = "on" · `brick` = "on" · `size` = 0.1 ƒ`ch("sizex")` ƒ`ch("sizex")` · `removesh` = "off"
+- parms [defaults: consensus(n=182)]: `convex` = "off" · `numsides` = 34 · `noslivers` = "on" · `avoidsmallangles` = "on" · `brick` = "on" · `size` = 0.10000000000000001 ƒ`ch("sizex")` ƒ`ch("sizex")` · `removesh` = "off"
 
 #### `/SignShapes/InsetTopBottom/divide3` — `divide`
 - inputs: 0 ← `divide2`
@@ -3214,7 +3001,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/color9` — `color`
 - inputs: 0 ← `divide3`
-- parms: `color` = ƒ`ch("../../../CH_SignTextSolidColorr")` ƒ`ch("../../../CH_SignTextSolidColorg")` ƒ`ch("../../../CH_SignTextSolidColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `color` = ƒ`ch("../../../SignTextSolidColorr")` ƒ`ch("../../../SignTextSolidColorg")` ƒ`ch("../../../SignTextSolidColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/SignShapes/InsetTopBottom/uvunwrap6` — `uvunwrap`
 - inputs: 0 ← `color9`
@@ -3230,7 +3017,7 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/color8` — `color`
 - inputs: 0 ← `polywire3`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../CH_SignTextNeonColorr")` ƒ`ch("../../../CH_SignTextNeonColorg")` ƒ`ch("../../../CH_SignTextNeonColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `class` = 3 · `color` = ƒ`ch("../../../SignTextNeonColorr")` ƒ`ch("../../../SignTextNeonColorg")` ƒ`ch("../../../SignTextNeonColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/SignShapes/InsetTopBottom/uvunwrap5` — `uvunwrap`
 - inputs: 0 ← `color8`
@@ -3287,614 +3074,13 @@ matchesdef = 0
 
 #### `/SignShapes/InsetTopBottom/switch4` — `switch`
 - inputs: 0 ← `transform15`; 1 ← `merge9`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddMainText")`
+- parms [defaults: consensus(n=1222)]: `input` = 1
 
 #### `/SignShapes/InsetTopBottom/SignOut` — `null`
 - inputs: 0 ← `switch4`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-### Network `/SignShapes/Rectangular` (152 nodes, context Sop)
-
-- dots: __dot1 ← transform8 0 1; __dot2 ← transform7 0 1; __dot3 ← MainSignBaseOut 0 1; __dot4 ← MainSignBaseOut1 0 1; __dot5 ← MainSignBaseOut2 0 1; __dot6 ← MainSignBaseOut3 0 1
-- network boxes: `__netbox1`
-
-#### `/SignShapes/Rectangular/grid1` — `grid`
-- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = ƒ`ch("../../../Rec_MainSignWidth")` ƒ`ch("../../../Rec_MainSignHeight")` · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
-
-#### `/SignShapes/Rectangular/transform1` — `xform`
-- inputs: 0 ← `grid1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMAX` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/grid2` — `grid`
-- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = ƒ`ch("../grid1/sizex") * 0.5` ƒ`ch("../../../Rec_SignTopHeight")` · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
-
-#### `/SignShapes/Rectangular/transform2` — `xform`
-- inputs: 0 ← `grid2`
-- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMIN` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/add1` — `add`
-- parms [defaults: consensus(n=450)]: `points` = 8 · `closedall` = "on" · `usept0` = "on" · `pt1` = 0 ƒ`ch("../grid2/sizey")*0.8` 0 · `pt2` = 0.1 ƒ`ch("pt1y")` 0 · `pt3` = ƒ`ch("pt2x")` ƒ`ch("pt1y")*.66` 0 · `pt4` = ƒ`ch("pt3x")*2` ƒ`ch("pt3y")` 0 · `pt5` = ƒ`ch("pt4x")` ƒ`ch("pt1y")*.33` 0 · `pt6` = ƒ`ch("pt5x")+ch("../add1/pt2x")` ƒ`ch("pt5y")` 0 · `pt7` = ƒ`ch("pt6x")` 0 0
-
-#### `/SignShapes/Rectangular/SignMainFace` — `groupcreate`
-- inputs: 0 ← `transform1`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/SignTopFace` — `groupcreate`
-- inputs: 0 ← `transform2`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/SignTopBase` — `null`
-- inputs: 0 ← `SignTopFace`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/transform4` — `xform`
-- inputs: 0 ← `add1`
-- parms [defaults: consensus(n=3618)]: `t` = ƒ`bbox("../SignTopBase", D_XMAX)` 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/PointBev1` — `groupcreate`
-- inputs: 0 ← `transform4`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `basegroup` = "2 4 6" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/polybevel1` — `polybevel::3.0`
-- inputs: 0 ← `PointBev1`
-- parms [defaults: consensus(n=385)]: `group` = PointBev1 · `grouptype` = "points" · `offset` = 0.04 · `filletshape` = "round" · `divisions` = 12
-
-#### `/SignShapes/Rectangular/mirror1` — `mirror`
-- inputs: 0 ← `polybevel1`
-- parms: `group` = "" · `operation` = "all" · `dirtype` = "direction" · `t` = 0 0 0 · `r` = 0 0 0 · `origin` = 0 0 0 · `dir` = 1 0 0 · `dist` = 0 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.999999747378752e-5 · `consolidateunshared` = "on" · `createoutputgroup` = "off" · `outputgroup` = mirror
-
-#### `/SignShapes/Rectangular/SignTopDetail_01` — `groupcreate`
-- inputs: 0 ← `mirror1`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/merge1` — `merge`
-- inputs: 0 ← `SignMainFace`; 1 ← `SignTopBase`; 2 ← `SignTopDetail_01`
-
-#### `/SignShapes/Rectangular/transform5` — `xform`
-- inputs: 0 ← `merge1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMIN` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/grid3` — `grid`
-- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = ƒ`ch("../grid1/sizex")*.75` ƒ`ch("../../../Rec_SignLowerHeight")` · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
-
-#### `/SignShapes/Rectangular/transform6` — `xform`
-- inputs: 0 ← `grid3`
-- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMAX` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/SignBottomFace` — `groupcreate`
-- inputs: 0 ← `transform6`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/SignTopBase1` — `null`
-- inputs: 0 ← `SignBottomFace`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/SignTopBase2` — `null`
-- inputs: 0 ← `transform5`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/merge2` — `merge`
-- inputs: 0 ← `SignTopBase2`; 1 ← `SignTopBase1`
-
-#### `/SignShapes/Rectangular/delete1` — `delete`
-- inputs: 0 ← `merge2`
-- parms [defaults: consensus(n=3347)]: `group` = SignMainFace · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/polyextrude1` — `polyextrude::2.0`
-- inputs: 0 ← `delete1`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../../../REC_SignDepth")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude2` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude1`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = ƒ`ch("../../../REC_SignCasingEdge")` · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude3` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude2`
-- parms [defaults: consensus(n=2149)]: `group` = "SignMainFace extrudeBack" · `dist` = ƒ`-ch("../../../REC_SignCasingDepth")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/MainSignBaseOut` — `null`
-- inputs: 0 ← `polyextrude3`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete6` — `delete`
-- inputs: 0 ← `MainSignBaseOut`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/delete7` — `delete`
-- inputs: 0 ← `delete6`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap2` — `uvunwrap`
-- inputs: 0 ← `delete7`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/delete8` — `delete`
-- inputs: 0 ← `delete6`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap3` — `uvunwrap`
-- inputs: 0 ← `delete8`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/merge7` — `merge`
-- inputs: 0 ← `uvunwrap2`; 1 ← `uvunwrap3`
-
-#### `/SignShapes/Rectangular/uvtransform1` — `uvtransform::2.0`
-- inputs: 0 ← `merge7`
-- parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
-
-#### `/SignShapes/Rectangular/groupdelete1` — `groupdelete`
-- inputs: 0 ← `uvtransform1`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/attribcreate1` — `attribcreate::2.0`
-- inputs: 0 ← `groupdelete1`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
-
-#### `/SignShapes/Rectangular/color1` — `color`
-- inputs: 0 ← `attribcreate1`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../REC_MainSignr")` ƒ`ch("../../../REC_MainSigng")` ƒ`ch("../../../REC_MainSignb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/MainSignFrontFaces` — `null`
-- inputs: 0 ← `color1`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete5` — `delete`
-- inputs: 0 ← `(__dot3)`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/EdgeBev1` — `groupcreate`
-- inputs: 0 ← `delete5`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
-
-#### `/SignShapes/Rectangular/polybevel2` — `polybevel::3.0`
-- inputs: 0 ← `EdgeBev1`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.004 · `filletshape` = "round" · `divisions` = 1
-
-#### `/SignShapes/Rectangular/groupdelete2` — `groupdelete`
-- inputs: 0 ← `polybevel2`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/uvunwrap1` — `uvunwrap`
-- inputs: 0 ← `groupdelete2`
-- parms [defaults: consensus(n=702)]: `spacing` = 2
-
-#### `/SignShapes/Rectangular/attribcreate2` — `attribcreate::2.0`
-- inputs: 0 ← `uvunwrap1`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
-
-#### `/SignShapes/Rectangular/color2` — `color`
-- inputs: 0 ← `attribcreate2`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../REC_MainSignCasingr")` ƒ`ch("../../../REC_MainSignCasingg")` ƒ`ch("../../../REC_MainSignCasingb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/merge8` — `merge`
-- inputs: 0 ← `MainSignFrontFaces`; 1 ← `color2`
-
-#### `/SignShapes/Rectangular/transform10` — `xform`
-- inputs: 0 ← `merge8`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/MainSignOut` — `null` [display, render]
-- inputs: 0 ← `transform10`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete2` — `delete`
-- inputs: 0 ← `merge2`
-- parms [defaults: consensus(n=3347)]: `group` = SignTopFace · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/polyextrude5` — `polyextrude::2.0`
-- inputs: 0 ← `delete2`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../polyextrude1/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude6` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude5`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = ƒ`ch("../polyextrude2/inset")` · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude4` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude6`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = ƒ`ch("../polyextrude3/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/MainSignBaseOut1` — `null`
-- inputs: 0 ← `polyextrude4`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete12` — `delete`
-- inputs: 0 ← `MainSignBaseOut1`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/delete11` — `delete`
-- inputs: 0 ← `delete12`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap5` — `uvunwrap`
-- inputs: 0 ← `delete11`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/delete10` — `delete`
-- inputs: 0 ← `delete12`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap6` — `uvunwrap`
-- inputs: 0 ← `delete10`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/merge10` — `merge`
-- inputs: 0 ← `uvunwrap5`; 1 ← `uvunwrap6`
-
-#### `/SignShapes/Rectangular/uvtransform2` — `uvtransform::2.0`
-- inputs: 0 ← `merge10`
-- parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
-
-#### `/SignShapes/Rectangular/groupdelete4` — `groupdelete`
-- inputs: 0 ← `uvtransform2`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/attribcreate4` — `attribcreate::2.0`
-- inputs: 0 ← `groupdelete4`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
-
-#### `/SignShapes/Rectangular/color3` — `color`
-- inputs: 0 ← `attribcreate4`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../REC_TopCenterr")` ƒ`ch("../../../REC_TopCenterg")` ƒ`ch("../../../REC_TopCenterb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/MainSignTopFaces` — `null`
-- inputs: 0 ← `color3`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete9` — `delete`
-- inputs: 0 ← `(__dot4)`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/EdgeBev2` — `groupcreate`
-- inputs: 0 ← `delete9`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
-
-#### `/SignShapes/Rectangular/polybevel3` — `polybevel::3.0`
-- inputs: 0 ← `EdgeBev2`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.004 · `filletshape` = "round" · `divisions` = 1
-
-#### `/SignShapes/Rectangular/groupdelete3` — `groupdelete`
-- inputs: 0 ← `polybevel3`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/uvunwrap4` — `uvunwrap`
-- inputs: 0 ← `groupdelete3`
-- parms [defaults: consensus(n=702)]: `spacing` = 2
-
-#### `/SignShapes/Rectangular/attribcreate3` — `attribcreate::2.0`
-- inputs: 0 ← `uvunwrap4`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
-
-#### `/SignShapes/Rectangular/color4` — `color`
-- inputs: 0 ← `attribcreate3`
-- parms: `class` = 3 · `color` = 0.5 0.5 0.5 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/merge9` — `merge`
-- inputs: 0 ← `MainSignTopFaces`; 1 ← `color4`
-
-#### `/SignShapes/Rectangular/transform11` — `xform`
-- inputs: 0 ← `merge9`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/MainSignOut1` — `null`
-- inputs: 0 ← `transform11`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/transform9` — `xform`
-- inputs: 0 ← `MainSignOut1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/merge3` — `merge`
-- inputs: 0 ← `MainSignOut`; 1 ← `transform9`
-
-#### `/SignShapes/Rectangular/switch1` — `switch`
-- inputs: 0 ← `MainSignOut`; 1 ← `merge3`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddTopSign")`
-
-#### `/SignShapes/Rectangular/merge4` — `merge`
-- inputs: 0 ← `switch1`; 1 ← `(__dot2)`
-
-#### `/SignShapes/Rectangular/switch2` — `switch`
-- inputs: 0 ← `switch1`; 1 ← `merge4`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddTopDetails2")`
-
-#### `/SignShapes/Rectangular/merge5` — `merge`
-- inputs: 0 ← `switch2`; 1 ← `(__dot1)`
-
-#### `/SignShapes/Rectangular/switch3` — `switch`
-- inputs: 0 ← `switch2`; 1 ← `merge5`
-- parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddBottomSign")`
-
-#### `/SignShapes/Rectangular/SignAssembled` — `null`
-- inputs: 0 ← `switch3`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/AttatchPointsIn` — `object_merge`
-- parms [defaults: consensus(n=1703)]: `xformtype` = "object" · `objpath1` = ../AttatchPointsOut
-
-#### `/SignShapes/Rectangular/merge15` — `merge`
-- inputs: 0 ← `SignAssembled`; 1 ← `AttatchPointsIn`
-
-#### `/SignShapes/Rectangular/transform14` — `xform`
-- inputs: 0 ← `merge15`
-- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMIN` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/output0` — `output`
-- inputs: 0 ← `transform14`
-- parms: `outputidx` = 0
-
-#### `/SignShapes/Rectangular/delete3` — `delete`
-- inputs: 0 ← `merge2`
-- parms [defaults: consensus(n=3347)]: `group` = SignTopDetail_01 · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/polyextrude8` — `polyextrude::2.0`
-- inputs: 0 ← `delete3`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../polyextrude1/dist")*0.8` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude9` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude8`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = ƒ`ch("../polyextrude2/inset")` · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude7` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude9`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = ƒ`ch("../polyextrude3/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/delete4` — `delete`
-- inputs: 0 ← `merge2`
-- parms [defaults: consensus(n=3347)]: `group` = SignBottomFace · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/polyextrude11` — `polyextrude::2.0`
-- inputs: 0 ← `delete4`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../polyextrude1/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude12` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude11`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = ƒ`ch("../polyextrude2/inset")` · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/polyextrude10` — `polyextrude::2.0`
-- inputs: 0 ← `polyextrude12`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = ƒ`ch("../polyextrude3/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
-
-#### `/SignShapes/Rectangular/MainSignBaseOut2` — `null`
-- inputs: 0 ← `polyextrude7`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete14` — `delete`
-- inputs: 0 ← `MainSignBaseOut2`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/delete15` — `delete`
-- inputs: 0 ← `delete14`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap8` — `uvunwrap`
-- inputs: 0 ← `delete15`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/delete16` — `delete`
-- inputs: 0 ← `delete14`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap7` — `uvunwrap`
-- inputs: 0 ← `delete16`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/merge11` — `merge`
-- inputs: 0 ← `uvunwrap8`; 1 ← `uvunwrap7`
-
-#### `/SignShapes/Rectangular/uvtransform3` — `uvtransform::2.0`
-- inputs: 0 ← `merge11`
-- parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
-
-#### `/SignShapes/Rectangular/groupdelete5` — `groupdelete`
-- inputs: 0 ← `uvtransform3`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/attribcreate5` — `attribcreate::2.0`
-- inputs: 0 ← `groupdelete5`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
-
-#### `/SignShapes/Rectangular/color6` — `color`
-- inputs: 0 ← `attribcreate5`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../REC_TopSidesr")` ƒ`ch("../../../REC_TopSidesg")` ƒ`ch("../../../REC_TopSidesb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/uvtexture1` — `texture`
-- inputs: 0 ← `color6`
-- parms [defaults: consensus(n=204)]: `uvattrib` = uv · `type` = "texture" · `axis` = "z" · `coord` = "point" · `s` = 1 1 1
-
-#### `/SignShapes/Rectangular/delete13` — `delete`
-- inputs: 0 ← `(__dot5)`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/EdgeBev3` — `groupcreate`
-- inputs: 0 ← `delete13`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
-
-#### `/SignShapes/Rectangular/polybevel4` — `polybevel::3.0`
-- inputs: 0 ← `EdgeBev3`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.004 · `filletshape` = "round" · `divisions` = 1
-
-#### `/SignShapes/Rectangular/groupdelete6` — `groupdelete`
-- inputs: 0 ← `polybevel4`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/uvunwrap9` — `uvunwrap`
-- inputs: 0 ← `groupdelete6`
-- parms [defaults: consensus(n=702)]: `spacing` = 2
-
-#### `/SignShapes/Rectangular/attribcreate6` — `attribcreate::2.0`
-- inputs: 0 ← `uvunwrap9`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
-
-#### `/SignShapes/Rectangular/color5` — `color`
-- inputs: 0 ← `attribcreate6`
-- parms: `class` = 3 · `color` = 0.5 0.5 0.5 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/merge12` — `merge`
-- inputs: 0 ← `uvtexture1`; 1 ← `color5`
-
-#### `/SignShapes/Rectangular/transform12` — `xform`
-- inputs: 0 ← `merge12`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/MainSignOut2` — `null`
-- inputs: 0 ← `transform12`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/transform7` — `xform`
-- inputs: 0 ← `MainSignOut2`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/MainSignBaseOut3` — `null`
-- inputs: 0 ← `polyextrude10`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete19` — `delete`
-- inputs: 0 ← `MainSignBaseOut3`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/delete17` — `delete`
-- inputs: 0 ← `delete19`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap12` — `uvunwrap`
-- inputs: 0 ← `delete17`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/delete18` — `delete`
-- inputs: 0 ← `delete19`
-- parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/uvunwrap11` — `uvunwrap`
-- inputs: 0 ← `delete18`
-- parms [defaults: consensus(n=702)]: `spacing` = 0
-
-#### `/SignShapes/Rectangular/merge13` — `merge`
-- inputs: 0 ← `uvunwrap12`; 1 ← `uvunwrap11`
-
-#### `/SignShapes/Rectangular/uvtransform4` — `uvtransform::2.0`
-- inputs: 0 ← `merge13`
-- parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
-
-#### `/SignShapes/Rectangular/groupdelete8` — `groupdelete`
-- inputs: 0 ← `uvtransform4`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/attribcreate7` — `attribcreate::2.0`
-- inputs: 0 ← `groupdelete8`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
-
-#### `/SignShapes/Rectangular/color7` — `color`
-- inputs: 0 ← `attribcreate7`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../REC_Bottomr")` ƒ`ch("../../../REC_Bottomg")` ƒ`ch("../../../REC_Bottomb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/BottomFaces` — `null`
-- inputs: 0 ← `color7`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/delete20` — `delete`
-- inputs: 0 ← `(__dot6)`
-- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
-
-#### `/SignShapes/Rectangular/EdgeBev4` — `groupcreate`
-- inputs: 0 ← `delete20`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
-
-#### `/SignShapes/Rectangular/polybevel5` — `polybevel::3.0`
-- inputs: 0 ← `EdgeBev4`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.004 · `filletshape` = "round" · `divisions` = 1
-
-#### `/SignShapes/Rectangular/groupdelete7` — `groupdelete`
-- inputs: 0 ← `polybevel5`
-- parms [defaults: consensus(n=1061)]: `group1` = *
-
-#### `/SignShapes/Rectangular/uvunwrap10` — `uvunwrap`
-- inputs: 0 ← `groupdelete7`
-- parms [defaults: consensus(n=702)]: `spacing` = 2
-
-#### `/SignShapes/Rectangular/attribcreate8` — `attribcreate::2.0`
-- inputs: 0 ← `uvunwrap10`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
-
-#### `/SignShapes/Rectangular/color8` — `color`
-- inputs: 0 ← `attribcreate8`
-- parms: `class` = 3 · `color` = 0.5 0.5 0.5 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
-
-#### `/SignShapes/Rectangular/merge14` — `merge`
-- inputs: 0 ← `BottomFaces`; 1 ← `color8`
-
-#### `/SignShapes/Rectangular/transform13` — `xform`
-- inputs: 0 ← `merge14`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/MainSignOut3` — `null`
-- inputs: 0 ← `transform13`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/transform8` — `xform`
-- inputs: 0 ← `MainSignOut3`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
-
-#### `/SignShapes/Rectangular/AttachPointRight` — `add`
-- parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`bbox("../MainSignOut", D_XMIN)` ƒ`centroid("../MainSignOut", D_Y)` 0
-
-#### `/SignShapes/Rectangular/AttachPointRight1` — `add`
-- parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`bbox("../MainSignOut", D_XMAX)` ƒ`centroid("../MainSignOut", D_Y)` 0
-
-#### `/SignShapes/Rectangular/attribwrangle1` — `attribwrangle`
-- inputs: 0 ← `AttachPointRight`
-- parms: `snippet` = "@N = {-1.0, 0.0, 0.0};" · `bindings` = 0 · `groupbindings` = 0
-
-#### `/SignShapes/Rectangular/attribwrangle2` — `attribwrangle`
-- inputs: 0 ← `AttachPointRight1`
-- parms: `snippet` = "@N = {1.0, 0.0, 0.0};" · `bindings` = 0 · `groupbindings` = 0
-
-#### `/SignShapes/Rectangular/PointRight` — `groupcreate`
-- inputs: 0 ← `attribwrangle1`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/PointLeft` — `groupcreate`
-- inputs: 0 ← `attribwrangle2`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/AttachPointRight2` — `add`
-- parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`centroid("../MainSignOut", D_X)` ƒ`bbox("../SignAssembled", D_YMIN)` 0
-
-#### `/SignShapes/Rectangular/attribwrangle3` — `attribwrangle`
-- inputs: 0 ← `AttachPointRight2`
-- parms: `snippet` = "@N = {0.0, -1.0, 0.0};" · `bindings` = 0 · `groupbindings` = 0
-
-#### `/SignShapes/Rectangular/PointBottom` — `groupcreate`
-- inputs: 0 ← `attribwrangle3`
-- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
-
-#### `/SignShapes/Rectangular/merge6` — `merge`
-- inputs: 0 ← `PointRight`; 1 ← `PointLeft`; 2 ← `PointBottom`
-
-#### `/SignShapes/Rectangular/AttatchPointsOut` — `null`
-- inputs: 0 ← `merge6`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-#### `/SignShapes/Rectangular/attribvop1` — `attribvop`
-- inputs: 0 ← `uvtexture1`
-- parms [defaults: consensus(n=121)]: `bindgroup` = "" · `bindgrouptype` = "guess" · `bindclass` = "point" · `vex_numcount` = 10 · `vex_threadjobsize` = 1024 · `vexsrc` = "myself" · `shoppath` = "" · `script` = null · `clear` = 0 · `vexsnippet` = "" · `vex_strict` = "off" · `vex_exportlist` = * · `vex_strictvariables` = "on" · `vop_compiler` = "vcc -q $VOP_INCLUDEPATH -o $VOP_OBJECTFILE -e $VOP_ERRORFILE $VOP_SOURCEFILE" · `vop_forcecompile` = 0 · `vex_cwdpath` = "" · `vex_outputmask` = * · `vex_multithread` = "on" · `vex_precision` = auto · `autobind` = "on" · `groupautobind` = "on" · `vex_updatenmls` = "off" · `vex_matchattrib` = id · `vex_inplace` = "off" · `vex_selectiongroup` = ""
-- spare parms: `bindgroup`, `bindgrouptype`, `bindclass`, `vex_numcount`, `vex_threadjobsize`, `vexsrc`, `shoppath`, `script`, `clear`, `vexsnippet`, `vex_strict`, `vex_exportlist`, `vop_compiler`, `vop_forcecompile`, `vex_cwdpath`, `vex_outputmask`, `vex_multithread`, `vex_precision`, `autobind`, `bindings`, `bindname#`, `bindparm#`, `groupautobind`, `groupbindings`, `bindgroupname#`, `bindgroupparm#`, `vex_updatenmls`, `vex_matchattrib`, `vex_inplace`, `vex_selectiongroup`, `ptnum`, `vtxnum`, `primnum`, `id`, `numpt`, `numvtx`, `numprim`, `Time`, `TimeInc`, `Frame`, `life`, `age`, `OpInput2`, `OpInput3`, `OpInput4`, `OpInput1`, `uv`, `P`, `v`, `force`, `Cd`, `N`, `st`, `vex_strictvariables`
-
-#### `/SignShapes/Rectangular/TopDetailFaces` — `null`
-- inputs: 0 ← `attribvop1`
-- parms: `copyinput` = "on" · `cacheinput` = "off"
-
-### Network `/SignShapes/Rectangular/attribvop1` (3 nodes, context Vop)
-
-
-#### `/SignShapes/Rectangular/attribvop1/geometryvopglobal1` — `geometryvopglobal::2.0` [display, render]
-
-#### `/SignShapes/Rectangular/attribvop1/uvcoords1` — `uvcoords::2.0`
-
-#### `/SignShapes/Rectangular/attribvop1/geometryvopoutput1` — `geometryvopoutput`
-- inputs: 0 ← `uvcoords1`
-
-### Network `/SignShapes/CreateArrows` (93 nodes, context Sop)
+### Network `/SignShapes/CreateArrows` (92 nodes, context Sop)
 
 - dots: __dot1 ← polyextrude3 0 1; __dot2 ← polyextrude10 0 1
 - network boxes: `__netbox1`, `__netbox2`
@@ -3934,7 +3120,7 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/polyextrude1` — `polyextrude::2.0`
 - inputs: 0 ← `transform5`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../../../ArrowSignDepth")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../../../MainSignDepth")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
 
 #### `/SignShapes/CreateArrows/polyextrude2` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude1`
@@ -3950,7 +3136,7 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/polyextrude4` — `polyextrude::2.0`
 - inputs: 0 ← `delete1`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.064 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.064000000000000001 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/CreateArrows/fuse1` — `fuse::2.0`
 - inputs: 0 ← `polyextrude4`
@@ -4051,17 +3237,13 @@ matchesdef = 0
 - inputs: 0 ← `groupdelete1`
 - parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = $OS
 
-#### `/SignShapes/CreateArrows/uvtexture2` — `texture`
-- inputs: 0 ← `SignArrows`
-- parms [defaults: consensus(n=204)]: `uvattrib` = uv · `type` = "texture" · `axis` = "z" · `coord` = "point" · `s` = 1 1 1
-
 #### `/SignShapes/CreateArrows/uvunwrap2` — `uvunwrap`
-- inputs: 0 ← `uvtexture2`
+- inputs: 0 ← `SignArrows`
 - parms [defaults: consensus(n=702)]: `spacing` = 2
 
 #### `/SignShapes/CreateArrows/color3` — `color`
 - inputs: 0 ← `uvunwrap2`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../ArrowFaceColorr")` ƒ`ch("../../../ArrowFaceColorg")` ƒ`ch("../../../ArrowFaceColorb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms: `class` = 3 · `color` = 0.99000000953674316 0.42471000552177429 0 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
 #### `/SignShapes/CreateArrows/merge2` — `merge`
 - inputs: 0 ← `SignArrowCasing`; 1 ← `color3`
@@ -4106,18 +3288,18 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/mirror1` — `mirror`
 - inputs: 0 ← `add2`
-- parms: `group` = "" · `operation` = "all" · `dirtype` = "direction" · `t` = 0 0 0 · `r` = 0 0 0 · `origin` = 0 0 0 · `dir` = 0 0 1 · `dist` = 0 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.999999747378752e-5 · `consolidateunshared` = "on" · `createoutputgroup` = "off" · `outputgroup` = mirror
+- parms: `group` = "" · `origin` = 0 0 0 · `dist` = 0 · `dir` = 0 0 1 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.9999997473787516e-05 · `createoutputgroup` = "off" · `outputgroup` = mirror
 
 #### `/SignShapes/CreateArrows/add3` — `add`
 - parms [defaults: consensus(n=450)]: `points` = 2 · `closedall` = "off" · `usept0` = "on" · `pt1` = ƒ`ch("../add2/pt1x")` 0 ƒ`ch("pt1x")`
 
 #### `/SignShapes/CreateArrows/transform6` — `xform`
 - inputs: 0 ← `add3`
-- parms [defaults: consensus(n=3618)]: `t` = -0.1 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = -0.10000000000000001 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/SignShapes/CreateArrows/mirror2` — `mirror`
 - inputs: 0 ← `transform6`
-- parms: `group` = "" · `operation` = "all" · `dirtype` = "direction" · `t` = 0 0 0 · `r` = 0 0 0 · `origin` = 0 0 0 · `dir` = 0 0 1 · `dist` = 0 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.999999747378752e-5 · `consolidateunshared` = "on" · `createoutputgroup` = "off" · `outputgroup` = mirror
+- parms: `group` = "" · `origin` = 0 0 0 · `dist` = 0 · `dir` = 0 0 1 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.9999997473787516e-05 · `createoutputgroup` = "off" · `outputgroup` = mirror
 
 #### `/SignShapes/CreateArrows/fuse3` — `fuse::2.0`
 - inputs: 0 ← `mirror2`
@@ -4125,7 +3307,7 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/polyextrude5` — `polyextrude::2.0`
 - inputs: 0 ← `fuse3`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0 · `xformfront` = "on" · `xformspace` = "global" · `translate` = -0.6 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0 · `xformfront` = "on" · `xformspace` = "global" · `translate` = -0.59999999999999998 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/CreateArrows/polyextrude7` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude5`
@@ -4180,11 +3362,11 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/polyextrude8` — `polyextrude::2.0`
 - inputs: 0 ← `reverse1`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.4 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.40000000000000002 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
 
 #### `/SignShapes/CreateArrows/polyextrude9` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude8`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = 0.04 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = 0.040000000000000001 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
 #### `/SignShapes/CreateArrows/polyextrude10` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude9`
@@ -4204,8 +3386,8 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/attribvop1` — `attribvop`
 - inputs: 0 ← `uvtexture1`
-- parms [defaults: consensus(n=121)]: `bindgroup` = "" · `bindgrouptype` = "guess" · `bindclass` = "point" · `vex_numcount` = 10 · `vex_threadjobsize` = 1024 · `vexsrc` = "myself" · `shoppath` = "" · `script` = null · `clear` = 0 · `vexsnippet` = "" · `vex_strict` = "off" · `vex_exportlist` = * · `vex_strictvariables` = "on" · `vop_compiler` = "vcc -q $VOP_INCLUDEPATH -o $VOP_OBJECTFILE -e $VOP_ERRORFILE $VOP_SOURCEFILE" · `vop_forcecompile` = 0 · `vex_cwdpath` = "" · `vex_outputmask` = * · `vex_multithread` = "on" · `vex_precision` = auto · `autobind` = "on" · `groupautobind` = "on" · `vex_updatenmls` = "off" · `vex_matchattrib` = id · `vex_inplace` = "off" · `vex_selectiongroup` = "" · `ramp` = ƒ`ch("../../../StraightArrowColor")` · `ramp1pos` = ƒ`ch("../../../StraightArrowColor1pos")` · `ramp1c` = ƒ`ch("../../../StraightArrowColor1cr")` ƒ`ch("../../../StraightArrowColor1cg")` ƒ`ch("../../../StraightArrowColor1cb")` · `ramp1interp` = ƒ`ch("../../../StraightArrowColor1interp")` · `ramp2pos` = ƒ`ch("../../../StraightArrowColor2pos")` · `ramp2c` = ƒ`ch("../../../StraightArrowColor2cr")` ƒ`ch("../../../StraightArrowColor2cg")` ƒ`ch("../../../StraightArrowColor2cb")` · `ramp2interp` = ƒ`ch("../../../StraightArrowColor2interp")`
-- spare parms: `bindgroup`, `bindgrouptype`, `bindclass`, `vex_numcount`, `vex_threadjobsize`, `vexsrc`, `shoppath`, `script`, `clear`, `vexsnippet`, `vex_strict`, `vex_exportlist`, `vop_compiler`, `vop_forcecompile`, `vex_cwdpath`, `vex_outputmask`, `vex_multithread`, `vex_precision`, `autobind`, `bindings`, `bindname#`, `bindparm#`, `groupautobind`, `groupbindings`, `bindgroupname#`, `bindgroupparm#`, `vex_updatenmls`, `vex_matchattrib`, `vex_inplace`, `vex_selectiongroup`, `ptnum`, `vtxnum`, `primnum`, `id`, `numpt`, `numvtx`, `numprim`, `Time`, `TimeInc`, `Frame`, `life`, `age`, `OpInput2`, `OpInput3`, `OpInput4`, `OpInput1`, `uv`, `P`, `v`, `force`, `Cd`, `N`, `st`, `ramp`, `vex_strictvariables`
+- parms [defaults: consensus(n=121)]: `bindgroup` = "" · `bindgrouptype` = "guess" · `bindclass` = "point" · `vex_numcount` = 10 · `vex_threadjobsize` = 1024 · `vexsrc` = "myself" · `shoppath` = "" · `script` = null · `clear` = 0 · `vexsnippet` = "" · `vex_strict` = "off" · `vex_exportlist` = * · `vop_compiler` = "vcc -q $VOP_INCLUDEPATH -o $VOP_OBJECTFILE -e $VOP_ERRORFILE $VOP_SOURCEFILE" · `vop_forcecompile` = 0 · `vex_cwdpath` = "" · `vex_outputmask` = * · `vex_multithread` = "on" · `vex_precision` = auto · `autobind` = "on" · `groupautobind` = "on" · `vex_updatenmls` = "off" · `vex_matchattrib` = id · `vex_inplace` = "off" · `vex_selectiongroup` = "" · `ramp` = ƒ`ch("../../../StraightArrowColor")` · `ramp1pos` = ƒ`ch("../../../StraightArrowColor1pos")` · `ramp1c` = ƒ`ch("../../../StraightArrowColor1cr")` ƒ`ch("../../../StraightArrowColor1cg")` ƒ`ch("../../../StraightArrowColor1cb")` · `ramp1interp` = ƒ`ch("../../../StraightArrowColor1interp")` · `ramp2pos` = ƒ`ch("../../../StraightArrowColor2pos")` · `ramp2c` = ƒ`ch("../../../StraightArrowColor2cr")` ƒ`ch("../../../StraightArrowColor2cg")` ƒ`ch("../../../StraightArrowColor2cb")` · `ramp2interp` = ƒ`ch("../../../StraightArrowColor2interp")`
+- spare parms: `bindgroup`, `bindgrouptype`, `bindclass`, `vex_numcount`, `vex_threadjobsize`, `vexsrc`, `shoppath`, `script`, `clear`, `vexsnippet`, `vex_strict`, `vex_exportlist`, `vop_compiler`, `vop_forcecompile`, `vex_cwdpath`, `vex_outputmask`, `vex_multithread`, `vex_precision`, `autobind`, `bindings`, `bindname#`, `bindparm#`, `groupautobind`, `groupbindings`, `bindgroupname#`, `bindgroupparm#`, `vex_updatenmls`, `vex_matchattrib`, `vex_inplace`, `vex_selectiongroup`, `ptnum`, `vtxnum`, `primnum`, `id`, `numpt`, `numvtx`, `numprim`, `Time`, `TimeInc`, `Frame`, `life`, `age`, `OpInput2`, `OpInput3`, `OpInput4`, `OpInput1`, `uv`, `P`, `v`, `force`, `Cd`, `N`, `st`, `ramp`
 
 #### `/SignShapes/CreateArrows/attribpromote1` — `attribpromote`
 - inputs: 0 ← `attribvop1`
@@ -4229,7 +3411,7 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/attribcreate1` — `attribcreate::2.0`
 - inputs: 0 ← `groupdelete3`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignArrows
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = ArrowFaces
 
 #### `/SignShapes/CreateArrows/uvunwrap3` — `uvunwrap`
 - inputs: 0 ← `color4`
@@ -4237,7 +3419,7 @@ matchesdef = 0
 
 #### `/SignShapes/CreateArrows/attribcreate2` — `attribcreate::2.0`
 - inputs: 0 ← `uvunwrap3`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignArrowCasing
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = ArrowCasing
 
 #### `/SignShapes/CreateArrows/merge5` — `merge`
 - inputs: 0 ← `attribcreate1`; 1 ← `attribcreate2`
@@ -4275,114 +3457,638 @@ matchesdef = 0
 #### `/SignShapes/CreateArrows/attribvop1/geometryvopoutput1` — `geometryvopoutput`
 - inputs: 3 ← `ramp1`
 
-### Network `/SignShapes/subnet1` (27 nodes, context Sop)
+### Network `/SignShapes/Rectangular` (160 nodes, context Sop)
 
-- dots: __dot3 ← MainSignBaseOut 0 1
+- dots: __dot1 ← transform8 0 1; __dot2 ← transform7 0 1; __dot3 ← MainSignBaseOut 0 1; __dot4 ← MainSignBaseOut1 0 1; __dot5 ← MainSignBaseOut2 0 1; __dot6 ← MainSignBaseOut3 0 1
+- network boxes: `__netbox1`
 
-#### `/SignShapes/subnet1/grid1` — `grid`
-- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = 0.6 3 · `t` = 0 0 0 · `r` = 0 0 0 · `rows` = 2 · `cols` = 2
+#### `/SignShapes/Rectangular/grid1` — `grid`
+- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = 2 1 · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
 
-#### `/SignShapes/subnet1/polyextrude1` — `polyextrude::2.0`
+#### `/SignShapes/Rectangular/transform1` — `xform`
 - inputs: 0 ← `grid1`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.2 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMAX` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/SignShapes/subnet1/polyextrude2` — `polyextrude::2.0`
+#### `/SignShapes/Rectangular/grid2` — `grid`
+- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = 1 0.5 · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
+
+#### `/SignShapes/Rectangular/transform2` — `xform`
+- inputs: 0 ← `grid2`
+- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMIN` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/add1` — `add`
+- parms [defaults: consensus(n=450)]: `points` = 8 · `closedall` = "on" · `usept0` = "on" · `pt1` = 0 ƒ`ch("../grid2/sizey")*0.8` 0 · `pt2` = 0.10000000000000001 ƒ`ch("pt1y")` 0 · `pt3` = ƒ`ch("pt2x")` ƒ`ch("pt1y")*.66` 0 · `pt4` = ƒ`ch("pt3x")*2` ƒ`ch("pt3y")` 0 · `pt5` = ƒ`ch("pt4x")` ƒ`ch("pt1y")*.33` 0 · `pt6` = ƒ`ch("pt5x")+ch("../add1/pt2x")` ƒ`ch("pt5y")` 0 · `pt7` = ƒ`ch("pt6x")` 0 0
+
+#### `/SignShapes/Rectangular/SignMainFace` — `groupcreate`
+- inputs: 0 ← `transform1`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/SignTopFace` — `groupcreate`
+- inputs: 0 ← `transform2`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/SignTopBase` — `null`
+- inputs: 0 ← `SignTopFace`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/transform4` — `xform`
+- inputs: 0 ← `add1`
+- parms [defaults: consensus(n=3618)]: `t` = ƒ`bbox("../SignTopBase", D_XMAX)` 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/PointBev1` — `groupcreate`
+- inputs: 0 ← `transform4`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `basegroup` = "2 4 6" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/polybevel1` — `polybevel::3.0`
+- inputs: 0 ← `PointBev1`
+- parms [defaults: consensus(n=385)]: `group` = PointBev1 · `grouptype` = "points" · `offset` = 0.040000000000000001 · `filletshape` = "round" · `divisions` = 12
+
+#### `/SignShapes/Rectangular/mirror1` — `mirror`
+- inputs: 0 ← `polybevel1`
+- parms: `group` = "" · `origin` = 0 0 0 · `dist` = 0 · `dir` = 1 0 0 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.9999997473787516e-05 · `createoutputgroup` = "off" · `outputgroup` = mirror
+
+#### `/SignShapes/Rectangular/SignTopDetail_01` — `groupcreate`
+- inputs: 0 ← `mirror1`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/merge1` — `merge`
+- inputs: 0 ← `SignMainFace`; 1 ← `SignTopBase`; 2 ← `SignTopDetail_01`
+
+#### `/SignShapes/Rectangular/transform5` — `xform`
+- inputs: 0 ← `merge1`
+- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMIN` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/grid3` — `grid`
+- parms [defaults: consensus(n=220)]: `orient` = "xy" · `size` = ƒ`ch("../grid1/sizex")*.75` 0.20000000000000001 · `t` = 0 0 0 · `r` = 0 180 0 · `rows` = 2 · `cols` = 2
+
+#### `/SignShapes/Rectangular/transform6` — `xform`
+- inputs: 0 ← `grid3`
+- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMAX` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/SignBottomFace` — `groupcreate`
+- inputs: 0 ← `transform6`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/SignTopBase1` — `null`
+- inputs: 0 ← `SignBottomFace`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/SignTopBase2` — `null`
+- inputs: 0 ← `transform5`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/merge2` — `merge`
+- inputs: 0 ← `SignTopBase2`; 1 ← `SignTopBase1`
+
+#### `/SignShapes/Rectangular/delete1` — `delete`
+- inputs: 0 ← `merge2`
+- parms [defaults: consensus(n=3347)]: `group` = SignMainFace · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/polyextrude1` — `polyextrude::2.0`
+- inputs: 0 ← `delete1`
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.40000000000000002 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/polyextrude2` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude1`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = 0.03 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = 0.02 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
-#### `/SignShapes/subnet1/polyextrude3` — `polyextrude::2.0`
+#### `/SignShapes/Rectangular/polyextrude3` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude2`
-- parms [defaults: consensus(n=2149)]: `group` = "extrudeFront extrudeBack" · `dist` = -0.02 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "SignMainFace extrudeBack" · `dist` = -0.02 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
-#### `/SignShapes/subnet1/MainSignBaseOut` — `null`
+#### `/SignShapes/Rectangular/MainSignBaseOut` — `null`
 - inputs: 0 ← `polyextrude3`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-#### `/SignShapes/subnet1/delete6` — `delete`
+#### `/SignShapes/Rectangular/delete6` — `delete`
 - inputs: 0 ← `MainSignBaseOut`
 - parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
 
-#### `/SignShapes/subnet1/delete7` — `delete`
+#### `/SignShapes/Rectangular/delete7` — `delete`
 - inputs: 0 ← `delete6`
 - parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
 
-#### `/SignShapes/subnet1/uvunwrap2` — `uvunwrap`
+#### `/SignShapes/Rectangular/uvunwrap2` — `uvunwrap`
 - inputs: 0 ← `delete7`
 - parms [defaults: consensus(n=702)]: `spacing` = 0
 
-#### `/SignShapes/subnet1/delete8` — `delete`
+#### `/SignShapes/Rectangular/delete8` — `delete`
 - inputs: 0 ← `delete6`
 - parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
 
-#### `/SignShapes/subnet1/uvunwrap3` — `uvunwrap`
+#### `/SignShapes/Rectangular/uvunwrap3` — `uvunwrap`
 - inputs: 0 ← `delete8`
 - parms [defaults: consensus(n=702)]: `spacing` = 0
 
-#### `/SignShapes/subnet1/merge7` — `merge`
+#### `/SignShapes/Rectangular/merge7` — `merge`
 - inputs: 0 ← `uvunwrap2`; 1 ← `uvunwrap3`
 
-#### `/SignShapes/subnet1/uvtransform1` — `uvtransform::2.0`
+#### `/SignShapes/Rectangular/uvtransform1` — `uvtransform::2.0`
 - inputs: 0 ← `merge7`
 - parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
 
-#### `/SignShapes/subnet1/groupdelete1` — `groupdelete`
+#### `/SignShapes/Rectangular/groupdelete1` — `groupdelete`
 - inputs: 0 ← `uvtransform1`
 - parms [defaults: consensus(n=1061)]: `group1` = *
 
-#### `/SignShapes/subnet1/SignFaceMain` — `attribcreate::2.0`
+#### `/SignShapes/Rectangular/attribcreate1` — `attribcreate::2.0`
 - inputs: 0 ← `groupdelete1`
-- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = `opname(".")
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
 
-#### `/SignShapes/subnet1/color1` — `color`
-- inputs: 0 ← `SignFaceMain`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../REC_MainSignr")` ƒ`ch("../../../REC_MainSigng")` ƒ`ch("../../../REC_MainSignb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+#### `/SignShapes/Rectangular/color1` — `color`
+- inputs: 0 ← `attribcreate1`
+- parms: `class` = 3 · `color` = 0.27399998903274536 0.63699996471405029 1 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
-#### `/SignShapes/subnet1/MainSignFrontFaces` — `null`
+#### `/SignShapes/Rectangular/material1` — `material` [display, render]
 - inputs: 0 ← `color1`
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/Sign_RectangularMainSign
+
+#### `/SignShapes/Rectangular/MainSignFrontFaces` — `null`
+- inputs: 0 ← `material1`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-#### `/SignShapes/subnet1/delete5` — `delete`
+#### `/SignShapes/Rectangular/delete5` — `delete`
 - inputs: 0 ← `(__dot3)`
 - parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
 
-#### `/SignShapes/subnet1/EdgeBev1` — `groupcreate`
+#### `/SignShapes/Rectangular/EdgeBev1` — `groupcreate`
 - inputs: 0 ← `delete5`
 - parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
 
-#### `/SignShapes/subnet1/polybevel2` — `polybevel::3.0`
+#### `/SignShapes/Rectangular/polybevel2` — `polybevel::3.0`
 - inputs: 0 ← `EdgeBev1`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.004 · `filletshape` = "round" · `divisions` = 4
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.0040000000000000001 · `filletshape` = "round" · `divisions` = 1
 
-#### `/SignShapes/subnet1/groupdelete2` — `groupdelete`
+#### `/SignShapes/Rectangular/groupdelete2` — `groupdelete`
 - inputs: 0 ← `polybevel2`
 - parms [defaults: consensus(n=1061)]: `group1` = *
 
-#### `/SignShapes/subnet1/uvunwrap1` — `uvunwrap`
+#### `/SignShapes/Rectangular/uvunwrap1` — `uvunwrap`
 - inputs: 0 ← `groupdelete2`
 - parms [defaults: consensus(n=702)]: `spacing` = 2
 
-#### `/SignShapes/subnet1/attribcreate2` — `attribcreate::2.0`
+#### `/SignShapes/Rectangular/attribcreate2` — `attribcreate::2.0`
 - inputs: 0 ← `uvunwrap1`
 - parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
 
-#### `/SignShapes/subnet1/color2` — `color`
+#### `/SignShapes/Rectangular/material2` — `material`
 - inputs: 0 ← `attribcreate2`
-- parms: `class` = 3 · `color` = ƒ`ch("../../../REC_MainSignCasingr")` ƒ`ch("../../../REC_MainSignCasingg")` ƒ`ch("../../../REC_MainSignCasingb")` · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/SignMetal
 
-#### `/SignShapes/subnet1/merge8` — `merge`
+#### `/SignShapes/Rectangular/color2` — `color`
+- inputs: 0 ← `material2`
+- parms: `class` = 3 · `color` = 0.5 0.5 0.5 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+
+#### `/SignShapes/Rectangular/merge8` — `merge`
 - inputs: 0 ← `MainSignFrontFaces`; 1 ← `color2`
 
-#### `/SignShapes/subnet1/transform10` — `xform`
+#### `/SignShapes/Rectangular/transform10` — `xform`
 - inputs: 0 ← `merge8`
 - parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/SignShapes/subnet1/MainSignOut` — `null`
+#### `/SignShapes/Rectangular/MainSignOut` — `null`
 - inputs: 0 ← `transform10`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-#### `/SignShapes/subnet1/output0` — `output` [display, render]
-- inputs: 0 ← `MainSignOut`
+#### `/SignShapes/Rectangular/delete2` — `delete`
+- inputs: 0 ← `merge2`
+- parms [defaults: consensus(n=3347)]: `group` = SignTopFace · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/polyextrude5` — `polyextrude::2.0`
+- inputs: 0 ← `delete2`
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../polyextrude1/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/polyextrude6` — `polyextrude::2.0`
+- inputs: 0 ← `polyextrude5`
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = ƒ`ch("../polyextrude2/inset")` · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/polyextrude4` — `polyextrude::2.0`
+- inputs: 0 ← `polyextrude6`
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = ƒ`ch("../polyextrude3/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/MainSignBaseOut1` — `null`
+- inputs: 0 ← `polyextrude4`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/delete12` — `delete`
+- inputs: 0 ← `MainSignBaseOut1`
+- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/delete11` — `delete`
+- inputs: 0 ← `delete12`
+- parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/uvunwrap5` — `uvunwrap`
+- inputs: 0 ← `delete11`
+- parms [defaults: consensus(n=702)]: `spacing` = 0
+
+#### `/SignShapes/Rectangular/delete10` — `delete`
+- inputs: 0 ← `delete12`
+- parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/uvunwrap6` — `uvunwrap`
+- inputs: 0 ← `delete10`
+- parms [defaults: consensus(n=702)]: `spacing` = 0
+
+#### `/SignShapes/Rectangular/merge10` — `merge`
+- inputs: 0 ← `uvunwrap5`; 1 ← `uvunwrap6`
+
+#### `/SignShapes/Rectangular/uvtransform2` — `uvtransform::2.0`
+- inputs: 0 ← `merge10`
+- parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
+
+#### `/SignShapes/Rectangular/groupdelete4` — `groupdelete`
+- inputs: 0 ← `uvtransform2`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Rectangular/attribcreate4` — `attribcreate::2.0`
+- inputs: 0 ← `groupdelete4`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
+
+#### `/SignShapes/Rectangular/color3` — `color`
+- inputs: 0 ← `attribcreate4`
+- parms: `class` = 3 · `color` = 0.27399998903274536 0.63699996471405029 1 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+
+#### `/SignShapes/Rectangular/material3` — `material`
+- inputs: 0 ← `color3`
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/Sign_RectangularTopSign
+
+#### `/SignShapes/Rectangular/MainSignTopFaces` — `null`
+- inputs: 0 ← `material3`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/delete9` — `delete`
+- inputs: 0 ← `(__dot4)`
+- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/EdgeBev2` — `groupcreate`
+- inputs: 0 ← `delete9`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
+
+#### `/SignShapes/Rectangular/polybevel3` — `polybevel::3.0`
+- inputs: 0 ← `EdgeBev2`
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.0040000000000000001 · `filletshape` = "round" · `divisions` = 1
+
+#### `/SignShapes/Rectangular/groupdelete3` — `groupdelete`
+- inputs: 0 ← `polybevel3`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Rectangular/uvunwrap4` — `uvunwrap`
+- inputs: 0 ← `groupdelete3`
+- parms [defaults: consensus(n=702)]: `spacing` = 2
+
+#### `/SignShapes/Rectangular/attribcreate3` — `attribcreate::2.0`
+- inputs: 0 ← `uvunwrap4`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
+
+#### `/SignShapes/Rectangular/color4` — `color`
+- inputs: 0 ← `attribcreate3`
+- parms: `class` = 3 · `color` = 0.5 0.5 0.5 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+
+#### `/SignShapes/Rectangular/material6` — `material`
+- inputs: 0 ← `color4`
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/SignMetal
+
+#### `/SignShapes/Rectangular/merge9` — `merge`
+- inputs: 0 ← `MainSignTopFaces`; 1 ← `material6`
+
+#### `/SignShapes/Rectangular/transform11` — `xform`
+- inputs: 0 ← `merge9`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/MainSignOut1` — `null`
+- inputs: 0 ← `transform11`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/transform9` — `xform`
+- inputs: 0 ← `MainSignOut1`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/merge3` — `merge`
+- inputs: 0 ← `MainSignOut`; 1 ← `transform9`
+
+#### `/SignShapes/Rectangular/switch1` — `switch`
+- inputs: 0 ← `MainSignOut`; 1 ← `merge3`
+- parms [defaults: consensus(n=1222)]: `input` = 1
+
+#### `/SignShapes/Rectangular/merge4` — `merge`
+- inputs: 0 ← `switch1`; 1 ← `(__dot2)`
+
+#### `/SignShapes/Rectangular/switch2` — `switch`
+- inputs: 0 ← `switch1`; 1 ← `merge4`
+- parms [defaults: consensus(n=1222)]: `input` = 1
+
+#### `/SignShapes/Rectangular/merge5` — `merge`
+- inputs: 0 ← `switch2`; 1 ← `(__dot1)`
+
+#### `/SignShapes/Rectangular/switch3` — `switch`
+- inputs: 0 ← `switch2`; 1 ← `merge5`
+- parms [defaults: consensus(n=1222)]: `input` = 1
+
+#### `/SignShapes/Rectangular/SignAssembled` — `null`
+- inputs: 0 ← `switch3`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/AttatchPointsIn` — `object_merge`
+- parms [defaults: consensus(n=1703)]: `xformtype` = "object" · `objpath1` = ../AttatchPointsOut
+
+#### `/SignShapes/Rectangular/merge15` — `merge`
+- inputs: 0 ← `SignAssembled`; 1 ← `AttatchPointsIn`
+
+#### `/SignShapes/Rectangular/transform14` — `xform`
+- inputs: 0 ← `merge15`
+- parms [defaults: consensus(n=3618)]: `t` = 0 ƒ`-$YMIN` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/output0` — `output`
+- inputs: 0 ← `transform14`
 - parms: `outputidx` = 0
+
+#### `/SignShapes/Rectangular/delete3` — `delete`
+- inputs: 0 ← `merge2`
+- parms [defaults: consensus(n=3347)]: `group` = SignTopDetail_01 · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/polyextrude8` — `polyextrude::2.0`
+- inputs: 0 ← `delete3`
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../polyextrude1/dist")*0.8` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/polyextrude9` — `polyextrude::2.0`
+- inputs: 0 ← `polyextrude8`
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = ƒ`ch("../polyextrude2/inset")` · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/polyextrude7` — `polyextrude::2.0`
+- inputs: 0 ← `polyextrude9`
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = ƒ`ch("../polyextrude3/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/delete4` — `delete`
+- inputs: 0 ← `merge2`
+- parms [defaults: consensus(n=3347)]: `group` = SignBottomFace · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/polyextrude11` — `polyextrude::2.0`
+- inputs: 0 ← `delete4`
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = ƒ`ch("../polyextrude1/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "on" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputbackgrp` = "on" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/polyextrude12` — `polyextrude::2.0`
+- inputs: 0 ← `polyextrude11`
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = 0 · `inset` = ƒ`ch("../polyextrude2/inset")` · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/polyextrude10` — `polyextrude::2.0`
+- inputs: 0 ← `polyextrude12`
+- parms [defaults: consensus(n=2149)]: `group` = "extrudeBack extrudeFront" · `dist` = ƒ`ch("../polyextrude3/dist")` · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
+
+#### `/SignShapes/Rectangular/MainSignBaseOut2` — `null`
+- inputs: 0 ← `polyextrude7`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/delete14` — `delete`
+- inputs: 0 ← `MainSignBaseOut2`
+- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/delete15` — `delete`
+- inputs: 0 ← `delete14`
+- parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/uvunwrap8` — `uvunwrap`
+- inputs: 0 ← `delete15`
+- parms [defaults: consensus(n=702)]: `spacing` = 0
+
+#### `/SignShapes/Rectangular/delete16` — `delete`
+- inputs: 0 ← `delete14`
+- parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/uvunwrap7` — `uvunwrap`
+- inputs: 0 ← `delete16`
+- parms [defaults: consensus(n=702)]: `spacing` = 0
+
+#### `/SignShapes/Rectangular/merge11` — `merge`
+- inputs: 0 ← `uvunwrap8`; 1 ← `uvunwrap7`
+
+#### `/SignShapes/Rectangular/uvtransform3` — `uvtransform::2.0`
+- inputs: 0 ← `merge11`
+- parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
+
+#### `/SignShapes/Rectangular/groupdelete5` — `groupdelete`
+- inputs: 0 ← `uvtransform3`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Rectangular/attribcreate5` — `attribcreate::2.0`
+- inputs: 0 ← `groupdelete5`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
+
+#### `/SignShapes/Rectangular/color6` — `color`
+- inputs: 0 ← `attribcreate5`
+- parms: `class` = 3 · `color` = 0.27399998903274536 0.63699996471405029 1 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+
+#### `/SignShapes/Rectangular/uvtexture1` — `texture`
+- inputs: 0 ← `color6`
+- parms [defaults: consensus(n=204)]: `uvattrib` = uv · `type` = "texture" · `axis` = "z" · `coord` = "point" · `s` = 1 1 1
+
+#### `/SignShapes/Rectangular/material4` — `material`
+- inputs: 0 ← `uvtexture1`
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/Sign_RectangularTopDetailFaces
+
+#### `/SignShapes/Rectangular/delete13` — `delete`
+- inputs: 0 ← `(__dot5)`
+- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/EdgeBev3` — `groupcreate`
+- inputs: 0 ← `delete13`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
+
+#### `/SignShapes/Rectangular/polybevel4` — `polybevel::3.0`
+- inputs: 0 ← `EdgeBev3`
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.0040000000000000001 · `filletshape` = "round" · `divisions` = 1
+
+#### `/SignShapes/Rectangular/groupdelete6` — `groupdelete`
+- inputs: 0 ← `polybevel4`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Rectangular/uvunwrap9` — `uvunwrap`
+- inputs: 0 ← `groupdelete6`
+- parms [defaults: consensus(n=702)]: `spacing` = 2
+
+#### `/SignShapes/Rectangular/attribcreate6` — `attribcreate::2.0`
+- inputs: 0 ← `uvunwrap9`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
+
+#### `/SignShapes/Rectangular/color5` — `color`
+- inputs: 0 ← `attribcreate6`
+- parms: `class` = 3 · `color` = 0.5 0.5 0.5 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+
+#### `/SignShapes/Rectangular/material7` — `material`
+- inputs: 0 ← `color5`
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/SignMetal
+
+#### `/SignShapes/Rectangular/merge12` — `merge`
+- inputs: 0 ← `material4`; 1 ← `material7`
+
+#### `/SignShapes/Rectangular/transform12` — `xform`
+- inputs: 0 ← `merge12`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/MainSignOut2` — `null`
+- inputs: 0 ← `transform12`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/transform7` — `xform`
+- inputs: 0 ← `MainSignOut2`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/MainSignBaseOut3` — `null`
+- inputs: 0 ← `polyextrude10`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/delete19` — `delete`
+- inputs: 0 ← `MainSignBaseOut3`
+- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/delete17` — `delete`
+- inputs: 0 ← `delete19`
+- parms [defaults: consensus(n=3347)]: `group` = extrudeFront · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/uvunwrap12` — `uvunwrap`
+- inputs: 0 ← `delete17`
+- parms [defaults: consensus(n=702)]: `spacing` = 0
+
+#### `/SignShapes/Rectangular/delete18` — `delete`
+- inputs: 0 ← `delete19`
+- parms [defaults: consensus(n=3347)]: `group` = extrudeBack · `negate` = "keep" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/uvunwrap11` — `uvunwrap`
+- inputs: 0 ← `delete18`
+- parms [defaults: consensus(n=702)]: `spacing` = 0
+
+#### `/SignShapes/Rectangular/merge13` — `merge`
+- inputs: 0 ← `uvunwrap12`; 1 ← `uvunwrap11`
+
+#### `/SignShapes/Rectangular/uvtransform4` — `uvtransform::2.0`
+- inputs: 0 ← `merge13`
+- parms [defaults: consensus(n=301)]: `t` = 0 ƒ`-$CEY+.5` 0 · `s` = 1 1 1
+
+#### `/SignShapes/Rectangular/groupdelete8` — `groupdelete`
+- inputs: 0 ← `uvtransform4`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Rectangular/attribcreate7` — `attribcreate::2.0`
+- inputs: 0 ← `groupdelete8`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignFaceMain
+
+#### `/SignShapes/Rectangular/color7` — `color`
+- inputs: 0 ← `attribcreate7`
+- parms: `class` = 3 · `color` = 0.27399998903274536 0.63699996471405029 1 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+
+#### `/SignShapes/Rectangular/material5` — `material`
+- inputs: 0 ← `color7`
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/Sign_RectangularBottomSign
+
+#### `/SignShapes/Rectangular/BottomFaces` — `null`
+- inputs: 0 ← `material5`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/delete20` — `delete`
+- inputs: 0 ← `(__dot6)`
+- parms [defaults: consensus(n=3347)]: `group` = "extrudeBack extrudeFront" · `negate` = "dele" · `range` = 0 ƒ`$N`
+
+#### `/SignShapes/Rectangular/EdgeBev4` — `groupcreate`
+- inputs: 0 ← `delete20`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on" · `minedgeangle` = 88 · `domaxedgeangle` = "on" · `maxedgeangle` = 91
+
+#### `/SignShapes/Rectangular/polybevel5` — `polybevel::3.0`
+- inputs: 0 ← `EdgeBev4`
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev* · `grouptype` = 4 · `offset` = 0.0040000000000000001 · `filletshape` = "round" · `divisions` = 1
+
+#### `/SignShapes/Rectangular/groupdelete7` — `groupdelete`
+- inputs: 0 ← `polybevel5`
+- parms [defaults: consensus(n=1061)]: `group1` = *
+
+#### `/SignShapes/Rectangular/uvunwrap10` — `uvunwrap`
+- inputs: 0 ← `groupdelete7`
+- parms [defaults: consensus(n=702)]: `spacing` = 2
+
+#### `/SignShapes/Rectangular/attribcreate8` — `attribcreate::2.0`
+- inputs: 0 ← `uvunwrap10`
+- parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SignCasing
+
+#### `/SignShapes/Rectangular/color8` — `color`
+- inputs: 0 ← `attribcreate8`
+- parms: `class` = 3 · `color` = 0.5 0.5 0.5 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
+
+#### `/SignShapes/Rectangular/material8` — `material`
+- inputs: 0 ← `color8`
+- parms [defaults: consensus(n=77)]: `num_materials` = 1 · `group1` = "" · `shop_materialpath1` = ../../../mats/SignMetal
+
+#### `/SignShapes/Rectangular/merge14` — `merge`
+- inputs: 0 ← `BottomFaces`; 1 ← `material8`
+
+#### `/SignShapes/Rectangular/transform13` — `xform`
+- inputs: 0 ← `merge14`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/MainSignOut3` — `null`
+- inputs: 0 ← `transform13`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/transform8` — `xform`
+- inputs: 0 ← `MainSignOut3`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 ƒ`-$CEZ` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+
+#### `/SignShapes/Rectangular/AttachPointRight` — `add`
+- parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`bbox("../MainSignOut", D_XMIN)` ƒ`centroid("../MainSignOut", D_Y)` 0
+
+#### `/SignShapes/Rectangular/AttachPointRight1` — `add`
+- parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`bbox("../MainSignOut", D_XMAX)` ƒ`centroid("../MainSignOut", D_Y)` 0
+
+#### `/SignShapes/Rectangular/attribwrangle1` — `attribwrangle`
+- inputs: 0 ← `AttachPointRight`
+- parms: `snippet` = "@N = {-1.0, 0.0, 0.0};" · `bindings` = 0 · `groupbindings` = 0
+
+#### `/SignShapes/Rectangular/attribwrangle2` — `attribwrangle`
+- inputs: 0 ← `AttachPointRight1`
+- parms: `snippet` = "@N = {1.0, 0.0, 0.0};" · `bindings` = 0 · `groupbindings` = 0
+
+#### `/SignShapes/Rectangular/PointRight` — `groupcreate`
+- inputs: 0 ← `attribwrangle1`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/PointLeft` — `groupcreate`
+- inputs: 0 ← `attribwrangle2`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/AttachPointRight2` — `add`
+- parms [defaults: consensus(n=450)]: `points` = 1 · `closedall` = "off" · `usept0` = "on" · `pt0` = ƒ`centroid("../MainSignOut", D_X)` ƒ`bbox("../SignAssembled", D_YMIN)` 0
+
+#### `/SignShapes/Rectangular/attribwrangle3` — `attribwrangle`
+- inputs: 0 ← `AttachPointRight2`
+- parms: `snippet` = "@N = {0.0, -1.0, 0.0};" · `bindings` = 0 · `groupbindings` = 0
+
+#### `/SignShapes/Rectangular/PointBottom` — `groupcreate`
+- inputs: 0 ← `attribwrangle3`
+- parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "point" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
+
+#### `/SignShapes/Rectangular/merge6` — `merge`
+- inputs: 0 ← `PointRight`; 1 ← `PointLeft`; 2 ← `PointBottom`
+
+#### `/SignShapes/Rectangular/AttatchPointsOut` — `null`
+- inputs: 0 ← `merge6`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+#### `/SignShapes/Rectangular/attribvop1` — `attribvop`
+- inputs: 0 ← `uvtexture1`
+- parms [defaults: consensus(n=121)]: `bindgroup` = "" · `bindgrouptype` = "guess" · `bindclass` = "point" · `vex_numcount` = 10 · `vex_threadjobsize` = 1024 · `vexsrc` = "myself" · `shoppath` = "" · `script` = null · `clear` = 0 · `vexsnippet` = "" · `vex_strict` = "off" · `vex_exportlist` = * · `vop_compiler` = "vcc -q $VOP_INCLUDEPATH -o $VOP_OBJECTFILE -e $VOP_ERRORFILE $VOP_SOURCEFILE" · `vop_forcecompile` = 0 · `vex_cwdpath` = "" · `vex_outputmask` = * · `vex_multithread` = "on" · `vex_precision` = auto · `autobind` = "on" · `groupautobind` = "on" · `vex_updatenmls` = "off" · `vex_matchattrib` = id · `vex_inplace` = "off" · `vex_selectiongroup` = ""
+- spare parms: `bindgroup`, `bindgrouptype`, `bindclass`, `vex_numcount`, `vex_threadjobsize`, `vexsrc`, `shoppath`, `script`, `clear`, `vexsnippet`, `vex_strict`, `vex_exportlist`, `vop_compiler`, `vop_forcecompile`, `vex_cwdpath`, `vex_outputmask`, `vex_multithread`, `vex_precision`, `autobind`, `bindings`, `bindname#`, `bindparm#`, `groupautobind`, `groupbindings`, `bindgroupname#`, `bindgroupparm#`, `vex_updatenmls`, `vex_matchattrib`, `vex_inplace`, `vex_selectiongroup`, `ptnum`, `vtxnum`, `primnum`, `id`, `numpt`, `numvtx`, `numprim`, `Time`, `TimeInc`, `Frame`, `life`, `age`, `OpInput2`, `OpInput3`, `OpInput4`, `OpInput1`, `uv`, `P`, `v`, `force`, `Cd`, `N`, `st`
+
+#### `/SignShapes/Rectangular/TopDetailFaces` — `null`
+- inputs: 0 ← `attribvop1`
+- parms: `copyinput` = "on" · `cacheinput` = "off"
+
+### Network `/SignShapes/Rectangular/attribvop1` (3 nodes, context Vop)
+
+
+#### `/SignShapes/Rectangular/attribvop1/geometryvopglobal1` — `geometryvopglobal::2.0` [display, render]
+
+#### `/SignShapes/Rectangular/attribvop1/uvcoords1` — `uvcoords::2.0`
+
+#### `/SignShapes/Rectangular/attribvop1/geometryvopoutput1` — `geometryvopoutput`
+- inputs: 0 ← `uvcoords1`
 
 ### Network `/CreatePoles` (52 nodes, context Sop)
 
@@ -4454,7 +4160,7 @@ matchesdef = 0
 
 #### `/CreatePoles/transform6` — `xform`
 - inputs: 0 ← `transform5`
-- parms [defaults: consensus(n=3618)]: `t` = 0 -0.1 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = 0 -0.10000000000000001 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
 #### `/CreatePoles/merge2` — `merge`
 - inputs: 0 ← `transform6`; 1 ← `transform5`; 2 ← `transform4`
@@ -4469,7 +4175,7 @@ matchesdef = 0
 
 #### `/CreatePoles/transform8` — `xform`
 - inputs: 0 ← `transform7`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0.2 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0.20000000000000001 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
 #### `/CreatePoles/merge5` — `merge`
 - inputs: 0 ← `transform1`; 1 ← `transform7`; 2 ← `transform8`
@@ -4497,7 +4203,7 @@ matchesdef = 0
 
 #### `/CreatePoles/resample1` — `resample`
 - inputs: 0 ← `carve1`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 6
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 6
 
 #### `/CreatePoles/switch2` — `switch`
 - inputs: 0 ← `carve1`; 1 ← `resample1`
@@ -4601,7 +4307,7 @@ matchesdef = 0
 
 #### `/CreatePoles/CreateRoundPole/transform3` — `xform`
 - inputs: 0 ← `transform2`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0.2 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
+- parms [defaults: consensus(n=3618)]: `t` = 0 0.20000000000000001 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
 
 #### `/CreatePoles/CreateRoundPole/transform4` — `xform`
 - inputs: 0 ← `transform3`
@@ -4717,7 +4423,7 @@ matchesdef = 0
 
 
 #### `/CreatePoles/CreateSquarePole/grid2` — `grid`
-- parms [defaults: consensus(n=220)]: `orient` = "zx" · `size` = 0.1 ƒ`ch("sizex")` · `t` = 0 0 0 · `r` = 0 0 0 · `rows` = 2 · `cols` = 2
+- parms [defaults: consensus(n=220)]: `orient` = "zx" · `size` = 0.10000000000000001 ƒ`ch("sizex")` · `t` = 0 0 0 · `r` = 0 0 0 · `rows` = 2 · `cols` = 2
 
 #### `/CreatePoles/CreateSquarePole/polybevel1` — `polybevel::2.0`
 - inputs: 0 ← `grid2`
@@ -4733,7 +4439,7 @@ matchesdef = 0
 
 #### `/CreatePoles/CreateSquarePole/transform1` — `xform`
 - inputs: 0 ← `switch1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.8 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 0.80000000000000004 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
 
 #### `/CreatePoles/CreateSquarePole/polyextrude2` — `polyextrude::2.0`
 - inputs: 0 ← `transform1`
@@ -4766,11 +4472,11 @@ matchesdef = 0
 
 #### `/CreatePoles/CreateSquarePole/transform3` — `xform`
 - inputs: 0 ← `line1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 0.95 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 0.94999999999999996 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updatenmls` = "on"
 
 #### `/CreatePoles/CreateSquarePole/resample1` — `resample`
 - inputs: 0 ← `transform3`
-- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.1 · `dosegs` = "on" · `segs` = 32
+- parms [defaults: consensus(n=443)]: `edge` = "off" · `dolength` = "off" · `length` = 0.10000000000000001 · `dosegs` = "on" · `segs` = 32
 
 #### `/CreatePoles/CreateSquarePole/tube1` — `tube`
 - parms [defaults: consensus(n=80)]: `type` = "poly" · `orient` = "z" · `cap` = "on" · `t` = 0 0 0 · `rad` = 1 1 · `radscale` = 0.02 · `height` = 1 · `cols` = 24
@@ -4904,333 +4610,576 @@ matchesdef = 0
 - inputs: 0 ← `normal1`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
+### Network `/ImageProcessing` (49 nodes, context Cop2)
+
+
+#### `/ImageProcessing/CommercialSignMaker__4_8_Metal_Galvanized_01_basecolor_png` — `file`
+- extra files (locked/stashed data?): CommercialSignMaker__4_8_Metal_Galvanized_01_basecolor_png.cop2
+- parms [defaults: consensus(n=2)]: `filename` = $AB_TEX/Metal_Galvanized_01_basecolor.png "cinspace lin cinlut "" cinwhite 685 cingamma 0.6" · `nodename` = "fileext" · `reload` = 0 · `subframes` = "off" · `overridesize` = "natural" · `size` = 4096 4096 · `sizemenu` = 0 · `filter` = box · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `flipy` = "off" · `overridedepth` = "natural" · `linearize` = "on" · `colorspace` = "auto" · `depth` = "float16" · `depthmenu` = 0 · `usebwpoints` = "off" · `bwpoints` = 0 1 · `detectrange` = "off" · `manualdetect` = 0 · `singleimage` = "on" · `startframe` = 1 · `start` = 1 · `length` = 240 · `missingfr` = "closest" · `warnmissing` = "on" · `proxyenable` = "on" · `proxy2` = "" · `proxy4` = "" · `proxy8` = "" · `customprx1` = "z16" · `customfile1` = "" · `customprx2` = "z32" · `customfile2` = "" · `customprx3` = "z3" · `customfile3` = "" · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0 · `projdepth` = 0
+
+#### `/ImageProcessing/geometry1` — `geometry`
+- extra files (locked/stashed data?): geometry1.cop2
+- parms [defaults: unknown]: `soppath` = ../../SignShapes/Shape_001/SignFacesFrontOut · `axis` = "z" · `fit` = "on" · `preserveaspect` = "on" · `detail` = 2 · `antialias` = 3 3 · `color` = 1 1 1 1 · `xOrd` = "srt" · `rOrd` = "xyz" · `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `p` = 0 0 0 · `uniform` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../color1/size1")` ƒ`ch("../color1/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color1` — `color`
+- extra files (locked/stashed data?): color1.cop2
+- parms: `color` = 1 1 1 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = 4096 ƒ`ch("size1")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color2` — `color`
+- extra files (locked/stashed data?): color2.cop2
+- parms: `color` = 0 0 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../color1/size1")` ƒ`ch("../color1/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/composite1` — `composite`
+- inputs: 0 ← `color1`; 1 ← `color2`; 2 ← `geometry1`
+- extra files (locked/stashed data?): composite1.cop2
+- parms [defaults: unknown]: `op` = "over" · `alphaop` = "usemain" · `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/blur1` — `blur`
+- inputs: 0 ← `composite1`
+- extra files (locked/stashed data?): blur1.cop2
+- parms [defaults: unknown]: `xfilter` = catrom · `yfilter` = xfilter · `blursize` = 200 · `useindepy` = "off" · `blursizey` = 200 · `units` = "pixel" · `accurate` = "off" · `tolerance` = 0.10000000149011612 · `approximate` = "on" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 240
+
+#### `/ImageProcessing/color3` — `color`
+- extra files (locked/stashed data?): color3.cop2
+- parms: `color` = 0.075000002980232239 0.30000001192092896 0.1875 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../color1/size1")` ƒ`ch("../color1/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/multiply1` — `multiply`
+- inputs: 0 ← `color3`; 1 ← `blur1`
+- extra files (locked/stashed data?): multiply1.cop2
+- parms: `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/font1` — `font`
+- extra files (locked/stashed data?): font1.cop2
+- parms: `font` = "Raleway Black Regular" · `usefile` = "off" · `text` = "HALS LIQUOR" · `file` = $HIP/slate.txt · `reload` = 0 · `textline` = 1 · `limitnum` = "off" · `numlines` = 1 · `textsize` = 400 · `tracking` = 0.20000000000000001 0 · `oblique` = 1 · `antialias` = 3 3 · `detail` = 0.5 · `autokern` = "on" · `units` = "uv" · `translate` = 0 0 · `scale` = 1 1 · `rotation` = 0 · `pivot` = 0.5 0.5 · `color` = 0.10000000149011612 0.10000000149011612 0.10000000149011612 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = 4096 4096 · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/over1` — `over`
+- inputs: 0 ← `font1`; 1 ← `multiply1`
+- extra files (locked/stashed data?): over1.cop2
+- parms [defaults: consensus(n=1)]: `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/SignShape_001` — `null`
+- inputs: 0 ← `over1`
+- extra files (locked/stashed data?): SignShape_001.cop2
+
+#### `/ImageProcessing/edge1` — `edge`
+- inputs: 0 ← `geometry1`
+- extra files (locked/stashed data?): edge1.cop2
+- parms [defaults: unknown]: `type` = "prewitt" · `size` = 5 5 · `units` = "pixel" · `featuresize` = 0.25 · `noisethresh` = 0.05000000074505806 · `connectpass` = 1 · `connectthresh` = 0.0099999997764825821 · `antialias` = "on" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 240
+
+#### `/ImageProcessing/dilateerode1` — `dilateerode`
+- inputs: 0 ← `edge1`
+- extra files (locked/stashed data?): dilateerode1.cop2
+- parms: `size` = 20 · `useindepy` = "off" · `sizey` = 20 · `units` = "pixel" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 240
+
+#### `/ImageProcessing/SignMetalBaseColor` — `null`
+- inputs: 0 ← `CommercialSignMaker__4_8_Metal_Galvanized_01_basecolor_png`
+- extra files (locked/stashed data?): SignMetalBaseColor.cop2
+
+#### `/ImageProcessing/CommercialSignMaker__4_8_Galvanized_Metal_roughness1_png` — `file`
+- extra files (locked/stashed data?): CommercialSignMaker__4_8_Galvanized_Metal_roughness1_png.cop2
+- parms [defaults: consensus(n=2)]: `filename` = $AB_TEX/Galvanized_Metal_roughness1.png "cinspace lin cinlut "" cinwhite 685 cingamma 0.6" · `nodename` = "fileext" · `reload` = 0 · `subframes` = "off" · `overridesize` = "natural" · `size` = 4096 4096 · `sizemenu` = 0 · `filter` = box · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `flipy` = "off" · `overridedepth` = "natural" · `linearize` = "on" · `colorspace` = "auto" · `depth` = "float16" · `depthmenu` = 0 · `usebwpoints` = "off" · `bwpoints` = 0 1 · `detectrange` = "off" · `manualdetect` = 0 · `singleimage` = "on" · `startframe` = 1 · `start` = 1 · `length` = 240 · `missingfr` = "closest" · `warnmissing` = "on" · `proxyenable` = "on" · `proxy2` = "" · `proxy4` = "" · `proxy8` = "" · `customprx1` = "z16" · `customfile1` = "" · `customprx2` = "z32" · `customfile2` = "" · `customprx3` = "z3" · `customfile3` = "" · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0 · `projdepth` = 0
+
+#### `/ImageProcessing/SignMetalRoughness` — `null`
+- inputs: 0 ← `CommercialSignMaker__4_8_Galvanized_Metal_roughness1_png`
+- extra files (locked/stashed data?): SignMetalRoughness.cop2
+
+#### `/ImageProcessing/CommercialSignMaker__4_8_Metal_Galvanized_01_normal_png` — `file` [render]
+- extra files (locked/stashed data?): CommercialSignMaker__4_8_Metal_Galvanized_01_normal_png.cop2
+- parms [defaults: consensus(n=2)]: `filename` = $AB_TEX/Metal_Galvanized_01_normal.png "cinspace lin cinlut "" cinwhite 685 cingamma 0.6" · `nodename` = "fileext" · `reload` = 0 · `subframes` = "off" · `overridesize` = "natural" · `size` = 4096 4096 · `sizemenu` = 0 · `filter` = box · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `flipy` = "off" · `overridedepth` = "natural" · `linearize` = "on" · `colorspace` = "auto" · `depth` = "float16" · `depthmenu` = 0 · `usebwpoints` = "off" · `bwpoints` = 0 1 · `detectrange` = "off" · `manualdetect` = 0 · `singleimage` = "on" · `startframe` = 1 · `start` = 1 · `length` = 240 · `missingfr` = "closest" · `warnmissing` = "on" · `proxyenable` = "on" · `proxy2` = "" · `proxy4` = "" · `proxy8` = "" · `customprx1` = "z16" · `customfile1` = "" · `customprx2` = "z32" · `customfile2` = "" · `customprx3` = "z3" · `customfile3` = "" · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0 · `projdepth` = 0
+
+#### `/ImageProcessing/SignMetalNormals` — `null`
+- inputs: 0 ← `CommercialSignMaker__4_8_Metal_Galvanized_01_normal_png`
+- extra files (locked/stashed data?): SignMetalNormals.cop2
+
+#### `/ImageProcessing/geometry2` — `geometry`
+- extra files (locked/stashed data?): geometry2.cop2
+- parms [defaults: unknown]: `soppath` = ../../SignShapes/Rectangular/MainSignFrontFaces · `axis` = "z" · `fit` = "on" · `preserveaspect` = "on" · `detail` = 2 · `antialias` = 3 3 · `color` = 1 1 1 1 · `xOrd` = "srt" · `rOrd` = "xyz" · `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `p` = 0 0 0 · `uniform` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color4` — `color`
+- extra files (locked/stashed data?): color4.cop2
+- parms: `color` = 0.25 0.5 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color5` — `color`
+- extra files (locked/stashed data?): color5.cop2
+- parms: `color` = 0 0 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/composite2` — `composite`
+- inputs: 0 ← `color4`; 1 ← `color5`; 2 ← `geometry2`
+- extra files (locked/stashed data?): composite2.cop2
+- parms [defaults: unknown]: `op` = "over" · `alphaop` = "usemain" · `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = C.r · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/CONTROL` — `color`
+- extra files (locked/stashed data?): CONTROL.cop2
+- parms: `color` = 1 1 1 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = 4096 4096 · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/font2` — `font`
+- extra files (locked/stashed data?): font2.cop2
+- parms: `font` = Impact · `usefile` = "off" · `text` = "Happy's Liquor" · `file` = $HIP/slate.txt · `reload` = 0 · `textline` = 1 · `limitnum` = "off" · `numlines` = 1 · `textsize` = 600 · `antialias` = 3 3 · `detail` = 0.5 · `autokern` = "on" · `units` = "uv" · `translate` = 0 0 · `scale` = 1 1 · `rotation` = 0 · `pivot` = 0.5 0.5 · `color` = 0 0 0 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/over2` — `over`
+- inputs: 0 ← `font2`; 1 ← `composite2`
+- extra files (locked/stashed data?): over2.cop2
+- parms [defaults: consensus(n=1)]: `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/color12` — `color`
+- extra files (locked/stashed data?): color12.cop2
+- parms: `color` = 1 0 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")*.02` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/xform1` — `xform`
+- inputs: 0 ← `color12`
+- extra files (locked/stashed data?): xform1.cop2
+- parms [defaults: unknown]: `units` = "pixel" · `t` = 0 1000 · `rz` = 0 · `s` = 1 1 · `p` = 0 0 · `xfilter` = box · `yfilter` = xfilter · `size` = 1 1 · `wrap` = "decal" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 240
+
+#### `/ImageProcessing/over5` — `over`
+- inputs: 0 ← `xform1`; 1 ← `over2`
+- extra files (locked/stashed data?): over5.cop2
+- parms [defaults: consensus(n=1)]: `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/MainSignOut` — `null` [display]
+- inputs: 0 ← `over5`
+- extra files (locked/stashed data?): MainSignOut.cop2
+
+#### `/ImageProcessing/font3` — `font`
+- extra files (locked/stashed data?): font3.cop2
+- parms: `font` = Impact · `usefile` = "off" · `text` = BEER-WINE-EBT · `file` = $HIP/slate.txt · `reload` = 0 · `textline` = 1 · `limitnum` = "off" · `numlines` = 1 · `textsize` = 500 · `antialias` = 3 3 · `detail` = 0.5 · `autokern` = "on" · `units` = "uv" · `translate` = 0 0 · `scale` = 1 1 · `rotation` = 0 · `pivot` = 0.5 0.5 · `color` = 0 0 0 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color6` — `color`
+- extra files (locked/stashed data?): color6.cop2
+- parms: `color` = 0.25 0.5 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color7` — `color`
+- extra files (locked/stashed data?): color7.cop2
+- parms: `color` = 0 0 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/geometry3` — `geometry`
+- extra files (locked/stashed data?): geometry3.cop2
+- parms [defaults: unknown]: `soppath` = ../../SignShapes/Rectangular/MainSignTopFaces · `axis` = "z" · `fit` = "on" · `preserveaspect` = "on" · `detail` = 2 · `antialias` = 3 3 · `color` = 1 1 1 1 · `xOrd` = "srt" · `rOrd` = "xyz" · `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `p` = 0 0 0 · `uniform` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/composite3` — `composite`
+- inputs: 0 ← `color6`; 1 ← `color7`; 2 ← `geometry3`
+- extra files (locked/stashed data?): composite3.cop2
+- parms [defaults: unknown]: `op` = "over" · `alphaop` = "usemain" · `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = C.r · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/over3` — `over`
+- inputs: 0 ← `font3`; 1 ← `composite3`
+- extra files (locked/stashed data?): over3.cop2
+- parms [defaults: consensus(n=1)]: `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/TopSignOut` — `null`
+- inputs: 0 ← `over3`
+- extra files (locked/stashed data?): TopSignOut.cop2
+
+#### `/ImageProcessing/cornerramp1` — `cornerramp`
+- extra files (locked/stashed data?): cornerramp1.cop2
+- parms [defaults: unknown]: `distance` = "radial" · `keepaspect` = "on" · `points` = 4 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0 · `p1pos` = 0 0 · `p1color` = 0.5 1 0 1 · `p1weight` = 1 · `p2pos` = 1 0 · `p2color` = 0 0.5 1 1 · `p2weight` = 1 · `p3pos` = 0 1 · `p3color` = 0 1 0 1 · `p3weight` = 1 · `p4pos` = 1 1 · `p4color` = 0 1 1 1 · `p4weight` = 1
+
+#### `/ImageProcessing/color9` — `color`
+- extra files (locked/stashed data?): color9.cop2
+- parms: `color` = 0 0 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/geometry4` — `geometry`
+- extra files (locked/stashed data?): geometry4.cop2
+- parms [defaults: unknown]: `soppath` = ../../SignShapes/Rectangular/TopDetailFaces · `axis` = "z" · `fit` = "on" · `preserveaspect` = "on" · `detail` = 2 · `antialias` = 3 3 · `color` = 1 1 1 1 · `xOrd` = "srt" · `rOrd` = "xyz" · `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `p` = 0 0 0 · `uniform` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/composite4` — `composite`
+- inputs: 0 ← `cornerramp1`; 1 ← `color9`; 2 ← `geometry4`
+- extra files (locked/stashed data?): composite4.cop2
+- parms [defaults: unknown]: `op` = "over" · `alphaop` = "usemain" · `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = C.r · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/color8` — `color`
+- extra files (locked/stashed data?): color8.cop2
+- parms: `color` = 0.25 0.5 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/TopDetailFacesOut` — `null`
+- inputs: 0 ← `composite4`
+- extra files (locked/stashed data?): TopDetailFacesOut.cop2
+
+#### `/ImageProcessing/font4` — `font`
+- extra files (locked/stashed data?): font4.cop2
+- parms: `font` = Impact · `usefile` = "off" · `text` = "OPEN 24 HOURS" · `file` = $HIP/slate.txt · `reload` = 0 · `textline` = 1 · `limitnum` = "off" · `numlines` = 1 · `textsize` = 300 · `tracking` = 0.10000000000000001 0 · `antialias` = 3 3 · `detail` = 0.5 · `autokern` = "on" · `units` = "uv" · `translate` = 0 0 · `scale` = 1 1 · `rotation` = 0 · `pivot` = 0.5 0.5 · `color` = 0 0 0 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color10` — `color`
+- extra files (locked/stashed data?): color10.cop2
+- parms: `color` = 0.25 0.5 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/color11` — `color`
+- extra files (locked/stashed data?): color11.cop2
+- parms: `color` = 0 0 0 1 · `comp4` = 1 · `scalar` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/geometry5` — `geometry`
+- extra files (locked/stashed data?): geometry5.cop2
+- parms [defaults: unknown]: `soppath` = ../../SignShapes/Rectangular/BottomFaces · `axis` = "z" · `fit` = "on" · `preserveaspect` = "on" · `detail` = 2 · `antialias` = 3 3 · `color` = 1 1 1 1 · `xOrd` = "srt" · `rOrd` = "xyz" · `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `p` = 0 0 0 · `uniform` = 1 · `effectamount` = 1 · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `overridesize` = "on" · `size` = ƒ`ch("../CONTROL/size1")` ƒ`ch("../CONTROL/size2")` · `sizemenu` = 0 · `overrideaspect` = "off" · `aspect` = ƒ`$CPIXA` · `planes` = "rgba" · `addplanes` = "m" · `addplaneop` = "replace" · `customplanes` = "" · `depth` = "default" · `depthmenu` = 0 · `depthglobal` = ƒ`$CDEPTH` · `usebwpoints` = "off" · `bwpoints` = ƒ`$CBP` ƒ`$CWP` · `interlace` = "none" · `idominance` = "odd" · `overriderange` = "off" · `singleimage` = "off" · `start` = ƒ`$FSTART` · `length` = ƒ`$NFRAMES` · `preextend` = "black" · `prehold` = 0 · `postextend` = "black" · `posthold` = 0
+
+#### `/ImageProcessing/composite5` — `composite`
+- inputs: 0 ← `color10`; 1 ← `color11`; 2 ← `geometry5`
+- extra files (locked/stashed data?): composite5.cop2
+- parms [defaults: unknown]: `op` = "over" · `alphaop` = "usemain" · `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = C.r · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/over4` — `over`
+- inputs: 0 ← `font4`; 1 ← `composite5`
+- extra files (locked/stashed data?): over4.cop2
+- parms [defaults: consensus(n=1)]: `units` = "uv" · `t` = 0 0 · `rz` = 0 · `s` = 1 1 · `p` = 0.5 0.5 · `filter` = box · `wrap` = "decal" · `fgweight` = 1 · `bgweight` = 1 · `spacer` = "" · `useblur` = "off" · `mblur` = 1 · `mbias` = 0 · `mseg` = 10 · `mtype` = "velocity" · `planemerge` = "keepall" · `depthmatch` = "promote" · `rangematch` = "extend" · `ratematch` = "first" · `framematch` = "nearest" · `effectamount` = 1 · `maskinput` = "mask" · `maskplane` = A · `maskresize` = "off" · `maskinvert` = "off" · `scopergba` = 15 · `pscope` = * · `fscope` = "all" · `frange` = 1 1 · `fdropoff` = 0 0 · `fdropfunc` = "linear" · `foutside` = 0 · `flist` = * · `fmenu` = "scopeall" · `fautoadjust` = "on" · `currange` = 1
+
+#### `/ImageProcessing/BottomSignOut` — `null`
+- inputs: 0 ← `over4`
+- extra files (locked/stashed data?): BottomSignOut.cop2
+
+### Network `/mats` (8 nodes, context Vop)
+
+- network boxes: `__netbox1`
+
+#### `/mats/SignFaces` — `principledshader::2.0`
+- parms: `specular_tint` = ƒ`(1-ch("metallic"))*ch("reflecttint")` · `basecolor` = 0.80000000000000004 0.80000000000000004 0.80000000000000004 · `albedomult` = 0.10000000000000001 · `rough` = 0.10000000000000001 · `reflect` = 0.10000000000000001 · `emitint` = 1 · `basecolor_useTexture` = "on" · `basecolor_texture` = op:`opfullpath('../../ImageProcessing/SignShape_001')` · `diffuse_folder_14_3` = 0 · `emitcolor_useTexture` = "on" · `emitcolor_texture` = op:`opfullpath('../../ImageProcessing/SignShape_001')` · `shading_16` = 0 0 · `baseBump_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "bump") == 0` · `baseNormal_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "normal") == 0` · `shop_disable_displace_shader` = ƒ`!ch("dispInput_enable") && !ch("dispTex_enable") && !ch("dispNoise_enable")` · `vm_displacebound` = ƒ`1.01*ch("dispInput_enable")*ch("dispInput_max") + ch("dispTex_enable")*max(abs((1.0+ch("dispTex_offset"))*ch("dispTex_scale")), abs(ch("dispTex_offset")*ch("dispTex_scale"))) + ch("dispNoise_enable")*abs(ch("dispNoise_amp"))` · `vm_truedisplace` = "on"
+
+#### `/mats/SignMetal` — `principledshader::2.0`
+- parms: `specular_tint` = ƒ`(1-ch("metallic"))*ch("reflecttint")` · `basecolor` = 1 1 1 · `metallic` = 1 · `basecolor_useTexture` = "on" · `basecolor_texture` = $AB_TEX/Metal_Galvanized_01_basecolor.png · `rough_useTexture` = "on" · `rough_texture` = $AB_TEX/Metal_Galvanized_01_roughness.png · `diffuse_folder_14_3` = 0 · `shading_16` = 0 0 · `baseBumpAndNormal_enable` = "on" · `baseNormal_texture` = $AB_TEX/Metal_Galvanized_01_normal.png · `baseBump_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "bump") == 0` · `baseNormal_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "normal") == 0` · `shop_disable_displace_shader` = ƒ`!ch("dispInput_enable") && !ch("dispTex_enable") && !ch("dispNoise_enable")` · `vm_displacebound` = ƒ`1.01*ch("dispInput_enable")*ch("dispInput_max") + ch("dispTex_enable")*max(abs((1.0+ch("dispTex_offset"))*ch("dispTex_scale")), abs(ch("dispTex_offset")*ch("dispTex_scale"))) + ch("dispNoise_enable")*abs(ch("dispNoise_amp"))` · `vm_truedisplace` = "on"
+
+#### `/mats/surfacecolor1` — `surfacecolor::3.0` [display, render]
+- parms: `usePointColor` = "on"
+
+#### `/mats/Emits` — `principledshader::2.0`
+- inputs: 27 ← `surfacecolor1`
+- parms: `specular_tint` = ƒ`(1-ch("metallic"))*ch("reflecttint")` · `basecolor` = 0 0 0 · `basecolor_usePointColor` = "off" · `ior` = 1.74 · `rough` = 0 · `emitint` = 1 · `diffuse_folder_14_3` = 0 · `shading_16` = 0 0 · `baseBump_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "bump") == 0` · `baseNormal_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "normal") == 0` · `shop_disable_displace_shader` = ƒ`!ch("dispInput_enable") && !ch("dispTex_enable") && !ch("dispNoise_enable")` · `vm_displacebound` = ƒ`1.01*ch("dispInput_enable")*ch("dispInput_max") + ch("dispTex_enable")*max(abs((1.0+ch("dispTex_offset"))*ch("dispTex_scale")), abs(ch("dispTex_offset")*ch("dispTex_scale"))) + ch("dispNoise_enable")*abs(ch("dispNoise_amp"))` · `vm_truedisplace` = "on"
+
+#### `/mats/Sign_RectangularMainSign` — `principledshader::2.0`
+- parms: `specular_tint` = ƒ`(1-ch("metallic"))*ch("reflecttint")` · `basecolor_usePointColor` = "off" · `ior` = 1.1000000000000001 · `emitint` = 1 · `basecolor_useTexture` = "on" · `basecolor_texture` = op:`opfullpath('../../ImageProcessing/MainSignOut')` · `diffuse_folder_14_3` = 0 · `emitcolor_useTexture` = "on" · `emitcolor_texture` = op:`opfullpath('../../ImageProcessing/MainSignOut')` · `shading_16` = 0 0 · `baseBump_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "bump") == 0` · `baseNormal_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "normal") == 0` · `shop_disable_displace_shader` = ƒ`!ch("dispInput_enable") && !ch("dispTex_enable") && !ch("dispNoise_enable")` · `vm_displacebound` = ƒ`1.01*ch("dispInput_enable")*ch("dispInput_max") + ch("dispTex_enable")*max(abs((1.0+ch("dispTex_offset"))*ch("dispTex_scale")), abs(ch("dispTex_offset")*ch("dispTex_scale"))) + ch("dispNoise_enable")*abs(ch("dispNoise_amp"))` · `vm_truedisplace` = "on"
+
+#### `/mats/Sign_RectangularTopSign` — `principledshader::2.0`
+- parms: `specular_tint` = ƒ`(1-ch("metallic"))*ch("reflecttint")` · `basecolor_usePointColor` = "off" · `ior` = 1.1000000000000001 · `basecolor_useTexture` = "on" · `basecolor_texture` = op:`opfullpath('../../ImageProcessing/TopSignOut')` · `diffuse_folder_14_3` = 0 · `shading_16` = 0 0 · `baseBump_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "bump") == 0` · `baseNormal_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "normal") == 0` · `shop_disable_displace_shader` = ƒ`!ch("dispInput_enable") && !ch("dispTex_enable") && !ch("dispNoise_enable")` · `vm_displacebound` = ƒ`1.01*ch("dispInput_enable")*ch("dispInput_max") + ch("dispTex_enable")*max(abs((1.0+ch("dispTex_offset"))*ch("dispTex_scale")), abs(ch("dispTex_offset")*ch("dispTex_scale"))) + ch("dispNoise_enable")*abs(ch("dispNoise_amp"))` · `vm_truedisplace` = "on"
+
+#### `/mats/Sign_RectangularTopDetailFaces` — `principledshader::2.0`
+- parms: `specular_tint` = ƒ`(1-ch("metallic"))*ch("reflecttint")` · `ior` = 1.1000000000000001 · `basecolor_useTexture` = "on" · `basecolor_texture` = op:`opfullpath('../../ImageProcessing/TopDetailFacesOut')` · `diffuse_folder_14_3` = 0 · `shading_16` = 0 0 · `baseBump_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "bump") == 0` · `baseNormal_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "normal") == 0` · `shop_disable_displace_shader` = ƒ`!ch("dispInput_enable") && !ch("dispTex_enable") && !ch("dispNoise_enable")` · `vm_displacebound` = ƒ`1.01*ch("dispInput_enable")*ch("dispInput_max") + ch("dispTex_enable")*max(abs((1.0+ch("dispTex_offset"))*ch("dispTex_scale")), abs(ch("dispTex_offset")*ch("dispTex_scale"))) + ch("dispNoise_enable")*abs(ch("dispNoise_amp"))` · `vm_truedisplace` = "on"
+
+#### `/mats/Sign_RectangularBottomSign` — `principledshader::2.0`
+- parms: `specular_tint` = ƒ`(1-ch("metallic"))*ch("reflecttint")` · `ior` = 1.1000000000000001 · `basecolor_useTexture` = "on" · `basecolor_texture` = op:`opfullpath('../../ImageProcessing/BottomSignOut')` · `diffuse_folder_14_3` = 0 · `shading_16` = 0 0 · `baseBump_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "bump") == 0` · `baseNormal_useTexture` = ƒ`ch("baseBumpAndNormal_enable") && strcmp(chs("baseBumpAndNormal_type"), "normal") == 0` · `shop_disable_displace_shader` = ƒ`!ch("dispInput_enable") && !ch("dispTex_enable") && !ch("dispNoise_enable")` · `vm_displacebound` = ƒ`1.01*ch("dispInput_enable")*ch("dispInput_max") + ch("dispTex_enable")*max(abs((1.0+ch("dispTex_offset"))*ch("dispTex_scale")), abs(ch("dispTex_offset")*ch("dispTex_scale"))) + ch("dispNoise_enable")*abs(ch("dispNoise_amp"))` · `vm_truedisplace` = "on"
+
 ### Network `/CreateSideMount` (4 nodes, context Sop)
 
 
-#### `/CreateSideMount/CreateSideBracket_01` — `subnet` [display, render]
+#### `/CreateSideMount/subnet1` — `subnet`
 
-#### `/CreateSideMount/CreateSideBracket_02` — `subnet`
+#### `/CreateSideMount/subnet2` — `subnet`
 
 #### `/CreateSideMount/switch1` — `switch`
-- inputs: 0 ← `CreateSideBracket_01`; 1 ← `CreateSideBracket_02`
+- inputs: 0 ← `subnet1`; 1 ← `subnet2`
 - parms [defaults: consensus(n=1222)]: `input` = 0
 
-#### `/CreateSideMount/output0` — `output`
+#### `/CreateSideMount/output0` — `output` [display, render]
 - inputs: 0 ← `switch1`
 - parms: `outputidx` = 0
 
-### Network `/CreateSideMount/CreateSideBracket_01` (34 nodes, context Sop)
+### Network `/CreateSideMount/subnet1` (34 nodes, context Sop)
 
 - dots: __dot1 ← transform3 0 1; __dot2 ← transform1 0 1; __dot4 ← transform1 0 1
 
-#### `/CreateSideMount/CreateSideBracket_01/box1` — `box`
+#### `/CreateSideMount/subnet1/box1` — `box`
 - parms [defaults: consensus(n=203)]: `type` = "polymesh" · `size` = ƒ`ch("../../../SideSupportLength")` ƒ`ch("../../../SideSupportSize")` ƒ`ch("sizey")` · `t` = 0 0 0 · `divrate` = 2 2 2
 
-#### `/CreateSideMount/CreateSideBracket_01/transform1` — `xform`
+#### `/CreateSideMount/subnet1/transform1` — `xform`
 - inputs: 0 ← `box1`
 - parms [defaults: consensus(n=3618)]: `t` = ƒ`-$XMIN` ƒ`-$YMIN` 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/CreateSideMount/CreateSideBracket_01/transform2` — `xform`
+#### `/CreateSideMount/subnet1/transform2` — `xform`
 - inputs: 0 ← `transform1`
-- parms [defaults: consensus(n=3618)]: `t` = -0.1 0 0 · `r` = 0 0 26.55129679818573 · `s` = 100 1 0.9 · `scale` = 1 · `p` = ƒ`$XMAX` 0 ƒ`$CEZ`
+- parms [defaults: consensus(n=3618)]: `t` = -0.10000000000000001 0 0 · `r` = 0 0 26.551296798185732 · `s` = 100 1 0.90000000000000002 · `scale` = 1 · `p` = ƒ`$XMAX` 0 ƒ`$CEZ`
 
-#### `/CreateSideMount/CreateSideBracket_01/knife1` — `knife`
+#### `/CreateSideMount/subnet1/knife1` — `knife`
 - inputs: 0 ← `transform2`
 - parms [defaults: consensus(n=1007)]: `knifeop` = "below" · `origin` = 0 0 0 · `dir` = 0 1 0
 
-#### `/CreateSideMount/CreateSideBracket_01/knife2` — `knife`
+#### `/CreateSideMount/subnet1/knife2` — `knife`
 - inputs: 0 ← `knife1`
 - parms [defaults: consensus(n=1007)]: `knifeop` = "above" · `origin` = 0 0 0 · `dir` = 1 0 0
 
-#### `/CreateSideMount/CreateSideBracket_01/polyfill1` — `polyfill`
+#### `/CreateSideMount/subnet1/polyfill1` — `polyfill`
 - inputs: 0 ← `knife2`
 - parms [defaults: consensus(n=158)]: `group` = "" · `fillmode` = "none" · `translate` = 0 · `patchgrouptoggle` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_01/merge1` — `merge`
+#### `/CreateSideMount/subnet1/merge1` — `merge`
 - inputs: 0 ← `(__dot2)`; 1 ← `polyfill1`
 
-#### `/CreateSideMount/CreateSideBracket_01/bound1` — `bound`
+#### `/CreateSideMount/subnet1/bound1` — `bound`
 - inputs: 0 ← `merge1`
 - parms [defaults: consensus(n=101)]: `minpad` = 0 0 0 · `maxpad` = 0 0 0
 
-#### `/CreateSideMount/CreateSideBracket_01/group1` — `groupcreate`
+#### `/CreateSideMount/subnet1/group1` — `groupcreate`
 - inputs: 0 ← `bound1`
 - parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "off" · `groupnormal` = "on" · `dir` = -1 0 0 · `angle` = 0
 
-#### `/CreateSideMount/CreateSideBracket_01/delete1` — `delete`
+#### `/CreateSideMount/subnet1/delete1` — `delete`
 - inputs: 0 ← `group1`
 - parms [defaults: consensus(n=3347)]: `group` = group1 · `negate` = "keep" · `range` = 0 ƒ`$N`
 
-#### `/CreateSideMount/CreateSideBracket_01/transform3` — `xform`
+#### `/CreateSideMount/subnet1/transform3` — `xform`
 - inputs: 0 ← `delete1`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1.6 4 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1.3999999999999999 4 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
-#### `/CreateSideMount/CreateSideBracket_01/polyextrude1` — `polyextrude::2.0`
+#### `/CreateSideMount/subnet1/polyextrude1` — `polyextrude::2.0`
 - inputs: 0 ← `transform3`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.1 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.10000000000000001 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_01/transform4` — `xform`
+#### `/CreateSideMount/subnet1/transform4` — `xform`
 - inputs: 0 ← `(__dot1)`
-- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 0.85 0 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
+- parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 0.84999999999999998 0 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
-#### `/CreateSideMount/CreateSideBracket_01/fuse1` — `fuse::2.0`
+#### `/CreateSideMount/subnet1/fuse1` — `fuse::2.0`
 - inputs: 0 ← `transform4`
 - parms [defaults: consensus(n=879)]: `deldegenpoints` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_01/attribwrangle1` — `attribwrangle`
+#### `/CreateSideMount/subnet1/attribwrangle1` — `attribwrangle`
 - inputs: 0 ← `fuse1`
 - parms: `snippet` = "@N = {1.0, 0.0, 0.0};" · `bindings` = 0 · `groupbindings` = 0
 
-#### `/CreateSideMount/CreateSideBracket_01/HardwareMaker2` — `AB::HardwareMaker::2.0`
+#### `/CreateSideMount/subnet1/HardwareMaker2` — `AB::HardwareMaker::2.0`
 - nested HDA instance, locked (matches definition)
 - parms: `sepparm3` =  · `sepparm` =  · `sepparm2` =  · `sepparm4` =  · `sepparm5` = 
 
-#### `/CreateSideMount/CreateSideBracket_01/copytopoints1` — `copytopoints::2.0`
+#### `/CreateSideMount/subnet1/copytopoints1` — `copytopoints::2.0`
 - inputs: 0 ← `HardwareMaker2`; 1 ← `attribwrangle1`
 - parms [defaults: consensus(n=335)]: `targetgroup` = "" · `idattrib` = name
 
-#### `/CreateSideMount/CreateSideBracket_01/group2` — `groupcreate`
+#### `/CreateSideMount/subnet1/group2` — `groupcreate`
 - inputs: 0 ← `(__dot4)`
 - parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "primitive" · `groupbase` = "off" · `groupnormal` = "on" · `dir` = 1 0 0 · `angle` = 0
 
-#### `/CreateSideMount/CreateSideBracket_01/delete2` — `delete`
+#### `/CreateSideMount/subnet1/delete2` — `delete`
 - inputs: 0 ← `group2`
 - parms [defaults: consensus(n=3347)]: `group` = group2 · `negate` = "keep" · `range` = 0 ƒ`$N`
 
-#### `/CreateSideMount/CreateSideBracket_01/transform6` — `xform`
+#### `/CreateSideMount/subnet1/transform6` — `xform`
 - inputs: 0 ← `delete2`
 - parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 2 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ`
 
-#### `/CreateSideMount/CreateSideBracket_01/polyextrude2` — `polyextrude::2.0`
+#### `/CreateSideMount/subnet1/polyextrude2` — `polyextrude::2.0`
 - inputs: 0 ← `transform6`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.02 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0.059999999999999998 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_01/merge2` — `merge`
+#### `/CreateSideMount/subnet1/merge2` — `merge`
 - inputs: 0 ← `polyextrude2`; 1 ← `merge1`; 2 ← `polyextrude1`
 
-#### `/CreateSideMount/CreateSideBracket_01/EdgeBev1` — `groupcreate`
+#### `/CreateSideMount/subnet1/EdgeBev1` — `groupcreate`
 - inputs: 0 ← `merge2`
 - parms [defaults: consensus(n=2338)]: `groupname` = `opname(".") · `grouptype` = "edge" · `groupbase` = "off" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180 · `groupedges` = "on" · `dominedgeangle` = "on"
 
-#### `/CreateSideMount/CreateSideBracket_01/polybevel1` — `polybevel::3.0`
+#### `/CreateSideMount/subnet1/polybevel1` — `polybevel::3.0`
 - inputs: 0 ← `EdgeBev1`
-- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = "edges" · `offset` = 0.007 · `filletshape` = "round" · `divisions` = 1
+- parms [defaults: consensus(n=385)]: `group` = EdgeBev1 · `grouptype` = "edges" · `offset` = 0.0070000000000000001 · `filletshape` = "round" · `divisions` = 1
 
-#### `/CreateSideMount/CreateSideBracket_01/color1` — `color`
+#### `/CreateSideMount/subnet1/color1` — `color`
 - inputs: 0 ← `polybevel1`
 - parms: `class` = 3 · `color` = 0.20000000298023224 0.20000000298023224 0.20000000298023224 · `ramp1pos` = 0 · `ramp1c` = 0 0 0 · `ramp1interp` = "linear" · `ramp2pos` = 1 · `ramp2c` = 1 1 1 · `ramp2interp` = "linear"
 
-#### `/CreateSideMount/CreateSideBracket_01/uvunwrap1` — `uvunwrap`
+#### `/CreateSideMount/subnet1/uvunwrap1` — `uvunwrap`
 - inputs: 0 ← `color1`
 - parms [defaults: consensus(n=702)]: `spacing` = 2
 
-#### `/CreateSideMount/CreateSideBracket_01/normal1` — `normal`
+#### `/CreateSideMount/subnet1/normal1` — `normal`
 - inputs: 0 ← `uvunwrap1`
 - parms [defaults: consensus(n=907)]: `type` = "typevertex" · `cuspangle` = 22 · `origifzero` = "on"
 
-#### `/CreateSideMount/CreateSideBracket_01/attribcreate1` — `attribcreate::2.0`
+#### `/CreateSideMount/subnet1/attribcreate1` — `attribcreate::2.0`
 - inputs: 0 ← `normal1`
 - parms [defaults: consensus(n=1005)]: `group` = "" · `name1` = name · `type1` = "index" · `string1` = SideMountStructure
 
-#### `/CreateSideMount/CreateSideBracket_01/groupdelete1` — `groupdelete`
+#### `/CreateSideMount/subnet1/groupdelete1` — `groupdelete`
 - inputs: 0 ← `attribcreate1`
 - parms [defaults: consensus(n=1061)]: `group1` = *
 
-#### `/CreateSideMount/CreateSideBracket_01/merge3` — `merge`
+#### `/CreateSideMount/subnet1/merge3` — `merge`
 - inputs: 0 ← `groupdelete1`; 1 ← `copytopoints1`
 
-#### `/CreateSideMount/CreateSideBracket_01/switch1` — `switch`
+#### `/CreateSideMount/subnet1/switch1` — `switch`
 - inputs: 0 ← `groupdelete1`; 1 ← `merge3`
 - parms [defaults: consensus(n=1222)]: `input` = ƒ`ch("../../../AddBracketBolts")`
 
-#### `/CreateSideMount/CreateSideBracket_01/transform5` — `xform`
+#### `/CreateSideMount/subnet1/transform5` — `xform`
 - inputs: 0 ← `switch1`
 - parms [defaults: consensus(n=3618)]: `t` = ƒ`-$XMAX` 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/CreateSideMount/CreateSideBracket_01/transform7` — `xform`
+#### `/CreateSideMount/subnet1/transform7` — `xform` [display, render]
 - inputs: 0 ← `transform5`
 - parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 90 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/CreateSideMount/CreateSideBracket_01/output0` — `output` [display, render]
+#### `/CreateSideMount/subnet1/output0` — `output`
 - inputs: 0 ← `transform7`
 - parms: `outputidx` = 0
 
-### Network `/CreateSideMount/CreateSideBracket_02` (46 nodes, context Sop)
+### Network `/CreateSideMount/subnet2` (46 nodes, context Sop)
 
 
-#### `/CreateSideMount/CreateSideBracket_02/box4` — `box`
-- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 0.03867848217487335 0.9990644454956055 0.07680421695113182 · `t` = 0.23066075146198273 9.299532413482666 0.0005114581435918808 · `divrate` = 4 4 4
+#### `/CreateSideMount/subnet2/box4` — `box`
+- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 0.038678482174873352 0.99906444549560547 0.076804216951131821 · `t` = 0.23066075146198273 9.299532413482666 0.0005114581435918808 · `divrate` = 4 4 4
 
-#### `/CreateSideMount/CreateSideBracket_02/box2` — `box`
-- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 0.4500000327825546 0.1355428695678711 0.10000000149011612 · `t` = 0.42500001937150955 9.625 0 · `divrate` = 4 4 4
+#### `/CreateSideMount/subnet2/box2` — `box`
+- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 0.45000003278255463 0.13554286956787109 0.10000000149011612 · `t` = 0.42500001937150955 9.625 0 · `divrate` = 4 4 4
 
-#### `/CreateSideMount/CreateSideBracket_02/edit1` — `edit`
+#### `/CreateSideMount/subnet2/edit1` — `edit`
 - inputs: 0 ← `box2`
 - extra files (locked/stashed data?): edit1.gdelta
-- parms [defaults: consensus(n=786)]: `group` = 5 · `grouptype` = "prims" · `t` = 0 0 0 · `s` = 1 1 1 · `p` = 0.4000000059604645 9.755271911621094 0 · `leadislandhint` = "" · `distmetric` = "surface"
+- parms [defaults: consensus(n=786)]: `group` = 5 · `grouptype` = "prims" · `t` = 0 0 0 · `s` = 1 1 1 · `p` = 0.40000000596046448 9.7552719116210938 0 · `leadislandhint` = "" · `distmetric` = "surface"
 
-#### `/CreateSideMount/CreateSideBracket_02/blast1` — `blast`
+#### `/CreateSideMount/subnet2/blast1` — `blast`
 - inputs: 0 ← `edit1`
 - parms [defaults: consensus(n=1024)]: `group` = 5 · `negate` = "on"
 
-#### `/CreateSideMount/CreateSideBracket_02/polyextrude4` — `polyextrude::2.0`
+#### `/CreateSideMount/subnet2/polyextrude4` — `polyextrude::2.0`
 - inputs: 0 ← `blast1`
 - parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0.01 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "off" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/polyextrude5` — `polyextrude::2.0`
+#### `/CreateSideMount/subnet2/polyextrude5` — `polyextrude::2.0`
 - inputs: 0 ← `polyextrude4`
-- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0 · `xformfront` = "on" · `xformspace` = "global" · `translate` = 0 -0.15 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
+- parms [defaults: consensus(n=2149)]: `group` = "" · `dist` = 0 · `inset` = 0 · `xformfront` = "on" · `xformspace` = "global" · `translate` = 0 -0.14999999999999999 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "on" · `outputsidegrp` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/polysplit1` — `polysplit::2.0`
+#### `/CreateSideMount/subnet2/polysplit1` — `polysplit::2.0`
 - inputs: 0 ← `box4`
 - parms [defaults: consensus(n=744)]: `splitloc` = 5e0:0.902115 · `pathtype` = "quadcut"
 
-#### `/CreateSideMount/CreateSideBracket_02/polysplit2` — `polysplit::2.0`
+#### `/CreateSideMount/subnet2/polysplit2` — `polysplit::2.0`
 - inputs: 0 ← `polysplit1`
 - parms [defaults: consensus(n=744)]: `splitloc` = 8e2:0.111391 · `pathtype` = "quadcut"
 
-#### `/CreateSideMount/CreateSideBracket_02/polysplit3` — `polysplit::2.0`
+#### `/CreateSideMount/subnet2/polysplit3` — `polysplit::2.0`
 - inputs: 0 ← `polysplit2`
 - parms [defaults: consensus(n=744)]: `splitloc` = 13e1:0.733423 · `pathtype` = "quadcut"
 
-#### `/CreateSideMount/CreateSideBracket_02/knife3` — `knife`
+#### `/CreateSideMount/subnet2/knife3` — `knife`
 - inputs: 0 ← `polyextrude5`
-- parms [defaults: consensus(n=1007)]: `knifeop` = "both" · `origin` = 0.25 9.680272102355957 0 · `dir` = 1 -6.123234262925839e-17 0
+- parms [defaults: consensus(n=1007)]: `knifeop` = "both" · `origin` = 0.25 9.680272102355957 0 · `dir` = 1 -6.1232342629258393e-17 0
 
-#### `/CreateSideMount/CreateSideBracket_02/polyextrude3` — `polyextrude::2.0`
+#### `/CreateSideMount/subnet2/polyextrude3` — `polyextrude::2.0`
 - inputs: 0 ← `knife3`
 - parms [defaults: consensus(n=2149)]: `group` = "11 20" · `dist` = -0.01 · `inset` = 0 · `xformfront` = "off" · `xformspace` = "local" · `translate` = 0 0 0 · `outputfront` = "on" · `outputfrontgrp` = "off" · `frontgrp` = extrudeFront · `outputback` = "off" · `outputsidegrp` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/box3` — `box`
-- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 0.1499999314546585 0.10000038146972656 0.05000000074505806 · `t` = 0.675000011920929 9.749999523162842 0 · `divrate` = 4 4 4
+#### `/CreateSideMount/subnet2/box3` — `box`
+- parms [defaults: consensus(n=203)]: `type` = "poly" · `size` = 0.14999993145465851 0.10000038146972656 0.05000000074505806 · `t` = 0.67500001192092896 9.7499995231628418 0 · `divrate` = 4 4 4
 
-#### `/CreateSideMount/CreateSideBracket_02/polysplit4` — `polysplit::2.0`
+#### `/CreateSideMount/subnet2/polysplit4` — `polysplit::2.0`
 - inputs: 0 ← `box3`
 - parms [defaults: consensus(n=744)]: `splitloc` = 5e0:0.165419 · `pathtype` = "quadcut"
 
-#### `/CreateSideMount/CreateSideBracket_02/polysplit5` — `polysplit::2.0`
+#### `/CreateSideMount/subnet2/polysplit5` — `polysplit::2.0`
 - inputs: 0 ← `polysplit4`
 - parms [defaults: consensus(n=744)]: `splitloc` = 9e0:0.826328 · `pathtype` = "quadcut"
 
-#### `/CreateSideMount/CreateSideBracket_02/polysplit6` — `polysplit::2.0`
+#### `/CreateSideMount/subnet2/polysplit6` — `polysplit::2.0`
 - inputs: 0 ← `polysplit5`
 - parms [defaults: consensus(n=744)]: `splitloc` = 12e1:0.046062 · `pathtype` = "quadcut"
 
-#### `/CreateSideMount/CreateSideBracket_02/blast2` — `blast`
+#### `/CreateSideMount/subnet2/blast2` — `blast`
 - inputs: 0 ← `polysplit6`
 - parms [defaults: consensus(n=1024)]: `group` = "2 13 21" · `negate` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/polybridge1` — `polybridge`
+#### `/CreateSideMount/subnet2/polybridge1` — `polybridge`
 - inputs: 0 ← `blast2`
 - parms [defaults: consensus(n=157)]: `divisions` = 1 · `srcgroup` = p8-16-23-12 · `dstgroup` = "p19-9 p20-19 p13-20"
 
-#### `/CreateSideMount/CreateSideBracket_02/polybevel3` — `polybevel::2.0`
+#### `/CreateSideMount/subnet2/polybevel3` — `polybevel::2.0`
 - inputs: 0 ← `polybridge1`
-- parms [defaults: consensus(n=259)]: `group` = "p3-7 p4-0" · `grouptype` = "edges" · `offset` = 0.004 · `filletshape` = "round" · `divisions` = 4 · `allowvertexsplits` = "off"
+- parms [defaults: consensus(n=259)]: `group` = "p3-7 p4-0" · `grouptype` = "edges" · `offset` = 0.0040000000000000001 · `filletshape` = "round" · `divisions` = 4 · `allowvertexsplits` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/polybevel4` — `polybevel::2.0`
+#### `/CreateSideMount/subnet2/polybevel4` — `polybevel::2.0`
 - inputs: 0 ← `polybevel3`
 - parms [defaults: consensus(n=259)]: `group` = "p6-22-26-34-7-35-27-15-11-28-36-4-37-29-17-5-8-16-23-12-6 p2-21-25-33-3-32-24-14-10-31-39-0-38-30-18-1-9-19-20-13-2 p6-2 p13-12 p8-9 p1-5" · `grouptype` = "edges" · `offset` = 0.002 · `filletshape` = "round" · `divisions` = 3 · `allowvertexsplits` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/fuse3` — `fuse`
+#### `/CreateSideMount/subnet2/fuse3` — `fuse`
 - inputs: 0 ← `polybevel4`
 
-#### `/CreateSideMount/CreateSideBracket_02/tube2` — `tube`
-- parms [defaults: consensus(n=80)]: `type` = "poly" · `orient` = "z" · `cap` = "on" · `t` = 0.699999988079071 9.75 0 · `rad` = 1 1 · `radscale` = 0.027 · `height` = 1 · `cols` = 20
+#### `/CreateSideMount/subnet2/tube2` — `tube`
+- parms [defaults: consensus(n=80)]: `type` = "poly" · `orient` = "z" · `cap` = "on" · `t` = 0.69999998807907104 9.75 0 · `rad` = 1 1 · `radscale` = 0.027 · `height` = 1 · `cols` = 20
 
-#### `/CreateSideMount/CreateSideBracket_02/boolean1` — `boolean::2.0`
+#### `/CreateSideMount/subnet2/boolean1` — `boolean::2.0`
 - inputs: 0 ← `fuse3`; 1 ← `tube2`
 - parms [defaults: consensus(n=97)]: `booleanop` = "subtract" · `correctnormals` = "off" · `useaaseamedges` = "on" · `usebbseamedges` = "on" · `useabseamedges` = "on"
 
-#### `/CreateSideMount/CreateSideBracket_02/fuse4` — `fuse`
+#### `/CreateSideMount/subnet2/fuse4` — `fuse`
 - inputs: 0 ← `boolean1`
 
-#### `/CreateSideMount/CreateSideBracket_02/polybevel5` — `polybevel::2.0`
+#### `/CreateSideMount/subnet2/polybevel5` — `polybevel::2.0`
 - inputs: 0 ← `fuse4`
 - parms [defaults: consensus(n=259)]: `group` = abseams · `grouptype` = 4 · `offset` = 0.002 · `filletshape` = "round" · `divisions` = 4 · `allowvertexsplits` = "on"
 
-#### `/CreateSideMount/CreateSideBracket_02/divide1` — `divide`
+#### `/CreateSideMount/subnet2/divide1` — `divide`
 - inputs: 0 ← `polybevel5`
 - parms [defaults: consensus(n=182)]: `convex` = "on" · `numsides` = 4 · `brick` = "off" · `size` = 1 1 1 · `removesh` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/switch_HR` — `switch`
+#### `/CreateSideMount/subnet2/switch_HR` — `switch`
 - inputs: 0 ← `polybridge1`; 1 ← `divide1`
 - parms [defaults: consensus(n=1222)]: `input` = 1
 
-#### `/CreateSideMount/CreateSideBracket_02/null1` — `null`
+#### `/CreateSideMount/subnet2/null1` — `null`
 - inputs: 0 ← `switch_HR`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/blast3` — `blast`
+#### `/CreateSideMount/subnet2/blast3` — `blast`
 - inputs: 0 ← `polysplit3`
 - parms [defaults: consensus(n=1024)]: `group` = "3 12 20" · `negate` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/polybridge2` — `polybridge`
+#### `/CreateSideMount/subnet2/polybridge2` — `polybridge`
 - inputs: 0 ← `blast3`
 - parms [defaults: consensus(n=157)]: `divisions` = 1 · `srcgroup` = "p16-8 p23-16 p12-23" · `dstgroup` = p9-19-20-13
 
-#### `/CreateSideMount/CreateSideBracket_02/reverse1` — `reverse`
+#### `/CreateSideMount/subnet2/reverse1` — `reverse`
 - inputs: 0 ← `polyextrude3`
 - parms: `group` = "" · `vtxsort` = "reverseu" · `vtxuoff` = 0 · `vtxvoff` = 0
 
-#### `/CreateSideMount/CreateSideBracket_02/polybevel6` — `polybevel::2.0`
+#### `/CreateSideMount/subnet2/polybevel6` — `polybevel::2.0`
 - inputs: 0 ← `reverse1`
-- parms [defaults: consensus(n=259)]: `group` = "p2-9 p1-8" · `grouptype` = "edges" · `offset` = 0.004 · `filletshape` = "round" · `divisions` = 5 · `allowvertexsplits` = "off"
+- parms [defaults: consensus(n=259)]: `group` = "p2-9 p1-8" · `grouptype` = "edges" · `offset` = 0.0040000000000000001 · `filletshape` = "round" · `divisions` = 5 · `allowvertexsplits` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/fuse5` — `fuse`
+#### `/CreateSideMount/subnet2/fuse5` — `fuse`
 - inputs: 0 ← `polybevel6`
 
-#### `/CreateSideMount/CreateSideBracket_02/polybevel2` — `polybevel::2.0`
+#### `/CreateSideMount/subnet2/polybevel2` — `polybevel::2.0`
 - inputs: 0 ← `fuse5`
 - parms [defaults: consensus(n=259)]: `group` = "p32-14-21-20-0-1-25-24-12-29 p28-33-47-45-44-46-32 p29-39-37-36-38-28 p2-15-5-4-13-3-2 p16-30-41-40-42-43-31-34-49-48-50-51-35-18-22-23-10-8-26-27-24 p26-25 p21-22 p23-20 p17-6-7-19-15 p5-0 p10-11-9-17" · `grouptype` = "edges" · `offset` = 0.002 · `filletshape` = "chamfer" · `divisions` = 4 · `allowvertexsplits` = "on"
 
-#### `/CreateSideMount/CreateSideBracket_02/fuse2` — `fuse`
+#### `/CreateSideMount/subnet2/fuse2` — `fuse`
 - inputs: 0 ← `polybevel2`
 
-#### `/CreateSideMount/CreateSideBracket_02/switch2` — `switch`
+#### `/CreateSideMount/subnet2/switch2` — `switch`
 - inputs: 0 ← `reverse1`; 1 ← `fuse2`
 - parms [defaults: consensus(n=1222)]: `input` = 1
 
-#### `/CreateSideMount/CreateSideBracket_02/merge4` — `merge`
+#### `/CreateSideMount/subnet2/merge4` — `merge`
 - inputs: 0 ← `null1`; 1 ← `polybridge2`; 2 ← `switch2`
 
-#### `/CreateSideMount/CreateSideBracket_02/mirror1` — `mirror`
+#### `/CreateSideMount/subnet2/mirror1` — `mirror`
 - inputs: 0 ← `merge4`
-- parms: `group` = "" · `operation` = "all" · `dirtype` = "direction" · `t` = 0 0 0 · `r` = 0 0 0 · `origin` = 0 9.35 0 · `dir` = 0 1 0 · `dist` = 0 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.999999747378752e-5 · `consolidateunshared` = "on" · `createoutputgroup` = "off" · `outputgroup` = mirror
+- parms: `group` = "" · `origin` = 0 9.3499999999999996 0 · `dist` = 0 · `dir` = 0 1 0 · `reversenml` = "reverse" · `keepOriginal` = "on" · `consolidatepts` = "on" · `consolidatetol` = 9.9999997473787516e-05 · `createoutputgroup` = "off" · `outputgroup` = mirror
 
-#### `/CreateSideMount/CreateSideBracket_02/normal2` — `normal`
+#### `/CreateSideMount/subnet2/normal2` — `normal`
 - inputs: 0 ← `mirror1`
 - parms [defaults: consensus(n=907)]: `type` = "typevertex" · `cuspangle` = 33 · `origifzero` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/transform8` — `xform`
+#### `/CreateSideMount/subnet2/transform8` — `xform`
 - inputs: 0 ← `normal2`
-- parms [defaults: consensus(n=3618)]: `t` = -0.01609077677130699 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
+- parms [defaults: consensus(n=3618)]: `t` = -0.016090776771306992 0 0 · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/CreateSideMount/CreateSideBracket_02/uvunwrap2` — `uvunwrap`
+#### `/CreateSideMount/subnet2/uvunwrap2` — `uvunwrap`
 - inputs: 0 ← `transform8`
 - parms [defaults: consensus(n=702)]: `spacing` = 0
 
-#### `/CreateSideMount/CreateSideBracket_02/groupdelete2` — `groupdelete`
+#### `/CreateSideMount/subnet2/groupdelete2` — `groupdelete`
 - inputs: 0 ← `uvunwrap2`
 - parms [defaults: consensus(n=1061)]: `group1` = *
 
-#### `/CreateSideMount/CreateSideBracket_02/util_pole_bracket` — `groupcreate`
+#### `/CreateSideMount/subnet2/util_pole_bracket` — `groupcreate`
 - inputs: 0 ← `groupdelete2`
 - parms [defaults: consensus(n=2338)]: `groupname` = `opname(".")` · `grouptype` = "primitive" · `groupbase` = "on" · `groupnormal` = "off" · `dir` = 0 0 1 · `angle` = 180
 
-#### `/CreateSideMount/CreateSideBracket_02/transform10` — `xform`
+#### `/CreateSideMount/subnet2/transform10` — `xform`
 - inputs: 0 ← `util_pole_bracket`
 - parms [defaults: consensus(n=3618)]: `t` = 0 0 0 · `r` = 0 -90 0 · `s` = 1 1 1 · `scale` = 1
 
-#### `/CreateSideMount/CreateSideBracket_02/transform9` — `xform`
+#### `/CreateSideMount/subnet2/transform9` — `xform`
 - inputs: 0 ← `transform10`
 - parms [defaults: consensus(n=3618)]: `t` = ƒ`-$CEX` ƒ`-$CEY` ƒ`-$ZMIN` · `r` = 0 0 0 · `s` = 1 1 1 · `scale` = 1 · `p` = ƒ`$CEX` ƒ`$CEY` ƒ`$CEZ` · `updateaffectednmls` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/OUT` — `null` [display, render]
+#### `/CreateSideMount/subnet2/OUT` — `null` [display, render]
 - inputs: 0 ← `transform9`
 - parms: `copyinput` = "on" · `cacheinput` = "off"
 
-#### `/CreateSideMount/CreateSideBracket_02/output0` — `output`
+#### `/CreateSideMount/subnet2/output0` — `output`
 - inputs: 0 ← `OUT`
 - parms: `outputidx` = 0
 

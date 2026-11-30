@@ -1,0 +1,561 @@
+# ArchitecturalPlantOns — no-hand-edits check
+
+Source: `C:/abtmp/mx/ArchitecturalPlantOns_2.0` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 201 |
+| FAIL | H2 | 8 |
+| FAIL | H3 | 214 |
+| INFO | I1 | 6 |
+| INFO | R1 | 3 |
+| REVIEW | R1 | 29 |
+| REVIEW | R2 | 8 |
+| REVIEW | R3 | 1 |
+| REVIEW | R7 | 65 |
+
+## FAIL (423)
+
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p2-22-37-52-67-68-72-61-62-123-132-128-127-115-103-91-75`
+- **H1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit2` (`edit`): literal component list in `group` = `2-4 12-13 17-19 27 32-34 41 43-45 50-51 53-56 64-65 68-71 78-79 84-86 93 95-97 103-106 111-114 119`
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/blast3` (`blast`): literal component list in `group` = `2-4 12-13 17-19 27 32-34 41 43-45 50-51 53-56 64-65 68-71 78-79 84-86 93 95-97 103-106 111-114 119`
+- **H1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit3` (`edit`): literal component list in `group` = `1 11 18 22 28-29`
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/blast4` (`blast`): literal component list in `group` = `1 11 18 22 28-29`
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/blast6` (`blast`): literal component list in `group` = `47 53-54 59`
+- **H1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/edit4` (`edit`): literal component list in `group` = `28-55 60-63`
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/blast7` (`blast`): literal component list in `group` = `28-55 60-63`
+- **H3** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet1/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `p27-7 p29-27-18`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet2/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `54 139 141 147 149-150`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet2/blast1` (`blast`): literal component list in `group` = `48 66 115 121 124 134 163-165`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet2/blast2` (`blast`): literal component list in `group` = `1 14-15 18 30-31 35 46-47 54 64 66-67 79-80 83-84 95-96 100-101 111-112 119 128`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p13-10 p27-13 p41-27 p55-41 p128-55 p139-128`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p75-87-98-109-121-138-149`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/edit1` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p2-3-4`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/blast5` (`blast`): literal component list in `group` = `8-10 15-16 22`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `0-5 7-8 10-12 14-16`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `3-6 8-16`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `25-27 29-36`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `46-47 49-52 54-55`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): literal component list in `group` = `0 3-4 7-8 11-12 15-16 19-20 23-24 27-28 31`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): literal component list in `group` = `0 2 6 10 14 18 26-27 30`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `0-16`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `1-5 7-9`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p6-7`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): literal component list in `group` = `p61-60-68-69-59`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p61-60-68-69-59`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): literal component list in `group` = `p58-61 p44-47 p30-33 p16-19 p2-5 p7-70`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p58-61 p44-47 p30-33 p16-19 p2-5 p7-70`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `40e2 41e2 42e2 43e2 44e2 45e2`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `46e2 47e2 48e2 49e2 50e2 51e2`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `52e2 53e2 54e2 55e2 56e2 57e2`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p75-74`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p77-61`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `p77-74-73 p89-77`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `65e2 66e2 67e2 p113-101`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `68e2 69e2 70e2 71e2`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `72e2 73e2 74e2 75e2`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p11-1`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p70-88`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `p10-11-88-100`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `81e2 82e2 83e2 p112-124`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `84e2 85e2 86e2 87e2`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit2` (`edit`): literal component list in `group` = `113-124 134 140 146 155 161`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast1` (`blast`): literal component list in `group` = `65 83 157 175`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast2` (`blast`): literal component list in `group` = `6 13 20 27 34 36 96 103 110 117 124 126`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `4 10 16 22 28 31 88 94 100 106 112 115`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit1` (`edit`): literal component list in `group` = `156-167`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p203-204-205-206-207-208-209 p192-191-194-196-198-200-202`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast3` (`blast`): literal component list in `group` = `106-129`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast4` (`blast`): literal component list in `group` = `106-129`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p21-22-23-24-25-26-27 p14-15-16-17-18-19-20 p7-8-9-10-11-12-13`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit4` (`edit`): literal component list in `group` = `61 163-265`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p73-72-71-70-69-138-139-140 p68-67-66-65-64-134-135-136-137 p152-149-150-151-86-85-84-83-87 p140-141`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit5` (`edit`): literal component list in `group` = `74-79 142-146`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit6` (`edit`): literal component list in `group` = `p115-116 p122-116 p115-122 p118-117 p118-110 p115-118 p113-105 p112-113 p110-113 p111-110 p111-117 p116-117 p106-112 p111-112 p107-108 p106-105 p108-100 p105-108 p101-107 p106-107 p95-102-103 p101-102`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast5` (`blast`): literal component list in `group` = `58-86 89 282-287`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast6` (`blast`): literal component list in `group` = `58-86 89 282-287`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit7` (`edit`): literal component list in `group` = `6-7 12 17 22 27 29 31-39`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit8` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit8` (`edit`): literal component list in `group` = `p54-27 p7-77 p12-7 p17-12 p22-17 p27-22`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p54-27 p7-77 p12-7 p17-12 p22-17 p27-22`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit9` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit10` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit11` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit11` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit11` (`edit`): literal component list in `group` = `274-275 351-354`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit12` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit13` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit13` (`edit`): literal component list in `group` = `123 127 403 418 457 472 968 970-975 977-981`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit14` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit14` (`edit`): literal component list in `group` = `p416-122 p129-405-459-125-470-416`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p416-122 p129-405-459-125-470-416`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast7` (`blast`): literal component list in `group` = `0-57 96-137 144-145 154-159 268-275 292-307 324-367`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit15` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit15` (`edit`): literal component list in `group` = `p294-10-58-72-73-52-79-78-61-46`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit16` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit16` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast8` (`blast`): literal component list in `group` = `840-841`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit17` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit17` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit17` (`edit`): literal component list in `group` = `p875-884-851`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p875-884-851`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit18` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit18` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit19` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit19` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit19` (`edit`): literal component list in `group` = `p219-218 p140-219`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p219-218 p140-219`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p9-862-292`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit20` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit20` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit20` (`edit`): literal component list in `group` = `p145-229-228-206-207-134-131-201-200-178-179-120-117-173-172-150-151-106-99`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit24` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit21` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit21` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit25` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit26` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit27` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit28` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit22` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit22` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit22` (`edit`): literal component list in `group` = `p16-950-24-247-275-26-270-242-237-265-30-260-232-34`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p16-950-24-247-275-26-270-242-237-265-30-260-232-34`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit29` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit30` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit31` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit32` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit23` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit23` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p302-854-15`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p199-127 p197-199`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit33` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit24` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit24` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit34` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit25` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit25` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit35` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit36` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit37` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polysplit38` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit26` (`edit`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit26` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit26` (`edit`): literal component list in `group` = `p16-1034`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p16-1034`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p113-171`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p6-237-261-5-262-238-4-38-39-40-41-42-0-232-256-1-249-225-224-248-2-241-217-3`
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p67-45-1059-1081`
+- **H3** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p2029-877 p2040-2029 p1891-2040`
+- **H3** `/ClassicalPlantOns/subnet1/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `40-159`
+- **H3** `/ClassicalPlantOns/subnet1/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `120-159`
+- **H3** `/ClassicalPlantOns/subnet1/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `p40-79-78-77-76-75-74-73-72-71-70-69-68-67-66-65-64-63-62-61-60-59-58-57-56-55-54-53-52-51-50-49-48-47-46-45-44-43-42-41-40 p39-0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-2`
+- **H3** `/ClassicalPlantOns/subnet1/polybevel8` (`polybevel::3.0`): literal component list in `group` = `p37-38-39-0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37 p238-236-234-232-230-228-226-224-222-220-218-216-214-212-210-208-206-204-202-200-198-1`
+- **H3** `/ClassicalPlantOns/subnet1/seam8` (`groupcreate`): literal component list in `basegroup` = `p190-390-869-810-331-70-550-1029-970-491-150-710-1189-1130-651-590-1069-1090-611-110-430-909-930-451-30-270-749-770-291-210`
+- **H1** `/ClassicalPlantOns/subnet4/edit2` (`edit`): hand-edit node type
+- **H1** `/ClassicalPlantOns/subnet4/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ClassicalPlantOns/subnet4/edit2` (`edit`): literal component list in `group` = `380-479`
+- **H3** `/ClassicalPlantOns/subnet4/group1` (`groupcreate`): literal component list in `basegroup` = `12-19 32-39 0-11 40-51 59 52-58 72-79 20-31 60-71`
+- **H1** `/ClassicalPlantOns/subnet4/edit1` (`edit`): hand-edit node type
+- **H1** `/ClassicalPlantOns/subnet4/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/ClassicalPlantOns/subnet4/edit1` (`edit`): literal component list in `group` = `280-379`
+- **H3** `/ClassicalPlantOns/subnet4/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `32-63`
+- **H3** `/ClassicalPlantOns/subnet4/blast1` (`blast`): literal component list in `group` = `24-44 69-89 114-134 159-179 182-183 185 187 237-240`
+- **H3** `/ClassicalPlantOns/subnet4/blast2` (`blast`): literal component list in `group` = `24-44 69-89 114-134 159-179 182-183 185 187 237-240`
+- **H3** `/ClassicalPlantOns/subnet4/blast3` (`blast`): literal component list in `group` = `100-148`
+- **H3** `/ClassicalPlantOns/subnet4/blast4` (`blast`): literal component list in `group` = `100-148`
+- **H3** `/ClassicalPlantOns/subnet4/seam1` (`groupcreate`): literal component list in `basegroup` = `p134-64-229-356 p111-89-204-381 p157-39-254 p331-254 p14-180 p279-14 p279-306`
+- **H3** `/ClassicalPlantOns/subnet4/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-0 p192-195-197-199-201-203-205-207-209-211-213-215-217-219-221-223-225-227-229-231-233-235-237-239-241-243-245-24`
+- **H3** `/ClassicalPlantOns/subnet4/seam2` (`groupcreate`): literal component list in `basegroup` = `p104-249-200-40-313-264-345-360-8-153-168-72 p120-233-216-56-297-280-329-376-24-137-184-88`
+- **H2** `/ClassicalPlantOns/subnet4/subnet1` (`subnet`): saved data files: subnet1.data
+- **H2** `/ClassicalPlantOns/subnet4/subnet1/file3` (`file`): saved data files: file3.data
+- **H1** `/Rosettes/rosette_001_HRE/edit1` (`edit`): hand-edit node type
+- **H1** `/Rosettes/rosette_001_HRE/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Rosettes/rosette_001_HRE/edit3` (`edit`): hand-edit node type
+- **H1** `/Rosettes/rosette_001_HRE/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Rosettes/rosette_001_HRE/seam1` (`groupcreate`): literal component list in `basegroup` = `p339-327-315-303-291-279-267-255-243-231-219-207-195-183-171-159-147-135-123-111-99-87-75-63-51-39-27-15-3 p206-207-208-209-210-211-212-213-214-215-204-205-206 p122-123-124-125-126-127-128-129-130-131`
+- **H3** `/Rosettes/rosette_001_HRE/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p337-336-347-346-345-344-343-342-341-340-339-338-337`
+- **H3** `/Rosettes/rosette_001_HRE/blast1` (`blast`): literal component list in `group` = `336-347`
+- **H3** `/Rosettes/rosette_001_HRE/blast2` (`blast`): literal component list in `group` = `12-23`
+- **H3** `/Rosettes/rosette_001_HRE/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p10-9-8-7-6-5-4-3-2-1-0-11-10`
+- **H1** `/Rosettes/rosette_001_HRE/edit4` (`edit`): hand-edit node type
+- **H1** `/Rosettes/rosette_001_HRE/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Rosettes/rosette_001_HRE/seam2` (`groupcreate`): literal component list in `basegroup` = `p30-31-9-57-69-81-93-105-117-129-45 p18-19-3-51-63-75-87-99-111-123-39 p5-6-7-8-9-10-11-0-1-2-3-4-5`
+- **H3** `/Rosettes/rosette_001_HRE/seam3` (`groupcreate`): literal component list in `basegroup` = `p9-21-33-45-57-69-81-93-105`
+- **H3** `/Rosettes/rosette_001_HRE/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p96-84-72-60-48-36-24-12-0 p6-18-30-42-54-66-78-90-102 p3-15-27-39-51-63-75-87-99 p9-21-33-45-57-69-81-93-105`
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit5` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/GT_plant_on_001/blast4` (`blast`): literal component list in `group` = `0-191`
+- **H3** _[dead branch]_ `/GT_plant_on_001/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `0-23`
+- **H3** _[dead branch]_ `/GT_plant_on_001/blast5` (`blast`): literal component list in `group` = `48-72 97`
+- **H1** _[dead branch]_ `/GT_plant_on_001/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/GT_plant_on_001/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `48 50 52 54 56 58 60 62 64 66 68 70 72 74 76 78 80 82 84 86 88 90 92 94`
+- **H3** _[dead branch]_ `/GT_plant_on_001/blast6` (`blast`): literal component list in `group` = `96-112 137-145`
+- **H1** _[dead branch]_ `/GT_plant_on_001/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/GT_plant_on_001/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `97 99 101 103 105 107 109 111 113 115 117 119 121 123 125 127 129 131 133 135 137 139 141 143`
+- **H3** _[dead branch]_ `/GT_plant_on_001/blast7` (`blast`): literal component list in `group` = `144-165 190-193`
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit9` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/GT_plant_on_001/edit9` (`edit`): literal component list in `group` = `151-152 155 157 159-160 162 164 166 168 170 172 174 176 178 180 182 184 186 188 190 192 194 196 198`
+- **H1** _[dead branch]_ `/GT_plant_on_001/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** _[dead branch]_ `/GT_plant_on_001/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `144 146 148 150 152 154 156 158 160 162 164 166 168 170 172 174 176 178 180 182 184 186 188 190`
+- **H3** _[dead branch]_ `/GT_plant_on_001/polybevel5` (`polybevel::3.0`): literal component list in `group` = `p0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-24`
+- **H3** _[dead branch]_ `/GT_plant_on_001/connSeam1` (`groupcreate`): literal component list in `basegroup` = `p262-263-264-265-266-267-268-269-270-271-272-273-274 p703-459-460-461-462-463-464 p850-204-205-206-207-208-209-851 p714-489-490-491-492-493-494-715 p764-639-640-641-642-643-644-765 p798-48-49-50-51-52`
+- **H3** _[dead branch]_ `/GT_plant_on_001/connSeam2` (`groupcreate`): literal component list in `basegroup` = `p349-348-347-346-345-344-343 p342-341-340-339-338-337-336-335-334-333-332-331-330 p326-325 p327-328-329 p11291-11290-11289-11288-11287-11286-11285-11284-11283-11282-11281-11280-11279-11278-11277-11276`
+- **H3** _[dead branch]_ `/GT_plant_on_001/blast1` (`blast`): literal component list in `group` = `5 11 17 23 29 35 41 47 53 59 65 71 77 83 89 95 101 107 113 119 125 131 137 143 149 155 161 167 173 179 185 191 197 203 209 215 221 227 233 241-242 250-252 262-264 274-276 286-288 298-300 310-312 322-3`
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/GT_plant_on_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/GT_plant_on_001/edit1` (`edit`): literal component list in `group` = `p538-537-536-535-534-533-532-531-530-529-528-527-526-525-524-523-522-521-520-519-518-517-516-515-514-513-512-511-510-509-508-507-506-505-504-503-502-501-500-499-498-497-496-495-494-493-492-491-490`
+- **H2** _[dead branch]_ `/GT_plant_on_001/LockedCurve1/curve1` (`curve`): saved data files: curve1.data
+- **H2** _[dead branch]_ `/GT_plant_on_001/LockedCurve2` (`subnet`): saved data files: LockedCurve2.data
+- **H2** _[dead branch]_ `/GT_plant_on_001/LockedCurve2/curve2` (`curve`): saved data files: curve2.data
+- **H1** _[dead branch]_ `/GT_plant_on_001/LockedCurve2/edit6` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/GT_plant_on_001/LockedCurve2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** _[dead branch]_ `/subnet1` (`subnet`): saved data files: subnet1.data
+- **H2** _[dead branch]_ `/subnet1/file1` (`file`): saved data files: file1.data
+- **H3** `/Fireplaces/fireplace/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p222-216-219 p225-219 p225-222 p218-224-223 p217-218 p223-217 p16-22 p17-16 p23-17 p22-23 p15-18-24-21-15`
+- **H3** `/Fireplaces/fireplace/blast3` (`blast`): literal component list in `group` = `0-7 171-176 340-395`
+- **H3** `/Fireplaces/fireplace/blast4` (`blast`): literal component list in `group` = `114-157 276-319`
+- **H3** `/Fireplaces/fireplace/blast5` (`blast`): literal component list in `group` = `114-157 276-319`
+- **H3** `/Fireplaces/fireplace/blast6` (`blast`): literal component list in `group` = `0-7 171-176 340-395`
+- **H1** `/Fireplaces/fireplace/edit2` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/edit2` (`edit`): literal component list in `group` = `100 114 215 259-268 277 314-323 332`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): literal component list in `group` = `10-13 30-33`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `10-13 30-33`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast3` (`blast`): literal component list in `group` = `10-11 26-27`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `50-52`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `51-65`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `1-8 15-22`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p32-31-30-29-28-27-26-25-24`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p19-18-17-16-15-14-13-12`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p3-2 p9-8 p2-1 p8-7`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): literal component list in `group` = `p19-82 p85-84 p88-87 p84-83 p87-86 p0-38 p6-44`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p19-82 p85-84 p88-87 p84-83 p87-86 p0-38 p6-44`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p24-23-22-21-20-19`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast9` (`blast`): literal component list in `group` = `30-44 49 56-60`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p86-87-88 p82-83 p88-89 p83-84 p89-90 p84-143 p90-145 p37-38`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit1` (`edit`): literal component list in `group` = `153-164`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit2` (`edit`): literal component list in `group` = `0-329`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast1` (`blast`): literal component list in `group` = `25 30 75-76 82-83 87-88 121 166-167 173-174 178-179`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `58-62 121-125`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit4` (`edit`): literal component list in `group` = `p59-60-61 p58-59 p61-62`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p59-60-61 p58-59 p61-62`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p50-51`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p109-108`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p79-80`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p22-21`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p114-112-82-109-51-24-54-56`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `160e2 161e2 162e2 163e2 164e2 165e2 166e2`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `167e2 168e2 169e2 170e2 171e2 172e2 173e2`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `174e2 175e2 176e2 177e2 178e2 179e2 180e2`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit8` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit9` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p20-22`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p53-48`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge4` (`polybridge`): literal component list in `srcgroup` = `p106-111`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polybridge4` (`polybridge`): literal component list in `dstgroup` = `p80-78`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `0-5`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit2` (`edit`): literal component list in `group` = `21-22 52-53 56-57 79-80 110-111 114-116 123-124 131-132 139-140 145`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `0-5`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p0-7 p8-1`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p149-146-80 p22-149`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `0-1 10-17`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast3` (`blast`): literal component list in `group` = `0-7`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-1`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit3` (`edit`): literal component list in `group` = `p1-2 p9-8 p2-3 p10-9 p3-4 p11-10 p4-5 p12-11 p5-6 p13-12 p6-0 p7-13`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p1-2 p9-8 p2-3 p10-9 p3-4 p11-10 p4-5 p12-11 p5-6 p13-12 p6-0 p7-13`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p22-153`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p0-15 p6-0 p5-6`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p16-1-2-3`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p14-7-13-12`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p8-17 p9-8 p10-9`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p5-3 p10-12`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit7` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Fireplaces/fireplace/subnet2/subnet1/edit8` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Fireplaces/fireplace/subnet2/subnet1/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `180-182`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `180-182`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `23 28 30 32`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p98-226-228-225`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit9` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit9` (`edit`): literal component list in `group` = `226-229`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit10` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit10` (`edit`): literal component list in `group` = `241-248 251 254-255`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit11` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit11` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit11` (`edit`): literal component list in `group` = `239-241`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast8` (`blast`): literal component list in `group` = `239-241`
+- **H3** _[dead branch]_ `/Fireplaces/fireplace/subnet2/subnet1/blast9` (`blast`): literal component list in `group` = `239-241`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast11` (`blast`): literal component list in `group` = `236-238`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit12` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit12` (`edit`): literal component list in `group` = `234-241 244 247-248`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `242-244 246`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast13` (`blast`): literal component list in `group` = `239-241 261-293`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast14` (`blast`): literal component list in `group` = `239-241 261-293`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `p32-20 p41-32 p21-41 p49-21 p19-28-37-18-48 p20-19`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast17` (`blast`): literal component list in `group` = `51-256`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/blast18` (`blast`): literal component list in `group` = `51-256`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `p143-140`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit14` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit14` (`edit`): literal component list in `group` = `179-180`
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `p143-180 p179-140`
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit15` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/subnet1/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Fireplaces/fireplace/subnet2/subnet1/edit15` (`edit`): literal component list in `group` = `p143-180 p179-140`
+- **H1** `/Fireplaces/fireplace/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/Fireplaces/fireplace/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast1` (`blast`): literal component list in `group` = `152-155 308-311 464-467 620-623 776-779 818 971-974`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast3` (`blast`): literal component list in `group` = `1 3 5 7 9 11 13 15 17 19-20 22 24`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast4` (`blast`): literal component list in `group` = `1 3 5 7 9 11 13 15 17 19-20 22 24`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast6` (`blast`): literal component list in `group` = `8-12`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast7` (`blast`): literal component list in `group` = `8-12`
+- **H3** _[dead branch]_ `/WoodPaneling_001/group1` (`groupcreate`): literal component list in `basegroup` = `p18-19 p16-17 p19-16 p17-18 p24-27-26-25-24`
+- **H2** _[dead branch]_ `/WoodPaneling_001/object_merge1` (`object_merge`): saved data files: object_merge1.data
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast12` (`blast`): literal component list in `group` = `0-26`
+- **H3** _[dead branch]_ `/WoodPaneling_001/polybevel5` (`polybevel::3.0`): literal component list in `group` = `p19-18 p17-16 p14-15 p9-8`
+- **H1** _[dead branch]_ `/WoodPaneling_001/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/WoodPaneling_001/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/WoodPaneling_001/edit1` (`edit`): literal component list in `group` = `p30-29`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast15` (`blast`): literal component list in `group` = `44 48 52 56 60 64 68 72 76 80 84 88 92 96 100 104 108 112 116 120 124`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast16` (`blast`): literal component list in `group` = `42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 99 102`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast17` (`blast`): literal component list in `group` = `42 45 48 51 54 57 60 63 66 69 72 75 78 81 84 87 90 93 96 99 102`
+- **H3** _[dead branch]_ `/WoodPaneling_001/polybevel6` (`polybevel::3.0`): literal component list in `group` = `p16-17-18-19-16`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast18` (`blast`): literal component list in `group` = `7-12 15 17`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast19` (`blast`): literal component list in `group` = `0-2`
+- **H1** _[dead branch]_ `/WoodPaneling_001/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/WoodPaneling_001/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/WoodPaneling_001/edit2` (`edit`): literal component list in `group` = `1-2 27-28 318-321 766-767 794-795 822-823 850-851 878-879 906-907 934-935`
+- **H3** _[dead branch]_ `/WoodPaneling_001/blast8` (`blast`): literal component list in `group` = `1 3 7 10 29`
+
+## REVIEW (103)
+
+- **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform1` (`xform`): hand-typed transform: tx=-1.4890717267990112, ty=0.75
+- **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform2` (`xform`): hand-typed transform: ty=-1.4997286796569824
+- **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform3` (`xform`): hand-typed transform: tx=-0.5, ty=0.75
+- **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform4` (`xform`): hand-typed transform: ty=-1.4997286796569824
+- **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform5` (`xform`): hand-typed transform: tx=0.5, ty=0.75
+- **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform6` (`xform`): hand-typed transform: ty=-1.4997286796569824
+- **R2** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/curve1` (`curve`): hand-drawn Curve SOP coords `5,6,0 4.6,6,0 4.6,5.3,0 5,5.1,0 5.4,5.4,0 5.4,6,0 4.6,6,0 `
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `20` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/transform6` (`xform`): hand-typed transform: px=6.349999904632568, pz=-0.50261390209198
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): small literal index selection `group` = `6` (holds only while upstream topology is fixed)
+- **R1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/copy1` (`copyxform`): hand-typed transform: ty=0.2
+- **R1** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/transform7` (`xform`): hand-typed transform: ty=0.05000000074505806
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit3` (`edit`): small literal index selection `group` = `168` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit9` (`edit`): small literal index selection `group` = `961` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit10` (`edit`): small literal index selection `group` = `104` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit12` (`edit`): small literal index selection `group` = `100` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit16` (`edit`): small literal index selection `group` = `19` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit18` (`edit`): small literal index selection `group` = `885` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit21` (`edit`): small literal index selection `group` = `19` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit23` (`edit`): small literal index selection `group` = `937` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/blast9` (`blast`): small literal index selection `group` = `805` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit24` (`edit`): small literal index selection `group` = `1035` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/edit25` (`edit`): small literal index selection `group` = `1042` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `788 1818` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/blast2` (`blast`): small literal index selection `group` = `2034` (holds only while upstream topology is fixed)
+- **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/blast3` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R3** `/ClassicalPlantOns/CL_PlantOn_002/grid2` (`grid`): family `size` part-expression, part-literal: size[0]=0.5
+- **R1** `/ClassicalPlantOns/CL_PlantOn_002/transform5` (`xform`): hand-typed transform: rz=45
+- **R1** `/ClassicalPlantOns/CL_PlantOn_002/transform11` (`xform`): hand-typed transform: ty=0.02269551157951355, sx=1.25, scale=0.908
+- **R7** `/ClassicalPlantOns/CL_PlantOn_002/polyextrude13` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/ClassicalPlantOns/CL_PlantOn_002/polyextrude14` (`polyextrude::2.0`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
+- **R7** `/ClassicalPlantOns/CL_PlantOn_002/polyextrude15` (`polyextrude::2.0`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R7** `/ClassicalPlantOns/CL_PlantOn_002/polyextrude16` (`polyextrude::2.0`): small literal index selection `group` = `12` (holds only while upstream topology is fixed)
+- **R1** `/ClassicalPlantOns/subnet4/transform1` (`xform`): hand-typed transform: tz=0.125
+- **R2** `/Rosettes/rosette_001_HRE/curve1` (`curve`): hand-drawn Curve SOP coords `-2,13,0 -1.4,12.8,0 -0.3,12,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.4,11.3,0 -0.4,11.2,0 -0.3,11.2,0 -0.3,1`
+- **R1** `/Rosettes/rosette_001_HRE/transform3` (`xform`): hand-typed transform: ty=-0.7859878540039063
+- **R1** `/Rosettes/rosette_001_HRE/copy1` (`copyxform`): hand-typed transform: ry=30
+- **R7** `/Rosettes/rosette_001_HRE/edit1` (`edit`): small literal index selection `group` = `225` (holds only while upstream topology is fixed)
+- **R7** `/Rosettes/rosette_001_HRE/edit3` (`edit`): small literal index selection `group` = `121` (holds only while upstream topology is fixed)
+- **R2** `/Rosettes/rosette_001_HRE/curve2` (`curve`): hand-drawn Curve SOP coords `-1.9,13,0 -1.9,12.875,0 -1.925,12.875,0 -1.925,12.85,0 -2,12.85,0 -2,12.825,0 -2.05,12.825,0 -2.1,12.875,0 -2.1,13,0 `
+- **R7** `/Rosettes/rosette_001_HRE/edit4` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/GT_plant_on_001/edit5` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/GT_plant_on_001/transform2` (`xform`): hand-typed transform: pz=1
+- **R1** _[dead branch]_ `/GT_plant_on_001/copy1` (`copyxform`): hand-typed transform: ry=-15.034261940690614, pz=1
+- **R1** _[dead branch]_ `/GT_plant_on_001/copy3` (`copyxform`): hand-typed transform: ry=-15, pz=1
+- **R1** _[dead branch]_ `/GT_plant_on_001/transform3` (`xform`): hand-typed transform: ry=15, pz=1
+- **R7** _[dead branch]_ `/GT_plant_on_001/edit7` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/GT_plant_on_001/blast8` (`blast`): small literal index selection `group` = `204 229` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/GT_plant_on_001/transform5` (`xform`): hand-typed transform: scale=10
+- **R7** _[dead branch]_ `/GT_plant_on_001/blast9` (`blast`): small literal index selection `group` = `195` (holds only while upstream topology is fixed)
+- **R2** _[dead branch]_ `/GT_plant_on_001/LockedCurve1/curve1` (`curve`): hand-drawn Curve SOP coords `0,0,1.1 0,2,1.1 0,2,1.1 0,2,1.1 0,2,1.1 0,2.4,1.1 0,2.7,1.4 0,3,1.7 0,3,2 `
+- **R2** _[dead branch]_ `/GT_plant_on_001/LockedCurve2/curve2` (`curve`): hand-drawn Curve SOP coords `0.0974397,1.85352,1.02611 0.103369,1.97261,1.0277 0.119465,2.11173,1.03201 0.151468,2.26072,1.04059 0.207761,2.41758,1.0`
+- **R7** _[dead branch]_ `/GT_plant_on_001/LockedCurve2/edit6` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R1** `/Fireplaces/fireplace/transform2` (`xform`): hand-typed transform: ty=-67.85708618164063, scale=0.81
+- **R1** `/Fireplaces/fireplace/transform3` (`xform`): hand-typed transform: scale=0.01
+- **R2** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0,175.565,-526.694 0,175.565,-438.912 0,113.386,-438.912 0,113.386,-453.542 0,102.413,-453.542 0,102.413,-453.542 `
+- **R2** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,102.413,-453.542 0,102.413,-471.83 0,91.44,-490.118 0,74.5577,-490.273 `
+- **R2** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/curve3` (`curve`): hand-drawn Curve SOP coords `0,73.152,-490.118 0,73.152,-515.722 0,175.565,-515.722 `
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `18 39` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast7` (`blast`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `30` (holds only while upstream topology is fixed)
+- **R1** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-31.105342864990234, px=1.6666374206542969, py=102.41279602050781, pz=-457.1999816894531
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast2` (`blast`): small literal index selection `group` = `108` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast3` (`blast`): small literal index selection `group` = `66` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast4` (`blast`): small literal index selection `group` = `182` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit6` (`edit`): small literal index selection `group` = `141` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast5` (`blast`): small literal index selection `group` = `182` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit7` (`edit`): small literal index selection `group` = `145` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast6` (`blast`): small literal index selection `group` = `184` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit8` (`edit`): small literal index selection `group` = `138` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast7` (`blast`): small literal index selection `group` = `183` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/edit9` (`edit`): small literal index selection `group` = `143` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `159` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `189` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/edit5` (`edit`): small literal index selection `group` = `194` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Fireplaces/fireplace/subnet2/subnet1/edit8` (`edit`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/blast7` (`blast`): small literal index selection `group` = `231` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Fireplaces/fireplace/subnet2/subnet1/transform1` (`xform`): hand-typed transform: sx=0.6254158533018676
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/blast12` (`blast`): small literal index selection `group` = `288` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/blast15` (`blast`): small literal index selection `group` = `239` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/subnet1/blast16` (`blast`): small literal index selection `group` = `239` (holds only while upstream topology is fixed)
+- **R1** `/Fireplaces/fireplace/subnet2/transform1` (`xform`): hand-typed transform: tx=32.63623046875
+- **R7** `/Fireplaces/fireplace/subnet2/blast1` (`blast`): small literal index selection `group` = `308` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/blast2` (`blast`): small literal index selection `group` = `308` (holds only while upstream topology is fixed)
+- **R7** `/Fireplaces/fireplace/subnet2/edit1` (`edit`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/WoodPaneling_001/transform2` (`xform`): hand-typed transform: sx=0.909, sy=0.993
+- **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude13` (`polyextrude::2.0`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/WoodPaneling_001/transform3` (`xform`): hand-typed transform: scale=0.5
+- **R1** _[dead branch]_ `/WoodPaneling_001/transform4` (`xform`): hand-typed transform: ty=0.6000000238418579, tz=-0.15000000596046448
+- **R7** _[dead branch]_ `/WoodPaneling_001/blast13` (`blast`): small literal index selection `group` = `26` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/WoodPaneling_001/blast14` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/WoodPaneling_001/transform5` (`xform`): hand-typed transform: ty=0.005000114440917969, tz=-0.018999814987182617, pz=-0.08100000023841858
+- **R1** _[dead branch]_ `/WoodPaneling_001/transform6` (`xform`): hand-typed transform: tx=0.0012044906616210938, ty=0.004863858222961426, px=-0.0012044906616210938, py=1.9999998807907104, pz=-0.10000000149011612
+- **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude14` (`polyextrude::2.0`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude15` (`polyextrude::2.0`): small literal index selection `group` = `13` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude16` (`polyextrude::2.0`): small literal index selection `group` = `17` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude8` (`polyextrude::2.0`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/WoodPaneling_001/blast20` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+
+## INFO (9)
+
+- **I1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/file1` (`file`): File SOP reads `$JOB/bgeo/arch/plant_ons/ad/ad_po_001/AD_PO_001_HR.bgeo.sc`
+- **I1** `/ArtDecoPlantOns/object_merge1` (`object_merge`): object merge from `../AD_PO_001`
+- **I1** `/ArtDecoPlantOns/object_merge2` (`object_merge`): object merge from `../AD_PO_002`
+- **R1** `/ClassicalPlantOns/subnet1/transform1` (`xform`): orientation constant: ry=180
+- **I1** `/ClassicalPlantOns/subnet4/subnet1/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
+- **R1** `/Rosettes/rosette_001_HRE/transform1` (`xform`): orientation constant: rz=90
+- **R1** _[dead branch]_ `/GT_plant_on_001/transform2` (`xform`): orientation constant: ry=-90
+- **I1** _[dead branch]_ `/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_rect_tile_01_LR.bgeo.sc`
+- **I1** _[dead branch]_ `/WoodPaneling_001/object_merge1` (`object_merge`): object merge from `../../../../../trim/TRIM_BASE_001`

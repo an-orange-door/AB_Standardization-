@@ -1,0 +1,651 @@
+# FireHydrantGenerator — no-hand-edits check
+
+Source: `C:/abtmp/mx/FireHydrantGenerator_2.0` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 63 |
+| FAIL | H2 | 2 |
+| FAIL | H3 | 134 |
+| FAIL | H5 | 2 |
+| INFO | I1 | 6 |
+| INFO | R1 | 13 |
+| REVIEW | R1 | 339 |
+| REVIEW | R3 | 2 |
+| REVIEW | R7 | 64 |
+
+## FAIL (201)
+
+- **H1** `/FireHydrant_002/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/FireHydrant_002/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/FireHydrant_002/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/FireHydrant_002/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_002/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_002/subnet1/edit1` (`edit`): literal component list in `group` = `p935-900-901-902-903-904-905-906-907-908-909-910-911-912-913-914-915-916-917-918-919-920-921-922-923-924-925-926-927-928-929-930-931-932-933-934-935`
+- **H3** `/FireHydrant_002/subnet1/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p430-429-428-427-426-425-424-423-422-421-420-419-418-417-416-415-414-413-412-411-410-409-408-407-406-405-404-403-402-401-400-399-398-397-396-431-430 p466-465-464-463-462-461-460-459-458-457-456-455-45`
+- **H3** `/FireHydrant_002/subnet1/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p680-679-678-677-676-675-674-673-672-671-670-669-668-667-666-665-664-663-662-661-660-659-658-657-656-655-654-653-652-651-650-649-648-683-682-681-680 p752-751-750-749-748-747-746-745-744-743-742-741-74`
+- **H1** `/FireHydrant_002/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_002/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_002/subnet1/edit2` (`edit`): literal component list in `group` = `4-7`
+- **H3** `/FireHydrant_002/subnet2/polyfill1` (`polyfill`): literal component list in `group` = `p2-3-4-0-1-2`
+- **H3** `/FireHydrant_002/subnet2/group1` (`groupcreate`): literal component list in `basegroup` = `p1-0-4-3-2-1 p7-8-9-5-6-7 p12-13-14-10-11-12 p7-2 p17-12 p5-0 p4-9 p11-16 p15-10 p14-19 p3-8`
+- **H3** `/FireHydrant_002/subnet2/polyfill2` (`polyfill`): literal component list in `group` = `p1-2-3-4-5-0-1 p8-7-6-11-10-9-8`
+- **H3** `/FireHydrant_002/subnet2/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p7-1 p8-2 p9-3 p10-4 p0-6 p11-5`
+- **H3** `/FireHydrant_002/subnet2/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p21-16-40-1-41-17-32-56-0-57-33-36-60-5-61-37-28-52-4-53-29-22-46-3-47-23-20-44-2-45-21 p18-15-39-7-38-14-31-55-6-54-30-35-59-11-58-34-27-51-10-50-26-25-49-9-48-24-19-43-8-42-18`
+- **H3** `/FireHydrant_002/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p179-150-151-152-153-154-155-156-157-158-159-160-161-162-163-164-165-166-167-168-169-170-171-172-173-174-175-176-177-178-179 p149-120-121-122-123-124-125-126-127-128-129-130-131-132-133-134-135-136-13`
+- **H3** `/FireHydrant_002/subnet2/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p178-179-150-151-152-153-154-155-156-157-158-159-160-161-162-163-164-165-166-167-168-169-170-171-172-173-174-175-176-177-178 p148-149-120-121-122-123-124-125-126-127-128-129-130-131-132-133-134-135-13`
+- **H3** `/FireHydrant_002/subnet2/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p88-89-60-61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88 p508-509-480-481-482-483-484-485-486-487-488-489-490-491-492-493-494-495-496-497-498-499-500-501-502-503-5`
+- **H3** `/FireHydrant_002/subnet2/polybevel5` (`polybevel::2.0`): literal component list in `group` = `p147-146-145-144-143-142-141-140-139-138-137-136-135-134-133-132-131-130-129-128-127-126-125-124-123-122-121-120-149-148-147`
+- **H3** `/FireHydrant_002/subnet2/polybevel6` (`polybevel::2.0`): literal component list in `group` = `p30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47-48-49-50-51-52-53-54-55-56-57-58-59-30`
+- **H3** `/FireHydrant_002/subnet2/polyfill3` (`polyfill`): literal component list in `group` = `p19-20-21-22-23-24-25-26-27-28-29-0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19`
+- **H3** `/FireHydrant_002/subnet2/polybevel7` (`polybevel::2.0`): literal component list in `group` = `p12-11-10-9-8-7-6-5-4-3-2-1-0-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-12`
+- **H3** `/FireHydrant_002/subnet2/group2` (`groupcreate`): literal component list in `basegroup` = `p499-591-711-469-730-610-439-409-379-349-319-289-259-229-199-169-139-773-833-848-788-109-531-651-79-670-550-889-949-49-972-912-998-1058-19-1103-1043 p888-889-890-891-892-893-894-895-896-897-898-899-87`
+- **H2** `/FireHydrant_002/subnet2/uvflatten1` (`uvflatten::3.0`): saved data files: uvflatten1.data
+- **H3** `/FireHydrant_002/subnet2/group3` (`groupcreate`): literal component list in `basegroup` = `p117-118-119-120-121-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117 p157-158-159-160-161-162-163-164-165-166-167-168-169-170-171-172-173-174-175-176-17`
+- **H3** `/FireHydrant_002/subnet2/group4` (`groupcreate`): literal component list in `basegroup` = `p81-78-159-42-41-152-143-145-38-37-136-127-129-34-33-120-90-92-25-24-23-81 p30-26 p29-30 p26-27 p28-29 p27-28-106-104-107-4-132-128-127-130-9 p69-45-165-250 p126-250 p9-126 p69-226-263 p14-186 p263-18`
+- **H3** `/FireHydrant_002/subnet2/polyfill4` (`polyfill`): literal component list in `group` = `p4-0-1-2-3-4 p7-6-5-9-8-7`
+- **H3** `/FireHydrant_002/subnet2/polybevel9` (`polybevel::2.0`): literal component list in `group` = `p391-392-393-394-395-360-361-362-363-364-365-366-367-368-369-370-371-372-373-374-375-376-377-378-379-380-381-382-383-384-385-386-387-388-389-390-391 p320-321-322-323-288-289-290-291-292-293-294-295-29`
+- **H3** `/FireHydrant_002/subnet2/polybevel10` (`polybevel::2.0`): literal component list in `group` = `p248-249-250-251-216-217-218-219-220-221-222-223-224-225-226-227-228-229-230-231-232-233-234-235-236-237-238-239-240-241-242-243-244-245-246-247-248 p104-105-106-107-72-73-74-75-76-77-78-79-80-81-82-8`
+- **H3** `/FireHydrant_002/subnet2/polybevel11` (`polybevel::2.0`): literal component list in `group` = `p249-250-251-216-217-218-219-220-221-222-223-224-225-226-227-228-229-230-231-232-233-234-235-236-237-238-239-240-241-242-243-244-245-246-247-248-249`
+- **H3** `/FireHydrant_002/subnet2/group5` (`groupcreate`): literal component list in `basegroup` = `p291-332-476-255-533-389-1050-219-1111-403-547-183-606-462-147-619-835-894-678-111-75-39-691-907-966-750-763-979-1038-822-3 p219-218-217-216-251-250-249-248-247-246-245-244-243-242-241-240-239-238-237`
+- **H3** `/FireHydrant_002/subnet2/polyfill5` (`polyfill`): literal component list in `group` = `p13-12-17-16-15-14-13`
+- **H3** `/FireHydrant_002/subnet2/polybevel12` (`polybevel::2.0`): literal component list in `group` = `p7-6-11-10-9-8-7 p17-12-13`
+- **H3** `/FireHydrant_002/subnet4/polyfill1` (`polyfill`): literal component list in `group` = `p1-2-3-4-0-1 p17-16-15-19-18-17`
+- **H3** `/FireHydrant_002/subnet4/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p1-0-4-3-2-1 p15-16-17-18-19-15 p1-6 p5-0 p2-7 p3-8 p4-9 p6-7-8-9-5-6 p11-12-13-14-10-11 p12-17 p13-18 p14-19 p11-16 p15-10`
+- **H3** `/FireHydrant_002/subnet4/subnet3/polyfill2` (`polyfill`): literal component list in `group` = `p4-5-0-1-2-3-4`
+- **H3** `/FireHydrant_002/subnet4/subnet3/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p2-1-0-5-4-3-2`
+- **H3** `/FireHydrant_002/subnet4/subnet3/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p10-16-4-23-12 p9-15-3-24 p8-14-2-19-12 p7-13-1-20 p12-21-0-18-6 p11-17-5-22`
+- **H3** `/FireHydrant_002/subnet4/subnet3/blast1` (`blast`): literal component list in `group` = `4-6 13-15 22-24 46-47 54-57 69 88-90`
+- **H3** `/FireHydrant_002/subnet4/subnet3/polyfill3` (`polyfill`): literal component list in `group` = `p29-22-70-53-5-46-94-93-45-6-54-61-13-38-86-85-37-14-62-69-21-30-78-77-29`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `72v4 72v11`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `72v1 72v6`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `73v1 73v4`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `72v16 72v1`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `76v12 76v1`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `77v10 77v1`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `78v8 78v1`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/subnet3/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `79v6 79v1`
+- **H1** `/FireHydrant_002/subnet4/subnet3/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_002/subnet4/polyfill2` (`polyfill`): literal component list in `group` = `p10-11-12-13-14-15-16-17-18-19-20-21-22-23-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-0-1-2-3-4-5-6-7-8-9-10`
+- **H3** `/FireHydrant_002/subnet4/polyfill3` (`polyfill`): literal component list in `group` = `p1-0-41-40-39-38-37-36-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-12-11-10-9-8-7-6-5-4-3-2-1`
+- **H3** `/FireHydrant_002/subnet4/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p16-15-14-13-12-11-10-9-8-7-6-5-4-3-2-1-0-41-40-39-38-37-36-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16`
+- **H3** `/FireHydrant_002/subnet4/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-120-121-122-123-124-125-84-85-86-87-88-89-90-91-92-93-94-95-96-97`
+- **H3** `/FireHydrant_002/subnet4/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-42-43-44-45-46-47-48-49-50-51-52-53-54`
+- **H3** `/FireHydrant_002/subnet4/polyfill4` (`polyfill`): literal component list in `group` = `p11-10-9-8-7-6-11 p5-0-1-2-3-4-5`
+- **H3** `/FireHydrant_002/subnet4/polybevel5` (`polybevel::2.0`): literal component list in `group` = `p7-1 p8-2 p9-3 p10-4 p0-6 p11-5`
+- **H3** `/FireHydrant_002/subnet4/polybevel6` (`polybevel::2.0`): literal component list in `group` = `p15-39 p40-16 p39-7 p1-40 p17-41 p38-14 p41-1 p7-38 p19-43 p44-20 p43-8 p2-44 p21-45 p42-18 p45-2 p8-42 p23-47 p48-24 p47-3 p9-48 p25-49 p46-22 p49-9 p3-46 p27-51 p52-28 p51-10 p4-52 p29-53 p50-26 p53`
+- **H3** `/FireHydrant_002/subnet4/blast1` (`blast`): literal component list in `group` = `90-95`
+- **H3** `/FireHydrant_002/subnet4/polyfill5` (`polyfill`): literal component list in `group` = `p17-16-15-14-13-12-11-10-9-8-7-6-5-4-3-2-1-0-29-28-27-26-25-24-23-22-21-20-19-18-17 p95-94-93-92-91-90-119-118-117-116-115-114-113-112-111-110-109-108-107-106-105-104-103-102-101-100-99-98-97-96-95`
+- **H3** `/FireHydrant_002/subnet4/group1` (`groupcreate`): literal component list in `basegroup` = `p331-388-6-369-595-679-48-750-666-470-554-90-539-455-132-174-216-258 p666-667-668-669-670-671-630-631-632-633-634-635-636-637-638-639-640-641-642-643-644-645-646-647-648-649-650-651-652-653-654-655-65`
+- **H3** `/FireHydrant_002/subnet4/group2` (`groupcreate`): literal component list in `basegroup` = `p30-12`
+- **H3** `/FireHydrant_002/subnet4/polyfill6` (`polyfill`): literal component list in `group` = `p68-67-66-65-64-63-62-61-60-59-58-57-56-55-54-53-52-51-50-49-48-47-46-45-44-43-42-83-82-81-80-79-78-77-76-75-74-73-72-71-70-69-68`
+- **H3** `/FireHydrant_002/subnet4/polyfill7` (`polyfill`): literal component list in `group` = `p1-2-3-4-5-0-1`
+- **H3** `/FireHydrant_002/subnet4/polybevel7` (`polybevel::2.0`): literal component list in `group` = `p6-7-8-9-10-11-6 p0-1-2-3-4-5-0`
+- **H3** `/FireHydrant_002/subnet4/polyfill8` (`polyfill`): literal component list in `group` = `p0-1-2-3-4-0 p6-5-9-8-7-6`
+- **H3** `/FireHydrant_002/subnet4/polybevel9` (`polybevel::2.0`): literal component list in `group` = `p79-80-81-82-83-42-43-44-45-46-47-48-49-50-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-72-73-74-75-76-77-78-79`
+- **H3** `/FireHydrant_002/subnet4/polybevel10` (`polybevel::2.0`): literal component list in `group` = `p48-49-50-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-48`
+- **H3** `/FireHydrant_002/subnet4/polybevel11` (`polybevel::2.0`): literal component list in `group` = `p47-24-25-26-27-28-29-30-31-32-33-34-35-36-37-38-39-40-41-42-43-44-45-46-47`
+- **H3** `/FireHydrant_002/subnet4/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-18-19-20-21-22-23-0-1`
+- **H3** `/FireHydrant_002/subnet4/group3` (`groupcreate`): literal component list in `basegroup` = `p77-101-149-53-188-140-198-246-29-283-235-5-307`
+- **H3** `/FireHydrant_002/subnet4/group4` (`groupcreate`): literal component list in `basegroup` = `p95-179-48-242-158-6 p94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-120-121-122-123-124-125-84-85-86-87-88-89-90-91-92-93-94`
+- **H5** `/FireHydrant_002/measure_curvature1` (`labs::measure_curvature::3.0`): non-AB namespaced type (labs)
+- **H3** `/FireHydrant_001/CreateArm_02/subnet1/polyfill3` (`polyfill`): literal component list in `group` = `p16-15-14-13-12-17-16`
+- **H3** `/FireHydrant_001/CreateArm_02/subnet1/blast1` (`blast`): literal component list in `group` = `0-5`
+- **H3** `/FireHydrant_001/CreateArm_02/subnet1/polyfill4` (`polyfill`): literal component list in `group` = `p2-3-4-5-0-1-2`
+- **H3** `/FireHydrant_001/CreateArm_02/group2` (`groupcreate`): literal component list in `basegroup` = `p141-152-296-117-329-185-93-69-202-346-45-375-231-250-394-21-423-279 p278-279-280-281-282-283-284-285-286-287-264-265-266-267-268-269-270-271-272-273-274-275-276-277-278 p91-92-93-94-95-72-73-74-75-76`
+- **H3** `/FireHydrant_001/CreateArm_03/polyfill5` (`polyfill`): literal component list in `group` = `p9-8-7-6-5-4-3-2-1-0-17-16-15-14-13-12-11-10-9`
+- **H3** `/FireHydrant_001/CreateArm_03/polyfill9` (`polyfill`): literal component list in `group` = `p9-8-7-6-5-4-3-2-1-0-17-16-15-14-13-12-11-10-9`
+- **H5** `/FireHydrant_001/measure_curvature1` (`labs::measure_curvature::3.0`): non-AB namespaced type (labs)
+- **H3** `/FireHydrant_003/subnet4/polyfill4` (`polyfill`): literal component list in `group` = `p3-4-5-6-7-8-9-10-11-0-1-2-3`
+- **H3** `/FireHydrant_003/subnet4/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p6-5-4-3-2-1-0-11-10-9-8-7-6`
+- **H3** `/FireHydrant_003/subnet4/group2` (`groupcreate`): literal component list in `basegroup` = `p21-28 p45-69-9-52-28 p45-44 p43-44 p45-46-47-36-37-38-39-40-41-42-43`
+- **H1** `/FireHydrant_003/subnet5/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet5/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet5/subnet1/edit2` (`edit`): literal component list in `group` = `3-4`
+- **H3** `/FireHydrant_003/subnet5/subnet1/polyfill1` (`polyfill`): literal component list in `group` = `p0-1-2-3-4-0`
+- **H3** `/FireHydrant_003/subnet5/subnet1/polyfill2` (`polyfill`): literal component list in `group` = `p1-0-4-3-2-1`
+- **H1** `/FireHydrant_003/subnet5/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet5/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet5/subnet1/edit3` (`edit`): literal component list in `group` = `p3-2-1-0-4-3`
+- **H3** `/FireHydrant_003/subnet5/subnet1/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p3-2-1-0-4-3`
+- **H3** `/FireHydrant_003/subnet5/subnet1/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p6-24 p7-20 p8-21 p23-5 p9-22 p11-16 p15-10 p16-15 p12-17 p13-18 p14-19 p15-19 p11-12-13-14-10-11 p7-6-5-9-8-7 p24-34-1-37-27 p20-30-2-36-26 p21-31-3-35-25 p22-32-4-39-29 p23-33-0-38-28`
+- **H3** `/FireHydrant_003/subnet5/subnet1/polyfill3` (`polyfill`): literal component list in `group` = `p104-101-16-100-117-15-116-113-19-112-109-18-108-105-17-104`
+- **H3** `/FireHydrant_003/subnet5/subnet1/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p101-104-17-105-108-18-109-112-19-113-116-15-117-100-16-101`
+- **H3** `/FireHydrant_003/subnet6/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p47-48-49-50-51-52-53-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69-70-71-36-37-38-39-40-41-42-43-44-45-46-47 p84-85-86-87-88-89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-72-73-7`
+- **H1** `/FireHydrant_003/subnet8/edit3` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet8/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet8/edit3` (`edit`): literal component list in `group` = `0-3`
+- **H3** `/FireHydrant_003/subnet8/polybevel9` (`polybevel::2.0`): literal component list in `group` = `p67-66-65-64-63-62-61-60-59-58-57-56-55-54-71-70-69-68-67 p29-30-31-32-33-34-35-18-19-20-21-22-23-24-25-26-27-28-29`
+- **H3** `/FireHydrant_003/subnet8/group3` (`groupcreate`): literal component list in `basegroup` = `p45-69-141-148-76-27-106-178-183-111-9 p69-70-71-54-55-56-57-58-59-60-61-62-63-64-65-66-67-68-69 p27-28-29-30-31-32-33-34-35-18-19-20-21-22-23-24-25-26-27 p110-111-112-113-114-115-116-117-118-119-120-`
+- **H3** `/FireHydrant_003/subnet10/polyfill1` (`polyfill`): literal component list in `group` = `p1-2-3-4-0-1`
+- **H3** `/FireHydrant_003/subnet10/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p56-55-54-53-52-51-50-49-48-47-46-45-44-43-42-83-82-81-80-79-78-77-76-75-74-73-72-71-70-69-68-67-66-65-64-63-62-61-60-59-58-57-56`
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit2` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p12-11-10`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p15-14 p8-15`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p8-21`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p19-14`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p8-9-10-16`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p12-18 p13-12 p14-13`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit8` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p25-24 p33-32-31-30`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit9` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p23-22 p27-26 p28-27 p29-28`
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit10` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/edit3` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/edit4` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/edit5` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/subnet3/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/FireHydrant_003/subnet11/subnet7/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p115-70 p41-115 p108-41 p28-108`
+- **H3** `/FireHydrant_003/subnet11/subnet7/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p71-129-34-122-29`
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit4` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/edit4` (`edit`): literal component list in `group` = `132 137 142`
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit6` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/group1` (`groupcreate`): literal component list in `basegroup` = `p53-59-127-128-129-17 p7-15-14-13-12-11-10-9-8-15 p49-57-82-62 p57-56-55-54-53-52-51-50-57 p17-16-28-102-41-109-70-58-59-60-71-123-34-116-29-18-17`
+- **H3** `/FireHydrant_003/subnet11/subnet7/polybevel5` (`polybevel::2.0`): literal component list in `group` = `p28-16-17-18-29-116-34-123-71 p70-109-41-102-28 p71-60-59-58-70`
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit7` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet7/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet7/polybevel6` (`polybevel::2.0`): literal component list in `group` = `p134-133-167-168-134 p167-16-28-168 p135-134 p168-169-135 p28-102-169 p136-135 p169-170-136 p102-41-170 p137-136 p170-171-137 p41-109-171 p138-137 p171-172-138 p109-70-172 p139-138 p172-173-139 p70-58`
+- **H3** `/FireHydrant_003/subnet11/subnet7/polybevel7` (`polybevel::2.0`): literal component list in `group` = `p55-54 p56-55 p54-53 p57-56 p53-52-51-50-57 p8-9-10-11-12-13-14-15-8`
+- **H3** _[dead branch]_ `/FireHydrant_003/subnet11/subnet7/blast1` (`blast`): literal component list in `group` = `0-2 7 10-11 13-15 19-21 26-27 30-31 33-35 40-41 44-45 47 51-54 56-79 104-111`
+- **H1** `/FireHydrant_003/subnet11/subnet9/edit5` (`edit`): hand-edit node type
+- **H1** `/FireHydrant_003/subnet11/subnet9/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/FireHydrant_003/subnet11/subnet9/group4` (`groupcreate`): literal component list in `basegroup` = `p18-0 p18-36`
+- **H2** _[dead branch]_ `/Parts/subnet1/object_merge1` (`object_merge`): saved data files: object_merge1.data
+- **H3** _[dead branch]_ `/Parts/subnet1/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p198-199-200-201-202-203-204-205-206-207-208-209-210-211-212-213-214-215-192-193-194-195-196-197-198 p103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-96-97-98-99-100-101-102-103`
+- **H3** _[dead branch]_ `/Parts/subnet1/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p436-437-438-439-440-441-442-443-444-445-446-447-448-449-450-451-452-453-454-455-432-433-434-435-436 p389-390-391-392-393-394-395-396-397-398-399-400-401-402-403-404-405-406-407-384-385-386-387-388-38`
+- **H3** _[dead branch]_ `/Parts/subnet1/seam1` (`groupcreate`): literal component list in `basegroup` = `p636-612-588-564-540-516-492-468-444-420-1065-1178-1179-1177-1276-1278-1277-1098-396-1112-1319-1320-1318-1423-1425-1424-1147-372-348-324-300-276-252-228-775-877-878-204-952-951-812-180-156-132-822-971`
+- **H3** _[dead branch]_ `/Parts/subnet3/polyfill2` (`polyfill`): literal component list in `group` = `p13-12-11-10-9-8-7-6-5-4-3-2-1-0-23-22-21-20-19-18-17-16-15-14-13 p133-132-131-130-129-128-127-126-125-124-123-122-121-120-143-142-141-140-139-138-137-136-135-134-133`
+- **H3** _[dead branch]_ `/Parts/subnet3/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p109-110-111-112-113-114-115-116-117-118-119-96-97-98-99-100-101-102-103-104-105-106-107-108-109 p35-36-37-38-39-40-41-42-43-44-45-46-47-24-25-26-27-28-29-30-31-32-33-34-35 p12-11-10-9-8-7-6-5-4-3-2-1`
+- **H3** _[dead branch]_ `/Parts/subnet3/subnet1/polyfill3` (`polyfill`): literal component list in `group` = `p16-15-14-13-12-17-16`
+- **H3** _[dead branch]_ `/Parts/subnet3/subnet1/blast1` (`blast`): literal component list in `group` = `0-5`
+- **H3** _[dead branch]_ `/Parts/subnet3/subnet1/polyfill4` (`polyfill`): literal component list in `group` = `p2-3-4-5-0-1-2`
+- **H3** _[dead branch]_ `/Parts/subnet3/polyfill3` (`polyfill`): literal component list in `group` = `p11-12-13-14-15-16-17-18-19-20-0-1-2-3-4-5-6-7-8-9-10-11`
+- **H3** _[dead branch]_ `/Parts/subnet3/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p52-53-54-55-56-57-58-59-60-61-62-42-43-44-45-46-47-48-49-50-51-52`
+- **H3** _[dead branch]_ `/Parts/subnet3/group1` (`groupcreate`): literal component list in `basegroup` = `p7-28-109-151-49-144-102-70 p8-7-6-5-4-3-2-1-0-20-19-18-17-16-15-14-13-12-11-10-9-8`
+- **H3** _[dead branch]_ `/Parts/subnet3/group2` (`groupcreate`): literal component list in `basegroup` = `p141-152-296-117-329-185-93-69-202-346-45-375-231-250-394-21-423-279 p278-279-280-281-282-283-284-285-286-287-264-265-266-267-268-269-270-271-272-273-274-275-276-277-278 p91-92-93-94-95-72-73-74-75-76`
+- **H3** _[dead branch]_ `/Parts/subnet4/polyfill1` (`polyfill`): literal component list in `group` = `p11-10-9-8-7-6-11 p4-5-0-1-2-3-4`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p7-1 p8-2 p9-3 p10-4 p0-6 p11-5 p4-3 p5-4 p3-2-1 p0-5 p1-0 p10-11 p9-10 p11-6-7 p8-9 p7-8`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-90-91-92`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p181-180-197-196-195-194-193-192-191-190-189-188-187-186-185-184-183-182-181 p127-126-143-142-141-140-139-138-137-136-135-134-133-132-131-130-129-128-127`
+- **H3** _[dead branch]_ `/Parts/subnet4/group1` (`groupcreate`): literal component list in `basegroup` = `p343-342-414-415-343 p414-180-181-415 p344-343 p415-416-344 p181-182-416 p345-344 p416-417-345 p182-183-417 p346-345 p417-418-346 p183-184-418 p347-346 p418-419-347 p184-185-419 p348-347 p419-420-348 `
+- **H3** _[dead branch]_ `/Parts/subnet4/polyfill2` (`polyfill`): literal component list in `group` = `p0-1-2-3-4-5-0 p7-6-11-10-9-8-7`
+- **H3** _[dead branch]_ `/Parts/subnet4/polyfill3` (`polyfill`): literal component list in `group` = `p2-3-4-5-0-1-2 p9-8-7-6-11-10-9`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p7-1 p8-2 p9-3 p10-4 p0-6 p11-5 p4-3 p5-4 p3-2-1 p0-5 p1-0 p10-11 p9-10 p11-6-7 p8-9 p7-8`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel5` (`polybevel::2.0`): literal component list in `group` = `p7-1 p8-2 p9-3 p10-4 p0-6 p11-5 p3-2 p4-3 p2-1-0 p5-4 p0-5 p10-11 p9-10 p11-6-7 p8-9 p7-8`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel6` (`polybevel::2.0`): literal component list in `group` = `p44-43-42-41-40-39-38-37-36-53-52-51-50-49-48-47-46-45-44 p81-80-79-78-77-76-75-74-73-72-89-88-87-86-85-84-83-82-81 p260-259-258-257-256-255-254-253-252-269-268-267-266-265-264-263-262-261-260 p224-22`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel7` (`polybevel::2.0`): literal component list in `group` = `p68-336`
+- **H3** _[dead branch]_ `/Parts/subnet4/group2` (`groupcreate`): literal component list in `basegroup` = `p14-32-313-457-50-480-336-68-348-492-86-517-373-104-122-140-158-176-194-212-439-583-230-570-426-248-385-529-266-552-408-284-302 p13-14-15-16-17-0-1-2-3-4-5-6-7-8-9-10-11-12-13`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel8` (`polybevel::2.0`): literal component list in `group` = `p7-8-9-10-11-6-7 p20-21-22-23-18-19-20 p26-20-14-8 p25-19-13-7 p6-12-18-24 p29-23-17-11 p28-22-16-10 p27-21-15-9`
+- **H3** _[dead branch]_ `/Parts/subnet4/polyfill4` (`polyfill`): literal component list in `group` = `p2-3-4-5-0-1-2 p92-113-376-26-375-112-109-368-25-367-108-105-360-24-359-104-101-352-29-351-100-97-344-28-343-96-93-336-27-335-92`
+- **H3** _[dead branch]_ `/Parts/subnet4/polybevel9` (`polybevel::2.0`): literal component list in `group` = `p43-44-45-46-47-48-49-50-51-52-53-36-37-38-39-40-41-42-43 p80-79-78-77-76-75-74-73-72-89-88-87-86-85-84-83-82-81-80`
+- **H3** _[dead branch]_ `/Parts/subnet4/group3` (`groupcreate`): literal component list in `basegroup` = `p85-67-96-132-49-157-121-31-13`
+- **H3** _[dead branch]_ `/Parts/subnet4/polyfill5` (`polyfill`): literal component list in `group` = `p9-8-7-6-5-4-3-2-1-0-17-16-15-14-13-12-11-10-9`
+- **H1** _[dead branch]_ `/Parts/subnet4/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/subnet4/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Parts/subnet4/edit1` (`edit`): literal component list in `group` = `6-11 13-14 17 19-20 22 25-26 29-30 33 35-36 44-50 55-60 67-69 73-75 79-83`
+- **H1** _[dead branch]_ `/Parts/subnet4/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Parts/subnet4/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Parts/subnet4/edit2` (`edit`): literal component list in `group` = `p0-1-2-3-4-5-6-7-8-9-10-11-12-13-14-15-16-17-0`
+
+## REVIEW (405)
+
+- **R1** `/FireHydrant_002/subnet1/transform1` (`xform`): hand-typed transform: sx=0.9834288337564315, sy=0.9834288337564315, sz=0.9834288337564315, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform2` (`xform`): hand-typed transform: ty=0.04383756220340729, sx=0.9671205310195706, sy=0.9671205310195706, sz=0.9978239270108694, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform3` (`xform`): hand-typed transform: ty=0.0554012656211853, sx=0.7235988594403652, sy=0.7235988594403652, sz=0.7235988594403652, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform4` (`xform`): hand-typed transform: ty=0.06615938246250153, sx=0.7107347075934852, sy=0.6749401082564305, sz=0.7002245659474885, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform5` (`xform`): hand-typed transform: ty=0.09003805369138718, sx=0.6730938032724647, sy=0.6730938032724647, sz=0.6730938032724647, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform6` (`xform`): hand-typed transform: ty=0.5351710245013237, sx=0.7060777398450816, sy=0.7060777398450816, sz=0.7060777398450816, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform7` (`xform`): hand-typed transform: ty=0.9206448718905449, sx=0.7060777398450816, sy=0.7060777398450816, sz=0.7060777398450816, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform8` (`xform`): hand-typed transform: ty=1.3474887534976006, sx=0.7708130484445707, sy=0.7708130484445707, sz=0.7708130484445707, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform9` (`xform`): hand-typed transform: ty=1.6422570869326591, sx=0.7825830600353186, sy=0.7825830600353186, sz=0.7825830600353186, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform10` (`xform`): hand-typed transform: ty=1.7038409635424614, sx=0.7825830600353186, sy=0.7825830600353186, sz=0.7825830600353186, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform11` (`xform`): hand-typed transform: ty=1.0548602268099785, sx=0.7060777398450816, sy=0.7060777398450816, sz=0.7060777398450816, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform12` (`xform`): hand-typed transform: ty=1.5567167922854424, sx=0.6622097245921108, sy=0.7169364042236454, sz=0.7169364042236454, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform13` (`xform`): hand-typed transform: ty=1.641847126185894, sx=0.6622097245921108, sy=0.7169364042236454, sz=0.7169364042236454, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform14` (`xform`): hand-typed transform: ty=1.706017605960369, rx=-0.5715680123658914, sx=0.6248402953407635, sy=0.6248402953407635, sz=0.6248402953407635, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform15` (`xform`): hand-typed transform: ty=1.706017605960369, rx=-0.5715680123658914, sx=0.6248402953407635, sy=0.6248402953407635, sz=0.6248402953407635, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform16` (`xform`): hand-typed transform: ty=1.7440957948565483, rx=-0.5715680123658914, sx=0.4211053708565992, sy=0.42110537085659916, sz=0.42110537085659916, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform17` (`xform`): hand-typed transform: ty=1.7596087381243706, rx=-0.5715680123658914, sx=0.3293546036951945, sy=0.3293546036951944, sz=0.3293546036951944, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform18` (`xform`): hand-typed transform: ty=1.7596087381243706, rx=-0.5715680123658914, sx=0.3293546036951945, sy=0.3293546036951944, sz=0.3293546036951944, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform19` (`xform`): hand-typed transform: ty=1.7691731378436089, rx=-0.5715680123658914, sx=0.3293546036951945, sy=0.3293546036951944, sz=0.3293546036951944, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform20` (`xform`): hand-typed transform: ty=1.7733522579073906, rx=-0.5715680123658914, sx=0.24944772673276858, sy=0.24944772673276852, sz=0.24944772673276852, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform21` (`xform`): hand-typed transform: ty=1.782334677875042, rx=-0.5715680123658914, sx=0.24944772673276858, sy=0.24944772673276852, sz=0.24944772673276852, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform22` (`xform`): hand-typed transform: ty=1.8001207038760185, rx=-0.5715680123658914, sx=0.12809452595005902, sy=0.12809452595005902, sz=0.12809452595005902, scale=0.36
+- **R1** `/FireHydrant_002/subnet1/transform24` (`xform`): hand-typed transform: ty=1.8403474539518356, ry=-13.162252494539077, sx=0.7555584724452433, sy=0.7555584724452433, sz=0.7555584724452433, scale=0.601
+- **R1** `/FireHydrant_002/subnet2/transform1` (`xform`): hand-typed transform: tx=0.001292005181312561, ty=1.3214635848999023, tz=0.7024725675582886, rz=-18, sx=0.570692982719005, sy=0.570692982719005, sz=0.570692982719005, scale=0.1
+- **R1** `/FireHydrant_002/subnet2/transform3` (`xform`): hand-typed transform: tx=0.001292005181312561, ty=1.3214635848999023, tz=0.6309325695037842, rz=-18, sx=0.6443215144990897, sy=0.6443215144990897, sz=0.6443215144990898, scale=0.1
+- **R1** `/FireHydrant_002/subnet2/transform4` (`xform`): hand-typed transform: tx=0.001292005181312561, ty=1.3214635848999023, tz=0.6309325695037842, rz=-18, sx=0.7877267860163789, sy=0.7877267860163789, sz=0.7877267860163789, scale=0.1
+- **R1** `/FireHydrant_002/subnet2/transform5` (`xform`): hand-typed transform: tx=0.001292005181312561, ty=1.3214635848999023, tz=0.6094020009040833, rz=-18, sx=0.7877267860163789, sy=0.7877267860163789, sz=0.7877267860163789, scale=0.1
+- **R7** `/FireHydrant_002/subnet2/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet2/transform6` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=0.6094020009040833, rz=38.25668194400172, sx=0.6083975999876556, sy=0.6083975999876556, sz=0.6083975999876555, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform7` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=0.5839633941650391, rz=38.25668194400172, sx=0.6083975999876556, sy=0.6083975999876556, sz=0.6083975999876555, scale=0.17
+- **R7** `/FireHydrant_002/subnet2/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet2/transform8` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=0.5839633941650391, rz=38.25668194400172, sx=0.5473305308538988, sy=0.5473305308538988, sz=0.5473305308538988, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform9` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=0.30897101759910583, rz=38.25668194400172, sx=0.675373091505359, sy=0.675373091505359, sz=0.6753730915053588, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform10` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=0.30897101759910583, rz=38.25668194400172, sx=1.5091386458000846, sy=1.5091386458000846, sz=1.5091386458000846, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform11` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=0.26527440547943115, rz=38.25668194400172, sx=1.5091386458000846, sy=1.5091386458000846, sz=1.5091386458000846, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform12` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=0.2597370147705078, rz=38.25668194400172, sx=1.5677715635474214, sy=1.5677715635474214, sz=1.5677715635474219, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform13` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=-0.002163514494895935, rz=38.25668194400172, sx=1.6296921950481145, sy=1.6296921950481145, sz=1.6296921950481145, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform14` (`xform`): hand-typed transform: tx=-0.0005943365395069122, ty=1.3243638277053833, tz=-0.12859738618135452, rz=38.25668194400172, sx=1.3618889519566082, sy=1.3618889519566082, sz=1.3618889519566084, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform15` (`xform`): hand-typed transform: tx=-0.004022365435957909, ty=1.3243638277053833, tz=-0.2035008743405342, rz=38.25668194400172, sx=1.2990755528558775, sy=1.2990755528558775, sz=1.2990755528558773, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform16` (`xform`): hand-typed transform: tx=-0.004022365435957909, ty=1.3243638277053833, tz=-0.2722780331969261, rz=38.25668194400172, sx=1.288378378169687, sy=1.288378378169687, sz=1.288378378169687, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform17` (`xform`): hand-typed transform: tx=-0.004022365435957909, ty=1.3243638277053833, tz=-0.2787869796156883, rz=38.25668194400172, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.17
+- **R7** `/FireHydrant_002/subnet2/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet2/transform18` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.490580715239048, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform19` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.4351342096924782, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform20` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.4351342096924782, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform21` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.4351342096924782, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.12
+- **R1** `/FireHydrant_002/subnet2/transform22` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.4152998998761177, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.17
+- **R1** `/FireHydrant_002/subnet2/transform23` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.4152998998761177, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.153
+- **R1** `/FireHydrant_002/subnet2/transform24` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.40841779857873917, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.153
+- **R1** `/FireHydrant_002/subnet2/transform25` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.40841779857873917, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.153
+- **R1** `/FireHydrant_002/subnet2/transform26` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.40841779857873917, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.178
+- **R1** `/FireHydrant_002/subnet2/transform27` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3980407193303108, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.178
+- **R1** `/FireHydrant_002/subnet2/transform28` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3980407193303108, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.298
+- **R1** `/FireHydrant_002/subnet2/transform29` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3344593122601509, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.298
+- **R1** `/FireHydrant_002/subnet2/transform30` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3344593122601509, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.334
+- **R1** _[dead branch]_ `/FireHydrant_002/subnet2/transform31` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3344593122601509, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.334
+- **R1** `/FireHydrant_002/subnet2/transform32` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3184759095311165, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.334
+- **R1** `/FireHydrant_002/subnet2/transform33` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3184759095311165, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.334
+- **R7** `/FireHydrant_002/subnet2/polyfill4` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet2/transform34` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.3184759095311165, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.409
+- **R1** `/FireHydrant_002/subnet2/transform35` (`xform`): hand-typed transform: tx=-0.008206767961382866, ty=1.3243638277053833, tz=-0.27325979620218277, rz=61.66999831683788, sx=0.35764440229882516, sy=0.35764440229882516, sz=0.3576444022988251, scale=0.409
+- **R7** `/FireHydrant_002/subnet2/polyfill5` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet4/transform16` (`xform`): hand-typed transform: tx=0.8057251572608948, ty=0.916585385799408, tz=-0.003795858472585678, rx=30.61273973876079, scale=0.06
+- **R1** `/FireHydrant_002/subnet4/transform18` (`xform`): hand-typed transform: tx=0.7379382252693176, ty=0.916585385799408, tz=-0.003795858472585678, rx=30.61273973876079, sx=1.1106247220573022, sy=1.1106247220573022, sz=1.1106247220573022, scale=0.06
+- **R1** `/FireHydrant_002/subnet4/transform19` (`xform`): hand-typed transform: tx=0.7305328845977783, ty=0.916585385799408, tz=-0.003795858472585678, rx=30.61273973876079, sx=1.3393860773783735, sy=1.3393860773783732, sz=1.3393860773783732, scale=0.06
+- **R1** `/FireHydrant_002/subnet4/transform20` (`xform`): hand-typed transform: tx=0.7166718244552612, ty=0.916585385799408, tz=-0.003795858472585678, rx=30.61273973876079, sx=1.3393860773783735, sy=1.3393860773783732, sz=1.3393860773783732, scale=0.06
+- **R1** `/FireHydrant_002/subnet4/transform22` (`xform`): hand-typed transform: tx=0.8184983730316162, ty=0.9178168177604675, tz=-0.0027978867292404175, rx=-61.95169400259029, sx=0.9523292648360654, sy=0.9523292648360654, sz=0.9523292648360654, scale=0.02
+- **R1** `/FireHydrant_002/subnet4/transform23` (`xform`): hand-typed transform: tx=0.8052690029144287, ty=0.9178168177604675, tz=-0.0027978867292404175, rx=-61.95169400259029, sx=0.9523292648360654, sy=0.9523292648360654, sz=0.9523292648360654, scale=0.02
+- **R7** `/FireHydrant_002/subnet4/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/subnet3/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/subnet3/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet4/transform25` (`xform`): hand-typed transform: tx=0.6549362540245056, ty=0.916585385799408, tz=-0.0060300640761852264, rx=39.19886418451055, sx=1.8241608702714438, sy=1.8241608702714438, sz=1.8241608702714438, scale=0.06
+- **R1** `/FireHydrant_002/subnet4/transform26` (`xform`): hand-typed transform: tx=0.6308519840240479, ty=0.916585385799408, tz=-0.0060300640761852264, rx=39.19886418451055, sx=1.8241608702714438, sy=1.8241608702714438, sz=1.8241608702714438, scale=0.06
+- **R1** `/FireHydrant_002/subnet4/transform27` (`xform`): hand-typed transform: tx=0.6308519840240479, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-142.17676579887578, sx=-0.7134169852113236, sy=-1.849416433729281, sz=-1.8290586932217683, shearz=-0.04829505253900444, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform28` (`xform`): hand-typed transform: tx=0.33599039912223816, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-0.8526116945786203, sy=-2.1445561620842843, sz=-2.1445561620842843, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform29` (`xform`): hand-typed transform: tx=0.33599039912223816, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-2.2081115956499535, sy=-5.554016533910105, sz=-5.554016533910105, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform30` (`xform`): hand-typed transform: tx=0.2845325469970703, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-2.2081115956499535, sy=-5.554016533910105, sz=-5.554016533910105, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform31` (`xform`): hand-typed transform: tx=0.2024262547492981, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-2.2081115956499535, sy=-5.554016533910105, sz=-5.554016533910105, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform32` (`xform`): hand-typed transform: tx=0.18307071924209595, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-1.9482830714581199, sy=-4.900475084493048, sz=-4.900475084493048, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform33` (`xform`): hand-typed transform: tx=-0.000597730278968811, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-1.8946176732468196, sy=-4.765491740257949, sz=-4.765491740257949, scale=0.054
+- **R7** `/FireHydrant_002/subnet4/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `252` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/polyfill4` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/polyfill5` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet4/transform34` (`xform`): hand-typed transform: tx=0.6492230668663979, ty=0.916585385799408, tz=-0.002786746248602867, rx=-140.80113581548946, sx=-1.4857183953330033, sy=-3.7369960325648375, sz=-3.7369960325648375, scale=0.01
+- **R1** `/FireHydrant_002/subnet4/transform35` (`xform`): hand-typed transform: tx=0.7178572192788124, ty=0.916585385799408, tz=-0.002786746248602867, rx=-140.80113581548946, sx=-1.4857183953330033, sy=-3.7369960325648375, sz=-3.7369960325648375, scale=0.01
+- **R1** `/FireHydrant_002/subnet4/transform36` (`xform`): hand-typed transform: tx=-0.000597730278968811, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-1.8946176732468196, sy=-4.765491740257949, sz=-4.765491740257949, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform37` (`xform`): hand-typed transform: tx=-0.2833535000681877, ty=0.916585385799408, tz=-0.0060300640761852264, rx=-140.80113581548946, sx=-1.8946176732468196, sy=-4.765491740257949, sz=-4.765491740257949, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform38` (`xform`): hand-typed transform: tx=-0.2984316721558571, ty=0.9274346232414246, tz=0.0017193917883560061, rx=-161.4925786675613, sx=-1.6388196810982485, sy=-4.122088539205193, sz=-4.122088539205193, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform39` (`xform`): hand-typed transform: tx=-0.33808090537786484, ty=0.9274346232414246, tz=0.0017193917883560061, rx=-161.4925786675613, sx=-1.6388196810982485, sy=-4.122088539205193, sz=-4.122088539205193, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform40` (`xform`): hand-typed transform: tx=-0.3483273610472679, ty=0.9274346232414246, tz=0.0017193917883560061, rx=-161.4925786675613, sx=-1.0613383881551344, sy=-2.6695621598843493, sz=-2.6695621598843493, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform41` (`xform`): hand-typed transform: tx=-0.3483273610472679, ty=0.9274346232414246, tz=0.0017193917883560061, rx=-161.4925786675613, sx=-1.2985776200674863, sy=-3.266284932692154, sz=-3.266284932692154, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform42` (`xform`): hand-typed transform: tx=-0.36242949217557907, ty=0.9274346232414246, tz=0.0017193917883560061, rx=-161.4925786675613, sx=-1.2191334894628205, sy=-3.066460862918081, sz=-3.066460862918081, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform43` (`xform`): hand-typed transform: tx=-0.4440844878554344, ty=0.9274346232414246, tz=0.0017193917883560061, rx=-161.4925786675613, sx=-1.2191334894628205, sy=-3.066460862918081, sz=-3.066460862918081, scale=0.054
+- **R1** `/FireHydrant_002/subnet4/transform44` (`xform`): hand-typed transform: tx=-0.4440844878554344, ty=0.9325323104858398, tz=0.002635851502418518, rx=-161.4925786675613, sx=-0.8970000852918769, sy=-2.2562054214478517, sz=-2.2562054214478517, scale=0.02
+- **R1** `/FireHydrant_002/subnet4/transform45` (`xform`): hand-typed transform: tx=-0.4440844878554344, ty=0.9332281351089478, tz=0.005072246305644512, rx=-201.4545777370366, sx=-1.1870127679535343, sy=-2.9856681862143843, sz=-2.9856681862143843, scale=0.02
+- **R1** `/FireHydrant_002/subnet4/transform46` (`xform`): hand-typed transform: tx=-0.5352004691958427, ty=0.9332281351089478, tz=0.005072246305644512, rx=-201.4545777370366, sx=-1.1870127679535343, sy=-2.9856681862143843, sz=-2.9856681862143843, scale=0.02
+- **R7** `/FireHydrant_002/subnet4/polyfill6` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/polyfill7` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_002/subnet4/polyfill8` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_002/subnet4/transform1` (`xform`): hand-typed transform: tx=0.01639658212661743
+- **R1** `/FireHydrant_002/subnet7/transform1` (`xform`): hand-typed transform: tx=0.2685297131538391, ty=0.04537136107683182, tz=0.08018012344837189, ry=-20.151058910382947, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform3` (`xform`): hand-typed transform: tx=0.3213367760181427, ty=0.9230247735977173, tz=0.2464568167924881, ry=-23.780884183606023, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform4` (`xform`): hand-typed transform: tx=0.3213367760181427, ty=1.138535499572754, tz=0.1226256862282753, ry=0.4735813961177893, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform5` (`xform`): hand-typed transform: tx=0.3213367760181427, ty=1.1387169361114502, tz=-0.12335710227489471, ry=-29.491360871807473, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform6` (`xform`): hand-typed transform: tx=0.3213367760181427, ty=0.9251889586448669, tz=-0.24666494131088257, ry=-45.71380623371041, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform7` (`xform`): hand-typed transform: tx=0.3213367760181427, ty=0.7115055918693542, tz=-0.1234828308224678, ry=-40.238538044885985, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform8` (`xform`): hand-typed transform: tx=0.3213367760181427, ty=0.7112250924110413, tz=0.12299022078514099, ry=-68.09510918862746, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform10` (`xform`): hand-typed transform: tx=0.2063528597354889, ty=1.3213720321655273, tz=0.302094042301178, rz=-138.06564361403258, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform11` (`xform`): hand-typed transform: tx=0.103432297706604, ty=1.502444863319397, tz=0.302094042301178, rz=-152.3428279949678, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform12` (`xform`): hand-typed transform: tx=-0.10428578406572342, ty=1.5046311616897583, tz=0.302094042301178, rz=-152.3428279949678, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform13` (`xform`): hand-typed transform: tx=-0.2114365558257848, ty=1.3265478004583569, tz=0.3050135661730021, rz=-143.4133815517361, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform14` (`xform`): hand-typed transform: tx=-0.10728425636203587, ty=1.1444367756017895, tz=0.30305820599882305, rz=-105.09702577673933, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform15` (`xform`): hand-typed transform: tx=0.10150824383585155, ty=1.1430340398916454, tz=0.30305820599882305, rz=-92.1443551488576, sx=1.433061382563683, sy=1.4330613825636829, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform16` (`xform`): hand-typed transform: tx=0.20279796421527863, ty=0.04537136107683182, tz=-0.20387090742588043, ry=-20.151058910382947, sx=1.433061382563683, sy=1.663125509512432, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform17` (`xform`): hand-typed transform: tx=-0.07858159393072128, ty=0.04537136107683182, tz=-0.291842058300972, ry=7.736649313809436, sx=1.433061382563683, sy=1.663125509512432, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform18` (`xform`): hand-typed transform: tx=-0.2946701683104038, ty=0.04537136107683182, tz=-0.09066677838563919, ry=-8.09227365764609, sx=1.433061382563683, sy=1.663125509512432, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform19` (`xform`): hand-typed transform: tx=-0.22909891977906227, ty=0.04537136107683182, tz=0.19689099118113518, ry=-35.568765007686686, sx=1.433061382563683, sy=1.663125509512432, sz=1.433061382563683
+- **R1** `/FireHydrant_002/subnet7/transform20` (`xform`): hand-typed transform: tx=0.060305362567305565, ty=0.04537136107683182, tz=0.27822407707571983, ry=-35.568765007686686, sx=1.433061382563683, sy=1.663125509512432, sz=1.433061382563683
+- **R1** `/FireHydrant_001/CreateMainStem/transform1` (`xform`): hand-typed transform: ty=0.026269404217600822
+- **R1** `/FireHydrant_001/CreateMainStem/transform2` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.07880050502717495, tz=-0.003339271992444992, sx=1.4910077935453991, sy=1.4910077935453991, sz=1.4910077935453991
+- **R1** `/FireHydrant_001/CreateMainStem/transform3` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.12287886999547482, tz=-0.008014249615371227, sx=1.488352313415937, sy=1.488352313415937, sz=1.488352313415937
+- **R1** `/FireHydrant_001/CreateMainStem/transform4` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.14389131031930447, tz=-0.008014249615371227, sx=1.468415300310026, sy=1.468415300310026, sz=1.468415300310026
+- **R1** `/FireHydrant_001/CreateMainStem/transform5` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.14818558655679226, tz=-0.008014249615371227, sx=1.0198120132451691, sy=1.0198120132451691, sz=1.0198120132451691
+- **R1** `/FireHydrant_001/CreateMainStem/transform6` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.15808423422276974, tz=-0.008014249615371227, sx=0.9732239754333717, sy=0.9732239754333717, sz=0.9732239754333717
+- **R1** `/FireHydrant_001/CreateMainStem/transform7` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.41834854148328304, tz=-0.008014249615371227, sx=0.9732239754333717, sy=0.9732239754333717, sz=0.9732239754333717
+- **R1** `/FireHydrant_001/CreateMainStem/transform8` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.41834854148328304, tz=-0.008014249615371227, sx=0.9732239754333717, sy=0.9732239754333717, sz=0.9732239754333717
+- **R1** `/FireHydrant_001/CreateMainStem/transform9` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.4466517176479101, tz=-0.008014249615371227, sx=1.0868695937304549, sy=1.0868695937304549, sz=1.0868695937304549
+- **R1** `/FireHydrant_001/CreateMainStem/transform10` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.49397127889096737, tz=-0.008014249615371227, sx=1.0868695937304549, sy=1.0868695937304549, sz=1.0868695937304549
+- **R1** `/FireHydrant_001/CreateMainStem/transform11` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.5101714041084051, tz=-0.008014249615371227, sx=1.0761967324087565, sy=1.0761967324087565, sz=1.0761967324087565
+- **R1** `/FireHydrant_001/CreateMainStem/transform12` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.521313002333045, tz=-0.008014249615371227, sx=1.034534695546557, sy=1.034534695546557, sz=1.034534695546557
+- **R1** `/FireHydrant_001/CreateMainStem/transform13` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.5466177370399237, tz=-0.008014249615371227, sx=0.9991741523392937, sy=0.9991741523392937, sz=0.9991741523392937
+- **R1** `/FireHydrant_001/CreateMainStem/transform14` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.5571927931159735, tz=-0.008014249615371227, sx=0.9597387184617567, sy=0.9597387184617567, sz=0.9597387184617567
+- **R1** `/FireHydrant_001/CreateMainStem/transform15` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
+- **R1** `/FireHydrant_001/CreateMainStem/transform16` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
+- **R1** `/FireHydrant_001/CreateMainStem/transform17` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9859135057777166, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=1.03
+- **R1** `/FireHydrant_001/CreateMainStem/transform18` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=1.000917186960578, tz=-0.008014249615371227, scale=0
+- **R1** `/FireHydrant_001/CreateMainStem/transform19` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9941924717277288, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=0.68
+- **R1** `/FireHydrant_001/CreateArm_01/transform16` (`xform`): hand-typed transform: tx=-0.27488788962364197, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
+- **R1** `/FireHydrant_001/CreateArm_01/transform17` (`xform`): hand-typed transform: tx=-0.24639791250228882, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
+- **R1** `/FireHydrant_001/CreateArm_01/transform18` (`xform`): hand-typed transform: tx=-0.24639791250228882, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.02402436413930694, scale=1.59
+- **R1** `/FireHydrant_001/CreateArm_01/transform19` (`xform`): hand-typed transform: tx=-0.23203, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.02318951797065284, sy=0.023189517970652843, sz=0.023189517970652843, scale=1.59
+- **R1** `/FireHydrant_001/CreateArm_01/transform20` (`xform`): hand-typed transform: tx=-0.22645938396453857, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.0247170904206484, sy=0.0247170904206484, sz=0.0247170904206484, scale=1.59
+- **R1** `/FireHydrant_001/CreateArm_01/transform21` (`xform`): hand-typed transform: tx=-0.22645938396453857, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.0590213, sy=0.0590213, sz=0.0590213, scale=1.59
+- **R1** `/FireHydrant_001/CreateArm_01/transform22` (`xform`): hand-typed transform: tx=-0.19284872710704803, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.0686184954090264, sy=0.0686184954090264, sz=0.0686184954090264, scale=1.59
+- **R1** `/FireHydrant_001/CreateArm_01/transform24` (`xform`): hand-typed transform: tx=-0.16276860982179642, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.0686184954090264, sy=0.0686184954090264, sz=0.0686184954090264, scale=1.59
+- **R1** `/FireHydrant_001/CreateArm_01/transform25` (`xform`): hand-typed transform: tx=-0.1581706777215004, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.0706185, sy=0.0706185, sz=0.0706185, scale=1.39
+- **R1** `/FireHydrant_001/CreateArm_01/transform26` (`xform`): hand-typed transform: tx=-0.143754, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.070324178495345, sy=0.070324178495345, sz=0.070324178495345, scale=1.39
+- **R1** `/FireHydrant_001/CreateArm_01/transform27` (`xform`): hand-typed transform: tx=-0.13884328305721283, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.070324178495345, sy=0.070324178495345, sz=0.070324178495345, scale=1.45
+- **R1** `/FireHydrant_001/CreateArm_01/transform28` (`xform`): hand-typed transform: tx=-0.13884328305721283, ty=0.6862603425979614, tz=-0.006351560354232788, sx=0.070324178495345, sy=0.070324178495345, sz=0.070324178495345, scale=1.64
+- **R1** `/FireHydrant_001/CreateArm_01/transform29` (`xform`): hand-typed transform: tx=-0.01855752244591713, ty=0.68626, tz=-0.006256729364395142, sx=0.07, scale=1.76
+- **R7** `/FireHydrant_001/CreateArm_01/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_01/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_001/CreateArm_02/transform16` (`xform`): hand-typed transform: tx=0.2995629608631134, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
+- **R1** `/FireHydrant_001/CreateArm_02/transform30` (`xform`): hand-typed transform: tx=0.26067405939102173, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135
+- **R1** `/FireHydrant_001/CreateArm_02/transform31` (`xform`): hand-typed transform: tx=0.26067405939102173, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135
+- **R1** `/FireHydrant_001/CreateArm_02/transform32` (`xform`): hand-typed transform: tx=0.23891466856002808, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135
+- **R1** `/FireHydrant_001/CreateArm_02/transform33` (`xform`): hand-typed transform: tx=0.23332323133945465, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135, scale=0.74
+- **R1** `/FireHydrant_001/CreateArm_02/transform34` (`xform`): hand-typed transform: tx=0.21772129833698273, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135, scale=0.74
+- **R1** `/FireHydrant_001/CreateArm_02/transform35` (`xform`): hand-typed transform: tx=0.21772129833698273, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135, scale=1.04
+- **R1** `/FireHydrant_001/CreateArm_02/transform36` (`xform`): hand-typed transform: tx=0.17740878462791443, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.03597628614992553, sy=0.03597628614992553, sz=0.03597628614992553, scale=1.04
+- **R1** `/FireHydrant_001/CreateArm_02/transform37` (`xform`): hand-typed transform: tx=0.17339687049388885, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-36.175830706802955, sx=0.03855126117921132, sy=0.03855126117921132, sz=0.03855126117921132, scale=0.88
+- **R1** `/FireHydrant_001/CreateArm_02/transform38` (`xform`): hand-typed transform: tx=0.16755050420761108, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.03855126117921132, sy=0.03855126117921132, sz=0.03855126117921132, scale=1.72
+- **R1** `/FireHydrant_001/CreateArm_02/transform39` (`xform`): hand-typed transform: tx=0.14862141013145447, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.03855126117921132, sy=0.03855126117921132, sz=0.03855126117921132, scale=1.72
+- **R1** `/FireHydrant_001/CreateArm_02/transform41` (`xform`): hand-typed transform: tx=0.14862141013145447, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=1.72
+- **R1** `/FireHydrant_001/CreateArm_02/transform42` (`xform`): hand-typed transform: tx=0.14321015775203705, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=1.72
+- **R1** `/FireHydrant_001/CreateArm_02/transform43` (`xform`): hand-typed transform: tx=0.14179565012454987, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=2.24
+- **R1** `/FireHydrant_001/CreateArm_02/transform44` (`xform`): hand-typed transform: tx=0.0943157970905304, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=2.56
+- **R7** `/FireHydrant_001/CreateArm_02/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_02/subnet1/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_02/subnet1/polyfill4` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_02/reverse1` (`reverse`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_02/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_001/CreateArm_03/transform42` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.2522335946559906, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.72
+- **R1** `/FireHydrant_001/CreateArm_03/transform43` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.22490639984607697, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.72
+- **R1** `/FireHydrant_001/CreateArm_03/transform44` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.22490639984607697, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.72
+- **R1** `/FireHydrant_001/CreateArm_03/transform45` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.22490639984607697, sx=0.016693619091757157, sy=0.016693619091757157, sz=0.016693619091757157, scale=1.98
+- **R1** `/FireHydrant_001/CreateArm_03/transform46` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.2123594582080841, sx=0.016693619091757157, sy=0.016693619091757157, sz=0.016693619091757157, scale=1.98
+- **R1** `/FireHydrant_001/CreateArm_03/transform47` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.20995694398880005, sx=0.016693619091757157, sy=0.016693619091757157, sz=0.016693619091757157, scale=2.47
+- **R1** `/FireHydrant_001/CreateArm_03/transform48` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.20754380524158478, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=2.47
+- **R1** `/FireHydrant_001/CreateArm_03/transform49` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.21041595935821533, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=2.73
+- **R1** `/FireHydrant_001/CreateArm_03/transform50` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.20597581565380096, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=2.89
+- **R1** `/FireHydrant_001/CreateArm_03/transform51` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.16697987914085388, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.319
+- **R1** `/FireHydrant_001/CreateArm_03/transform52` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.13808201998472214, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.72
+- **R1** `/FireHydrant_001/CreateArm_03/transform53` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.1338597759604454, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.35
+- **R1** `/FireHydrant_001/CreateArm_03/transform54` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.13256049901247025, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.35
+- **R1** `/FireHydrant_001/CreateArm_03/transform55` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.13256049901247025, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.73
+- **R1** `/FireHydrant_001/CreateArm_03/transform56` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.10272880829870701, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=4.05
+- **R1** `/FireHydrant_001/CreateArm_03/transform57` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.03957540541887283, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=4.61
+- **R1** `/FireHydrant_001/CreateArm_03/transform58` (`xform`): hand-typed transform: tx=0.001412330660969019, ty=0.87253338098526, tz=0.2525961101055145, rz=-14.69906084209582, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.16
+- **R1** `/FireHydrant_001/CreateArm_03/transform59` (`xform`): hand-typed transform: tx=0.001412330660969019, ty=0.87253338098526, tz=0.24788102507591248, rz=-14.69906084209582, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.23
+- **R1** `/FireHydrant_001/CreateArm_03/transform60` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.2461930811405182, rz=-6.763271291947111, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.62
+- **R1** `/FireHydrant_001/CreateArm_03/transform61` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.20860528945922852, rz=-6.763271291947111, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.79
+- **R1** `/FireHydrant_001/CreateArm_03/transform62` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.20860528945922852, rz=-6.763271291947111, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.79
+- **R1** `/FireHydrant_001/CreateArm_03/transform63` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.2059011161327362, rz=-6.763271291947111, sx=0.017901028918171098, sy=0.017901028918171098, sz=0.017901028918171098, scale=1.79
+- **R1** `/FireHydrant_001/CreateArm_03/transform64` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.18323521316051483, rz=-6.763271291947111, sx=0.017901028918171098, sy=0.017901028918171098, sz=0.017901028918171098, scale=1.79
+- **R1** `/FireHydrant_001/CreateArm_03/transform65` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.1784786581993103, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.79
+- **R1** `/FireHydrant_001/CreateArm_03/transform66` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15346549451351166, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.79
+- **R1** `/FireHydrant_001/CreateArm_03/transform67` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15346549451351166, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.93
+- **R1** `/FireHydrant_001/CreateArm_03/transform68` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15609094500541687, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.93
+- **R1** `/FireHydrant_001/CreateArm_03/transform69` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15609094500541687, rz=-6.763271291947111, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=1.93
+- **R1** `/FireHydrant_001/CreateArm_03/transform70` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.14747324585914612, rz=-6.763271291947111, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=2.27
+- **R1** `/FireHydrant_001/CreateArm_03/transform71` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.14747324585914612, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=2.27
+- **R1** `/FireHydrant_001/CreateArm_03/transform72` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.14747324585914612, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.12
+- **R1** `/FireHydrant_001/CreateArm_03/transform73` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.13990727066993713, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.22
+- **R1** `/FireHydrant_001/CreateArm_03/transform74` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.12210816144943237, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.22
+- **R1** `/FireHydrant_001/CreateArm_03/transform75` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.11828255653381348, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.099
+- **R1** `/FireHydrant_001/CreateArm_03/transform76` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.11828255653381348, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=3.08
+- **R1** `/FireHydrant_001/CreateArm_03/transform77` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.11828255653381348, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.64
+- **R1** `/FireHydrant_001/CreateArm_03/transform78` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.03483442962169647, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=6.43
+- **R7** `/FireHydrant_001/CreateArm_03/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_03/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_03/polyfill5` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_03/polyfill6` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_03/polyfill7` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_03/polyfill8` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_001/CreateArm_03/polyfill9` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/FireHydrant_001/CreateNutsAndBolts/transform9` (`xform`): hand-typed transform: tx=-0.00264054536819458, tz=-0.13996455445885658, ry=41.67163810387876
+- **R1** _[dead branch]_ `/FireHydrant_001/CreateNutsAndBolts/transform10` (`xform`): hand-typed transform: tx=-0.1035281494259834, tz=-0.23795111104846, ry=47.61110838657825
+- **R1** _[dead branch]_ `/FireHydrant_001/CreateNutsAndBolts/transform11` (`xform`): hand-typed transform: tx=-0.24273279309272763, tz=-0.23525456711649895, ry=91.39415842398323
+- **R1** _[dead branch]_ `/FireHydrant_001/CreateNutsAndBolts/transform12` (`xform`): hand-typed transform: tx=-0.33974021673202515, tz=-0.1351887844502926, ry=85.44729448856576
+- **R1** _[dead branch]_ `/FireHydrant_001/CreateNutsAndBolts/transform13` (`xform`): hand-typed transform: tx=-0.3377302885055542, tz=0.004606794565916061, ry=86.76539325806527
+- **R1** _[dead branch]_ `/FireHydrant_001/CreateNutsAndBolts/transform14` (`xform`): hand-typed transform: tx=-0.23833099752664563, tz=0.10192193463444707, ry=78.26631384035225
+- **R1** _[dead branch]_ `/FireHydrant_001/CreateNutsAndBolts/transform15` (`xform`): hand-typed transform: tx=-0.09805817157030103, tz=0.09938863292336458, ry=83.30557868321719
+- **R3** `/FireHydrant_001/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R1** `/FireHydrant_003/subnet4/transform1` (`xform`): hand-typed transform: tx=-6.950368881225586, ty=8.100035667419434, tz=6.999051570892334, scale=0.129
+- **R1** `/FireHydrant_003/subnet4/transform2` (`xform`): hand-typed transform: tx=-7.1313862800598145, ty=8.100035667419434, tz=6.999051570892334, scale=0.129
+- **R7** `/FireHydrant_003/subnet4/polyfill4` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_003/subnet5/transform3` (`xform`): hand-typed transform: tx=-7.1222124099731445, ty=8.109889030456543, tz=6.994194984436035, rx=30.737993248247935, sx=3.2037157941681893, sy=3.2037157941681893, sz=3.2037157941681897, scale=0.129
+- **R1** `/FireHydrant_003/subnet5/transform4` (`xform`): hand-typed transform: tx=-0.4582943916320801
+- **R1** `/FireHydrant_003/subnet5/transform5` (`xform`): hand-typed transform: tx=-0.4582943916320801, sx=1.0220326622547269, sy=1.0220326622547269, sz=1.0220326622547269, scale=1.31
+- **R1** `/FireHydrant_003/subnet5/transform6` (`xform`): hand-typed transform: tx=-0.6489987373352051, sx=1.0220326622547269, sy=1.0220326622547269, sz=1.0220326622547269, scale=1.31
+- **R7** `/FireHydrant_003/subnet5/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet5/subnet1/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet5/subnet1/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_003/subnet6/transform11` (`xform`): hand-typed transform: tx=-8.265134334564209, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, scale=0.222
+- **R1** `/FireHydrant_003/subnet6/transform12` (`xform`): hand-typed transform: tx=-8.265134334564209, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, scale=0.688
+- **R1** `/FireHydrant_003/subnet6/transform13` (`xform`): hand-typed transform: tx=-8.472313404083252, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, scale=0.688
+- **R1** `/FireHydrant_003/subnet6/transform14` (`xform`): hand-typed transform: tx=-8.472313404083252, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, scale=0.592
+- **R1** `/FireHydrant_003/subnet8/transform16` (`xform`): hand-typed transform: tx=-10.392312049865723, ty=9.4019136428833, tz=6.879236221313477, sx=0.9066736970000994, sy=0.9066736970000994, sz=0.9066736970000994
+- **R1** `/FireHydrant_003/subnet8/transform17` (`xform`): hand-typed transform: tx=-10.392312049865723, ty=9.693286895751953, tz=6.879236221313477, sx=0.9066736970000994, sy=0.9066736970000994, sz=0.9066736970000994
+- **R1** `/FireHydrant_003/subnet8/transform18` (`xform`): hand-typed transform: tx=-10.392312049865723, ty=9.693286895751953, tz=6.879236221313477, sx=0.6384569340943741, sy=0.6384569340943741, sz=0.6384569340943741
+- **R1** `/FireHydrant_003/subnet8/transform19` (`xform`): hand-typed transform: tx=-10.392312049865723, ty=9.849276542663574, tz=6.879236221313477, sx=0.2164989173129496, sy=0.2164989173129496, sz=0.2164989173129496
+- **R1** `/FireHydrant_003/subnet8/transform20` (`xform`): hand-typed transform: tx=-10.379084587097168, ty=9.849276542663574, tz=6.90893030166626, ry=23.88773062611209, sx=0.2299869878585324, sy=0.2299869878585324, sz=0.2299869878585324, scale=3.06
+- **R1** `/FireHydrant_003/subnet8/transform21` (`xform`): hand-typed transform: tx=-10.392312049865723, ty=9.84928, tz=6.879236221313477, sx=0.6384569340943741, sy=0.6384569340943741, sz=0.6384569340943741
+- **R1** `/FireHydrant_003/subnet10/transform25` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=10.701056480407715, rz=24.369237950558283, sx=0.8170419542040688, sy=0.8170419542040688, sz=0.8170419542040688, scale=0.55
+- **R1** `/FireHydrant_003/subnet10/transform26` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=10.268228530883789, rz=24.369237950558283, sx=0.8170419542040688, sy=0.8170419542040688, sz=0.8170419542040688, scale=0.55
+- **R1** `/FireHydrant_003/subnet10/transform27` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=10.201879501342773, rz=24.369237950558283, sx=0.8170419542040688, sy=0.8170419542040688, sz=0.8170419542040688, scale=0.55
+- **R1** `/FireHydrant_003/subnet10/transform28` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=10.042503356933594, rz=24.369237950558283, sx=0.8170419542040688, sy=0.8170419542040688, sz=0.8170419542040688, scale=0.55
+- **R1** `/FireHydrant_003/subnet10/transform29` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=10.042503356933594, rz=24.369237950558283, sx=0.9557581006895074, sy=0.9557581006895074, sz=0.9557581006895074, scale=1.25
+- **R1** `/FireHydrant_003/subnet10/transform30` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=9.419909477233887, rz=24.369237950558283, sx=0.9557581006895074, sy=0.9557581006895074, sz=0.9557581006895074, scale=1.3
+- **R1** `/FireHydrant_003/subnet10/transform31` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=9.419909477233887, rz=24.369237950558283, sx=0.9557581006895074, sy=0.9557581006895074, sz=0.9557581006895074, scale=1.343
+- **R1** `/FireHydrant_003/subnet10/transform32` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=9.27692699432373, rz=24.369237950558283, sx=0.9557581006895074, sy=0.9557581006895074, sz=0.9557581006895074, scale=1.343
+- **R1** `/FireHydrant_003/subnet10/transform33` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=9.27692699432373, rz=-0.7798896843203353, sx=0.9557581006895074, sy=0.9557581006895074, sz=0.9557581006895074, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform34` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=9.27692699432373, rz=-0.7798896843203353, sx=0.9557581006895074, sy=0.9557581006895074, sz=0.9557581006895074, scale=0.86
+- **R1** `/FireHydrant_003/subnet10/transform35` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=8.949049949645996, rz=-0.7798896843203353, sx=0.9557581006895074, sy=0.9557581006895074, sz=0.9557581006895074, scale=1.43
+- **R7** `/FireHydrant_003/subnet10/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_003/subnet10/transform36` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=8.949049949645996, rz=-0.7798896843203353, sx=0.7091064931321022, sy=0.7091064931321022, sz=0.7091064931321022, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform37` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=8.949049949645996, rz=-0.7798896843203353, sx=1.0026665979361158, sy=1.0026665979361158, sz=1.0026665979361158, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform38` (`xform`): hand-typed transform: tx=-10.4575777053833, ty=6.106562614440918, tz=8.72458553314209, rz=-0.7798896843203353, sx=1.0026665979361158, sy=1.0026665979361158, sz=1.0026665979361158, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform39` (`xform`): hand-typed transform: tx=-10.284844398498535, ty=6.08720588684082, tz=3.262178659439087, rz=-0.7798896843203353, sx=0.08231288622863335, sy=0.08231288622863335, sz=0.08231288622863334, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform40` (`xform`): hand-typed transform: tx=-10.284844398498535, ty=6.08720588684082, tz=3.351882219314575, rz=-0.7798896843203353, sx=0.08231288622863335, sy=0.08231288622863335, sz=0.08231288622863334, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform41` (`xform`): hand-typed transform: tx=-10.284844398498535, ty=6.08720588684082, tz=3.373389482498169, rz=-0.7798896843203353, sx=0.11034313074840979, sy=0.11034313074840979, sz=0.11034313074840976, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform42` (`xform`): hand-typed transform: tx=-10.284844398498535, ty=6.08720588684082, tz=3.4307422637939453, rz=-0.7798896843203353, sx=0.11034313074840979, sy=0.11034313074840979, sz=0.11034313074840976, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform43` (`xform`): hand-typed transform: tx=-10.284844398498535, ty=6.104623794555664, tz=3.4307422637939453, rz=11.936181753248619, sx=0.285948668299804, sy=0.285948668299804, sz=0.285948668299804, scale=0.47
+- **R1** `/FireHydrant_003/subnet10/transform44` (`xform`): hand-typed transform: tx=-10.305096626281738, ty=6.104623794555664, tz=3.4307422637939453, rz=11.936181753248619, sx=0.25112671224007793, sy=0.25112671224007793, sz=0.25112671224007793, scale=1.43
+- **R1** `/FireHydrant_003/subnet10/transform45` (`xform`): hand-typed transform: tx=-10.320460319519043, ty=6.104623794555664, tz=3.478091239929199, rz=11.936181753248619, sx=0.26950647458386073, sy=0.26950647458386073, sz=0.26950647458386073, scale=1.474
+- **R1** `/FireHydrant_003/subnet10/transform46` (`xform`): hand-typed transform: tx=-10.328840255737305, ty=6.104623794555664, tz=3.8437070846557617, rz=11.936181753248619, sx=0.26950647458386073, sy=0.26950647458386073, sz=0.26950647458386073, scale=1.474
+- **R1** `/FireHydrant_003/subnet10/transform47` (`xform`): hand-typed transform: tx=-10.333728790283203, ty=6.104623794555664, tz=3.8781187534332275, rz=11.936181753248619, sx=0.26950647458386073, sy=0.26950647458386073, sz=0.26950647458386073, scale=1.69
+- **R1** `/FireHydrant_003/subnet10/transform48` (`xform`): hand-typed transform: tx=-10.320460319519043, ty=6.104623794555664, tz=3.9477837085723877, rz=11.936181753248619, sx=0.26950647458386073, sy=0.26950647458386073, sz=0.26950647458386073, scale=2.06
+- **R1** `/FireHydrant_003/subnet10/transform49` (`xform`): hand-typed transform: tx=-10.322555541992188, ty=6.104623794555664, tz=3.996668577194214, rz=11.936181753248619, sx=0.26950647458386073, sy=0.26950647458386073, sz=0.26950647458386073, scale=1.987
+- **R1** `/FireHydrant_003/subnet10/transform50` (`xform`): hand-typed transform: tx=-10.322555541992188, ty=6.104623794555664, tz=4.0665037631988525, rz=11.936181753248619, sx=0.23073504067013062, sy=0.23073504067013062, sz=0.2307350406701306, scale=1.987
+- **R1** _[dead branch]_ `/FireHydrant_003/subnet10/transform51` (`xform`): hand-typed transform: tx=-10.322555541992188, ty=6.104623794555664, tz=4.0665037631988525, rz=11.936181753248619, sx=0.13639451201467068, sy=0.13639451201467068, sz=0.13639451201467068, scale=1.987
+- **R1** `/FireHydrant_003/subnet11/subnet7/transform14` (`xform`): hand-typed transform: tx=-8.472313404083252, ty=8.116252899169922, tz=6.9817352294921875, rx=-49.3567, scale=0.71
+- **R1** `/FireHydrant_003/subnet11/subnet7/transform15` (`xform`): hand-typed transform: tx=-9.26442003250122, ty=8.116252899169922, tz=6.9817352294921875, scale=0.96
+- **R7** `/FireHydrant_003/subnet11/subnet7/edit2` (`edit`): small literal index selection `group` = `6` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit3` (`edit`): small literal index selection `group` = `16 18` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit4` (`edit`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit5` (`edit`): small literal index selection `group` = `19` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit6` (`edit`): small literal index selection `group` = `24` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit7` (`edit`): small literal index selection `group` = `29` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit8` (`edit`): small literal index selection `group` = `32` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit9` (`edit`): small literal index selection `group` = `37` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/subnet2/edit10` (`edit`): small literal index selection `group` = `18` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/edit4` (`edit`): small literal index selection `group` = `39` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/subnet3/edit5` (`edit`): small literal index selection `group` = `38 98` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/edit6` (`edit`): small literal index selection `group` = `87` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet11/subnet7/edit7` (`edit`): small literal index selection `group` = `71` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_003/subnet11/subnet9/transform22` (`xform`): hand-typed transform: tx=-10.349324479699135, ty=0.15548646450042725, tz=7.032163143157959, sx=2.646662846824328, sy=2.646662846824328, sz=2.646662846824328
+- **R1** `/FireHydrant_003/subnet11/subnet9/transform23` (`xform`): hand-typed transform: tx=-10.349324479699135, ty=0.25535857677459717, tz=7.032163143157959, sx=1.6783491071105412, sy=1.6783491071105412, sz=1.6783491071105412
+- **R1** `/FireHydrant_003/subnet11/subnet9/transform24` (`xform`): hand-typed transform: tx=-10.349324479699135, ty=2.8991134762763977, tz=6.998565673828125, sx=1.988745896572211, sy=1.9574326191006453, sz=2.013865012589206
+- **R7** `/FireHydrant_003/subnet11/subnet9/edit5` (`edit`): small literal index selection `group` = `40` (holds only while upstream topology is fixed)
+- **R1** `/FireHydrant_003/subnet12/transform7` (`xform`): hand-typed transform: tx=-7.938698768615723, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, scale=0.522
+- **R1** `/FireHydrant_003/subnet12/transform8` (`xform`): hand-typed transform: tx=-8.265134334564209, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, scale=0.522
+- **R1** `/FireHydrant_003/subnet12/transform9` (`xform`): hand-typed transform: tx=-7.938698768615723, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, sx=0.6075967240294325, sy=0.6075967240294324, sz=0.6075967240294324, scale=0.522
+- **R1** `/FireHydrant_003/subnet12/transform10` (`xform`): hand-typed transform: tx=-7.763242244720459, ty=8.116252899169922, tz=6.9817352294921875, rx=8.718030994989741, sx=0.6075967240294325, sy=0.6075967240294324, sz=0.6075967240294324, scale=0.522
+- **R7** `/FireHydrant_003/subnet12/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** `/FireHydrant_003/subnet12/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/subnet1/transform1` (`xform`): hand-typed transform: ty=0.026269404217600822
+- **R1** _[dead branch]_ `/Parts/subnet1/transform2` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.07880050502717495, tz=-0.003339271992444992, sx=1.4910077935453991, sy=1.4910077935453991, sz=1.4910077935453991
+- **R1** _[dead branch]_ `/Parts/subnet1/transform3` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.12287886999547482, tz=-0.008014249615371227, sx=1.488352313415937, sy=1.488352313415937, sz=1.488352313415937
+- **R1** _[dead branch]_ `/Parts/subnet1/transform4` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.14389131031930447, tz=-0.008014249615371227, sx=1.468415300310026, sy=1.468415300310026, sz=1.468415300310026
+- **R1** _[dead branch]_ `/Parts/subnet1/transform5` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.14818558655679226, tz=-0.008014249615371227, sx=1.0198120132451691, sy=1.0198120132451691, sz=1.0198120132451691
+- **R1** _[dead branch]_ `/Parts/subnet1/transform6` (`xform`): hand-typed transform: tx=0.007354356348514557, ty=0.15808423422276974, tz=-0.008014249615371227, sx=0.9732239754333717, sy=0.9732239754333717, sz=0.9732239754333717
+- **R1** _[dead branch]_ `/Parts/subnet1/transform7` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.41834854148328304, tz=-0.008014249615371227, sx=0.9732239754333717, sy=0.9732239754333717, sz=0.9732239754333717
+- **R1** _[dead branch]_ `/Parts/subnet1/transform8` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.41834854148328304, tz=-0.008014249615371227, sx=0.9732239754333717, sy=0.9732239754333717, sz=0.9732239754333717
+- **R1** _[dead branch]_ `/Parts/subnet1/transform9` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.4466517176479101, tz=-0.008014249615371227, sx=1.0868695937304549, sy=1.0868695937304549, sz=1.0868695937304549
+- **R1** _[dead branch]_ `/Parts/subnet1/transform10` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.49397127889096737, tz=-0.008014249615371227, sx=1.0868695937304549, sy=1.0868695937304549, sz=1.0868695937304549
+- **R1** _[dead branch]_ `/Parts/subnet1/transform11` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.5101714041084051, tz=-0.008014249615371227, sx=1.0761967324087565, sy=1.0761967324087565, sz=1.0761967324087565
+- **R1** _[dead branch]_ `/Parts/subnet1/transform12` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.521313002333045, tz=-0.008014249615371227, sx=1.034534695546557, sy=1.034534695546557, sz=1.034534695546557
+- **R1** _[dead branch]_ `/Parts/subnet1/transform13` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.5466177370399237, tz=-0.008014249615371227, sx=0.9991741523392937, sy=0.9991741523392937, sz=0.9991741523392937
+- **R1** _[dead branch]_ `/Parts/subnet1/transform14` (`xform`): hand-typed transform: tx=0.0029478762298822403, ty=0.5571927931159735, tz=-0.008014249615371227, sx=0.9597387184617567, sy=0.9597387184617567, sz=0.9597387184617567
+- **R1** _[dead branch]_ `/Parts/subnet1/transform15` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
+- **R1** _[dead branch]_ `/Parts/subnet1/transform16` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
+- **R1** _[dead branch]_ `/Parts/subnet1/transform17` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9859135057777166, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=1.03
+- **R1** _[dead branch]_ `/Parts/subnet1/transform18` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=1.000917186960578, tz=-0.008014249615371227, scale=0
+- **R1** _[dead branch]_ `/Parts/subnet1/transform19` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9941924717277288, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=0.68
+- **R1** _[dead branch]_ `/Parts/subnet2/transform16` (`xform`): hand-typed transform: tx=-0.27488788962364197, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
+- **R1** _[dead branch]_ `/Parts/subnet2/transform17` (`xform`): hand-typed transform: tx=-0.24639791250228882, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
+- **R1** _[dead branch]_ `/Parts/subnet2/transform18` (`xform`): hand-typed transform: tx=-0.24639791250228882, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937, scale=1.59
+- **R1** _[dead branch]_ `/Parts/subnet2/transform19` (`xform`): hand-typed transform: tx=-0.23602987825870514, tz=-0.006351560354232788, rx=-18.3, sx=0.02318951797065284, sy=0.023189517970652843, sz=0.023189517970652843, scale=1.59
+- **R1** _[dead branch]_ `/Parts/subnet2/transform20` (`xform`): hand-typed transform: tx=-0.22645938396453857, tz=-0.006351560354232788, rx=-18.3, sx=0.0247170904206484, sy=0.0247170904206484, sz=0.0247170904206484, scale=1.59
+- **R1** _[dead branch]_ `/Parts/subnet2/transform21` (`xform`): hand-typed transform: tx=-0.22645938396453857, tz=-0.006351560354232788, rx=-18.3, sx=0.06412130373696885, sy=0.06412130373696885, sz=0.06412130373696885, scale=1.59
+- **R1** _[dead branch]_ `/Parts/subnet2/transform22` (`xform`): hand-typed transform: tx=-0.19284872710704803, tz=-0.006351560354232788, rx=-18.3, sx=0.0686184954090264, sy=0.0686184954090264, sz=0.0686184954090264, scale=1.59
+- **R1** _[dead branch]_ `/Parts/subnet2/transform24` (`xform`): hand-typed transform: tx=-0.16276860982179642, tz=-0.006351560354232788, rx=-17.45299625355188, sx=0.0686184954090264, sy=0.0686184954090264, sz=0.0686184954090264, scale=1.59
+- **R1** _[dead branch]_ `/Parts/subnet2/transform25` (`xform`): hand-typed transform: tx=-0.1581706777215004, tz=-0.006351560354232788, rx=-17.45299625355188, sx=0.0686184954090264, sy=0.0686184954090264, sz=0.0686184954090264, scale=1.39
+- **R1** _[dead branch]_ `/Parts/subnet2/transform26` (`xform`): hand-typed transform: tx=-0.1507536694407463, tz=-0.006351560354232788, rx=-17.45299625355188, sx=0.070324178495345, sy=0.070324178495345, sz=0.070324178495345, scale=1.39
+- **R1** _[dead branch]_ `/Parts/subnet2/transform27` (`xform`): hand-typed transform: tx=-0.13884328305721283, tz=-0.006351560354232788, rx=-17.45299625355188, sx=0.070324178495345, sy=0.070324178495345, sz=0.070324178495345, scale=1.45
+- **R1** _[dead branch]_ `/Parts/subnet2/transform28` (`xform`): hand-typed transform: tx=-0.13884328305721283, tz=-0.006351560354232788, rx=-17.45299625355188, sx=0.070324178495345, sy=0.070324178495345, sz=0.070324178495345, scale=1.64
+- **R1** _[dead branch]_ `/Parts/subnet2/transform29` (`xform`): hand-typed transform: tx=-0.01855752244591713, tz=-0.006256729364395142, rx=-17.45299625355188, sx=0.070324178495345, sy=0.070324178495345, sz=0.070324178495345, scale=1.76
+- **R7** _[dead branch]_ `/Parts/subnet2/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet2/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/subnet3/transform16` (`xform`): hand-typed transform: tx=0.2995629608631134, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
+- **R1** _[dead branch]_ `/Parts/subnet3/transform30` (`xform`): hand-typed transform: tx=0.26067405939102173, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135
+- **R1** _[dead branch]_ `/Parts/subnet3/transform31` (`xform`): hand-typed transform: tx=0.26067405939102173, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135
+- **R1** _[dead branch]_ `/Parts/subnet3/transform32` (`xform`): hand-typed transform: tx=0.23891466856002808, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135
+- **R1** _[dead branch]_ `/Parts/subnet3/transform33` (`xform`): hand-typed transform: tx=0.23332323133945465, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135, scale=0.74
+- **R1** _[dead branch]_ `/Parts/subnet3/transform34` (`xform`): hand-typed transform: tx=0.21772129833698273, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135, scale=0.74
+- **R1** _[dead branch]_ `/Parts/subnet3/transform35` (`xform`): hand-typed transform: tx=0.21772129833698273, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.027327948903891345, sy=0.02732794890389135, sz=0.02732794890389135, scale=1.04
+- **R1** _[dead branch]_ `/Parts/subnet3/transform36` (`xform`): hand-typed transform: tx=0.17740878462791443, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-40.802059555256704, sx=0.03597628614992553, sy=0.03597628614992553, sz=0.03597628614992553, scale=1.04
+- **R1** _[dead branch]_ `/Parts/subnet3/transform37` (`xform`): hand-typed transform: tx=0.17339687049388885, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-36.175830706802955, sx=0.03855126117921132, sy=0.03855126117921132, sz=0.03855126117921132, scale=0.88
+- **R1** _[dead branch]_ `/Parts/subnet3/transform38` (`xform`): hand-typed transform: tx=0.16755050420761108, ty=0.6902859807014465, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.03855126117921132, sy=0.03855126117921132, sz=0.03855126117921132, scale=1.72
+- **R1** _[dead branch]_ `/Parts/subnet3/transform39` (`xform`): hand-typed transform: tx=0.14862141013145447, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.03855126117921132, sy=0.03855126117921132, sz=0.03855126117921132, scale=1.72
+- **R1** _[dead branch]_ `/Parts/subnet3/transform41` (`xform`): hand-typed transform: tx=0.14862141013145447, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=1.72
+- **R1** _[dead branch]_ `/Parts/subnet3/transform42` (`xform`): hand-typed transform: tx=0.14321015775203705, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=1.72
+- **R1** _[dead branch]_ `/Parts/subnet3/transform43` (`xform`): hand-typed transform: tx=0.14179565012454987, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=2.24
+- **R1** _[dead branch]_ `/Parts/subnet3/transform44` (`xform`): hand-typed transform: tx=0.0943157970905304, ty=0.6895232796669006, tz=-0.009508021175861359, rx=-35.022832051108736, sx=0.038333807274956264, sy=0.038333807274956264, sz=0.038333807274956264, scale=2.56
+- **R7** _[dead branch]_ `/Parts/subnet3/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet3/subnet1/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet3/subnet1/polyfill4` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet3/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet3/polyfill4` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet3/reverse1` (`reverse`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/subnet4/transform42` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.2522335946559906, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.72
+- **R1** _[dead branch]_ `/Parts/subnet4/transform43` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.22490639984607697, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.72
+- **R1** _[dead branch]_ `/Parts/subnet4/transform44` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.22490639984607697, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.72
+- **R1** _[dead branch]_ `/Parts/subnet4/transform45` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.22490639984607697, sx=0.016693619091757157, sy=0.016693619091757157, sz=0.016693619091757157, scale=1.98
+- **R1** _[dead branch]_ `/Parts/subnet4/transform46` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.2123594582080841, sx=0.016693619091757157, sy=0.016693619091757157, sz=0.016693619091757157, scale=1.98
+- **R1** _[dead branch]_ `/Parts/subnet4/transform47` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.20995694398880005, sx=0.016693619091757157, sy=0.016693619091757157, sz=0.016693619091757157, scale=2.47
+- **R1** _[dead branch]_ `/Parts/subnet4/transform48` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.20754380524158478, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=2.47
+- **R1** _[dead branch]_ `/Parts/subnet4/transform49` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.21041595935821533, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=2.73
+- **R1** _[dead branch]_ `/Parts/subnet4/transform50` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.20597581565380096, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=2.89
+- **R1** _[dead branch]_ `/Parts/subnet4/transform51` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.16697987914085388, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.319
+- **R1** _[dead branch]_ `/Parts/subnet4/transform52` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.13808201998472214, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.72
+- **R1** _[dead branch]_ `/Parts/subnet4/transform53` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.1338597759604454, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.35
+- **R1** _[dead branch]_ `/Parts/subnet4/transform54` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.13256049901247025, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.35
+- **R1** _[dead branch]_ `/Parts/subnet4/transform55` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.13256049901247025, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=3.73
+- **R1** _[dead branch]_ `/Parts/subnet4/transform56` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.10272880829870701, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=4.05
+- **R1** _[dead branch]_ `/Parts/subnet4/transform57` (`xform`): hand-typed transform: tx=0.0005496502853929996, ty=0.87253338098526, tz=-0.03957540541887283, sx=0.02729405617356457, sy=0.02729405617356457, sz=0.02729405617356457, scale=4.61
+- **R1** _[dead branch]_ `/Parts/subnet4/transform58` (`xform`): hand-typed transform: tx=0.001412330660969019, ty=0.87253338098526, tz=0.2525961101055145, rz=-14.69906084209582, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.16
+- **R1** _[dead branch]_ `/Parts/subnet4/transform59` (`xform`): hand-typed transform: tx=0.001412330660969019, ty=0.87253338098526, tz=0.24788102507591248, rz=-14.69906084209582, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.23
+- **R1** _[dead branch]_ `/Parts/subnet4/transform60` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.2461930811405182, rz=-6.763271291947111, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.62
+- **R1** _[dead branch]_ `/Parts/subnet4/transform61` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.20860528945922852, rz=-6.763271291947111, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.79
+- **R1** _[dead branch]_ `/Parts/subnet4/transform62` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.20860528945922852, rz=-6.763271291947111, sx=0.01575630862323783, sy=0.01575630862323783, sz=0.01575630862323783, scale=1.79
+- **R1** _[dead branch]_ `/Parts/subnet4/transform63` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.2059011161327362, rz=-6.763271291947111, sx=0.017901028918171098, sy=0.017901028918171098, sz=0.017901028918171098, scale=1.79
+- **R1** _[dead branch]_ `/Parts/subnet4/transform64` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.18323521316051483, rz=-6.763271291947111, sx=0.017901028918171098, sy=0.017901028918171098, sz=0.017901028918171098, scale=1.79
+- **R1** _[dead branch]_ `/Parts/subnet4/transform65` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.1784786581993103, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.79
+- **R1** _[dead branch]_ `/Parts/subnet4/transform66` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15346549451351166, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.79
+- **R1** _[dead branch]_ `/Parts/subnet4/transform67` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15346549451351166, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.93
+- **R1** _[dead branch]_ `/Parts/subnet4/transform68` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15609094500541687, rz=-6.763271291947111, sx=0.013331522132705189, sy=0.013331522132705189, sz=0.013331522132705187, scale=1.93
+- **R1** _[dead branch]_ `/Parts/subnet4/transform69` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.15609094500541687, rz=-6.763271291947111, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=1.93
+- **R1** _[dead branch]_ `/Parts/subnet4/transform70` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.14747324585914612, rz=-6.763271291947111, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=2.27
+- **R1** _[dead branch]_ `/Parts/subnet4/transform71` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.14747324585914612, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=2.27
+- **R1** _[dead branch]_ `/Parts/subnet4/transform72` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.14747324585914612, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.12
+- **R1** _[dead branch]_ `/Parts/subnet4/transform73` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.13990727066993713, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.22
+- **R1** _[dead branch]_ `/Parts/subnet4/transform74` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.12210816144943237, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.22
+- **R1** _[dead branch]_ `/Parts/subnet4/transform75` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.11828255653381348, rz=16.39109163739781, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.099
+- **R1** _[dead branch]_ `/Parts/subnet4/transform76` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.11828255653381348, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=3.08
+- **R1** _[dead branch]_ `/Parts/subnet4/transform77` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.11828255653381348, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=4.64
+- **R1** _[dead branch]_ `/Parts/subnet4/transform78` (`xform`): hand-typed transform: tx=0.000733331311494112, ty=0.8734987378120422, tz=0.03483442962169647, sx=0.018659759063895113, sy=0.018659759063895113, sz=0.01865975906389511, scale=6.43
+- **R7** _[dead branch]_ `/Parts/subnet4/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet4/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet4/polyfill3` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet4/polyfill4` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Parts/subnet4/polyfill5` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Parts/subnet5/transform9` (`xform`): hand-typed transform: tx=-0.00264054536819458, tz=-0.13996455445885658, ry=41.67163810387876
+- **R1** _[dead branch]_ `/Parts/subnet5/transform10` (`xform`): hand-typed transform: tx=-0.1035281494259834, tz=-0.23795111104846, ry=47.61110838657825
+- **R1** _[dead branch]_ `/Parts/subnet5/transform11` (`xform`): hand-typed transform: tx=-0.24273279309272763, tz=-0.23525456711649895, ry=91.39415842398323
+- **R1** _[dead branch]_ `/Parts/subnet5/transform12` (`xform`): hand-typed transform: tx=-0.33974021673202515, tz=-0.1351887844502926, ry=85.44729448856576
+- **R1** _[dead branch]_ `/Parts/subnet5/transform13` (`xform`): hand-typed transform: tx=-0.3377302885055542, tz=0.004606794565916061, ry=86.76539325806527
+- **R1** _[dead branch]_ `/Parts/subnet5/transform14` (`xform`): hand-typed transform: tx=-0.23833099752664563, tz=0.10192193463444707, ry=78.26631384035225
+- **R1** _[dead branch]_ `/Parts/subnet5/transform15` (`xform`): hand-typed transform: tx=-0.09805817157030103, tz=0.09938863292336458, ry=83.30557868321719
+- **R1** _[dead branch]_ `/Parts/subnet5/transform16` (`xform`): hand-typed transform: tx=0.17630623281002045, ty=0.14288194105029106, tz=0.058920517563819885, ry=-14.7108949202937, sx=1.3910320758122983, sy=1.391032075812298, sz=1.3910320758122983
+- **R3** _[dead branch]_ `/Parts/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+
+## INFO (19)
+
+- **R1** `/FireHydrant_002/subnet7/transform3` (`xform`): orientation constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform4` (`xform`): orientation constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform5` (`xform`): orientation constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform6` (`xform`): orientation constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform7` (`xform`): orientation constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform8` (`xform`): orientation constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform10` (`xform`): orientation constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform11` (`xform`): orientation constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform12` (`xform`): orientation constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform13` (`xform`): orientation constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform14` (`xform`): orientation constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform15` (`xform`): orientation constant: rx=90
+- **I1** `/FireHydrant_001/CreateMainStem/object_merge1` (`object_merge`): object merge from `../NURBS_OUT`
+- **I1** `/FireHydrant_001/CreateArm_03/object_merge1` (`object_merge`): object merge from `../ArmOut_01`
+- **I1** `/FireHydrant_001/CreateArm_03/object_merge2` (`object_merge`): object merge from `../ArmOut_02`
+- **I1** `/FireHydrant_001/CreateNutsAndBolts/object_merge1` (`object_merge`): object merge from `../../CreateMainStem/BaseCurve_01`
+- **I1** `/FireHydrant_001/CreateNutsAndBolts/object_merge2` (`object_merge`): object merge from `../../CreateMainStem/BaseCurve_02`
+- **R1** `/FireHydrant_001/CreateNutsAndBolts/transform1` (`xform`): orientation constant: rx=90
+- **I1** _[dead branch]_ `/Parts/subnet1/object_merge1` (`object_merge`): object merge from `../NURBS_OUT`

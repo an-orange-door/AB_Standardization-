@@ -1,0 +1,383 @@
+# HardwareMaker — no-hand-edits check
+
+Source: `C:/abtmp/mx/HardwareMaker_2.0` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 106 |
+| FAIL | H2 | 6 |
+| FAIL | H3 | 120 |
+| INFO | I1 | 9 |
+| INFO | R1 | 7 |
+| REVIEW | R1 | 84 |
+| REVIEW | R2 | 2 |
+| REVIEW | R3 | 2 |
+| REVIEW | R7 | 21 |
+
+## FAIL (232)
+
+- **H1** `/CreateRivets/Rivet_002/edit2` (`edit`): hand-edit node type
+- **H1** `/CreateRivets/Rivet_002/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CreateRivets/Rivet_002/edit2` (`edit`): literal component list in `group` = `2 6 10 14 18 22`
+- **H3** `/CreateRivets/Rivet_003/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p1806-1807-1808-1809-1810-1811-1812-1813-1814-1815-1816-1817-1818-1819-1820-1821-1822-1823-1824-1825-1826-1827-1828-1829-1830-1831-1832-1833-1834-1835-1836-1837-1838-1839-1840-1841-1842-1843-1844-1845`
+- **H3** `/CreateRivets/Rivet_003/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `1800-1889`
+- **H3** `/CreateRivets/Rivet_003/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p2073-2075-2077-2079-2081-2083-2085-2087-2089-2091-2093-2095-2097-2099-2101-2103-2105-2107-2109-2111-2113-2115-2117-2119-2121-2123-2125-2127-2129-2131-2133-2135-2137-2139-2141-2143-2145-2147-2149-2151`
+- **H3** `/CreateRivets/cross_metal_001/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-120-121-122-123-124-125-12`
+- **H3** `/CreateRivets/cross_metal_001/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p239-238-237-236-235-234-233-232-231-230-229-228-227-226-225-224-223-222-221-220-219-218-217-216-215-214-213-212-211-210-209-208-207-206-205-204-203-202-201-200-199-198-197-196-195-194-193-192-255-254`
+- **H3** _[dead branch]_ `/cross_metal_001/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-120-121-122-123-124-125-12`
+- **H3** _[dead branch]_ `/cross_metal_001/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p239-238-237-236-235-234-233-232-231-230-229-228-227-226-225-224-223-222-221-220-219-218-217-216-215-214-213-212-211-210-209-208-207-206-205-204-203-202-201-200-199-198-197-196-195-194-193-192-255-254`
+- **H3** _[dead branch]_ `/CROSS_METAL_001/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p69-70-71-72-73-74-75-76-77-78-79-80-81-82-83-84-85-86-87-88-89-90-91-92-93-94-95-96-97-98-99-100-101-102-103-104-105-106-107-108-109-110-111-112-113-114-115-116-117-118-119-120-121-122-123-124-125-12`
+- **H3** _[dead branch]_ `/CROSS_METAL_001/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p239-238-237-236-235-234-233-232-231-230-229-228-227-226-225-224-223-222-221-220-219-218-217-216-215-214-213-212-211-210-209-208-207-206-205-204-203-202-201-200-199-198-197-196-195-194-193-192-255-254`
+- **H2** `/Hinges/HingeFancy_001/CreateHinge/subnet3` (`subnet`): saved data files: subnet3.data
+- **H2** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2` (`subnet`): saved data files: subnet2.data
+- **H2** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1` (`subnet`): saved data files: subnet1.data
+- **H2** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2` (`subnet`): saved data files: subnet2.data
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `1980-1991`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `1979-1980`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `15896v1574 15896v1012 15896v973 15896v414 15896v1575`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17887v115 17887v710 17887v524 17887v303 17887v115`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17890v132 17890v88 17890v30 17890v192`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17890v22 17890v167`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17897v20 17897v23`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17896v122 17896v17 17896v90 17896v122`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17901v1 17901v28`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17888v33 17888v199`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17905v4 17905v156`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17907v38 17909v2`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17910v443 17910v17`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17910v100 17910v13 17910v415 17910v345`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17914v244 17914v1`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17911v62 17911v77`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17917v67 17917v4 17917v17 17917v66`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17914v224 17914v19`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17920v203 17920v2`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17920v3 17920v36`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17920v184 17920v15`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17924v2 17924v29`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17923v167 17923v2`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17925v148 17925v18 17925v59`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17928v1 17928v88`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17928v41 17928v86`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17930v43 17930v3`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17927v30 17927v6`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17928v9 17928v40`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17928v36 17928v4`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17933v26 17933v7`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17912v28 17912v6`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17936v1 17936v47`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17937v3 17936v32 17936v45`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17937v1 17937v31`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17939v27 17939v13`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17891v12 17891v48`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17941v16 17941v31`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17941v14 17941v11`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit4` (`polysplit::2.0`): literal component list in `splitloc` = `17888v40 17888v3`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17944v28 17944v10`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17888v45 17888v10`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17886v22 17886v160`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17947v51 17947v121 17947v22`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17948v62 17948v42`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17952v50 17952v24`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17953v1 17953v25`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17951v1 17951v19`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17952v2 17952v23`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17900v37 17900v115`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17956v3 17956v75`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17956v72 17956v3`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17883v550 17883v514`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17960v525 17960v25`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17961v27 17961v2`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17961v1 17961v24`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17963v1 17960v36 17960v499`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/polysplit22` (`polysplit::2.0`): literal component list in `splitloc` = `17959v1 17959v35`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit1` (`polysplit::2.0`): literal component list in `splitloc` = `17963v448 17963v18`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit2` (`polysplit::2.0`): literal component list in `splitloc` = `17967v2 17967v32`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit3` (`polysplit::2.0`): literal component list in `splitloc` = `17966v427 17966v2`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit5` (`polysplit::2.0`): literal component list in `splitloc` = `17967v5 17967v86`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit6` (`polysplit::2.0`): literal component list in `splitloc` = `17975v28 17975v78 17975v2 17975v27`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit7` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit7` (`polysplit::2.0`): literal component list in `splitloc` = `17978v5 17978v15`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit8` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit8` (`polysplit::2.0`): literal component list in `splitloc` = `17976v13 17976v41`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit9` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit9` (`polysplit::2.0`): literal component list in `splitloc` = `17969v226 17969v19`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit10` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit10` (`polysplit::2.0`): literal component list in `splitloc` = `17982v3 17982v37`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit11` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit11` (`polysplit::2.0`): literal component list in `splitloc` = `17981v204 17981v4`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit12` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit12` (`polysplit::2.0`): literal component list in `splitloc` = `17983v187 17983v13`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit13` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit13` (`polysplit::2.0`): literal component list in `splitloc` = `17985v3 17985v24`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit14` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit14` (`polysplit::2.0`): literal component list in `splitloc` = `17984v171 17984v3`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit15` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit15` (`polysplit::2.0`): literal component list in `splitloc` = `17986v152 17986v107 17986v64 17986v18`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit16` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit16` (`polysplit::2.0`): literal component list in `splitloc` = `17990v7 17990v26`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit17` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit17` (`polysplit::2.0`): literal component list in `splitloc` = `17989v6 17989v33`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit18` (`polysplit::2.0`): literal component list in `splitloc` = `17992v4 17992v19`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit19` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit19` (`polysplit::2.0`): literal component list in `splitloc` = `17988v42 17988v1`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit20` (`polysplit::2.0`): literal component list in `splitloc` = `17994v38 17994v3`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit21` (`polysplit::2.0`): literal component list in `splitloc` = `17987v3 17987v42`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit22` (`polysplit::2.0`): literal component list in `splitloc` = `17996v34 17996v8`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit23` (`polysplit::2.0`): literal component list in `splitloc` = `17962v30 17962v9`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit24` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit24` (`polysplit::2.0`): literal component list in `splitloc` = `17998v19 17998v2`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit25` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit25` (`polysplit::2.0`): literal component list in `splitloc` = `17999v14 17999v11`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit26` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit26` (`polysplit::2.0`): literal component list in `splitloc` = `17960v2 17960v34`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit27` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit27` (`polysplit::2.0`): literal component list in `splitloc` = `18001v4 18001v17`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit28` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit28` (`polysplit::2.0`): literal component list in `splitloc` = `17966v41 17966v64 17966v9 17966v40`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit29` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit29` (`polysplit::2.0`): literal component list in `splitloc` = `18004v14 18004v4`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit30` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit30` (`polysplit::2.0`): literal component list in `splitloc` = `18004v1 18004v22`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit31` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit31` (`polysplit::2.0`): literal component list in `splitloc` = `18003v22 18003v1`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit32` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit32` (`polysplit::2.0`): literal component list in `splitloc` = `18008v19 18008v14`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit33` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit33` (`polysplit::2.0`): literal component list in `splitloc` = `17909v10 17909v35`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit34` (`polysplit::2.0`): hand-edit node type
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit34` (`polysplit::2.0`): literal component list in `splitloc` = `18010v5 18010v13`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit35` (`polysplit::2.0`): hand-edit node type
+- **H2** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit35` (`polysplit::2.0`): saved data files: polysplit35.data
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/polysplit35` (`polysplit::2.0`): literal component list in `splitloc` = `17942v12 17942v31`
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet2/group1` (`groupcreate`): literal component list in `basegroup` = `p7930-7931-7932-7933-7934-7935-5949-5950-5951-5952-5953-5954-5955-5956-5957-5958-5959-5960-5961-5962-5963-5964-5965-5966-5967-5968-5969-5970-5971-5972-5973-5974-5975-5976-5977-5978-5979-5980-5981-5982`
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet2/edit1` (`edit`): literal component list in `group` = `1978-1981 3965-3968 3981-3983 7927-7930 9903-9905 9918-9921 11905-11908 15863-15866 17850-17853 17866-17869`
+- **H2** `/Hinges/HingeFancy_002/curve1` (`curve`): saved data files: curve1.data
+- **H1** `/Hinges/HingeFancy_002/edit1` (`edit`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_002/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Hinges/HingeFancy_002/edit3` (`edit`): hand-edit node type
+- **H1** `/Hinges/HingeFancy_002/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Hinges/HingeFancy_002/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p2-0`
+- **H3** `/Hinges/HingeFancy_002/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `1e2`
+- **H3** `/Hinges/HingeFancy_002/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `89-115`
+- **H3** `/Hinges/HingeFancy_002/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `335-361`
+- **H3** `/Hinges/HingeFancy_002/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p238-7 p239-6`
+- **H3** `/CreateLocks/Lock_001/blast9` (`blast`): literal component list in `group` = `3 6 8 11`
+- **H3** `/CreateLocks/Lock_001/blast10` (`blast`): literal component list in `group` = `3 6 8 11`
+- **H3** `/CreateLocks/Lock_001/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p11-12 p9-11`
+- **H3** `/CreateLocks/Lock_001/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p13-14-7`
+- **H3** `/CreateLocks/Lock_001/polybevel7` (`polybevel::3.0`): literal component list in `group` = `p8-9 p7-6 p4-5 p3-4 p2-1 p0-1`
+- **H3** `/CreateLocks/Lock_001/polybridge3` (`polybridge`): literal component list in `srcgroup` = `p2-3 p4-2 p5-4`
+- **H3** `/CreateLocks/Lock_001/polybridge3` (`polybridge`): literal component list in `dstgroup` = `p1-0-7-6`
+- **H3** `/CreateLocks/Lock_001/polybevel8` (`polybevel::3.0`): literal component list in `group` = `p4-5 p6-7`
+- **H3** `/CreateLocks/Lock_001/polybevel9` (`polybevel::3.0`): literal component list in `group` = `p12-11 p14-13`
+- **H3** `/CreateLocks/Lock_001/polybevel10` (`polybevel::3.0`): literal component list in `group` = `p2-3 p0-1 p6-7 p4-5`
+- **H3** `/CreateLocks/Lock_001/polybevel11` (`polybevel::3.0`): literal component list in `group` = `p5-4 p11-5 p10-6 p7-6`
+
+## REVIEW (109)
+
+- **R3** `/CreateNutsBoltsWashers/tube1` (`tube`): family `rad` part-expression, part-literal: rad[0]=1
+- **R1** `/CreateRivets/Rivet_001/transform1` (`xform`): hand-typed transform: tz=0.2, scale=0.94
+- **R1** `/CreateRivets/Rivet_001/transform2` (`xform`): hand-typed transform: tz=-0.1, scale=0.91
+- **R1** `/CreateRivets/Rivet_001/transform3` (`xform`): hand-typed transform: scale=0.84
+- **R1** `/CreateRivets/Rivet_001/transform4` (`xform`): hand-typed transform: tz=0.07
+- **R1** `/CreateRivets/Rivet_001/transform5` (`xform`): hand-typed transform: tz=-0.04380732774734497, scale=0.52
+- **R7** `/CreateRivets/Rivet_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateRivets/Rivet_001/transform6` (`xform`): hand-typed transform: scale=0.1
+- **R1** `/CreateRivets/Rivet_002/transform3` (`xform`): hand-typed transform: scale=0.68
+- **R1** `/CreateRivets/Rivet_002/transform4` (`xform`): hand-typed transform: rz=15.321128677869885, scale=0.59
+- **R1** `/CreateRivets/Rivet_003/transform2` (`xform`): hand-typed transform: scale=0.65
+- **R1** `/CreateRivets/Rivet_003/transform3` (`xform`): hand-typed transform: tz=0.10217107832431793, scale=3
+- **R1** `/CreateRivets/Rivet_003/transform4` (`xform`): hand-typed transform: tz=0.32777805626392365, sx=2.707905080173423, sy=2.707905080173423, sz=2.707905080173423, scale=2
+- **R1** `/CreateRivets/Rivet_003/transform5` (`xform`): hand-typed transform: sx=2.707905080173423, sy=2.707905080173423, sz=2.707905080173423, scale=3.78
+- **R1** `/CreateRivets/Rivet_003/transform6` (`xform`): hand-typed transform: tz=0.2662714272737503, scale=0
+- **R1** `/CreateRivets/Rivet_003/transform7` (`xform`): hand-typed transform: tz=0.2662714272737503, scale=2
+- **R1** `/CreateRivets/Rivet_003/transform9` (`xform`): hand-typed transform: rz=20
+- **R1** `/CreateRivets/cross_metal_001/copy3` (`copyxform`): hand-typed transform: px=3
+- **R1** `/CreateRivets/cross_metal_001/transform2` (`xform`): hand-typed transform: tz=0.6000000238418579
+- **R7** `/CreateRivets/cross_metal_001/blast1` (`blast`): small literal index selection `group` = `6` (holds only while upstream topology is fixed)
+- **R7** `/CreateRivets/cross_metal_001/polyextrude19` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateRivets/cross_metal_001/polyextrude20` (`polyextrude::2.0`): small literal index selection `group` = `64` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/cross_metal_001/copy3` (`copyxform`): hand-typed transform: px=3
+- **R1** _[dead branch]_ `/cross_metal_001/transform2` (`xform`): hand-typed transform: tz=0.6000000238418579
+- **R7** _[dead branch]_ `/cross_metal_001/blast1` (`blast`): small literal index selection `group` = `6` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/cross_metal_001/polyextrude19` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/cross_metal_001/polyextrude20` (`polyextrude::2.0`): small literal index selection `group` = `64` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/CROSS_METAL_001/copy3` (`copyxform`): hand-typed transform: px=3
+- **R1** _[dead branch]_ `/CROSS_METAL_001/transform2` (`xform`): hand-typed transform: tz=0.6000000238418579
+- **R7** _[dead branch]_ `/CROSS_METAL_001/blast1` (`blast`): small literal index selection `group` = `6` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CROSS_METAL_001/polyextrude19` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CROSS_METAL_001/polyextrude20` (`polyextrude::2.0`): small literal index selection `group` = `64` (holds only while upstream topology is fixed)
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/transform6` (`xform`): hand-typed transform: tx=-0.21945814788341522, ty=-0.5753589272499084, rz=17.102835764487782, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/transform7` (`xform`): hand-typed transform: tx=-0.2445414513349533, ty=-0.5214846730232239, rz=17.102835764487782, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/transform8` (`xform`): hand-typed transform: tx=-0.21816346049308777, ty=-0.46589234471321106, rz=17.102835764487782, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/transform9` (`xform`): hand-typed transform: tx=-0.18526189029216766, ty=-0.4134199917316437, rz=17.102835764487782, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/transform10` (`xform`): hand-typed transform: tx=-0.16143660247325897, ty=-0.45582330226898193, rz=17.102835764487782, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/transform11` (`xform`): hand-typed transform: tx=-0.10414247959852219, ty=-0.48305219411849976, rz=17.102835764487782, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/transform12` (`xform`): hand-typed transform: tx=-0.1485312432050705, ty=-0.49666664004325867, rz=17.102835764487782, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform35` (`xform`): hand-typed transform: tx=-0.3787762224674225, ty=-0.5489367842674255, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform36` (`xform`): hand-typed transform: tx=-0.37574276328086853, ty=-0.6831220984458923, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform3` (`xform`): hand-typed transform: tx=-0.0038241443689912558, ty=-0.6120901107788086, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform4` (`xform`): hand-typed transform: tx=0.1691768765449524, ty=-0.6083500385284424, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform5` (`xform`): hand-typed transform: tx=-0.17980481684207916, ty=-0.6140245795249939, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform13` (`xform`): hand-typed transform: tx=-0.32153870165348053, ty=-0.6158243417739868, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform14` (`xform`): hand-typed transform: tx=-0.41827769577503204, ty=-0.6158243417739868, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform15` (`xform`): hand-typed transform: tx=0.3235093057155609, ty=-0.6083500385284424, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform16` (`xform`): hand-typed transform: tx=0.4299221932888031, ty=-0.6034005880355835, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform17` (`xform`): hand-typed transform: tx=0.32848069071769714, ty=-0.53789222240448, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform18` (`xform`): hand-typed transform: tx=0.2734721302986145, ty=-0.4613521695137024, rz=29.006384729289216, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform19` (`xform`): hand-typed transform: tx=0.19177044928073883, ty=-0.421386182308197, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform20` (`xform`): hand-typed transform: tx=0.12835577130317688, ty=-0.39262837171554565, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform21` (`xform`): hand-typed transform: tx=0.18764111399650574, ty=-0.3737514615058899, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform22` (`xform`): hand-typed transform: tx=0.23822537064552307, ty=-0.37832319736480713, rz=29.006384729289216, sx=0.8329752485805025, sy=0.8329752485805025, sz=0.8329752485805026, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform23` (`xform`): hand-typed transform: tx=0.06113225594162941, ty=-0.3675682544708252, rz=29.006384729289216, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform24` (`xform`): hand-typed transform: tx=-0.017941294237971306, ty=-0.33851632475852966, rz=29.006384729289216, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform25` (`xform`): hand-typed transform: tx=-0.07857763022184372, ty=-0.319266676902771, rz=43.51473794881322, scale=0.25
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform26` (`xform`): hand-typed transform: tx=-0.05039067193865776, ty=-0.38622790575027466, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform27` (`xform`): hand-typed transform: tx=-0.008866467513144016, ty=-0.28255489468574524, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform28` (`xform`): hand-typed transform: tx=-0.21923068165779114, ty=-0.6537566781044006, rz=43.51473794881322, scale=0.2
+- **R1** _[dead branch]_ `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform29` (`xform`): hand-typed transform: tx=-0.24261574447155, ty=-0.7123286128044128, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform30` (`xform`): hand-typed transform: tx=-0.21726371347904205, ty=-0.7596451640129089, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform31` (`xform`): hand-typed transform: tx=-0.18120262026786804, ty=-0.8152666091918945, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform32` (`xform`): hand-typed transform: tx=-0.15912887454032898, ty=-0.7703542113304138, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform33` (`xform`): hand-typed transform: tx=-0.1452508270740509, ty=-0.7319983243942261, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/subnet2/transform34` (`xform`): hand-typed transform: tx=-0.09957344830036163, ty=-0.7438001036643982, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform37` (`xform`): hand-typed transform: tx=-0.22083315253257751, ty=-0.6555651426315308, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform38` (`xform`): hand-typed transform: tx=-0.24287571012973785, ty=-0.7121933102607727, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform39` (`xform`): hand-typed transform: tx=0.36421728134155273, ty=-0.5113755464553833, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform40` (`xform`): hand-typed transform: tx=0.27197179198265076, ty=-0.5363651514053345, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform41` (`xform`): hand-typed transform: tx=0.2764464020729065, ty=-0.6768940091133118, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform42` (`xform`): hand-typed transform: tx=0.3673331141471863, ty=-0.6974949836730957, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform43` (`xform`): hand-typed transform: tx=0.17916375398635864, ty=-0.6952305436134338, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform44` (`xform`): hand-typed transform: tx=0.15443360805511475, ty=-0.768447995185852, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform45` (`xform`): hand-typed transform: tx=0.2469811886548996, ty=-0.8340315222740173, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform46` (`xform`): hand-typed transform: tx=0.19809797406196594, ty=-0.8413379192352295, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform47` (`xform`): hand-typed transform: tx=0.13752852380275726, ty=-0.8231446146965027, rz=43.51473794881322, scale=0.3
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform48` (`xform`): hand-typed transform: tx=-0.068389892578125, ty=-0.9081552624702454, rz=43.51473794881322, scale=0.3
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform49` (`xform`): hand-typed transform: tx=0.28033214807510376, ty=-0.7491729259490967, rz=43.51473794881322, scale=0.3
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform50` (`xform`): hand-typed transform: tx=0.33394500613212585, ty=-0.6671983599662781, rz=43.51473794881322, scale=0.3
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform51` (`xform`): hand-typed transform: tx=0.2028646022081375, ty=-0.7917829751968384, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform52` (`xform`): hand-typed transform: tx=-0.045805856585502625, ty=-0.8428289294242859, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform53` (`xform`): hand-typed transform: tx=-0.006406232248991728, ty=-0.8832080960273743, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform54` (`xform`): hand-typed transform: tx=0.002411069581285119, ty=-0.9388739466667175, rz=43.51473794881322, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform55` (`xform`): hand-typed transform: tx=0.07133147120475769, ty=-0.852484405040741, rz=43.51473794881322, scale=0.3
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform56` (`xform`): hand-typed transform: tx=0.15055564045906067, ty=-0.4495161473751068, rz=56.66223018561477, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/subnet4/subnet3/transform57` (`xform`): hand-typed transform: tx=0.1773684322834015, ty=-0.5203592777252197, rz=56.66223018561477, scale=0.2
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/transform2` (`xform`): hand-typed transform: tx=-0.037911366671323776, tz=0.008191633969545364
+- **R1** `/Hinges/HingeFancy_001/CreateRivets/transform3` (`xform`): hand-typed transform: scale=0.06
+- **R2** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0.463678,-0.577856,0 0.427281,-0.579194,0 0.39878,-0.579194,0 0.38018,-0.575849,0 0.364391,-0.566884,0 0.356496,-0.55912`
+- **R7** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `1980` (holds only while upstream topology is fixed)
+- **R7** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `19870` (holds only while upstream topology is fixed)
+- **R2** `/Hinges/HingeFancy_002/curve1` (`curve`): hand-drawn Curve SOP coords `-0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.6,0.075,0 0.6,0.175,0 0.55,0.225,0 0.45,0.175,0 0.4,0.15,`
+- **R7** `/Hinges/HingeFancy_002/edit1` (`edit`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R7** `/Hinges/HingeFancy_002/blast1` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/Hinges/HingeFancy_002/edit3` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/Hinges/transform1` (`xform`): hand-typed transform: scale=0.6
+- **R7** `/CreateLocks/Lock_001/blast11` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CreateLocks/Lock_001/polyextrude11` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/CreateLocks/Lock_001/polyextrude12` (`polyextrude::2.0`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R7** `/CreateLocks/Lock_001/blast12` (`blast`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R1** `/CreateLocks/Lock_001/transform2` (`xform`): hand-typed transform: sz=0.4, scale=0.03
+- **R1** `/CreateLocks/Lock_001/transform8` (`xform`): hand-typed transform: sy=1.32, sz=1.387, scale=0.6
+- **R7** `/CreateLocks/Lock_001/polybevel17` (`polybevel::3.0`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
+- **R1** `/CreateLocks/Lock_001/transform9` (`xform`): hand-typed transform: tx=-0.04318606108427048
+- **R3** `/CreateLocks/Lock_001/divide3` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R7** `/CreateLocks/Lock_001/blast1` (`blast`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R1** `/CreateLocks/Lock_001/transform13` (`xform`): hand-typed transform: sy=1.32, sz=0.977, scale=0.6
+- **R1** `/CreateLocks/Lock_001/transform3` (`xform`): hand-typed transform: scale=0.1
+
+## INFO (16)
+
+- **R1** `/CreateNutsBoltsWashers/xform8` (`xform`): orientation constant: rx=90
+- **R1** `/CreateNutsBoltsWashers/transform4` (`xform`): orientation constant: rz=90
+- **I1** `/CreateRivets/object_merge1` (`object_merge`): object merge from `../RivetOut_001`
+- **I1** `/CreateRivets/object_merge2` (`object_merge`): object merge from `../RivetOut_002`
+- **I1** `/CreateRivets/object_merge3` (`object_merge`): object merge from `../RivetOut_003`
+- **R1** `/CreateRivets/cross_metal_001/copy3` (`copyxform`): orientation constant: rz=90
+- **I1** `/CreateRivets/object_merge4` (`object_merge`): object merge from `../RivetOut_004`
+- **I1** `/object_merge1` (`object_merge`): object merge from `../NutsBoltsWashersOut`
+- **I1** `/object_merge2` (`object_merge`): object merge from `../RivetsOut`
+- **R1** _[dead branch]_ `/cross_metal_001/copy3` (`copyxform`): orientation constant: rz=90
+- **R1** _[dead branch]_ `/CROSS_METAL_001/copy3` (`copyxform`): orientation constant: rz=90
+- **I1** `/Hinges/HingeFancy_001/CreateRivets/object_merge1` (`object_merge`): object merge from `../../../../CreateRivets/RivetOut_002`
+- **R1** `/Hinges/HingeFancy_001/transform1` (`xform`): orientation constant: rz=180
+- **R1** `/CreateLocks/Lock_001/transform12` (`xform`): orientation constant: ry=-90
+- **I1** `/object_merge3` (`object_merge`): object merge from `../LockOuts`
+- **I1** `/object_merge4` (`object_merge`): object merge from `../HingesOut`

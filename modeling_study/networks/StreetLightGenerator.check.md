@@ -1,0 +1,326 @@
+# StreetLightGenerator — no-hand-edits check
+
+Source: `C:/abtmp/mx/StreetLightGenerator_2.2` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 50 |
+| FAIL | H3 | 53 |
+| INFO | I1 | 36 |
+| INFO | R1 | 10 |
+| REVIEW | R1 | 60 |
+| REVIEW | R2 | 7 |
+| REVIEW | R7 | 81 |
+| REVIEW | R9 | 4 |
+
+## FAIL (103)
+
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/edit4` (`edit`): literal component list in `group` = `20 41 44 47 268-289`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `20 41 44 47 268-289`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p1-3-7-8-9-6-12-11-10-2-60-5-14-15-16-13-19-18-17-4-0-39-59-272-271-270-269-268-267-266-265-264-263-262-261-260-259-258-257-256-255-254-253-252-40-20-1`
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/edit5` (`edit`): literal component list in `group` = `0 18-19 37 238-260 277-303`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `0 18-19 37 238-260 277-303`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `289-292`
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet1/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/edit6` (`edit`): literal component list in `group` = `288-289`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `288-289`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `278-297`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p257-254-309-259-260-264-307-305-303-301-299-297-295-293-291-289-287-285-283-281-279-277-275-273-271-269-267-263-257`
+- **H3** `/Streetlight_001/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `306e2 307e2 308e2 309e2 310e2 311e2 312e2 313e2 314e2 315e2 316e2 317e2 318e2 319e2 320e2 321e2 322e2 323e2 324e2 325e2 326e2 327e2 328e2 329e2 330e2 331e2 332e2 333e2`
+- **H3** `/Streetlight_001/subnet1/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p257-258-262-305-303-301-299-297-295-293-291-289-287-285-283-281-279-277-275-273-271-269-267-265-261-256 p254-256`
+- **H1** `/Streetlight_001/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_001/subnet1/subnet2/edit2` (`edit`): literal component list in `group` = `278-331`
+- **H1** `/Streetlight_001/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_001/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p253-12 p253-8`
+- **H3** `/Streetlight_001/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p293-320`
+- **H3** `/Streetlight_001/subnet1/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p320-295`
+- **H3** `/Streetlight_001/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p307-255-2-15-16-17-11-14-13 p2-246-1-18-36-225-226-227-228-229-230-231-232-233-234-235-236-237-238-239-240-241-242-243-244-245-53-35-2 p255-280-253-254-257-259-260-261-262-263-264-265-266-267-268-269`
+- **H3** `/Streetlight_001/blast1` (`blast`): literal component list in `group` = `788-809 838-839`
+- **H3** `/Streetlight_001/subnet2/blast2` (`blast`): literal component list in `group` = `788-809 838-839`
+- **H1** `/Streetlight_001/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_001/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_001/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p42-41-55`
+- **H3** `/Streetlight_001/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p40-39 p53-40`
+- **H1** `/Streetlight_001/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_001/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_001/subnet4/subnet3/edit3` (`edit`): hand-edit node type
+- **H1** `/Streetlight_001/subnet4/subnet3/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_001/subnet4/subnet3/edit3` (`edit`): literal component list in `group` = `p7-4`
+- **H3** `/Streetlight_001/subnet4/subnet3/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p7-4`
+- **H3** _[dead branch]_ `/Streetlight_001/subnet4/subnet3/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p7-4`
+- **H3** `/Streetlight_001/subnet4/subnet3/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p6-9-17-18-19-20-21-7-16-15-14-13-12-8-3-2-6 p10-5-1-0-11-27-28-29-30-31-4-26-25-24-23-22-10`
+- **H3** `/Streetlight_001/subnet4/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `1182-1203`
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/edit4` (`edit`): literal component list in `group` = `20 41 44 47 268-289`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `20 41 44 47 268-289`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p1-3-7-8-9-6-12-11-10-2-60-5-14-15-16-13-19-18-17-4-0-39-59-272-271-270-269-268-267-266-265-264-263-262-261-260-259-258-257-256-255-254-253-252-40-20-1`
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/edit5` (`edit`): literal component list in `group` = `0 18-19 37 238-260 277-303`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `0 18-19 37 238-260 277-303`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `289-292`
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet1/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/edit6` (`edit`): literal component list in `group` = `288-289`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `288-289`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `278-297`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p257-254-309-259-260-264-307-305-303-301-299-297-295-293-291-289-287-285-283-281-279-277-275-273-271-269-267-263-257`
+- **H3** `/Streetlight_004/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `306e2 307e2 308e2 309e2 310e2 311e2 312e2 313e2 314e2 315e2 316e2 317e2 318e2 319e2 320e2 321e2 322e2 323e2 324e2 325e2 326e2 327e2 328e2 329e2 330e2 331e2 332e2 333e2`
+- **H3** `/Streetlight_004/subnet1/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p257-258-262-305-303-301-299-297-295-293-291-289-287-285-283-281-279-277-275-273-271-269-267-265-261-256 p254-256`
+- **H1** `/Streetlight_004/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/subnet1/subnet2/edit2` (`edit`): literal component list in `group` = `278-331`
+- **H1** `/Streetlight_004/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p253-12 p253-8`
+- **H3** `/Streetlight_004/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p293-320`
+- **H3** `/Streetlight_004/subnet1/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p320-295`
+- **H3** `/Streetlight_004/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p307-255-2-15-16-17-11-14-13 p2-246-1-18-36-225-226-227-228-229-230-231-232-233-234-235-236-237-238-239-240-241-242-243-244-245-53-35-2 p255-280-253-254-257-259-260-261-262-263-264-265-266-267-268-269`
+- **H3** `/Streetlight_004/blast1` (`blast`): literal component list in `group` = `788-809 838-839`
+- **H3** `/Streetlight_004/subnet2/blast2` (`blast`): literal component list in `group` = `788-809 838-839`
+- **H1** `/Streetlight_004/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_004/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p42-41-55`
+- **H3** `/Streetlight_004/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p40-39 p53-40`
+- **H1** `/Streetlight_004/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_004/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/Streetlight_004/subnet4/subnet3/edit3` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/subnet4/subnet3/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/subnet4/subnet3/edit3` (`edit`): literal component list in `group` = `p7-4`
+- **H3** `/Streetlight_004/subnet4/subnet3/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p7-4`
+- **H3** _[dead branch]_ `/Streetlight_004/subnet4/subnet3/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p7-4`
+- **H3** `/Streetlight_004/subnet4/subnet3/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p6-9-17-18-19-20-21-7-16-15-14-13-12-8-3-2-6 p10-5-1-0-11-27-28-29-30-31-4-26-25-24-23-22-10`
+- **H3** `/Streetlight_004/subnet4/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `1182-1203`
+- **H1** `/Streetlight_004/edit1` (`edit`): hand-edit node type
+- **H1** `/Streetlight_004/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/Streetlight_004/LightMoveGroup` (`groupcreate`): literal component list in `basegroup` = `46-63 66-255 267-289 305-327 332-354 359-381 386-408 419-441 516-538 551-573 586-608 633-655 1030-1031 1033-1076 1080 1083 1085-1151 1156-1178 1180-1187 1189 1191-1205 1207-1214 1216 1218-1232`
+
+## REVIEW (152)
+
+- **R2** `/Streetlight_001/subnet1/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,1.4,-0.2 0,1.4,0.2 0,1.6,0.2 0,1.6,-0.2 `
+- **R7** `/Streetlight_001/subnet1/subnet2/subnet1/polybevel1` (`polybevel::2.0`): small literal index selection `group` = `2 3` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_001/subnet1/subnet2/subnet1/transform3` (`xform`): hand-typed transform: tx=2.6000001430511475, ty=-0.1
+- **R7** `/Streetlight_001/subnet1/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R2** `/Streetlight_001/subnet1/subnet2/subnet1/curve3` (`curve`): hand-drawn Curve SOP coords `3.1483,1.5,0 3.1483,1.5,0.05 3.1483,1.49766,0.0851562 3.1483,1.49063,0.115625 3.1483,1.47891,0.141406 3.1483,1.4625,0.16`
+- **R7** `/Streetlight_001/subnet1/subnet2/subnet1/blast2` (`blast`): small literal index selection `group` = `0 40` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet1/subnet2/subnet1/blast3` (`blast`): small literal index selection `group` = `19 40` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet1/edit4` (`edit`): small literal index selection `group` = `321` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/edit4` (`edit`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/blast3` (`blast`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/blast4` (`blast`): small literal index selection `group` = `37` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/edit5` (`edit`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/blast5` (`blast`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/blast6` (`blast`): small literal index selection `group` = `10 22` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/blast7` (`blast`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/edit6` (`edit`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/subnet2/edit7` (`edit`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/reverse2` (`reverse`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_001/transform4` (`xform`): hand-typed transform: scale=0.8
+- **R1** `/Streetlight_001/transform6` (`xform`): hand-typed transform: scale=0
+- **R7** `/Streetlight_001/delete6` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_001/transform7` (`xform`): hand-typed transform: scale=1.2
+- **R1** `/Streetlight_001/transform8` (`xform`): hand-typed transform: ty=0.05
+- **R1** `/Streetlight_001/transform9` (`xform`): hand-typed transform: scale=0.9
+- **R1** `/Streetlight_001/transform10` (`xform`): hand-typed transform: ty=0.05, scale=1.5
+- **R1** `/Streetlight_001/transform11` (`xform`): hand-typed transform: ty=0.08485488891601545, scale=0.79
+- **R1** `/Streetlight_001/transform12` (`xform`): hand-typed transform: scale=0
+- **R1** `/Streetlight_001/transform13` (`xform`): hand-typed transform: ty=-0.0417610090225935, tz=-0.030443578958511353
+- **R1** `/Streetlight_001/transform14` (`xform`): hand-typed transform: scale=1.2
+- **R1** `/Streetlight_001/transform15` (`xform`): hand-typed transform: ty=-0.05, scale=1.08
+- **R1** `/Streetlight_001/transform16` (`xform`): hand-typed transform: ty=-0.05, scale=1.48
+- **R1** `/Streetlight_001/transform17` (`xform`): hand-typed transform: scale=1.1
+- **R1** `/Streetlight_001/transform18` (`xform`): hand-typed transform: ty=-0.02
+- **R1** `/Streetlight_001/transform19` (`xform`): hand-typed transform: scale=0.75
+- **R2** `/Streetlight_001/add1` (`add`): family `pt` part-expression, part-literal: pt1[1]=0.25, pt2[1]=0.5, pt3[1]=0.6, pt4[1]=0.7, pt5[1]=1.4, pt6[1]=1.4
+- **R7** `/Streetlight_001/delete8` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/delete9` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_001/subnet4/subnet3/copy1` (`copyxform`): hand-typed transform: tz=-0.1
+- **R1** `/Streetlight_001/subnet4/transform1` (`xform`): hand-typed transform: scale=0.922
+- **R7** `/StopLight_01/delete17` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/StopLight_01/transform8` (`xform`): hand-typed transform: scale=0.5
+- **R7** `/StopLight_02/delete17` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/StopLight_02/transform8` (`xform`): hand-typed transform: scale=0.5
+- **R7** `/subnet3/delete11` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/subnet3/copytopoints2` (`copytopoints::2.0`): small literal index selection `targetgroup` = `0` (holds only while upstream topology is fixed)
+- **R7** `/subnet3/copytopoints3` (`copytopoints::2.0`): small literal index selection `targetgroup` = `3` (holds only while upstream topology is fixed)
+- **R7** `/subnet3/copytopoints4` (`copytopoints::2.0`): small literal index selection `targetgroup` = `4` (holds only while upstream topology is fixed)
+- **R7** `/subnet3/copytopoints5` (`copytopoints::2.0`): small literal index selection `targetgroup` = `1` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Streetlight_002/create_street_light_revolved/transform2` (`xform`): hand-typed transform: ry=45
+- **R7** `/Streetlight_003/copytopoints2` (`copytopoints::2.0`): small literal index selection `targetgroup` = `3` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_003/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateStopLightBase/transform1` (`xform`): hand-typed transform: tz=0.2
+- **R1** `/CreateStopLightBase/transform3` (`xform`): hand-typed transform: scale=0.94
+- **R1** `/CreateStopLightBase/transform4` (`xform`): hand-typed transform: tz=-0.128, sz=0
+- **R1** `/CreateStopLightBase/transform5` (`xform`): hand-typed transform: tz=0.02, scale=0.9
+- **R1** `/CreateStopLightBase/transform6` (`xform`): hand-typed transform: tz=0.02, scale=0
+- **R7** `/CreateStopLightBase/delete14` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CreateStopLightBase/transform9` (`xform`): hand-typed transform: rx=22, scale=2
+- **R1** `/CreateStopLightBase/transform10` (`xform`): hand-typed transform: tz=0.2
+- **R7** `/light_a_assembly/subnet1/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/light_a_assembly/subnet1/delete4` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/light_a_assembly/subnet1/delete5` (`delete`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/light_a_assembly/subnet1/delete6` (`delete`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/light_a_assembly/subnet2/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/light_a_assembly/subnet2/delete4` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/light_a_assembly/subnet2/delete5` (`delete`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/light_a_assembly/subnet2/delete6` (`delete`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R1** `/light_a_assembly/subnet2/transform1` (`xform`): hand-typed transform: ty=-1
+- **R1** `/light_c_assembly/transform3` (`xform`): hand-typed transform: ry=45
+- **R7** `/light_c_assembly/subnet1/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet1/delete4` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet1/delete5` (`delete`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet1/delete6` (`delete`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R1** `/light_c_assembly/subnet1/transform7` (`xform`): hand-typed transform: ty=-1
+- **R7** `/light_c_assembly/subnet2/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet2/delete4` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet2/delete5` (`delete`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet2/delete6` (`delete`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R1** `/light_c_assembly/subnet2/transform7` (`xform`): hand-typed transform: ty=-1
+- **R7** `/light_c_assembly/subnet3/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet3/delete4` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet3/delete5` (`delete`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/light_c_assembly/subnet3/delete6` (`delete`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R1** `/light_c_assembly/subnet3/transform7` (`xform`): hand-typed transform: ty=-1
+- **R1** `/light_c_assembly/transform10` (`xform`): hand-typed transform: ty=1.3829817473888397
+- **R1** `/light_c_assembly/transform11` (`xform`): hand-typed transform: ty=0.8545798063278198
+- **R1** `/light_c_assembly/transform12` (`xform`): hand-typed transform: tx=0.036
+- **R1** `/light_b_assembly/transform1` (`xform`): hand-typed transform: ry=45
+- **R1** `/light_b_assembly/transform3` (`xform`): hand-typed transform: scale=0.8
+- **R7** _[dead branch]_ `/create_street_light_a/polyextrude13` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/create_street_light_a/delete14` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/create_street_light_a/polyextrude16` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/create_street_light_a/delete16` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/subnet2/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/subnet2/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/subnet2/delete5` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/subnet2/delete6` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/subnet2/delete9` (`delete`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R7** `/subnet2/delete10` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/subnet2/copytopoints1` (`copytopoints::2.0`): small literal index selection `targetgroup` = `0` (holds only while upstream topology is fixed)
+- **R2** `/CreateLightStem_01/add1` (`add`): family `pt` part-expression, part-literal: pt2[0]=0.05, pt4[0]=0.02
+- **R1** `/CreateLightStem_01/transform1` (`xform`): hand-typed transform: ry=45
+- **R1** `/cross_button_create/transform1` (`xform`): hand-typed transform: scale=0.827
+- **R1** `/cross_button_create/transform2` (`xform`): hand-typed transform: scale=0
+- **R2** `/Streetlight_004/subnet1/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,1.4,-0.2 0,1.4,0.2 0,1.6,0.2 0,1.6,-0.2 `
+- **R7** `/Streetlight_004/subnet1/subnet2/subnet1/polybevel1` (`polybevel::2.0`): small literal index selection `group` = `2 3` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_004/subnet1/subnet2/subnet1/transform3` (`xform`): hand-typed transform: tx=2.6000001430511475, ty=-0.1
+- **R7** `/Streetlight_004/subnet1/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R2** `/Streetlight_004/subnet1/subnet2/subnet1/curve3` (`curve`): hand-drawn Curve SOP coords `3.1483,1.5,0 3.1483,1.5,0.05 3.1483,1.49766,0.0851562 3.1483,1.49063,0.115625 3.1483,1.47891,0.141406 3.1483,1.4625,0.16`
+- **R7** `/Streetlight_004/subnet1/subnet2/subnet1/blast2` (`blast`): small literal index selection `group` = `0 40` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet1/subnet2/subnet1/blast3` (`blast`): small literal index selection `group` = `19 40` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet1/edit4` (`edit`): small literal index selection `group` = `321` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/edit4` (`edit`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/blast3` (`blast`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/blast4` (`blast`): small literal index selection `group` = `37` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/edit5` (`edit`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/blast5` (`blast`): small literal index selection `group` = `23` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/blast6` (`blast`): small literal index selection `group` = `10 22` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/blast7` (`blast`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/edit6` (`edit`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/subnet2/edit7` (`edit`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/reverse2` (`reverse`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_004/transform4` (`xform`): hand-typed transform: scale=0.8
+- **R7** `/Streetlight_004/delete6` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_004/transform7` (`xform`): hand-typed transform: scale=1.2
+- **R1** `/Streetlight_004/transform8` (`xform`): hand-typed transform: ty=0.05
+- **R1** `/Streetlight_004/transform9` (`xform`): hand-typed transform: scale=0.9
+- **R1** `/Streetlight_004/transform10` (`xform`): hand-typed transform: ty=0.05, scale=1.5
+- **R1** `/Streetlight_004/transform11` (`xform`): hand-typed transform: ty=0.08485488891601545, scale=0.79
+- **R1** `/Streetlight_004/transform12` (`xform`): hand-typed transform: scale=0
+- **R1** `/Streetlight_004/transform13` (`xform`): hand-typed transform: ty=-0.0417610090225935, tz=-0.030443578958511353
+- **R1** `/Streetlight_004/transform14` (`xform`): hand-typed transform: scale=1.2
+- **R1** `/Streetlight_004/transform15` (`xform`): hand-typed transform: ty=-0.05, scale=1.08
+- **R1** `/Streetlight_004/transform16` (`xform`): hand-typed transform: ty=-0.05, scale=1.48
+- **R1** `/Streetlight_004/transform17` (`xform`): hand-typed transform: scale=1.1
+- **R1** `/Streetlight_004/transform18` (`xform`): hand-typed transform: ty=-0.02
+- **R1** `/Streetlight_004/transform19` (`xform`): hand-typed transform: scale=0.75
+- **R2** `/Streetlight_004/add1` (`add`): family `pt` part-expression, part-literal: pt1[1]=0.25, pt2[1]=0.5, pt3[1]=0.6, pt4[1]=0.7, pt5[1]=1.4, pt6[1]=1.4
+- **R7** `/Streetlight_004/delete8` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/delete9` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/Streetlight_004/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R1** `/Streetlight_004/subnet4/subnet3/copy1` (`copyxform`): hand-typed transform: tz=-0.1
+- **R1** `/Streetlight_004/subnet4/transform1` (`xform`): hand-typed transform: scale=0.922
+- **R1** `/Streetlight_004/transform22` (`xform`): hand-typed transform: ty=0.662
+- **R1** `/Streetlight_004/CreatePointAttrs/transform6` (`xform`): hand-typed transform: scale=0
+- **R9** `/Streetlight_001/circle3` (`circle`): `angle` references `beginangle` on `/Streetlight_001/circle2`, which has no such parm - evaluates to 0
+- **R9** `/Streetlight_001/circle3` (`circle`): `angle` references `endangle` on `/Streetlight_001/circle2`, which has no such parm - evaluates to 0
+- **R9** `/Streetlight_004/circle3` (`circle`): `angle` references `beginangle` on `/Streetlight_004/circle2`, which has no such parm - evaluates to 0
+- **R9** `/Streetlight_004/circle3` (`circle`): `angle` references `endangle` on `/Streetlight_004/circle2`, which has no such parm - evaluates to 0
+
+## INFO (46)
+
+- **I1** `/Streetlight_001/object_merge1` (`object_merge`): object merge from `../MainPoleToCarve`
+- **I1** `/Streetlight_001/object_merge2` (`object_merge`): object merge from `../StreetLightLightOut`
+- **R1** `/Streetlight_001/transform2` (`xform`): orientation constant: ry=-90
+- **R1** `/Streetlight_001/transform5` (`xform`): orientation constant: ry=-90
+- **I1** `/Streetlight_001/SrtreetLightArmAttatch1` (`object_merge`): object merge from `../SrtreetLightArmAttatch`
+- **I1** `/Streetlight_001/SrtreetLightArmAttatch2` (`object_merge`): object merge from `../StreetLightArmOut`
+- **I1** `/Streetlight_001/object_merge3` (`object_merge`): object merge from `../MainPoleOut`
+- **I1** `/Streetlight_001/object_merge4` (`object_merge`): object merge from `../PoleBaseOut`
+- **I1** `/StopLight_01/object_merge1` (`object_merge`): object merge from `../../CreateStopLightBase/BaseLightOut`
+- **I1** `/StopLight_02/object_merge1` (`object_merge`): object merge from `../../CreateStopLightBase/BaseLightOut`
+- **I1** `/subnet3/object_merge1` (`object_merge`): object merge from `../../subnet2/LOWER_ARM_OUT`
+- **I1** `/subnet3/object_merge8` (`object_merge`): object merge from `../../StopLightOut_01`
+- **I1** `/subnet3/object_merge9` (`object_merge`): object merge from `../../StopLightOut_02`
+- **I1** `/subnet3/object_merge10` (`object_merge`): object merge from `../../SignOut_01`
+- **I1** `/subnet3/object_merge11` (`object_merge`): object merge from `../../SIGN_OUT_02`
+- **I1** `/Streetlight_002/object_merge1` (`object_merge`): object merge from `../../LIGHT_STEM_OUT`
+- **R1** `/Streetlight_002/transform1` (`xform`): orientation constant: rx=90
+- **I1** `/Streetlight_003/object_merge1` (`object_merge`): object merge from `../../LIGHT_STEM_OUT`
+- **I1** `/light_a_assembly/object_merge11` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_A_BASE`
+- **I1** `/light_a_assembly/object_merge12` (`object_merge`): object merge from `../../StopLightOut_03`
+- **I1** `/light_a_assembly/subnet1/object_merge1` (`object_merge`): object merge from `../../../WALK_01`
+- **I1** `/light_a_assembly/subnet2/object_merge1` (`object_merge`): object merge from `../../../CROSS_BUTTON`
+- **I1** `/light_c_assembly/object_merge8` (`object_merge`): object merge from `../../StopLightOut_02`
+- **R1** `/light_c_assembly/transform5` (`xform`): orientation constant: ry=-90
+- **R1** `/light_c_assembly/transform6` (`xform`): orientation constant: ry=90
+- **I1** `/light_c_assembly/object_merge1` (`object_merge`): object merge from `../../WALK_01`
+- **I1** `/light_c_assembly/object_merge2` (`object_merge`): object merge from `../../CROSS_BUTTON`
+- **R1** `/light_c_assembly/transform7` (`xform`): orientation constant: ry=-90
+- **I1** `/light_b_assembly/object_merge1` (`object_merge`): object merge from `../../StopLightOut_02`
+- **R1** `/light_b_assembly/transform4` (`xform`): orientation constant: ry=90
+- **I1** `/subnet2/object_merge13` (`object_merge`): object merge from `../LIGHT_POLE_OUT`
+- **I1** _[dead branch]_ `/traffic_light_choice/object_merge2` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_A`
+- **I1** _[dead branch]_ `/traffic_light_choice/object_merge3` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_B`
+- **I1** _[dead branch]_ `/traffic_light_choice/object_merge4` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_C`
+- **I1** _[dead branch]_ `/street_light_choice/object_merge5` (`object_merge`): object merge from `../../STREET_LIGHT_A_BASE`
+- **I1** _[dead branch]_ `/street_light_choice/object_merge6` (`object_merge`): object merge from `../../StreetlightOut_002`
+- **I1** _[dead branch]_ `/street_light_choice/object_merge7` (`object_merge`): object merge from `../../StreetlightOut_003`
+- **I1** `/Streetlight_004/object_merge1` (`object_merge`): object merge from `../MainPoleToCarve`
+- **I1** `/Streetlight_004/object_merge2` (`object_merge`): object merge from `../StreetLightLightOut`
+- **R1** `/Streetlight_004/transform2` (`xform`): orientation constant: ry=-90
+- **R1** `/Streetlight_004/transform5` (`xform`): orientation constant: ry=-90
+- **I1** `/Streetlight_004/SrtreetLightArmAttatch1` (`object_merge`): object merge from `../SrtreetLightArmAttatch`
+- **I1** `/Streetlight_004/SrtreetLightArmAttatch2` (`object_merge`): object merge from `../StreetLightArmOut`
+- **I1** `/Streetlight_004/object_merge3` (`object_merge`): object merge from `../MainPoleOut`
+- **I1** `/Streetlight_004/object_merge4` (`object_merge`): object merge from `../PoleBaseOut`
+- **R1** `/Streetlight_004/transform1` (`xform`): orientation constant: ry=180

@@ -1,0 +1,679 @@
+# ModulesClassical — no-hand-edits check
+
+Source: `C:/abtmp/mx/ModulesClassical_2.0` · checker: `tools/check_procedural.py` (rule ids in its docstring).
+
+Findings in nodes the output does not depend on (unwired, or behind a Switch whose input is a typed constant that does not select them) are marked _[dead branch]_.
+
+| severity | rule | count |
+|---|---|---|
+| FAIL | H1 | 213 |
+| FAIL | H2 | 9 |
+| FAIL | H3 | 271 |
+| FAIL | H5 | 1 |
+| INFO | I1 | 23 |
+| INFO | R1 | 2 |
+| REVIEW | R1 | 54 |
+| REVIEW | R2 | 6 |
+| REVIEW | R7 | 63 |
+| REVIEW | R9 | 10 |
+
+## FAIL (494)
+
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `108-114 268`
+- **H2** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1` (`subnet`): saved data files: subnet1.data
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `3-4 9-10`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `0-2 4-6 8-10`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `14-15`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window/blast5` (`blast`): literal component list in `group` = `14-15`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `4 10 13 16 18-19 21 23-24`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `16 18-19 22 24`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/group1` (`groupcreate`): literal component list in `basegroup` = `23-24`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/blast5` (`blast`): literal component list in `group` = `14-15`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `4 10 13 16 18-19 21 23-24`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `16 18-19 22 24`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/blast1` (`blast`): literal component list in `group` = `14 26 36 49`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p29-43-60 p61-47-13`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/edit1` (`edit`): literal component list in `group` = `28 64-66`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p73-71 p68-70`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p76-70-40-43-42-41-73-75`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `p79-78 p80-79 p81-80 p82-81 p83-82 p84-83 p85-84`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p138-136 p133-139`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p377-376 p379-378`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `384-389`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p91-88-89-90-97`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/edit2` (`edit`): literal component list in `group` = `p365-366-367-368 p369-365 p370-369 p371-370 p372-371`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `142-152 154-161 182-190 194-198 202-205 207-208 212-214 217-224 228-230 240-244 247 256 259-262 267-268 274-280 286-288 291-294`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast3` (`blast`): literal component list in `group` = `30-33 46-53 60-61 65-66`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `42 46-50`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p48-49-61 p52-53-63 p54-55 p54-62-70 p50-51 p50-57-68`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/dissolve3` (`dissolve::2.0`): literal component list in `group` = `p40-41-48 p45-50 p45-44`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p40-41 p40-46 p42-43 p42-48`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `45-50 65-66 93-96 135 137-138 153 164`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast7` (`blast`): literal component list in `group` = `40-42 44-149 151-152`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit1` (`edit`): literal component list in `group` = `p101-102 p101-103`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit2` (`edit`): literal component list in `group` = `p104-105 p106-104`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p61-66`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit3` (`edit`): literal component list in `group` = `p109-110 p111-109 p112-111`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/polysplit4` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit4` (`edit`): literal component list in `group` = `p113-114 p115-113 p116-115`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/polysplit5` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit5` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit5` (`edit`): literal component list in `group` = `79-84`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/polysplit6` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit6` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/edit6` (`edit`): literal component list in `group` = `85-89`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/edit1` (`edit`): saved data files: edit1.data
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/edit1` (`edit`): literal component list in `group` = `p86-87 p86-85-84-88`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/WindowLowerAdjPts` (`groupcreate`): literal component list in `basegroup` = `28-29 33 37 41 43 50-58 77`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/WindowUpperAdjPts` (`groupcreate`): literal component list in `basegroup` = `30-31 34 38 40 42 78-88`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/WindowLeftAdjPts` (`groupcreate`): literal component list in `basegroup` = `32-35 40-41 59-61 65-68`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/WindowRightAdjPts` (`groupcreate`): literal component list in `basegroup` = `36-39 42-43 62-64 69-72`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/CreateAttachPts1/LowerWallLeft` (`groupcreate`): literal component list in `basegroup` = `32 35 34`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/CreateAttachPts1/LowerWallRight` (`groupcreate`): literal component list in `basegroup` = `100-101 98`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/CreateAttachPts1/UpperWallLeft` (`groupcreate`): literal component list in `basegroup` = `38 41-42`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/CreateAttachPts1/UpperWallRight` (`groupcreate`): literal component list in `basegroup` = `104 107-108`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p40-41 p131-132`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p43-42 p130-129`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet1/edit1` (`edit`): literal component list in `group` = `0-7`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/blast1` (`blast`): literal component list in `group` = `6 12 15 50-51`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/blast2` (`blast`): literal component list in `group` = `67 73 76 111-112`
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/blast3` (`blast`): literal component list in `group` = `77-78 105 120-121`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/edit1` (`edit`): literal component list in `group` = `p68-69-72-82-70-71`
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateGroundFloor/FinalCleanUp/subnet2/edit2` (`edit`): literal component list in `group` = `37-40 120-123`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/blast3` (`blast`): literal component list in `group` = `2-7`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1` (`subnet`): saved data files: subnet1.data
+- **H2** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1/file1` (`file`): saved data files: file1.data
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/blast5` (`blast`): literal component list in `group` = `18-19 75-77 84`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/blast6` (`blast`): literal component list in `group` = `4 8 16-19 28-29 32-33 41 45 52-53 59 63 71-74 83-84 87-88 96 100 107-108`
+- **H2** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2` (`subnet`): saved data files: subnet2.data
+- **H2** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/file1` (`file`): saved data files: file1.data
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `1-2 4-6 10-12`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `0-28 140-163`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `51-52`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `p72-75 p78-77`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p72-75 p78-77`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p93-72 p95-72 p94-95 p83-94`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p73-82 p92-82 p93-92 p104-93`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `p105-104 p106-105 p107-106 p108-107 p83-28`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit3` (`edit`): literal component list in `group` = `2-3 11-17 21 26 28 31-32 41-44 46 50 52 54 61-66 68 72-74`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `2-3 11-17 21 26 28 31-32 41-44 46 50 52 54 61-66 68 72-74`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit4` (`edit`): literal component list in `group` = `5-8 12-13`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast6` (`blast`): literal component list in `group` = `5-8 12-13`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p17-5 p26-17`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p2-24-25`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p50-30 p54-50 p55-54 p49-55 p57-49`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit5` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit5` (`edit`): literal component list in `group` = `48e2 49e2 50e2 51e2 52e2`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `48e2 49e2 50e2 51e2 52e2`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `53e2 54e2 55e2 56e2 57e2`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit6` (`edit`): literal component list in `group` = `53e2 54e2 55e2 56e2 57e2`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `53e2 54e2 55e2 56e2 57e2`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit7` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit7` (`edit`): literal component list in `group` = `58e2 59e2 60e2 61e2 62e2`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polysplit1` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polysplit2` (`polysplit::2.0`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/edit1` (`edit`): literal component list in `group` = `p86-87 p88-86 p89-88 p90-89 p91-90 p92-91 p93-92 p94-93 p95-94`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polysplit3` (`polysplit::2.0`): hand-edit node type
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p44-42-47-50-55`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p80-85 p75-80 p98-75 p87-98`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `p55-56`
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/blast1` (`blast`): literal component list in `group` = `1 5 7-12 16-18`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/blast2` (`blast`): literal component list in `group` = `1 5 7-12 16-18`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/blast7` (`blast`): literal component list in `group` = `0 4 75 79`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p99-140-139-138-98 p48-8 p49-48 p50-49 p9-50`
+- **H3** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p209-208 p210-209 p211-210 p212-211 p214-213 p215-214 p216-215 p217-216`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `1 12 20 22`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `0-1 3 8 10-11 19-20 22`
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/edit6` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/edit6` (`edit`): literal component list in `group` = `p86-80`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p86-80`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p75-81`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `24-48 50 53 55-56`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `88-114`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p108-114 p111-61-62-64-66-68-70-72-74-76-78-80-82-84-86-88-90-92-94-96-98-100-102-104-106-108 p114-111`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `88e2 89e2 90e2 91e2 92e2 93e2 94e2 95e2 96e2 97e2 98e2 99e2 100e2 101e2 102e2 103e2 104e2 105e2 106e2 107e2 108e2 109e2 110e2 111e2 112e2 113e2 114e2`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/blast5` (`blast`): literal component list in `group` = `115 117-141`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/blast6` (`blast`): literal component list in `group` = `115 117-141`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `p54-53 p55-54 p50-55 p51-50 p52-51`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `p6-5-4-3-2-1-0-57-52-152`
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit7` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit7` (`edit`): literal component list in `group` = `p24-23-22-21-20-19-18 p58-24 p53-58 p147-53`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `p24-23-22-21-20-19-18 p58-24 p53-58 p147-53`
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit8` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit8` (`edit`): literal component list in `group` = `p17-16 p18-17 p16-15-14-13-12-11-10-9-8-7-6`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p17-16 p18-17 p16-15-14-13-12-11-10-9-8-7-6`
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit9` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit9` (`edit`): literal component list in `group` = `p6-162 p163-18`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `p6-162 p163-18`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p39-38-37-36-35-34-33-32-31-30-29-27-28`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p102-109`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p108-101`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polybridge2` (`polybridge`): literal component list in `srcgroup` = `p99-106`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/polybridge2` (`polybridge`): literal component list in `dstgroup` = `p112-105`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/blast1` (`blast`): literal component list in `group` = `0-27 57-87 116-152`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/blast2` (`blast`): literal component list in `group` = `0-27 57-87 116-152`
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/edit1` (`edit`): literal component list in `group` = `195-208 404-416`
+- **H3** `/CL_CreateModule_001/CL_CreateTopFloor/WindowPrims` (`groupcreate`): literal component list in `basegroup` = `14 16 15 17`
+- **H5** _[dead branch]_ `/CL_CreateModule_001/FireEscapeMaker1` (`AOD::MOD::FireEscapeMaker::1.5`): non-AB namespaced type (AOD)
+- **H3** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `3-4 9-10`
+- **H3** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `0-2 4-6 8-10`
+- **H3** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/group1` (`groupcreate`): literal component list in `basegroup` = `23-24`
+- **H1** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `14-23`
+- **H3** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `14-23`
+- **H1** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/edit3` (`edit`): literal component list in `group` = `6-7 10 14 18 22 28-29 34-35 40-41 48-49 56-57`
+- **H2** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1` (`subnet`): saved data files: subnet1.data
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p49-48-47-46-45-44-43-42-41-40-39-38-37-36-35 p13-12-11-10-9-8-7-6-5-4-3-2-1-0-50`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): literal component list in `group` = `p116-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-117`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p116-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-117`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): literal component list in `group` = `p102-49-50-131`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p102-49-50-131`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `104e2 105e2 106e2`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `107e2 108e2 109e2`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `p161-157 p165-161 p160-164-168`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `p165-171 p166-165 p167-166 p168-167 p172-168`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): literal component list in `group` = `p179-178-177-176`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `p179-178-177-176`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `122e2 123e2 124e2`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `125e2 126e2 127e2`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p191-190`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `p192-191-194-193-190-189`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): literal component list in `group` = `185-192 195-196 199-200`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/edit4` (`edit`): literal component list in `group` = `132-156`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/subnet4/blast4` (`blast`): literal component list in `group` = `4-5 12-13 20-22 40-42 45-46 75`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/subnet4/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `76-87`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p87-84-85-109-159-158-125-86-82-83 p81-78-79-108-157-156-124-80-76-77 p75-72-73-107-155-154-123-74-70-71 p69-66-67-106-153-152-122-68-64-65 p63-60-61-105-151-150-121-62-58-59 p57-54-55-104-149-148-120`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit2` (`edit`): literal component list in `group` = `31 33 37-38 43-44 49-50 55-56 61-62 67-68 73-74 79-80 85-86 100-109 116-125`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p89-88-92-115-135-134-99-91-90-93`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit3` (`edit`): literal component list in `group` = `99-109 115-125 134-135 140-159`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p97-374-99-367-164-109-177-184-108-197-204-107-217-224-106-237-244-105-257-264-104-277-284-103-297-304-102-317-324-101-337-344-100-357-132-133-354-116-347-334-117-327-314-118-307-294-119-287-274-120-2`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet5/edit4` (`edit`): literal component list in `group` = `101 109-110 113-114 116 118 120 122 124 126 128 130 132 139 146 155 162 171 178 187 194 203 210 219 226 235 242 251 258 267 274 283 290 298 307 312-346 415-449`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/blast8` (`blast`): literal component list in `group` = `5 11-20 76-79 88-100 126-136 140-147 188-191 200-209 219-222 228 234-243 299-302 311-323 349-359 363-370 411-414 423-432 442-445 451 457-466 522-525 534-546 572-582 586-593 634-637 646-655 665-668 676`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/blast9` (`blast`): literal component list in `group` = `10-11 97 101-102 149 168-169 255 259-260 307 326-327 413 417-418 465 492-496 612 660 665-668`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/edit2` (`edit`): literal component list in `group` = `0-4 6-8 152-156 158-160 304-308 310-312 456-463 465 467-471`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/blast10` (`blast`): literal component list in `group` = `0-4 6-8 152-156 158-160 304-308 310-312 456-463 465 467-471`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): literal component list in `group` = `0-1 9`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/blast3` (`blast`): literal component list in `group` = `4-5 12-13 20-22 40-42 45-46 75`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/blast5` (`blast`): literal component list in `group` = `5-8 10-31 33 42-50 54-61`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/blast6` (`blast`): literal component list in `group` = `88 142-174 224 278-310`
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/blast7` (`blast`): literal component list in `group` = `88 142-174 224 278-310`
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateGroundFloor/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateGroundFloor/edit1` (`edit`): literal component list in `group` = `115-116 166-168 197 272-273 323-325 354`
+- **H2** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1` (`subnet`): saved data files: subnet1.data
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p49-48-47-46-45-44-43-42-41-40-39-38-37-36-35 p13-12-11-10-9-8-7-6-5-4-3-2-1-0-50`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): literal component list in `group` = `p116-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-117`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p116-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-117`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): literal component list in `group` = `p102-49-50-131`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p102-49-50-131`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `104e2 105e2 106e2`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `107e2 108e2 109e2`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `p161-157 p165-161 p160-164-168`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `p165-171 p166-165 p167-166 p168-167 p172-168`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): literal component list in `group` = `p179-178-177-176`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `p179-178-177-176`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `122e2 123e2 124e2`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `125e2 126e2 127e2`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p191-190`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `p192-191-194-193-190-189`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): literal component list in `group` = `185-192 195-196 199-200`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/edit4` (`edit`): literal component list in `group` = `132-156`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/subnet4/blast4` (`blast`): literal component list in `group` = `4-5 12-13 20-22 40-42 45-46 75`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/subnet4/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `76-87`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p87-84-85-109-159-158-125-86-82-83 p81-78-79-108-157-156-124-80-76-77 p75-72-73-107-155-154-123-74-70-71 p69-66-67-106-153-152-122-68-64-65 p63-60-61-105-151-150-121-62-58-59 p57-54-55-104-149-148-120`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit2` (`edit`): literal component list in `group` = `31 33 37-38 43-44 49-50 55-56 61-62 67-68 73-74 79-80 85-86 100-109 116-125`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p89-88-92-115-135-134-99-91-90-93`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit3` (`edit`): literal component list in `group` = `99-109 115-125 134-135 140-159`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p97-374-99-367-164-109-177-184-108-197-204-107-217-224-106-237-244-105-257-264-104-277-284-103-297-304-102-317-324-101-337-344-100-357-132-133-354-116-347-334-117-327-314-118-307-294-119-287-274-120-2`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet5/edit4` (`edit`): literal component list in `group` = `101 109-110 113-114 116 118 120 122 124 126 128 130 132 139 146 155 162 171 178 187 194 203 210 219 226 235 242 251 258 267 274 283 290 298 307 312-346 415-449`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/blast8` (`blast`): literal component list in `group` = `5 11-20 76-79 88-100 126-136 140-147 188-191 200-209 219-222 228 234-243 299-302 311-323 349-359 363-370 411-414 423-432 442-445 451 457-466 522-525 534-546 572-582 586-593 634-637 646-655 665-668 676`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/blast9` (`blast`): literal component list in `group` = `10-11 97 101-102 149 168-169 255 259-260 307 326-327 413 417-418 465 492-496 612 660 665-668`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/edit2` (`edit`): literal component list in `group` = `0-4 6-8 152-156 158-160 304-308 310-312 456-463 465 467-471`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/blast10` (`blast`): literal component list in `group` = `0-4 6-8 152-156 158-160 304-308 310-312 456-463 465 467-471`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): literal component list in `group` = `0-1 9`
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/blast3` (`blast`): literal component list in `group` = `4-5 12-13 20-22 40-42 45-46 75`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/blast5` (`blast`): literal component list in `group` = `5-8 10-31 33 42-50 54-61`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/blast6` (`blast`): literal component list in `group` = `88 142-174 224 278-310`
+- **H3** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/blast7` (`blast`): literal component list in `group` = `88 142-174 224 278-310`
+- **H1** `/CL_CreateModule_002/CreateMidFloor/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateMidFloor/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateMidFloor/edit1` (`edit`): literal component list in `group` = `115-116 166-168 197 272-273 323-325 354`
+- **H2** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1` (`subnet`): saved data files: subnet1.data
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p49-48-47-46-45-44-43-42-41-40-39-38-37-36-35 p13-12-11-10-9-8-7-6-5-4-3-2-1-0-50`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit3` (`edit`): literal component list in `group` = `p116-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-117`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude7` (`polyextrude::2.0`): literal component list in `group` = `p116-35-34-33-32-31-30-29-28-27-26-25-24-23-22-21-20-19-18-17-16-15-14-13-117`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit4` (`edit`): literal component list in `group` = `p102-49-50-131`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude8` (`polyextrude::2.0`): literal component list in `group` = `p102-49-50-131`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude9` (`polyextrude::2.0`): literal component list in `group` = `104e2 105e2 106e2`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude10` (`polyextrude::2.0`): literal component list in `group` = `107e2 108e2 109e2`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude11` (`polyextrude::2.0`): literal component list in `group` = `p161-157 p165-161 p160-164-168`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude12` (`polyextrude::2.0`): literal component list in `group` = `p165-171 p166-165 p167-166 p168-167 p172-168`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit5` (`edit`): literal component list in `group` = `p179-178-177-176`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude13` (`polyextrude::2.0`): literal component list in `group` = `p179-178-177-176`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude14` (`polyextrude::2.0`): literal component list in `group` = `122e2 123e2 124e2`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `125e2 126e2 127e2`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p191-190`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `p192-191-194-193-190-189`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/lower_window/edit6` (`edit`): literal component list in `group` = `185-192 195-196 199-200`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/edit4` (`edit`): literal component list in `group` = `132-156`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/subnet4/blast4` (`blast`): literal component list in `group` = `4-5 12-13 20-22 40-42 45-46 75`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/subnet4/polyextrude1` (`polyextrude::2.0`): literal component list in `group` = `76-87`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p87-84-85-109-159-158-125-86-82-83 p81-78-79-108-157-156-124-80-76-77 p75-72-73-107-155-154-123-74-70-71 p69-66-67-106-153-152-122-68-64-65 p63-60-61-105-151-150-121-62-58-59 p57-54-55-104-149-148-120`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit2` (`edit`): literal component list in `group` = `31 33 37-38 43-44 49-50 55-56 61-62 67-68 73-74 79-80 85-86 100-109 116-125`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p89-88-92-115-135-134-99-91-90-93`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit3` (`edit`): literal component list in `group` = `99-109 115-125 134-135 140-159`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p97-374-99-367-164-109-177-184-108-197-204-107-217-224-106-237-244-105-257-264-104-277-284-103-297-304-102-317-324-101-337-344-100-357-132-133-354-116-347-334-117-327-314-118-307-294-119-287-274-120-2`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet5/edit4` (`edit`): literal component list in `group` = `101 109-110 113-114 116 118 120 122 124 126 128 130 132 139 146 155 162 171 178 187 194 203 210 219 226 235 242 251 258 267 274 283 290 298 307 312-346 415-449`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/blast8` (`blast`): literal component list in `group` = `5 11-20 76-79 88-100 126-136 140-147 188-191 200-209 219-222 228 234-243 299-302 311-323 349-359 363-370 411-414 423-432 442-445 451 457-466 522-525 534-546 572-582 586-593 634-637 646-655 665-668 676`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/blast9` (`blast`): literal component list in `group` = `10-11 97 101-102 149 168-169 255 259-260 307 326-327 413 417-418 465 492-496 612 660 665-668`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/edit2` (`edit`): literal component list in `group` = `0-4 6-8 152-156 158-160 304-308 310-312 456-463 465 467-471`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/blast10` (`blast`): literal component list in `group` = `0-4 6-8 152-156 158-160 304-308 310-312 456-463 465 467-471`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/edit2` (`edit`): literal component list in `group` = `0-1 9`
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/blast3` (`blast`): literal component list in `group` = `4-5 12-13 20-22 40-42 45-46 75`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/blast5` (`blast`): literal component list in `group` = `5-8 10-31 33 42-50 54-61`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/blast6` (`blast`): literal component list in `group` = `88 142-174 224 278-310`
+- **H3** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/blast7` (`blast`): literal component list in `group` = `88 142-174 224 278-310`
+- **H1** `/CL_CreateModule_002/CreateTopFloor/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_002/CreateTopFloor/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_002/CreateTopFloor/edit1` (`edit`): literal component list in `group` = `115-116 166-168 197 272-273 323-325 354`
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p7-6 p10-11 p14-15 p18-19 p22-23 p26-27 p30-31`
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/polyextrude15` (`polyextrude::2.0`): literal component list in `group` = `p18-19`
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `p14-15 p22-23`
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/polyextrude17` (`polyextrude::2.0`): literal component list in `group` = `p10-11 p26-27`
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/polyextrude19` (`polyextrude::2.0`): literal component list in `group` = `p30-31 p6-7`
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit1` (`edit`): literal component list in `group` = `2-3`
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit2` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit2` (`edit`): literal component list in `group` = `3-4`
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit3` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit4` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit4` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/corner_create/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p23-21-19-18-20 p22-20`
+- **H3** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/corner_create/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p11-9-7-6-8-10`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/blast1` (`blast`): literal component list in `group` = `4 10 13`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p10-4 p5-14`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/blast3` (`blast`): literal component list in `group` = `8-9`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/polyextrude2` (`polyextrude::2.0`): literal component list in `group` = `p1-0 p2-1 p9-8-7`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/polyextrude3` (`polyextrude::2.0`): literal component list in `group` = `p7-6-5-4-3-2`
+- **H1** `/CL_CreateModule_003/subnet1/CreateWallBase/edit1` (`edit`): hand-edit node type
+- **H1** `/CL_CreateModule_003/subnet1/CreateWallBase/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/edit1` (`edit`): literal component list in `group` = `p2-22 p23-7`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `p2-22 p23-7`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p31-30 p32-31 p33-32 p34-33`
+- **H3** `/CL_CreateModule_003/subnet1/CreateWallBase/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p39-38-37-36-35`
+- **H3** `/CL_CreateModule_003/subnet2/blast2` (`blast`): literal component list in `group` = `0-728`
+- **H3** `/CL_CreateModule_003/subnet4/blast1` (`blast`): literal component list in `group` = `0-728`
+- **H1** _[dead branch]_ `/subnet1/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit7` (`edit`): literal component list in `group` = `p15-16 p17-15 p18-17 p19-18`
+- **H1** _[dead branch]_ `/subnet1/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit8` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit8` (`edit`): literal component list in `group` = `p20-21 p22-20 p23-22 p24-23`
+- **H1** _[dead branch]_ `/subnet1/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit9` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit9` (`edit`): literal component list in `group` = `p25-26 p27-25 p28-27 p29-28`
+- **H1** _[dead branch]_ `/subnet1/polysplit22` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit10` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit10` (`edit`): literal component list in `group` = `p30-31 p32-30 p33-32 p34-33`
+- **H1** _[dead branch]_ `/subnet1/polysplit23` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit11` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit11` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit11` (`edit`): literal component list in `group` = `p35-36 p37-35 p38-37 p39-38`
+- **H1** _[dead branch]_ `/subnet1/polysplit24` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit12` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit12` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit12` (`edit`): literal component list in `group` = `p40-41 p42-40 p43-42 p44-43`
+- **H1** _[dead branch]_ `/subnet1/polysplit25` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit13` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit13` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit13` (`edit`): literal component list in `group` = `p45-46 p47-45 p48-47 p49-48`
+- **H1** _[dead branch]_ `/subnet1/polysplit26` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit14` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit14` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit14` (`edit`): literal component list in `group` = `0-7 11 15-23 30-31 38-39`
+- **H3** _[dead branch]_ `/subnet1/blast4` (`blast`): literal component list in `group` = `0-7 11 15-23 30-31 38-39`
+- **H1** _[dead branch]_ `/subnet1/polysplit27` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit15` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit15` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit15` (`edit`): literal component list in `group` = `p31-28-29-30`
+- **H1** _[dead branch]_ `/subnet1/polysplit28` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit16` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit16` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit16` (`edit`): literal component list in `group` = `p32-33-34 p35-32`
+- **H1** _[dead branch]_ `/subnet1/polysplit29` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit17` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit17` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit17` (`edit`): literal component list in `group` = `p36-37-38-39 p40-36 p41-40 p42-41 p43-42 p44-43`
+- **H3** _[dead branch]_ `/subnet1/blast10` (`blast`): literal component list in `group` = `2-3 6-9 26-31`
+- **H1** _[dead branch]_ `/subnet1/polysplit30` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit18` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit18` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit18` (`edit`): literal component list in `group` = `p35-34-30-31-32-33`
+- **H1** _[dead branch]_ `/subnet1/polysplit31` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit19` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/subnet1/edit19` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/subnet1/edit19` (`edit`): literal component list in `group` = `p36-37-38-39 p40-36 p41-40`
+- **H3** _[dead branch]_ `/subnet1/polyextrude4` (`polyextrude::2.0`): literal component list in `group` = `10-11 13 15-16 18 20-23 26-27`
+- **H3** _[dead branch]_ `/subnet1/polyextrude5` (`polyextrude::2.0`): literal component list in `group` = `21-29`
+- **H1** _[dead branch]_ `/edit7` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/edit7` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/edit7` (`edit`): literal component list in `group` = `4-5 8 12 17 20 32-35 46-51 60-68 71`
+- **H1** _[dead branch]_ `/polysplit18` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/edit8` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/edit8` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/edit8` (`edit`): literal component list in `group` = `72-83`
+- **H1** _[dead branch]_ `/polysplit20` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/edit9` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/edit9` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/polysplit21` (`polysplit::2.0`): hand-edit node type
+- **H1** _[dead branch]_ `/edit10` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/edit10` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/edit10` (`edit`): literal component list in `group` = `p120-119`
+- **H3** _[dead branch]_ `/blast4` (`blast`): literal component list in `group` = `84-85 92-93`
+- **H3** _[dead branch]_ `/blast7` (`blast`): literal component list in `group` = `84-85 92-93`
+- **H3** _[dead branch]_ `/EdgeBev3` (`groupcreate`): literal component list in `basegroup` = `p120-119`
+- **H3** _[dead branch]_ `/blast10` (`blast`): literal component list in `group` = `26-29 38 42-44 48-49 56-61 68-71 78-95 2060-2755`
+- **H3** _[dead branch]_ `/blast11` (`blast`): literal component list in `group` = `26-29 38 42-44 48-49 56-61 68-71 78-95 2060-2755`
+
+## REVIEW (133)
+
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `15 21` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `12 14` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=5
+- **R1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/transform2` (`xform`): hand-typed transform: tz=-0.20000000298023224, pz=0.20000000298023224
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): small literal index selection `group` = `55 57` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/transform3` (`xform`): hand-typed transform: tz=-0.20000000298023224, pz=0.20000000298023224
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast6` (`blast`): small literal index selection `group` = `152 154` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `73` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/blast2` (`blast`): small literal index selection `group` = `4 22` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_001/CL_CreateGroundFloor/CreateAttachPts1/transform5` (`xform`): hand-typed transform: scale=0
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/edit3` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_001/CL_CreateMidFloor/transform2` (`xform`): hand-typed transform: tx=2.2000000000000002
+- **R1** `/CL_CreateModule_001/CL_CreateMidFloor/transform3` (`xform`): hand-typed transform: tx=5
+- **R1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1/transform1` (`xform`): hand-typed transform: ty=6
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/blast4` (`blast`): small literal index selection `group` = `19 27` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/transform1` (`xform`): hand-typed transform: ty=6
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `38 48` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast3` (`blast`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `25` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast4` (`blast`): small literal index selection `group` = `25` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast7` (`blast`): small literal index selection `group` = `26 35` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `24 33` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/edit2` (`edit`): small literal index selection `group` = `106` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/transform4` (`xform`): hand-typed transform: sz=-1
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=1.3999999761581421, ty=5.75, scale=2.0099999999999998
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform1` (`xform`): hand-typed transform: tz=-0.10000000000000001
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform2` (`xform`): hand-typed transform: tx=1.1000000238418579, ty=5.75
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform3` (`xform`): hand-typed transform: tx=1.3999999761581421, ty=6.1500000953674316
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform4` (`xform`): hand-typed transform: tz=-0.20000000000000001
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/transform8` (`xform`): hand-typed transform: scale=0
+- **R1** `/CL_CreateModule_001/copy2` (`copyxform`): hand-typed transform: tx=10
+- **R1** _[dead branch]_ `/CL_CreateModule_001/transform3` (`xform`): hand-typed transform: tx=3.8928736448287964, ty=0.57162666320800781, tz=-0.17731714248657227, px=1.0000001192092896, py=6.5500001907348633, pz=0.31499999761581421
+- **R7** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `15 21` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `12 14` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/main_tile_create/subnet2/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `64 83` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowWall/subnet1/transform1` (`xform`): hand-typed transform: tz=-0.10000000000000001
+- **R1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/subnet4/transform3` (`xform`): hand-typed transform: tx=10
+- **R1** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/transform2` (`xform`): hand-typed transform: ty=7
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/edit3` (`edit`): small literal index selection `group` = `50 318` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowLower/blast2` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateGroundFloor/CreateWindowLower/transform3` (`xform`): hand-typed transform: tx=5
+- **R2** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/curve1` (`curve`): hand-drawn Curve SOP coords `0,6,0.2 0,6,0.5 0,6.15,0.5 0,6.15,0.65 0,6.2,0.7 0,6.45,0.7 0,6.45,0.85 0,6.5,0.85 0,6.5,0.2 0,6,0.2 `
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/blast3` (`blast`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `19` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/polyextrude8` (`polyextrude::2.0`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/polyextrude9` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/subnet2/polyextrude10` (`polyextrude::2.0`): small literal index selection `group` = `42` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreaterWindowSillUpper/edit1` (`edit`): small literal index selection `group` = `49` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateGroundFloor/transform1` (`xform`): hand-typed transform: tz=-0.20000000298023224, pz=0.20000000298023224
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/blast1` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/blast4` (`blast`): small literal index selection `group` = `32` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/transform2` (`xform`): hand-typed transform: tx=5
+- **R1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowWall/subnet1/transform1` (`xform`): hand-typed transform: tz=-0.10000000000000001
+- **R1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/subnet4/transform3` (`xform`): hand-typed transform: tx=10
+- **R1** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/transform2` (`xform`): hand-typed transform: ty=7
+- **R7** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/edit3` (`edit`): small literal index selection `group` = `50 318` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateMidFloor/CreateWindowLower/blast2` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateMidFloor/CreateWindowLower/transform3` (`xform`): hand-typed transform: tx=5
+- **R2** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/curve1` (`curve`): hand-drawn Curve SOP coords `0,6,0.2 0,6,0.5 0,6.15,0.5 0,6.15,0.65 0,6.2,0.7 0,6.45,0.7 0,6.45,0.85 0,6.5,0.85 0,6.5,0.2 0,6,0.2 `
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/blast3` (`blast`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `19` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/polyextrude8` (`polyextrude::2.0`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/polyextrude9` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/subnet2/polyextrude10` (`polyextrude::2.0`): small literal index selection `group` = `42` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateMidFloor/CreaterWindowSillUpper/edit1` (`edit`): small literal index selection `group` = `49` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateMidFloor/transform1` (`xform`): hand-typed transform: tz=-0.20000000298023224, pz=0.20000000298023224
+- **R7** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/blast1` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/blast4` (`blast`): small literal index selection `group` = `32` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/transform2` (`xform`): hand-typed transform: tx=5
+- **R1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowWall/subnet1/transform1` (`xform`): hand-typed transform: tz=-0.10000000000000001
+- **R1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/subnet4/transform3` (`xform`): hand-typed transform: tx=10
+- **R1** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/transform2` (`xform`): hand-typed transform: ty=7
+- **R7** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/edit3` (`edit`): small literal index selection `group` = `50 318` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateTopFloor/CreateWindowLower/blast2` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateTopFloor/CreateWindowLower/transform3` (`xform`): hand-typed transform: tx=5
+- **R2** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/curve1` (`curve`): hand-drawn Curve SOP coords `0,6,0.2 0,6,0.5 0,6.15,0.5 0,6.15,0.65 0,6.2,0.7 0,6.45,0.7 0,6.45,0.85 0,6.5,0.85 0,6.5,0.2 0,6,0.2 `
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/blast3` (`blast`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `19` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/polyextrude8` (`polyextrude::2.0`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/polyextrude9` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/subnet2/polyextrude10` (`polyextrude::2.0`): small literal index selection `group` = `42` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/CL_CreateModule_002/CreateTopFloor/CreaterWindowSillUpper/edit1` (`edit`): small literal index selection `group` = `49` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateTopFloor/transform1` (`xform`): hand-typed transform: tz=-0.20000000298023224, pz=0.20000000298023224
+- **R7** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/blast1` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/blast4` (`blast`): small literal index selection `group` = `32` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/transform2` (`xform`): hand-typed transform: tx=5
+- **R1** _[dead branch]_ `/CL_CreateModule_003/subnet1/CreateDoorTrim/transform7` (`xform`): hand-typed transform: tx=2.5, ty=2.5, rz=31
+- **R1** _[dead branch]_ `/CL_CreateModule_003/subnet1/CreateDoorTrim/transform15` (`xform`): hand-typed transform: ty=2.5
+- **R1** _[dead branch]_ `/CL_CreateModule_003/subnet1/CreateDoorTrim/copy5` (`copyxform`): hand-typed transform: px=2.5, py=2.5
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/transform8` (`xform`): hand-typed transform: tx=2.5, tz=0.10000000000000001
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/transform1` (`xform`): hand-typed transform: tx=2.5, ty=5
+- **R2** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/curve2` (`curve`): hand-drawn Curve SOP coords `2.25,5,0 2.15,6,0 2.85,6,0 2.75,5,0 `
+- **R2** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/curve3` (`curve`): hand-drawn Curve SOP coords `1.625,5.025,0 1.475,5.475,0 0.025,5.475,0 0.025,5.025,0 `
+- **R2** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/curve4` (`curve`): hand-drawn Curve SOP coords `1.675,5.025,0 2.2,5.025,0 2.1,5.975,0 0.025,5.975,0 0.025,5.525,0 1.5,5.525,0 1.675,5.025,0 `
+- **R7** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit3` (`edit`): small literal index selection `group` = `0 3` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/edit4` (`edit`): small literal index selection `group` = `7 13` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/corner_create/transform4` (`xform`): hand-typed transform: tx=1
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/transform16` (`xform`): hand-typed transform: tx=0.5, ty=0.5
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/copy6` (`copyxform`): hand-typed transform: ty=1
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/transform4` (`xform`): hand-typed transform: tx=0.97499999403953552
+- **R7** `/CL_CreateModule_003/subnet1/CreateWallBase/polyextrude14` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
+- **R7** `/CL_CreateModule_003/subnet1/CreateWallBase/blast2` (`blast`): small literal index selection `group` = `9` (holds only while upstream topology is fixed)
+- **R1** `/CL_CreateModule_003/subnet1/CreateWallBase/transform1` (`xform`): hand-typed transform: tx=5, ty=5
+- **R1** `/CL_CreateModule_003/subnet1/transform2` (`xform`): hand-typed transform: tx=10
+- **R1** `/CL_CreateModule_003/subnet1/transform3` (`xform`): hand-typed transform: tx=10
+- **R1** `/CL_CreateModule_003/subnet2/transform1` (`xform`): hand-typed transform: tx=-10
+- **R1** `/CL_CreateModule_003/subnet4/transform2` (`xform`): hand-typed transform: tx=10
+- **R1** _[dead branch]_ `/transform3` (`xform`): hand-typed transform: tx=0.25
+- **R1** _[dead branch]_ `/transform4` (`xform`): hand-typed transform: tx=-0.5
+- **R1** _[dead branch]_ `/copy3` (`copyxform`): hand-typed transform: ty=1
+- **R1** _[dead branch]_ `/copy4` (`copyxform`): hand-typed transform: tx=1
+- **R1** _[dead branch]_ `/transform5` (`xform`): hand-typed transform: ty=0.49999997019767761
+- **R7** _[dead branch]_ `/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `39` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/edit9` (`edit`): small literal index selection `group` = `54 71` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `54 71` (holds only while upstream topology is fixed)
+- **R9** _[dead branch]_ `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window/switch1` (`switch`): `input` references `../../../../../../../../../../../res_change`, which climbs above the asset root
+- **R9** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window1/switch1` (`switch`): `input` references `../../../../../../../../../../../res_change`, which climbs above the asset root
+- **R9** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/switch1` (`switch`): `input` references `../../../../../../res_change`, which climbs above the asset root
+- **R9** _[dead branch]_ `/CL_CreateModule_001/FireEscapeMaker1` (`AOD::MOD::FireEscapeMaker::1.5`): `execute` references asset parm `RFX_city_sign__execute2` (via `../../RFX_city_sign__execute2`) which is NOT on the interface - evaluates to 0
+- **R9** _[dead branch]_ `/CL_CreateModule_001/FireEscapeMaker1` (`AOD::MOD::FireEscapeMaker::1.5`): `execute2` references asset parm `RFX_city_sign__execute` (via `../../RFX_city_sign__execute`) which is NOT on the interface - evaluates to 0
+- **R9** `/CL_CreateModule_002/CreateGroundFloor/pilasters_HR/switch1` (`switch`): `input` references `../../../../../../uv_layout_on`, which climbs above the asset root
+- **R9** `/CL_CreateModule_002/CreateMidFloor/pilasters_HR/switch1` (`switch`): `input` references `../../../../../../uv_layout_on`, which climbs above the asset root
+- **R9** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/switch1` (`switch`): `input` references `../../../../../../uv_layout_on`, which climbs above the asset root
+- **R9** _[dead branch]_ `/CL_CreateModule_003/subnet1/CreateWallBase/switch2` (`switch`): `input` references `../../../../../../uv_layout_on`, which climbs above the asset root
+- **R9** _[dead branch]_ `/CL_CreateModule_003/subnet1/switch1` (`switch`): `input` references `../../../../../vis_ub`, which climbs above the asset root
+
+## INFO (25)
+
+- **I1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/object_merge3` (`object_merge`): object merge from `../../../../../../../../GroundFloorModuleOut`
+- **I1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/clas/mf/CL_MF_001_base_master_v001/CL_MF_001_base_master_v001.bgeo.sc`
+- **I1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/file1` (`file`): File SOP reads `$JOB/bgeo/arch/clas/mf/CL_MF_001_base_master_v001/CL_MF_001_base_master_v001.bgeo.sc`
+- **I1** `/CL_CreateModule_001/CL_CreateTopFloor/object_merge1` (`object_merge`): object merge from `../../../TopFloorModuleOut`
+- **I1** _[dead branch]_ `/CL_CreateModule_001/object_merge2` (`object_merge`): object merge from `../GroundFloorOut`
+- **I1** _[dead branch]_ `/CL_CreateModule_001/object_merge3` (`object_merge`): object merge from `../MidFloorOut`
+- **I1** _[dead branch]_ `/CL_CreateModule_001/object_merge4` (`object_merge`): object merge from `../TopFloorOut`
+- **I1** `/CL_CreateModule_001/object_merge1` (`object_merge`): object merge from `../GroundFloorOut`
+- **I1** `/CL_CreateModule_001/object_merge5` (`object_merge`): object merge from `../MidFloorOut`
+- **I1** `/CL_CreateModule_001/object_merge6` (`object_merge`): object merge from `../TopFloorOut`
+- **I1** `/object_merge1` (`object_merge`): object merge from `../Module_001`
+- **I1** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/object_merge3` (`object_merge`): object merge from `../../../../../GroundFloorModuleOut`
+- **I1** `/CL_CreateModule_002/CreateGroundFloor/object_merge2` (`object_merge`): object merge from `../../MAIN_TILE_OUT`
+- **I1** `/CL_CreateModule_002/CreateGroundFloor/CreateMainWall/object_merge4` (`object_merge`): object merge from `../../../MAIN_TILE_OUT`
+- **I1** `/CL_CreateModule_002/CreateMidFloor/object_merge2` (`object_merge`): object merge from `../../MAIN_TILE_OUT`
+- **I1** `/CL_CreateModule_002/CreateMidFloor/CreateMainWall/object_merge4` (`object_merge`): object merge from `../../../MAIN_TILE_OUT`
+- **I1** `/CL_CreateModule_002/object_merge1` (`object_merge`): object merge from `../GroundFloorOut`
+- **I1** `/CL_CreateModule_002/object_merge2` (`object_merge`): object merge from `../MidFloorOut`
+- **I1** `/CL_CreateModule_002/CreateTopFloor/object_merge2` (`object_merge`): object merge from `../../MAIN_TILE_OUT`
+- **I1** `/CL_CreateModule_002/CreateTopFloor/CreateMainWall/object_merge4` (`object_merge`): object merge from `../../../MAIN_TILE_OUT`
+- **I1** `/CL_CreateModule_002/object_merge3` (`object_merge`): object merge from `../TopFloorOut1`
+- **I1** `/object_merge2` (`object_merge`): object merge from `../Module_002`
+- **I1** `/object_merge3` (`object_merge`): object merge from `../Module_003`
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/corner_create/transform5` (`xform`): orientation constant: ry=90
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/transform4` (`xform`): orientation constant: ry=90
