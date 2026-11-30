@@ -417,7 +417,7 @@ def _child_names(dirpath, base):
 def load_node(dirpath, name, relpath):
     base = os.path.join(dirpath, name)
     node = {"name": name, "path": relpath, "children": [], "extra_files": [], "dots": [],
-            "netboxes": [], "stickies": []}
+            "netboxes": [], "stickies": [], "dir": dirpath}
     init = parse_init(read_text(base + ".init")) if os.path.exists(L(base + ".init")) else {}
     node["type"] = init.get("type", "?")
     node["matchesdef"] = init.get("matchesdef")
