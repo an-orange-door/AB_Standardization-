@@ -7,6 +7,11 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 1 |
+| REVIEW | R6 | 1 |
+
+## REVIEW (1)
+
+- **R6** `/set_clip_pos_and_direction` (`attribwrangle`): time-dependent code in `snippet` (@Frame/@Time/$F)
 
 ## INFO (1)
 

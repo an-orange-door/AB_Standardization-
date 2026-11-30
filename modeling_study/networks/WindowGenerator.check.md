@@ -9,7 +9,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H1 | 18 |
 | FAIL | H3 | 11 |
 | INFO | I1 | 74 |
-| REVIEW | R1 | 25 |
+| INFO | I2 | 1 |
+| INFO | R1 | 3 |
+| REVIEW | R1 | 22 |
+| REVIEW | R10 | 1 |
 | REVIEW | R7 | 17 |
 
 ## FAIL (29)
@@ -44,7 +47,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/CreateRoundTopWindows/CreateWindowTrim/TrimStyle_02/BottomAdjustPoints` (`groupcreate`): literal component list in `basegroup` = `4-7`
 - **H3** `/CreateRoundTopWindows/CreateWindowTrim/TrimStyle_01/BottomAdjustPoints` (`groupcreate`): literal component list in `basegroup` = `4-7`
 
-## REVIEW (42)
+## REVIEW (40)
 
 - **R1** `/CreateRectangularWindows/CreateRectWindows/SingleWindow/CreateMullions/transform1` (`xform`): hand-typed transform: sz=10
 - **R1** `/CreateRectangularWindows/CreateRectWindows/SingleWindow/CreateMullions/transform2` (`xform`): hand-typed transform: sz=10
@@ -80,16 +83,14 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/CreateRoundTopWindows/CreateWindowTrim/TrimStyle_01/transform5` (`xform`): hand-typed transform: sy=0.8
 - **R1** `/CreateRoundTopWindows/CreateWindowTrim/TrimStyle_01/transform7` (`xform`): hand-typed transform: sx=1.1, sz=1.4
 - **R1** `/CreateBayWindows/transform2` (`xform`): hand-typed transform: scale=1.04
+- **R10** `/CreateBayWindows/transform3` (`xform`): fused literal in `t`: `ch("../CONTROL/UpperTrimHeight")0000000000000001`
 - **R1** `/CreateBayWindows/transform4` (`xform`): hand-typed transform: scale=0.9
 - **R1** `/CreateBayWindows/transform6` (`xform`): hand-typed transform: scale=0.2
 - **R1** `/CreateBayWindows/transform7` (`xform`): hand-typed transform: scale=1.04
 - **R1** `/CreateBayWindows/transform9` (`xform`): hand-typed transform: scale=0.9
 - **R1** `/CreateBayWindows/transform11` (`xform`): hand-typed transform: scale=0.1
-- **R1** `/CreateBayWindows/transform13` (`xform`): hand-typed transform: scale=0
-- **R1** `/CreateBayWindows/transform17` (`xform`): hand-typed transform: scale=0
-- **R1** `/CreateBayWindows/transform21` (`xform`): hand-typed transform: scale=0
 
-## INFO (74)
+## INFO (78)
 
 - **I1** `/CreateCasement/object_merge1` (`object_merge`): object merge from `../../WindowBaseOut`
 - **I1** `/CreateWinPane/object_merge1` (`object_merge`): object merge from `../../WindowBaseOut`
@@ -110,7 +111,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CreateRectangularWindows/CreateRectWindows/SingleWindow/Casement/object_merge2` (`object_merge`): object merge from `../../WindowGlass`
 - **I1** `/CreateRectangularWindows/CreateRectWindows/SingleWindow/CreatWindowFrame/object_merge2` (`object_merge`): object merge from `../../WindowFrame`
 - **I1** `/CreateRectangularWindows/CreateRectWindows/SingleWindow/Awning/object_merge2` (`object_merge`): object merge from `../../WindowGlass`
-- **I1** _[dead branch]_ `/CreateRectangularWindows/CreateRectWindows/SingleWindow/Jalousie/object_merge2` (`object_merge`): object merge from `../../WindowGlass`
+- **I1** `/CreateRectangularWindows/CreateRectWindows/SingleWindow/Jalousie/object_merge2` (`object_merge`): object merge from `../../WindowGlass`
 - **I1** `/CreateRectangularWindows/CreateRectWindows/SplitVertWindow/object_merge1` (`object_merge`): object merge from `../../../../WindowPlaneOut`
 - **I1** `/CreateRectangularWindows/CreateRectWindows/SpliHorizWindow/object_merge1` (`object_merge`): object merge from `../../../../WindowPlaneOut`
 - **I1** `/CreateRectangularWindows/CreateRectWindows/SpitVertTwoRight/object_merge1` (`object_merge`): object merge from `../../../../WindowPlaneOut`
@@ -150,6 +151,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CreateRoundTopWindows/CreateWindowTrim/TrimStyle_01/TrimDetails1In1` (`object_merge`): object merge from `../TrimDetails1Out`
 - **I1** `/CreateRoundTopWindows/WindowTrimIn` (`object_merge`): object merge from `../WindowTrim`
 - **I1** `/CreateBayWindows/object_merge1` (`object_merge`): object merge from `../WindowBaseOut`
+- **R1** `/CreateBayWindows/transform13` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/CreateBayWindows/object_merge2` (`object_merge`): object merge from `../LowerTrimDetailedOut`
 - **I1** `/CreateBayWindows/object_merge3` (`object_merge`): object merge from `../LowerDetailOut`
 - **I1** `/CreateBayWindows/MainCircleIn1` (`object_merge`): object merge from `../MainCircleOut`
@@ -159,9 +161,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CreateBayWindows/LastCurveIn3` (`object_merge`): object merge from `../LastCurveOut3`
 - **I1** `/CreateBayWindows/object_merge4` (`object_merge`): object merge from `../WindowWallOut`
 - **I1** `/CreateBayWindows/object_merge7` (`object_merge`): object merge from `../LowerTrimOut1`
+- **R1** `/CreateBayWindows/transform17` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/CreateBayWindows/object_merge8` (`object_merge`): object merge from `../UpperTrimDetailedOut`
 - **I1** `/CreateBayWindows/object_merge9` (`object_merge`): object merge from `../UpperDetailOut1`
 - **I1** `/CreateBayWindows/object_merge5` (`object_merge`): object merge from `../LowerTrimOut`
 - **I1** `/CreateBayWindows/object_merge10` (`object_merge`): object merge from `../UpperTrimOut1`
 - **I1** `/CreateBayWindows/object_merge11` (`object_merge`): object merge from `../UpperTrimOut`
+- **R1** `/CreateBayWindows/transform21` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/CreateBayWindows/object_merge12` (`object_merge`): object merge from `../UpperDetailOut2`
+- **I2** `(interface)` (`DialogScript`): 6 interface parm(s) no node references: WIN_MaterialStyle, UV_layout, lightmaps_on, vis_uv, AwningTopOpen, AwningBottomOpen

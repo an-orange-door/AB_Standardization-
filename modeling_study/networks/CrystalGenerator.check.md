@@ -10,6 +10,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H3 | 5 |
 | FAIL | H5 | 2 |
 | INFO | I1 | 2 |
+| INFO | I2 | 1 |
 | INFO | R1 | 1 |
 | REVIEW | R1 | 4 |
 | REVIEW | R3 | 2 |
@@ -66,8 +67,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R3** _[dead branch]_ `/divide7` (`divide`): family `size` part-expression, part-literal: size[0]=1
 - **R1** `/transform10` (`xform`): hand-typed transform: scale=100
 
-## INFO (3)
+## INFO (4)
 
 - **I1** _[dead branch]_ `/object_merge1` (`object_merge`): object merge from `../OUT_TO_BOOL`
 - **I1** _[dead branch]_ `/object_merge2` (`object_merge`): object merge from `../ScatterPointsOut`
-- **R1** _[dead branch]_ `/transform9` (`xform`): orientation constant: rx=90
+- **R1** _[dead branch]_ `/transform9` (`xform`): orientation / collapse constant: rx=90
+- **I2** `(interface)` (`DialogScript`): 12 interface parm(s) no node references: NumofCrystals, freq, offset, amp, rough, maxoctave, flow, flowrate, advect, scale_min, scale_max, filePath

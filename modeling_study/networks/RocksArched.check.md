@@ -8,12 +8,21 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 |---|---|---|
 | INFO | I1 | 16 |
 | REVIEW | R1 | 2 |
+| REVIEW | R14 | 6 |
 | REVIEW | R4 | 1 |
+| REVIEW | R6 | 1 |
 
-## REVIEW (3)
+## REVIEW (10)
 
 - **R1** `/transform2` (`xform`): hand-typed transform: ty=0.4577680975198746
+- **R14** _[dead branch]_ `/_HR` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/`chs("../MasterOutputName")`/`chs("../MasterOutputName")`$OS.fbx`
+- **R14** _[dead branch]_ `/_LOD0` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/`chs("../MasterOutputName")`/`chs("../MasterOutputName")`$OS.fbx`
 - **R1** `/transform4` (`xform`): hand-typed transform: scale=10
+- **R14** _[dead branch]_ `/_LOD1` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/`chs("../MasterOutputName")`/`chs("../MasterOutputName")`$OS.fbx`
+- **R14** _[dead branch]_ `/_LOD2` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/`chs("../MasterOutputName")`/`chs("../MasterOutputName")`$OS.fbx`
+- **R14** _[dead branch]_ `/_LOD3` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/`chs("../MasterOutputName")`/`chs("../MasterOutputName")`$OS.fbx`
+- **R14** _[dead branch]_ `/_LOD4` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/`chs("../MasterOutputName")`/`chs("../MasterOutputName")`$OS.fbx`
+- **R6** _[dead branch]_ `/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R4** `/subnet1/material1` (`material`): absolute node path in `shop_materialpath1`: `/mat/DS_RockArch_01`
 
 ## INFO (16)

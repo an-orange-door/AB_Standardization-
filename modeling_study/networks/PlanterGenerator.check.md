@@ -8,6 +8,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 |---|---|---|
 | FAIL | H1 | 4 |
 | FAIL | H3 | 4 |
+| INFO | I2 | 1 |
 | REVIEW | R1 | 2 |
 | REVIEW | R7 | 4 |
 
@@ -30,3 +31,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/UP_ConcretePlanter_001/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `91` (holds only while upstream topology is fixed)
 - **R7** `/UP_ConcretePlanter_001/edit1` (`edit`): small literal index selection `group` = `0 5` (holds only while upstream topology is fixed)
 - **R7** `/UP_ConcretePlanter_001/edit2` (`edit`): small literal index selection `group` = `115` (holds only while upstream topology is fixed)
+
+## INFO (1)
+
+- **I2** `(interface)` (`DialogScript`): 3 interface parm(s) no node references: uv_layout_on, lightmaps_on, tool_mode_on

@@ -6,13 +6,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 1 |
 | INFO | R1 | 2 |
 | REVIEW | R7 | 1 |
-
-## FAIL (1)
-
-- **H1** `/uvtransform1` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 
 ## REVIEW (1)
 
@@ -20,5 +15,5 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## INFO (2)
 
-- **R1** `/transform1` (`xform`): orientation constant: ry=-90
-- **R1** `/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/transform1` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/transform2` (`xform`): orientation / collapse constant: ry=180

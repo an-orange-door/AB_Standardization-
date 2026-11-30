@@ -14,6 +14,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | INFO | I1 | 6 |
 | INFO | R1 | 2 |
 | REVIEW | R1 | 14 |
+| REVIEW | R15 | 1 |
+| REVIEW | R6 | 6 |
 | REVIEW | R7 | 69 |
 
 ## FAIL (493)
@@ -512,7 +514,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/WallBase_013/blast2` (`blast`): literal component list in `group` = `66 143-146 149 237-238 291 299`
 - **H5** `/align_and_distribute1` (`labs::align_and_distribute`): non-AB namespaced type (labs)
 
-## REVIEW (83)
+## REVIEW (90)
 
 - **R7** `/WallBase_002/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_006/subnet1/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `17 19` (holds only while upstream topology is fixed)
@@ -521,6 +523,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/WallBase_006/subnet1/edit7` (`edit`): small literal index selection `group` = `28` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_006/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R1** `/WallBase_006/copy1` (`copyxform`): hand-typed transform: ty=-0.035
+- **R15** `/WallBase_006/group1` (`groupcreate`): group by bounding box with typed size/centre: 1 1 0.31067702174186707 0 0 -0.34466148912906647
 - **R7** `/WallBase_007/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_007/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_007/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `17` (holds only while upstream topology is fixed)
@@ -562,10 +565,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/WallBase_004/subnet2/edit1` (`edit`): small literal index selection `group` = `193` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_004/subnet2/edit2` (`edit`): small literal index selection `group` = `144` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_004/edit2` (`edit`): small literal index selection `group` = `64` (holds only while upstream topology is fixed)
+- **R6** `/WallBase_008/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R7** `/WallBase_008/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R6** `/WallBase_009/subnet1/subnet2/subnet1/subnet2/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R7** `/WallBase_009/subnet1/subnet2/subnet1/subnet2/subnet1/edit5` (`edit`): small literal index selection `group` = `1033` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_009/blast1` (`blast`): small literal index selection `group` = `478` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_009/blast2` (`blast`): small literal index selection `group` = `431 435` (holds only while upstream topology is fixed)
+- **R6** `/WallBase_010/subnet1/subnet2/subnet1/subnet2/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** `/WallBase_010/subnet1/subnet2/subnet1/subnet2/subnet1/transform3` (`xform`): hand-typed transform: tz=-0.13245058059692383, px=-0.5, py=0.5, pz=0.13245058059692383
 - **R7** `/WallBase_010/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): small literal index selection `group` = `252 483` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_010/subnet1/subnet2/subnet1/edit1` (`edit`): small literal index selection `group` = `330` (holds only while upstream topology is fixed)
@@ -574,6 +580,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/WallBase_011/transform3` (`xform`): hand-typed transform: tx=4.531501829624176, ty=1.7414854764938354, scale=0.54
 - **R1** `/WallBase_011/copy1` (`copyxform`): hand-typed transform: tx=-0.9
 - **R1** `/WallBase_011/transform4` (`xform`): hand-typed transform: scale=0.1
+- **R6** `/WallBase_011/subnet2/subnet1/subnet2/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** `/WallBase_011/subnet2/subnet1/subnet2/subnet1/transform2` (`xform`): hand-typed transform: tz=-0.19366157054901123, px=-0.5, py=0.5, pz=0.19366157054901123
 - **R7** `/WallBase_011/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): small literal index selection `group` = `280` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_011/subnet2/subnet1/subnet2/subnet1/edit6` (`edit`): small literal index selection `group` = `58` (holds only while upstream topology is fixed)
@@ -587,6 +594,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/WallBase_011/subnet2/blast7` (`blast`): small literal index selection `group` = `4 6` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_011/subnet2/edit4` (`edit`): small literal index selection `group` = `606` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_011/subnet2/edit7` (`edit`): small literal index selection `group` = `585` (holds only while upstream topology is fixed)
+- **R6** `/WallBase_012/subnet2/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** `/WallBase_012/subnet2/subnet1/transform2` (`xform`): hand-typed transform: tz=-0.045566678047180176, px=0.5, py=0.5, pz=0.045566678047180176
 - **R7** `/WallBase_012/blast2` (`blast`): small literal index selection `group` = `748` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_012/blast3` (`blast`): small literal index selection `group` = `585 598` (holds only while upstream topology is fixed)
@@ -596,15 +604,16 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/WallBase_012/blast5` (`blast`): small literal index selection `group` = `660` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_012/blast8` (`blast`): small literal index selection `group` = `444 448` (holds only while upstream topology is fixed)
 - **R7** `/WallBase_012/blast9` (`blast`): small literal index selection `group` = `489` (holds only while upstream topology is fixed)
+- **R6** `/WallBase_013/subnet2/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** `/WallBase_013/subnet2/subnet1/transform3` (`xform`): hand-typed transform: tz=-0.13854598999023438, px=0.5, py=0.5, pz=0.13854598999023438
 
 ## INFO (8)
 
-- **R1** `/WallBase_007/transform2` (`xform`): orientation constant: rx=90
+- **R1** `/WallBase_007/transform2` (`xform`): orientation / collapse constant: rx=90
 - **I1** `/WallBase_008/subnet1/file1` (`file`): File SOP reads ``chs("../../SC001_CityFronts_008/sopoutput")``
 - **I1** `/WallBase_009/subnet1/subnet2/subnet1/subnet2/subnet1/file1` (`file`): File SOP reads ``chs("../../../../../../SC001_CityFronts_009/sopoutput")``
 - **I1** `/WallBase_010/subnet1/subnet2/subnet1/subnet2/subnet1/file1` (`file`): File SOP reads ``chs("../../../../../../SC001_CityFronts_010/sopoutput")``
-- **R1** `/WallBase_010/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): orientation constant: ry=-90
+- **R1** `/WallBase_010/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): orientation / collapse constant: ry=-90
 - **I1** `/WallBase_011/subnet2/subnet1/subnet2/subnet1/file1` (`file`): File SOP reads ``chs("../../../../../SC001_CityFronts_011/sopoutput")``
 - **I1** `/WallBase_012/subnet2/subnet1/file1` (`file`): File SOP reads ``chs("../../../SC001_CityFronts_012/sopoutput")``
 - **I1** `/WallBase_013/subnet2/subnet1/file1` (`file`): File SOP reads ``chs("../../../SC001_CityFronts_013/sopoutput")``

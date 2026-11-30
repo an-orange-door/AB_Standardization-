@@ -9,8 +9,11 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H1 | 42 |
 | FAIL | H3 | 51 |
 | INFO | I1 | 3 |
-| INFO | R1 | 13 |
-| REVIEW | R1 | 34 |
+| INFO | R1 | 14 |
+| REVIEW | R1 | 33 |
+| REVIEW | R10 | 1 |
+| REVIEW | R11 | 4 |
+| REVIEW | R15 | 14 |
 | REVIEW | R2 | 8 |
 | REVIEW | R3 | 1 |
 | REVIEW | R7 | 45 |
@@ -112,7 +115,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/Brackets/Bracket_002/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p3-7 p4-0`
 - **H3** `/Brackets/Bracket_002/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p6-22-26-34-7-35-27-15-11-28-36-4-37-29-17-5-8-16-23-12-6 p2-21-25-33-3-32-24-14-10-31-39-0-38-30-18-1-9-19-20-13-2 p6-2 p13-12 p8-9 p1-5`
 
-## REVIEW (91)
+## REVIEW (109)
 
 - **R3** _[dead branch]_ `/ut_pole_strap_001/box1` (`box`): family `size` part-expression, part-literal: size[0]=0.040000000000000001, size[2]=0.0050000000000000001
 - **R1** _[dead branch]_ `/ut_pole_strap_001/transform3` (`xform`): hand-typed transform: scale=0.21299999999999999
@@ -143,30 +146,42 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** _[dead branch]_ `/Lights/Streetlight_001/subnet2/edit7` (`edit`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
 - **R1** `/Lights/Streetlight_001/subnet3/copy1` (`copyxform`): hand-typed transform: tz=-0.10000000000000001
 - **R7** `/Lights/Streetlight_001/reverse2` (`reverse`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R15** `/Lights/Streetlight_001/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.49584527313709259 0.37418854236602783 1 0.2520773634314537 0.20507246255874634
+- **R15** `/Lights/Streetlight_001/extrude1` (`groupcreate`): group by bounding box with typed size/centre: 0.53046488761901855 0.13094604015350342 1 3.2275732755661011 1.2017168402671814 
 - **R1** `/Lights/Streetlight_001/transform1` (`xform`): hand-typed transform: scale=0.92200000000000004
+- **R15** `/Connectors/Connector_002/group3` (`groupcreate`): group by bounding box with typed size/centre: 1 0.022104173898696899 1 0 0.015318945050239563 0
 - **R1** `/Connectors/Connector_002/transform7` (`xform`): hand-typed transform: ty=-0.0073744319379329681
+- **R15** `/Connectors/Connector_002/top_ext_edges` (`groupcreate`): group by bounding box with typed size/centre: 0.14959932863712311 0.026783391833305359 1 0 0.12084654346108437 0
+- **R15** `/Connectors/Connector_002/bot_ext_edges` (`groupcreate`): group by bounding box with typed size/centre: 0.14959932863712311 0.029905157163739204 1 0 -0.023439117707312107 0
 - **R7** `/Connectors/Connector_002/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Connectors/Connector_002/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Connectors/Connector_003/attribwrangle1` (`attribwrangle`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Connectors/Connector_003/attribwrangle2` (`attribwrangle`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R15** `/Connectors/Connector_003/group1` (`groupcreate`): group by bounding box with typed size/centre: 3.8471813201904297 1.3969413638114929 2.9949129819869995 0.00072920322418212891 
+- **R15** `/Connectors/Connector_003/group2` (`groupcreate`): group by bounding box with typed size/centre: 3.8471813201904297 1.3969413638114929 2.9949129819869995 0.00072920322418212891 
 - **R1** `/Connectors/Connector_003/transform2` (`xform`): hand-typed transform: ty=0.94228857755661011, scale=0.40000000000000002
 - **R1** `/Connectors/Connector_003/transform3` (`xform`): hand-typed transform: ty=0.77500003576278687, sy=0.63545760596936007
 - **R1** `/Connectors/Connector_003/transform4` (`xform`): hand-typed transform: rz=6.2000000000000002
 - **R7** `/Connectors/Connector_003/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R10** `/Connectors/Connector_003/transform5` (`xform`): fused literal in `r`: `-ch("../transform4/rz")9`
 - **R1** `/Connectors/Connector_003/transform6` (`xform`): hand-typed transform: scale=0.621
 - **R1** `/Connectors/Connector_003/transform7` (`xform`): hand-typed transform: ty=-0.089999999999999997, scale=0.29999999999999999
 - **R7** `/Connectors/Connector_003/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R15** `/Connectors/Connector_003/group3` (`groupcreate`): group by bounding box with typed size/centre: 0.41439110040664673 0.3460039496421814 1 -0.013716191053390503 0.326998025178909
 - **R1** `/Connectors/Connector_003/transform11` (`xform`): hand-typed transform: sy=0.82999999999999996
 - **R1** `/Connectors/Connector_003/transform12` (`xform`): hand-typed transform: scale=0.10000000000000001
 - **R7** `/Connectors/Connector_003/pt_0` (`groupcreate`): small literal index selection `basegroup` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Connectors/Connector_003/pt_1` (`groupcreate`): small literal index selection `basegroup` = `1` (holds only while upstream topology is fixed)
+- **R15** `/Connectors/Connector_001/group3` (`groupcreate`): group by bounding box with typed size/centre: 1 0.022104173898696899 1 0 0.015318945050239563 0
 - **R1** `/Connectors/Connector_001/transform7` (`xform`): hand-typed transform: ty=-0.0073744319379329681
+- **R15** `/Connectors/Connector_001/top_ext_edges` (`groupcreate`): group by bounding box with typed size/centre: 0.14959932863712311 0.026783391833305359 1 0 0.12084654346108437 0
+- **R15** `/Connectors/Connector_001/bot_ext_edges` (`groupcreate`): group by bounding box with typed size/centre: 0.14959932863712311 0.029905157163739204 1 0 -0.023439117707312107 0
 - **R7** `/Connectors/Connector_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Connectors/Connector_001/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R15** `/Connectors/Connector_001/group1` (`groupcreate`): group by bounding box with typed size/centre: 1 0.014467198401689529 1 0 0.001214468851685524 0
 - **R2** `/Connectors/Connector_004/curve4` (`curve`): hand-drawn Curve SOP coords `3,0,0 3,0.3,0 3,0.6,0 3.2,0.9,0 3.4,1.1,0 3.7,1.2,0 3.9,1.2,0 4,1.2,0 4,1.1,0 4,1.1,0 4,1.1,0 `
 - **R2** `/Connectors/Connector_004/curve5` (`curve`): hand-drawn Curve SOP coords `4,1.1,0 4,0.9,0 4,0.7,0 4,0.5,0 4,0.3,0 4,0.1,0 4,0,0 `
 - **R1** `/Connectors/Connector_004/transform13` (`xform`): hand-typed transform: tx=-0.27651667594909668
-- **R1** `/Connectors/Connector_004/transform2` (`xform`): hand-typed transform: scale=0
 - **R7** _[dead branch]_ `/Connectors/Connector_006/delete1` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Connectors/Connector_006/delete2` (`delete`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/Connectors/Connector_006/transform1` (`xform`): hand-typed transform: rx=1.0172706538146484e-05, ry=-67.420000000000002, rz=-1.033108929699345e-05
@@ -183,7 +198,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/Connectors/Connector_006/transform8` (`xform`): hand-typed transform: sy=0.41499999999999998
 - **R1** _[dead branch]_ `/Connectors/Connector_006/transform10` (`xform`): hand-typed transform: ty=-0.30000001192092896
 - **R7** _[dead branch]_ `/Connectors/Connector_006/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `0 1` (holds only while upstream topology is fixed)
+- **R15** _[dead branch]_ `/Connectors/Connector_006/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.89521336555480957 2.8999048471450806 2.0507005453109741 3.0409661531448364 -0.
 - **R1** _[dead branch]_ `/Connectors/Connector_006/transform11` (`xform`): hand-typed transform: scale=1.2
+- **R15** _[dead branch]_ `/Connectors/Connector_006/group2` (`groupcreate`): group by bounding box with typed size/centre: 0.56997895240783691 2.8999048471450806 2.0507005453109741 2.215010404586792 0 0.
 - **R1** _[dead branch]_ `/Connectors/Connector_006/transform12` (`xform`): hand-typed transform: scale=0.88
 - **R1** `/Connectors/Connector_006/transform13` (`xform`): hand-typed transform: tx=2.7227387428283691
 - **R7** _[dead branch]_ `/Connectors/Connector_006/polyextrude9` (`polyextrude::2.0`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
@@ -205,22 +222,27 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R9** _[dead branch]_ `/ut_pole_strap_001/box1` (`box`): `size` references `../../../../strap_lngth`, which climbs above the asset root
 - **R9** _[dead branch]_ `/ut_pole_strap_001/transform5` (`xform`): `t` references `../../../../strap_lngth`, which climbs above the asset root
 - **R9** _[dead branch]_ `/Connectors/Connector_006/switch1` (`switch`): `input` references `../../../../uv_layout_on`, which climbs above the asset root
+- **R11** `/Lights/Streetlight_001` (`subnet`): no Output node and the display flag is on `transform2`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/Connectors/Connector_004` (`subnet`): no Output node and the display flag is on `merge1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/Connectors/Connector_006` (`subnet`): no Output node and the display flag is on `transform13`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/Brackets/Bracket_002` (`subnet`): no Output node and the display flag is on `transform2`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (16)
+## INFO (17)
 
 - **I1** `/Lights/Streetlight_001/object_merge1` (`object_merge`): object merge from `../OUT1`
 - **I1** `/Lights/Streetlight_001/object_merge2` (`object_merge`): object merge from `../OUT2`
-- **R1** `/Lights/Streetlight_001/transform2` (`xform`): orientation constant: ry=-90
-- **R1** `/Connectors/Connector_002/transform1` (`xform`): orientation constant: rx=90
-- **R1** `/Connectors/Connector_003/transform10` (`xform`): orientation constant: ry=90
-- **R1** `/Connectors/Connector_003/transform12` (`xform`): orientation constant: rx=90, rz=-90
-- **R1** `/Connectors/Connector_001/transform1` (`xform`): orientation constant: rx=90
-- **R1** _[dead branch]_ `/Connectors/Connector_006/subnet1/transform2` (`xform`): orientation constant: ry=90
-- **R1** _[dead branch]_ `/Connectors/Connector_006/transform2` (`xform`): orientation constant: ry=90, rz=180
-- **R1** _[dead branch]_ `/Connectors/Connector_006/transform6` (`xform`): orientation constant: ry=180
+- **R1** `/Lights/Streetlight_001/transform2` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/Connectors/Connector_002/transform1` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/Connectors/Connector_003/transform10` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/Connectors/Connector_003/transform12` (`xform`): orientation / collapse constant: rx=90, rz=-90
+- **R1** `/Connectors/Connector_001/transform1` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/Connectors/Connector_004/transform2` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **R1** _[dead branch]_ `/Connectors/Connector_006/subnet1/transform2` (`xform`): orientation / collapse constant: ry=90
+- **R1** _[dead branch]_ `/Connectors/Connector_006/transform2` (`xform`): orientation / collapse constant: ry=90, rz=180
+- **R1** _[dead branch]_ `/Connectors/Connector_006/transform6` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Connectors/Connector_006/object_merge1` (`object_merge`): object merge from `../../Connectors/Connector_004/OUT`
-- **R1** _[dead branch]_ `/Connectors/Connector_006/transform16` (`xform`): orientation constant: ry=-90
-- **R1** `/Connectors/Connector_005/subnet1/transform2` (`xform`): orientation constant: ry=90
-- **R1** `/Connectors/Connector_005/transform2` (`xform`): orientation constant: ry=90, rz=180
-- **R1** `/Connectors/Connector_005/transform4` (`xform`): orientation constant: rx=90
-- **R1** `/Brackets/Bracket_002/transform3` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/Connectors/Connector_006/transform16` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/Connectors/Connector_005/subnet1/transform2` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/Connectors/Connector_005/transform2` (`xform`): orientation / collapse constant: ry=90, rz=180
+- **R1** `/Connectors/Connector_005/transform4` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/Brackets/Bracket_002/transform3` (`xform`): orientation / collapse constant: ry=-90

@@ -12,6 +12,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | INFO | I1 | 57 |
 | INFO | R1 | 4 |
 | REVIEW | R1 | 7 |
+| REVIEW | R11 | 3 |
+| REVIEW | R14 | 1 |
 | REVIEW | R2 | 1 |
 | REVIEW | R7 | 16 |
 
@@ -25,12 +27,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H1** `/CreateGuardRailCurve/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H5** `/SideRailsCurves/connect_and_partition1` (`AOD::connect_and_partition::1.0`): non-AB namespaced type (AOD)
 
-## REVIEW (24)
+## REVIEW (28)
 
 - **R1** `/CreateGuardRails/transform12` (`xform`): hand-typed transform: sx=-1
 - **R7** _[dead branch]_ `/StreetCurves/delete1` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R7** `/StreetCurves/delete2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/StreetCurves/transform1` (`xform`): hand-typed transform: ty=1
+- **R14** _[dead branch]_ `/CreateRoad/rop_fbx1` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/desert/FAB_desert_road_temp_v003.fbx`
 - **R7** `/CreateRoad/create_bridge1/subnet1/left_bridge_curve1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/CreateRoad/create_bridge1/subnet1/right_bridge_curve1` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R7** `/CreateRoad/create_bridge1/subnet1/left_bottom_railing` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
@@ -51,6 +54,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R2** `/CreateGuardRailCurve/curve1` (`curve`): hand-drawn Curve SOP coords `0.7,0,0 1,0,0 1,-0.3,0 1,-0.6,0 0.7,-0.8,0 0.7,-1.1,0 0.7,-1.4,0 1,-1.7,0 1,-2,0 1,-2.3,0 0.7,-2.6,0 0.7,-2.9,0 0.7,-3.3`
 - **R7** `/CreateGuardRailCurve/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R1** `/CreateGuardRailCurve/transform4` (`xform`): hand-typed transform: ty=-0.13, scale=0.14000000000000001
+- **R11** `/CreateGuardRails/siderail0` (`subnet`): no Output node and the display flag is on `delete4`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/CreateSidePosts/subnet17` (`subnet`): no Output node and the display flag is on `attribwrangle1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/CreatePostPart` (`subnet`): no Output node and the display flag is on `subnet1`, which feeds other nodes - the network returns it and bypasses what follows
 
 ## INFO (61)
 
@@ -77,7 +83,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CreateSidePosts/object_merge7` (`object_merge`): object merge from `../../SidePostPartOut`
 - **I1** `/CreateSidePosts/object_merge16` (`object_merge`): object merge from `../../CreateGuardRails/SIDE_RAIL_01`
 - **I1** `/CreateSidePosts/object_merge17` (`object_merge`): object merge from `../SUPPORT_CURVE_OUT_01`
-- **R1** `/CreateSidePosts/transform6` (`xform`): orientation constant: ry=180
+- **R1** `/CreateSidePosts/transform6` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/CreateSidePosts/object_merge18` (`object_merge`): object merge from `../../CreateGuardRails/SIDE_RAIL_02`
 - **I1** `/CreateSidePosts/object_merge19` (`object_merge`): object merge from `../SUPPORT_CURVE_OUT_02`
 - **I1** `/CreateSidePosts/object_merge20` (`object_merge`): object merge from `../../CreateGuardRails/SIDE_RAIL_03`
@@ -88,7 +94,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CreateSidePosts/object_merge29` (`object_merge`): object merge from `../RAIL_SUPPORT_02`
 - **I1** `/CreateSidePosts/object_merge30` (`object_merge`): object merge from `../RAIL_SUPPORT_03`
 - **I1** `/CreateSidePosts/object_merge31` (`object_merge`): object merge from `../RAIL_SUPPORT_04`
-- **R1** `/CreateSidePosts/transform9` (`xform`): orientation constant: ry=180
+- **R1** `/CreateSidePosts/transform9` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/StreetCurves/object_merge1` (`object_merge`): object merge from `../../CreateRoad/OUT_NURBS_ROAD`
 - **I1** `/CreateRoad/object_merge1` (`object_merge`): object merge from `../../MASTER_CURVE`
 - **I1** `/CreateRoad/object_merge2` (`object_merge`): object merge from `../ROAD_PROJECT_OUT1`
@@ -104,7 +110,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/curveAnalysis/object_merge5` (`object_merge`): object merge from `../../TerrainIn`
 - **I1** `/curveAnalysis/object_merge6` (`object_merge`): object merge from `../../TerrainIn`
 - **I1** `/CreateUtilityPoles/create_utility_pole_instances/object_merge4` (`object_merge`): object merge from `../../../CreateRoad/OUT_EDGE_CURVES`
-- **R1** `/CreateUtilityPoles/create_utility_pole_instances/transform2` (`xform`): orientation constant: rx=90
+- **R1** `/CreateUtilityPoles/create_utility_pole_instances/transform2` (`xform`): orientation / collapse constant: rx=90
 - **I1** `/CreateUtilityPoles/create_wires/object_merge5` (`object_merge`): object merge from `../../UT_POLE_IN`
 - **I1** `/CreateUtilityPoles/create_wires/number_of_instances` (`object_merge`): object merge from `../../create_utility_pole_instances/add1`
 - **I1** `/CreateUtilityPoles/final_geo/object_merge1` (`object_merge`): object merge from `../../UT_POLE_IN`
@@ -112,6 +118,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/object_merge1` (`object_merge`): object merge from `../RoadOut`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../GuardRailsOut`
 - **I1** `/object_merge3` (`object_merge`): object merge from `../SidePostsOut`
-- **R1** `/CreatePostPart/subnet1/transform2` (`xform`): orientation constant: ry=90
+- **R1** `/CreatePostPart/subnet1/transform2` (`xform`): orientation / collapse constant: ry=90
 - **I1** `/SideRailsCurves/object_merge3` (`object_merge`): object merge from `../../StreetCurves/OUTER_LINE_OUT`
 - **I1** `/object_merge4` (`object_merge`): object merge from `../UtilityPolesOut`

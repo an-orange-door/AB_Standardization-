@@ -7,6 +7,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | FAIL | H3 | 6 |
+| INFO | I2 | 1 |
 | REVIEW | R7 | 1 |
 
 ## FAIL (6)
@@ -21,3 +22,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 ## REVIEW (1)
 
 - **R7** `/RoofAntenna_01/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+
+## INFO (1)
+
+- **I2** `(interface)` (`DialogScript`): 4 interface parm(s) no node references: MaterialStyle, PropTypeToolMode, uv_layout_on, light_map_uvs

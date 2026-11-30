@@ -11,9 +11,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H3 | 271 |
 | FAIL | H5 | 1 |
 | INFO | I1 | 23 |
-| INFO | R1 | 2 |
-| REVIEW | R1 | 54 |
+| INFO | R1 | 4 |
+| REVIEW | R1 | 52 |
+| REVIEW | R11 | 4 |
+| REVIEW | R14 | 2 |
+| REVIEW | R15 | 9 |
 | REVIEW | R2 | 6 |
+| REVIEW | R6 | 2 |
 | REVIEW | R7 | 63 |
 | REVIEW | R9 | 10 |
 
@@ -514,7 +518,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** _[dead branch]_ `/blast10` (`blast`): literal component list in `group` = `26-29 38 42-44 48-49 56-61 68-71 78-95 2060-2755`
 - **H3** _[dead branch]_ `/blast11` (`blast`): literal component list in `group` = `26-29 38 42-44 48-49 56-61 68-71 78-95 2060-2755`
 
-## REVIEW (133)
+## REVIEW (148)
 
 - **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `15 21` (holds only while upstream topology is fixed)
 - **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `12 14` (holds only while upstream topology is fixed)
@@ -527,12 +531,15 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast6` (`blast`): small literal index selection `group` = `152 154` (holds only while upstream topology is fixed)
 - **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `73` (holds only while upstream topology is fixed)
 - **R7** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/blast2` (`blast`): small literal index selection `group` = `4 22` (holds only while upstream topology is fixed)
-- **R1** `/CL_CreateModule_001/CL_CreateGroundFloor/CreateAttachPts1/transform5` (`xform`): hand-typed transform: scale=0
 - **R7** `/CL_CreateModule_001/CL_CreateMidFloor/edit3` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** `/CL_CreateModule_001/CL_CreateMidFloor/transform2` (`xform`): hand-typed transform: tx=2.2000000000000002
 - **R1** `/CL_CreateModule_001/CL_CreateMidFloor/transform3` (`xform`): hand-typed transform: tx=5
+- **R14** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/clas/mf/CL_MF_001_base_master_v001/CL_MF_001_base_master_v001.bgeo.sc`
+- **R6** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-1`
 - **R1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1/transform1` (`xform`): hand-typed transform: ty=6
 - **R7** `/CL_CreateModule_001/CL_CreateMidFloor/blast4` (`blast`): small literal index selection `group` = `19 27` (holds only while upstream topology is fixed)
+- **R14** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/clas/mf/CL_MF_001_base_master_v001/CL_MF_001_base_master_v001.bgeo.sc`
+- **R6** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/file1` (`file`): time-dependent expression in `index`: `$FF-1`
 - **R1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/transform1` (`xform`): hand-typed transform: ty=6
 - **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `38 48` (holds only while upstream topology is fixed)
 - **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/subnet1/blast3` (`blast`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
@@ -543,11 +550,14 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/edit2` (`edit`): small literal index selection `group` = `106` (holds only while upstream topology is fixed)
 - **R1** `/CL_CreateModule_001/CL_CreateTopFloor/transform4` (`xform`): hand-typed transform: sz=-1
 - **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=1.3999999761581421, ty=5.75, scale=2.0099999999999998
+- **R15** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/group1` (`groupcreate`): group by bounding box with typed size/centre: 1.7999999523162842 1.4871597290039062 1 1.3999999761581421 5.0564203262329102 0
+- **R15** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/subnet1/group2` (`groupcreate`): group by bounding box with typed size/centre: 4.2765533924102783 6.2781085968017578 1 1.6382766962051392 2.6390542984008789 0
 - **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform1` (`xform`): hand-typed transform: tz=-0.10000000000000001
 - **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform2` (`xform`): hand-typed transform: tx=1.1000000238418579, ty=5.75
+- **R15** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/group1` (`groupcreate`): group by bounding box with typed size/centre: 2.3903293609619141 1.4771404266357422 1 0.59516465663909912 5.0114297866821289 0
 - **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform3` (`xform`): hand-typed transform: tx=1.3999999761581421, ty=6.1500000953674316
+- **R15** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/group3` (`groupcreate`): group by bounding box with typed size/centre: 2.1780108213424683 1.267608642578125 1 1.2413819432258606 5.1338043212890625 0
 - **R1** `/CL_CreateModule_001/CL_CreateTopFloor/subnet2/transform4` (`xform`): hand-typed transform: tz=-0.20000000000000001
-- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/transform8` (`xform`): hand-typed transform: scale=0
 - **R1** `/CL_CreateModule_001/copy2` (`copyxform`): hand-typed transform: tx=10
 - **R1** _[dead branch]_ `/CL_CreateModule_001/transform3` (`xform`): hand-typed transform: tx=3.8928736448287964, ty=0.57162666320800781, tz=-0.17731714248657227, px=1.0000001192092896, py=6.5500001907348633, pz=0.31499999761581421
 - **R7** `/CL_CreateModule_002/main_tile_create/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `15 21` (holds only while upstream topology is fixed)
@@ -615,6 +625,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/CL_CreateModule_003/subnet1/CreateDoorTrim/copy5` (`copyxform`): hand-typed transform: px=2.5, py=2.5
 - **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/transform8` (`xform`): hand-typed transform: tx=2.5, tz=0.10000000000000001
 - **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/transform1` (`xform`): hand-typed transform: tx=2.5, ty=5
+- **R15** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/group1` (`groupcreate`): group by bounding box with typed size/centre: 8.2498435974121094 5.25 1 3.6249217987060547 2.125 0
+- **R15** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/group2` (`groupcreate`): group by bounding box with typed size/centre: 3.2999999999999998 3.2999999999999998 3.2999999999999998 2.5 5 0
+- **R15** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_02/group3` (`groupcreate`): group by bounding box with typed size/centre: 3.2999999999999998 3.2999999999999998 1.6046040058135986 2.5 5 -0.84769797325134
 - **R2** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/curve2` (`curve`): hand-drawn Curve SOP coords `2.25,5,0 2.15,6,0 2.85,6,0 2.75,5,0 `
 - **R2** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/curve3` (`curve`): hand-drawn Curve SOP coords `1.625,5.025,0 1.475,5.475,0 0.025,5.475,0 0.025,5.025,0 `
 - **R2** `/CL_CreateModule_003/subnet1/CreateDoorTrim/top_trim_01/curve4` (`curve`): hand-drawn Curve SOP coords `1.675,5.025,0 2.2,5.025,0 2.1,5.975,0 0.025,5.975,0 0.025,5.525,0 1.5,5.525,0 1.675,5.025,0 `
@@ -627,8 +640,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/CL_CreateModule_003/subnet1/CreateWallBase/polyextrude14` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
 - **R7** `/CL_CreateModule_003/subnet1/CreateWallBase/blast2` (`blast`): small literal index selection `group` = `9` (holds only while upstream topology is fixed)
 - **R1** `/CL_CreateModule_003/subnet1/CreateWallBase/transform1` (`xform`): hand-typed transform: tx=5, ty=5
+- **R15** `/CL_CreateModule_003/subnet1/CreateWallBase/group1` (`groupcreate`): group by bounding box with typed size/centre: 5.0746607780456543 1.6613237857818604 9.2999999523162842 5.1876513957977295 3.91
 - **R1** `/CL_CreateModule_003/subnet1/transform2` (`xform`): hand-typed transform: tx=10
 - **R1** `/CL_CreateModule_003/subnet1/transform3` (`xform`): hand-typed transform: tx=10
+- **R15** `/CL_CreateModule_003/subnet1/group2` (`groupcreate`): group by bounding box with typed size/centre: 7.5 2 22.686674118041992 15 0.5 -5.3433370590209961
 - **R1** `/CL_CreateModule_003/subnet2/transform1` (`xform`): hand-typed transform: tx=-10
 - **R1** `/CL_CreateModule_003/subnet4/transform2` (`xform`): hand-typed transform: tx=10
 - **R1** _[dead branch]_ `/transform3` (`xform`): hand-typed transform: tx=0.25
@@ -649,13 +664,19 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R9** `/CL_CreateModule_002/CreateTopFloor/pilasters_HR/switch1` (`switch`): `input` references `../../../../../../uv_layout_on`, which climbs above the asset root
 - **R9** _[dead branch]_ `/CL_CreateModule_003/subnet1/CreateWallBase/switch2` (`switch`): `input` references `../../../../../../uv_layout_on`, which climbs above the asset root
 - **R9** _[dead branch]_ `/CL_CreateModule_003/subnet1/switch1` (`switch`): `input` references `../../../../../vis_ub`, which climbs above the asset root
+- **R11** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/make_window` (`subnet`): no Output node and the display flag is on `delete2`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/CL_CreateModule_003/subnet1` (`subnet`): no Output node and the display flag is on `merge2`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/CL_CreateModule_003/subnet1/CreateDoorTrim` (`subnet`): no Output node and the display flag is on `transform8`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/CL_CreateModule_003/subnet1/CreateWallBase` (`subnet`): no Output node and the display flag is on `uvunwrap1`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (25)
+## INFO (27)
 
 - **I1** `/CL_CreateModule_001/CL_CreateGroundFloor/ModuleOut/subnet2/subnet1/subnet2/subnet1/object_merge3` (`object_merge`): object merge from `../../../../../../../../GroundFloorModuleOut`
+- **R1** `/CL_CreateModule_001/CL_CreateGroundFloor/CreateAttachPts1/transform5` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/clas/mf/CL_MF_001_base_master_v001/CL_MF_001_base_master_v001.bgeo.sc`
 - **I1** `/CL_CreateModule_001/CL_CreateMidFloor/subnet3/subnet2/file1` (`file`): File SOP reads `$JOB/bgeo/arch/clas/mf/CL_MF_001_base_master_v001/CL_MF_001_base_master_v001.bgeo.sc`
 - **I1** `/CL_CreateModule_001/CL_CreateTopFloor/object_merge1` (`object_merge`): object merge from `../../../TopFloorModuleOut`
+- **R1** `/CL_CreateModule_001/CL_CreateTopFloor/transform8` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** _[dead branch]_ `/CL_CreateModule_001/object_merge2` (`object_merge`): object merge from `../GroundFloorOut`
 - **I1** _[dead branch]_ `/CL_CreateModule_001/object_merge3` (`object_merge`): object merge from `../MidFloorOut`
 - **I1** _[dead branch]_ `/CL_CreateModule_001/object_merge4` (`object_merge`): object merge from `../TopFloorOut`
@@ -675,5 +696,5 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CL_CreateModule_002/object_merge3` (`object_merge`): object merge from `../TopFloorOut1`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../Module_002`
 - **I1** `/object_merge3` (`object_merge`): object merge from `../Module_003`
-- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/corner_create/transform5` (`xform`): orientation constant: ry=90
-- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/transform4` (`xform`): orientation constant: ry=90
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/corner_create/transform5` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/CL_CreateModule_003/subnet1/CreateDoorTrim/side_construct/transform4` (`xform`): orientation / collapse constant: ry=90

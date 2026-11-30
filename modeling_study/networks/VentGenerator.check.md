@@ -7,6 +7,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 15 |
+| INFO | I2 | 1 |
 | INFO | R1 | 1 |
 | REVIEW | R1 | 4 |
 | REVIEW | R7 | 3 |
@@ -21,10 +22,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/SquareVents/subnet1/TopMovePts` (`groupcreate`): small literal index selection `basegroup` = `2 3` (holds only while upstream topology is fixed)
 - **R1** `/SquareVents/subnet1/transform2` (`xform`): hand-typed transform: tz=-0.034
 
-## INFO (16)
+## INFO (17)
 
 - **I1** `/object_merge1` (`object_merge`): object merge from `../RoundVentsOut`
-- **R1** `/DesignedVents/Vent_01/copy1` (`copyxform`): orientation constant: rz=90
+- **R1** `/DesignedVents/Vent_01/copy1` (`copyxform`): orientation / collapse constant: rz=90
 - **I1** `/DesignedVents/object_merge1` (`object_merge`): object merge from `../VentOut_01`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../SquareVentsOut`
 - **I1** `/RoundVents/Vent_RoundWithFans/object_merge1` (`object_merge`): object merge from `../GridBaseOut`
@@ -39,3 +40,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/SquareVents/subnet1/object_merge5` (`object_merge`): object merge from `../ConerBoltsOut`
 - **I1** `/SquareVents/object_merge1` (`object_merge`): object merge from `../VentOut_01`
 - **I1** `/object_merge3` (`object_merge`): object merge from `../DesignedVentsOut`
+- **I2** `(interface)` (`DialogScript`): 5 interface parm(s) no node references: AddWasher, WasherThickness, WasherResolution, BoltHeight, BoltResolution

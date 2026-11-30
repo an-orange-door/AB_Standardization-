@@ -6,17 +6,19 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 106 |
+| FAIL | H1 | 107 |
 | FAIL | H2 | 6 |
 | FAIL | H3 | 120 |
 | INFO | I1 | 9 |
-| INFO | R1 | 7 |
+| INFO | R1 | 8 |
 | REVIEW | R1 | 84 |
+| REVIEW | R11 | 1 |
+| REVIEW | R15 | 1 |
 | REVIEW | R2 | 2 |
 | REVIEW | R3 | 2 |
 | REVIEW | R7 | 21 |
 
-## FAIL (232)
+## FAIL (233)
 
 - **H1** `/CreateRivets/Rivet_002/edit2` (`edit`): hand-edit node type
 - **H1** `/CreateRivets/Rivet_002/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
@@ -250,8 +252,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/CreateLocks/Lock_001/polybevel9` (`polybevel::3.0`): literal component list in `group` = `p12-11 p14-13`
 - **H3** `/CreateLocks/Lock_001/polybevel10` (`polybevel::3.0`): literal component list in `group` = `p2-3 p0-1 p6-7 p4-5`
 - **H3** `/CreateLocks/Lock_001/polybevel11` (`polybevel::3.0`): literal component list in `group` = `p5-4 p11-5 p10-6 p7-6`
+- **H1** `/CreateLocks/Lock_001/curve1` (`curve::2.0`): hand-drawn Curve SOP: point positions are stored in the node (savedstashgeo)
 
-## REVIEW (109)
+## REVIEW (111)
 
 - **R3** `/CreateNutsBoltsWashers/tube1` (`tube`): family `rad` part-expression, part-literal: rad[0]=1
 - **R1** `/CreateRivets/Rivet_001/transform1` (`xform`): hand-typed transform: tz=0.2, scale=0.94
@@ -267,7 +270,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/CreateRivets/Rivet_003/transform3` (`xform`): hand-typed transform: tz=0.10217107832431793, scale=3
 - **R1** `/CreateRivets/Rivet_003/transform4` (`xform`): hand-typed transform: tz=0.32777805626392365, sx=2.707905080173423, sy=2.707905080173423, sz=2.707905080173423, scale=2
 - **R1** `/CreateRivets/Rivet_003/transform5` (`xform`): hand-typed transform: sx=2.707905080173423, sy=2.707905080173423, sz=2.707905080173423, scale=3.78
-- **R1** `/CreateRivets/Rivet_003/transform6` (`xform`): hand-typed transform: tz=0.2662714272737503, scale=0
+- **R1** `/CreateRivets/Rivet_003/transform6` (`xform`): hand-typed transform: tz=0.2662714272737503
 - **R1** `/CreateRivets/Rivet_003/transform7` (`xform`): hand-typed transform: tz=0.2662714272737503, scale=2
 - **R1** `/CreateRivets/Rivet_003/transform9` (`xform`): hand-typed transform: rz=20
 - **R1** `/CreateRivets/cross_metal_001/copy3` (`copyxform`): hand-typed transform: px=3
@@ -347,6 +350,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/Hinges/HingeFancy_001/CreateHinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `19870` (holds only while upstream topology is fixed)
 - **R2** `/Hinges/HingeFancy_002/curve1` (`curve`): hand-drawn Curve SOP coords `-0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.6,0.075,0 0.6,0.175,0 0.55,0.225,0 0.45,0.175,0 0.4,0.15,`
 - **R7** `/Hinges/HingeFancy_002/edit1` (`edit`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R15** `/Hinges/HingeFancy_002/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.9937432110309601 0.01930294930934906 1 0.0031283944845199585 0.072338260710239
 - **R7** `/Hinges/HingeFancy_002/blast1` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
 - **R7** `/Hinges/HingeFancy_002/edit3` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** `/Hinges/transform1` (`xform`): hand-typed transform: scale=0.6
@@ -362,22 +366,24 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/CreateLocks/Lock_001/blast1` (`blast`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
 - **R1** `/CreateLocks/Lock_001/transform13` (`xform`): hand-typed transform: sy=1.32, sz=0.977, scale=0.6
 - **R1** `/CreateLocks/Lock_001/transform3` (`xform`): hand-typed transform: scale=0.1
+- **R11** `/CreateRivets/Rivet_002` (`subnet`): no Output node and the display flag is on `transform8`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (16)
+## INFO (17)
 
-- **R1** `/CreateNutsBoltsWashers/xform8` (`xform`): orientation constant: rx=90
-- **R1** `/CreateNutsBoltsWashers/transform4` (`xform`): orientation constant: rz=90
+- **R1** `/CreateNutsBoltsWashers/xform8` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/CreateNutsBoltsWashers/transform4` (`xform`): orientation / collapse constant: rz=90
 - **I1** `/CreateRivets/object_merge1` (`object_merge`): object merge from `../RivetOut_001`
+- **R1** `/CreateRivets/Rivet_003/transform6` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/CreateRivets/object_merge2` (`object_merge`): object merge from `../RivetOut_002`
 - **I1** `/CreateRivets/object_merge3` (`object_merge`): object merge from `../RivetOut_003`
-- **R1** `/CreateRivets/cross_metal_001/copy3` (`copyxform`): orientation constant: rz=90
+- **R1** `/CreateRivets/cross_metal_001/copy3` (`copyxform`): orientation / collapse constant: rz=90
 - **I1** `/CreateRivets/object_merge4` (`object_merge`): object merge from `../RivetOut_004`
 - **I1** `/object_merge1` (`object_merge`): object merge from `../NutsBoltsWashersOut`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../RivetsOut`
-- **R1** _[dead branch]_ `/cross_metal_001/copy3` (`copyxform`): orientation constant: rz=90
-- **R1** _[dead branch]_ `/CROSS_METAL_001/copy3` (`copyxform`): orientation constant: rz=90
+- **R1** _[dead branch]_ `/cross_metal_001/copy3` (`copyxform`): orientation / collapse constant: rz=90
+- **R1** _[dead branch]_ `/CROSS_METAL_001/copy3` (`copyxform`): orientation / collapse constant: rz=90
 - **I1** `/Hinges/HingeFancy_001/CreateRivets/object_merge1` (`object_merge`): object merge from `../../../../CreateRivets/RivetOut_002`
-- **R1** `/Hinges/HingeFancy_001/transform1` (`xform`): orientation constant: rz=180
-- **R1** `/CreateLocks/Lock_001/transform12` (`xform`): orientation constant: ry=-90
+- **R1** `/Hinges/HingeFancy_001/transform1` (`xform`): orientation / collapse constant: rz=180
+- **R1** `/CreateLocks/Lock_001/transform12` (`xform`): orientation / collapse constant: ry=-90
 - **I1** `/object_merge3` (`object_merge`): object merge from `../LockOuts`
 - **I1** `/object_merge4` (`object_merge`): object merge from `../HingesOut`

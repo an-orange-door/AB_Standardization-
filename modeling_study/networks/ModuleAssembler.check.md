@@ -7,18 +7,18 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 3 |
-| REVIEW | R1 | 3 |
+| INFO | R1 | 3 |
 | REVIEW | R2 | 1 |
 
-## REVIEW (4)
+## REVIEW (1)
 
 - **R2** `/add1` (`add`): family `pt` part-expression, part-literal: pt1[0]=120, pt2[2]=145
-- **R1** `/transform2` (`xform`): hand-typed transform: scale=0
-- **R1** `/transform4` (`xform`): hand-typed transform: scale=0
-- **R1** `/transform7` (`xform`): hand-typed transform: scale=0
 
-## INFO (3)
+## INFO (6)
 
 - **I1** `/object_merge1` (`object_merge`): object merge from `../GF_IN`
+- **R1** `/transform2` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **R1** `/transform4` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/object_merge2` (`object_merge`): object merge from `../MF_IN`
 - **I1** `/object_merge3` (`object_merge`): object merge from `../TF_IN`
+- **R1** `/transform7` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)

@@ -8,17 +8,22 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 |---|---|---|
 | FAIL | H5 | 1 |
 | INFO | I1 | 35 |
+| INFO | I2 | 1 |
 | INFO | R1 | 1 |
 | REVIEW | R1 | 6 |
+| REVIEW | R10 | 1 |
+| REVIEW | R12 | 1 |
 | REVIEW | R3 | 3 |
 | REVIEW | R7 | 7 |
+| REVIEW | R9 | 3 |
 
 ## FAIL (1)
 
 - **H5** `/measure_curvature1` (`labs::measure_curvature::3.0`): non-AB namespaced type (labs)
 
-## REVIEW (16)
+## REVIEW (21)
 
+- **R10** `/MetalExtrusionProfiles/add1` (`add`): fused literal in `pt1`: `ch("../CONTROL/ExtrusionThickness")0000000000000001`
 - **R3** `/grid1` (`grid`): family `size` part-expression, part-literal: size[1]=3
 - **R1** `/transform9` (`xform`): hand-typed transform: scale=0.8
 - **R7** `/delete1` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
@@ -35,10 +40,14 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/delete33` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** `/transform38` (`xform`): hand-typed transform: tx=-0.01
 - **R3** `/MainSupportCleanUp/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R9** `/transform7` (`xform`): `t` references node `/polywire1`, which does not exist - evaluates to 0
+- **R9** `/transform11` (`xform`): `t` references node `/polywire1`, which does not exist - evaluates to 0
+- **R9** `/transform13` (`xform`): `t` references node `/polywire1`, which does not exist - evaluates to 0
+- **R12** `/MetalExtrusionProfiles/switch1` (`switch`): menu `PlatformMetalSyle` has 2 entries but this Switch has 1 inputs
 
-## INFO (36)
+## INFO (37)
 
-- **R1** `/MetalExtrusionProfiles/transform2` (`xform`): orientation constant: rx=90
+- **R1** `/MetalExtrusionProfiles/transform2` (`xform`): orientation / collapse constant: rx=90
 - **I1** `/BillboardSignIn2` (`object_merge`): object merge from `../BillboardSignOut1`
 - **I1** `/BackVerticalSupportsIn` (`object_merge`): object merge from `../BackVerticalSupportsOut`
 - **I1** `/BackHorizontalSupportsIn` (`object_merge`): object merge from `../BackHorizontalSupportsOut`
@@ -74,3 +83,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/HorizontalSupportAttatchIN` (`object_merge`): object merge from `../HorizontalSupportAttatchOut`
 - **I1** `/UpperSupportSupportBracketIn` (`object_merge`): object merge from `../UpperSupportSupportBracketOut`
 - **I1** `/UpperReturnIn` (`object_merge`): object merge from `../UpperReturnOut`
+- **I2** `(interface)` (`DialogScript`): 2 interface parm(s) no node references: SupportBevelsShape, WeldLineDiv

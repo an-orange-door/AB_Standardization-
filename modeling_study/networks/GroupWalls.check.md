@@ -6,3 +6,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
+| REVIEW | R11 | 1 |
+
+## REVIEW (1)
+
+- **R11** `/` (`AB::GroupWalls::2.0`): no Output node and the display flag is on `y2`, which feeds other nodes - the network returns it and bypasses what follows

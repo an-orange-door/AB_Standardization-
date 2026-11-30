@@ -10,9 +10,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H2 | 1 |
 | FAIL | H3 | 6 |
 | INFO | I1 | 17 |
+| INFO | I2 | 1 |
 | INFO | R1 | 1 |
 | REVIEW | R1 | 7 |
+| REVIEW | R11 | 1 |
+| REVIEW | R14 | 2 |
 | REVIEW | R3 | 1 |
+| REVIEW | R6 | 1 |
 | REVIEW | R7 | 6 |
 
 ## FAIL (9)
@@ -27,7 +31,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** _[dead branch]_ `/WallMod_003/EdgeConn` (`groupcreate`): literal component list in `basegroup` = `p619-605-660-661-662-663-659-657-658-656-654-655-628 p641-628 p620-606-674-673 p672-705-706-673 p669-670-671-672 p668-675-676-669 p640-664-665-666-667-668 p640-653`
 - **H2** _[dead branch]_ `/WallMod_003/stash1` (`stash`): stash SOP (stored geometry)
 
-## REVIEW (14)
+## REVIEW (18)
 
 - **R1** `/FT_Style_02/transform3` (`xform`): hand-typed transform: ty=-20
 - **R7** _[dead branch]_ `/FT_Style_02/delete19` (`delete`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
@@ -43,8 +47,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R3** _[dead branch]_ `/FT_Style_01/CreateBuilding_01/Building_002/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
 - **R7** _[dead branch]_ `/FT_Style_01/CreateBuilding_01/Building_002/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R7** `/FT_Style_01/CreateBuilding_01/Building_001/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R14** _[dead branch]_ `/WallMod_003/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/SC_Bld_tile_001.bgeo.sc`
+- **R6** _[dead branch]_ `/WallMod_003/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/WallMod_003/SC_BldTile_001` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/buildingTiles/$OS/$OS.fbx`
+- **R11** _[dead branch]_ `/WallMod_003` (`subnet`): no Output node and the display flag is on `OUT`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (18)
+## INFO (19)
 
 - **I1** `/FT_Style_02/object_merge3` (`object_merge`): object merge from `../OutWallsPrep`
 - **I1** `/FT_Style_02/object_merge4` (`object_merge`): object merge from `../OutToRoofs`
@@ -63,4 +71,5 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/object_merge2` (`object_merge`): object merge from `../OutFT_Style_02`
 - **I1** `/object_merge3` (`object_merge`): object merge from `../OutFT_Style_01`
 - **I1** _[dead branch]_ `/WallMod_003/file1` (`file`): File SOP reads `$JOB/bgeo/SC_Bld_tile_001.bgeo.sc`
-- **R1** _[dead branch]_ `/WallMod_003/transform6` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/WallMod_003/transform6` (`xform`): orientation / collapse constant: ry=-90
+- **I2** `(interface)` (`DialogScript`): 1 interface parm(s) no node references: RoofModuleSize

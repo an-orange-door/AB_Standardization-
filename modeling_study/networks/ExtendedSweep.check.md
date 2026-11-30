@@ -6,21 +6,16 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 2 |
 | INFO | I1 | 10 |
+| INFO | I2 | 1 |
 | REVIEW | R1 | 2 |
-
-## FAIL (2)
-
-- **H1** _[dead branch]_ `/create_end_caps/uvtransform2` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H1** `/create_main_sweep/uvtransform1` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 
 ## REVIEW (2)
 
 - **R1** `/xform4` (`xform`): hand-typed transform: ty=1
 - **R1** `/create_end_caps/transform5` (`xform`): hand-typed transform: ty=1
 
-## INFO (10)
+## INFO (11)
 
 - **I1** `/PROFILE_CURVE_IN_1` (`object_merge`): object merge from `../PROFILE_CURVE_OUT`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../SWEEP_CURVE_OUT`
@@ -32,3 +27,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/create_main_sweep/SWEEP_CURVE_IN_4` (`object_merge`): object merge from `../../BBONE_CURVE_OUT`
 - **I1** `/create_main_sweep/object_merge3` (`object_merge`): object merge from `../../process_sweep_curve/SWEEP_CURVE_FINAL`
 - **I1** `/process_sweep_curve/PROFILE_CURVE_IN_2` (`object_merge`): object merge from `../../PROFILE_CURVE_OUT`
+- **I2** `(interface)` (`DialogScript`): 1 interface parm(s) no node references: cluv

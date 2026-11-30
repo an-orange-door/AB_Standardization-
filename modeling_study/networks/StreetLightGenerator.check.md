@@ -9,8 +9,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H1 | 50 |
 | FAIL | H3 | 53 |
 | INFO | I1 | 36 |
-| INFO | R1 | 10 |
-| REVIEW | R1 | 60 |
+| INFO | I2 | 1 |
+| INFO | R1 | 17 |
+| REVIEW | R1 | 55 |
+| REVIEW | R10 | 3 |
+| REVIEW | R12 | 1 |
+| REVIEW | R15 | 4 |
 | REVIEW | R2 | 7 |
 | REVIEW | R7 | 81 |
 | REVIEW | R9 | 4 |
@@ -121,7 +125,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H1** `/Streetlight_004/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** `/Streetlight_004/LightMoveGroup` (`groupcreate`): literal component list in `basegroup` = `46-63 66-255 267-289 305-327 332-354 359-381 386-408 419-441 516-538 551-573 586-608 633-655 1030-1031 1033-1076 1080 1083 1085-1151 1156-1178 1180-1187 1189 1191-1205 1207-1214 1216 1218-1232`
 
-## REVIEW (152)
+## REVIEW (155)
 
 - **R2** `/Streetlight_001/subnet1/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,1.4,-0.2 0,1.4,0.2 0,1.6,0.2 0,1.6,-0.2 `
 - **R7** `/Streetlight_001/subnet1/subnet2/subnet1/polybevel1` (`polybevel::2.0`): small literal index selection `group` = `2 3` (holds only while upstream topology is fixed)
@@ -142,15 +146,14 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/Streetlight_001/subnet2/edit6` (`edit`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
 - **R7** `/Streetlight_001/subnet2/edit7` (`edit`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
 - **R7** `/Streetlight_001/reverse2` (`reverse`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R15** `/Streetlight_001/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.4958452731370926 0.37418854236602783 1 0.2520773634314537 0.20507246255874634 
 - **R1** `/Streetlight_001/transform4` (`xform`): hand-typed transform: scale=0.8
-- **R1** `/Streetlight_001/transform6` (`xform`): hand-typed transform: scale=0
 - **R7** `/Streetlight_001/delete6` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** `/Streetlight_001/transform7` (`xform`): hand-typed transform: scale=1.2
 - **R1** `/Streetlight_001/transform8` (`xform`): hand-typed transform: ty=0.05
 - **R1** `/Streetlight_001/transform9` (`xform`): hand-typed transform: scale=0.9
 - **R1** `/Streetlight_001/transform10` (`xform`): hand-typed transform: ty=0.05, scale=1.5
 - **R1** `/Streetlight_001/transform11` (`xform`): hand-typed transform: ty=0.08485488891601545, scale=0.79
-- **R1** `/Streetlight_001/transform12` (`xform`): hand-typed transform: scale=0
 - **R1** `/Streetlight_001/transform13` (`xform`): hand-typed transform: ty=-0.0417610090225935, tz=-0.030443578958511353
 - **R1** `/Streetlight_001/transform14` (`xform`): hand-typed transform: scale=1.2
 - **R1** `/Streetlight_001/transform15` (`xform`): hand-typed transform: ty=-0.05, scale=1.08
@@ -163,6 +166,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/Streetlight_001/delete9` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Streetlight_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R1** `/Streetlight_001/subnet4/subnet3/copy1` (`copyxform`): hand-typed transform: tz=-0.1
+- **R15** `/Streetlight_001/subnet4/extrude1` (`groupcreate`): group by bounding box with typed size/centre: 0.5304648876190186 0.13094604015350342 1 3.227573275566101 1.2017168402671814 0
 - **R1** `/Streetlight_001/subnet4/transform1` (`xform`): hand-typed transform: scale=0.922
 - **R7** `/StopLight_01/delete17` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R1** `/StopLight_01/transform8` (`xform`): hand-typed transform: scale=0.5
@@ -178,9 +182,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/Streetlight_003/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R1** `/CreateStopLightBase/transform1` (`xform`): hand-typed transform: tz=0.2
 - **R1** `/CreateStopLightBase/transform3` (`xform`): hand-typed transform: scale=0.94
-- **R1** `/CreateStopLightBase/transform4` (`xform`): hand-typed transform: tz=-0.128, sz=0
+- **R1** `/CreateStopLightBase/transform4` (`xform`): hand-typed transform: tz=-0.128
 - **R1** `/CreateStopLightBase/transform5` (`xform`): hand-typed transform: tz=0.02, scale=0.9
-- **R1** `/CreateStopLightBase/transform6` (`xform`): hand-typed transform: tz=0.02, scale=0
+- **R1** `/CreateStopLightBase/transform6` (`xform`): hand-typed transform: tz=0.02
 - **R7** `/CreateStopLightBase/delete14` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R1** `/CreateStopLightBase/transform9` (`xform`): hand-typed transform: rx=22, scale=2
 - **R1** `/CreateStopLightBase/transform10` (`xform`): hand-typed transform: tz=0.2
@@ -193,6 +197,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/light_a_assembly/subnet2/delete5` (`delete`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
 - **R7** `/light_a_assembly/subnet2/delete6` (`delete`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
 - **R1** `/light_a_assembly/subnet2/transform1` (`xform`): hand-typed transform: ty=-1
+- **R10** `/light_c_assembly/circle2` (`circle`): fused literal in `scale`: `ch("../circle1/scale")0000000000000001`
 - **R1** `/light_c_assembly/transform3` (`xform`): hand-typed transform: ry=45
 - **R7** `/light_c_assembly/subnet1/delete3` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/light_c_assembly/subnet1/delete4` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
@@ -212,6 +217,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/light_c_assembly/transform10` (`xform`): hand-typed transform: ty=1.3829817473888397
 - **R1** `/light_c_assembly/transform11` (`xform`): hand-typed transform: ty=0.8545798063278198
 - **R1** `/light_c_assembly/transform12` (`xform`): hand-typed transform: tx=0.036
+- **R10** `/light_b_assembly/circle2` (`circle`): fused literal in `scale`: `ch("../circle1/scale")0000000000000001`
 - **R1** `/light_b_assembly/transform1` (`xform`): hand-typed transform: ry=45
 - **R1** `/light_b_assembly/transform3` (`xform`): hand-typed transform: scale=0.8
 - **R7** _[dead branch]_ `/create_street_light_a/polyextrude13` (`polyextrude::2.0`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
@@ -228,7 +234,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R2** `/CreateLightStem_01/add1` (`add`): family `pt` part-expression, part-literal: pt2[0]=0.05, pt4[0]=0.02
 - **R1** `/CreateLightStem_01/transform1` (`xform`): hand-typed transform: ry=45
 - **R1** `/cross_button_create/transform1` (`xform`): hand-typed transform: scale=0.827
-- **R1** `/cross_button_create/transform2` (`xform`): hand-typed transform: scale=0
 - **R2** `/Streetlight_004/subnet1/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,1.4,-0.2 0,1.4,0.2 0,1.6,0.2 0,1.6,-0.2 `
 - **R7** `/Streetlight_004/subnet1/subnet2/subnet1/polybevel1` (`polybevel::2.0`): small literal index selection `group` = `2 3` (holds only while upstream topology is fixed)
 - **R1** `/Streetlight_004/subnet1/subnet2/subnet1/transform3` (`xform`): hand-typed transform: tx=2.6000001430511475, ty=-0.1
@@ -248,6 +253,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/Streetlight_004/subnet2/edit6` (`edit`): small literal index selection `group` = `21` (holds only while upstream topology is fixed)
 - **R7** `/Streetlight_004/subnet2/edit7` (`edit`): small literal index selection `group` = `56` (holds only while upstream topology is fixed)
 - **R7** `/Streetlight_004/reverse2` (`reverse`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R15** `/Streetlight_004/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.4958452731370926 0.37418854236602783 1 0.2520773634314537 0.20507246255874634 
 - **R1** `/Streetlight_004/transform4` (`xform`): hand-typed transform: scale=0.8
 - **R7** `/Streetlight_004/delete6` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** `/Streetlight_004/transform7` (`xform`): hand-typed transform: scale=1.2
@@ -255,7 +261,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/Streetlight_004/transform9` (`xform`): hand-typed transform: scale=0.9
 - **R1** `/Streetlight_004/transform10` (`xform`): hand-typed transform: ty=0.05, scale=1.5
 - **R1** `/Streetlight_004/transform11` (`xform`): hand-typed transform: ty=0.08485488891601545, scale=0.79
-- **R1** `/Streetlight_004/transform12` (`xform`): hand-typed transform: scale=0
 - **R1** `/Streetlight_004/transform13` (`xform`): hand-typed transform: ty=-0.0417610090225935, tz=-0.030443578958511353
 - **R1** `/Streetlight_004/transform14` (`xform`): hand-typed transform: scale=1.2
 - **R1** `/Streetlight_004/transform15` (`xform`): hand-typed transform: ty=-0.05, scale=1.08
@@ -268,22 +273,26 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/Streetlight_004/delete9` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Streetlight_004/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R1** `/Streetlight_004/subnet4/subnet3/copy1` (`copyxform`): hand-typed transform: tz=-0.1
+- **R15** `/Streetlight_004/subnet4/extrude1` (`groupcreate`): group by bounding box with typed size/centre: 0.5304648876190186 0.13094604015350342 1 3.227573275566101 1.2017168402671814 0
 - **R1** `/Streetlight_004/subnet4/transform1` (`xform`): hand-typed transform: scale=0.922
+- **R10** `/Streetlight_004/edit1` (`edit`): fused literal in `t`: `ch("../../SL_LightLength")6495361328`
 - **R1** `/Streetlight_004/transform22` (`xform`): hand-typed transform: ty=0.662
-- **R1** `/Streetlight_004/CreatePointAttrs/transform6` (`xform`): hand-typed transform: scale=0
 - **R9** `/Streetlight_001/circle3` (`circle`): `angle` references `beginangle` on `/Streetlight_001/circle2`, which has no such parm - evaluates to 0
 - **R9** `/Streetlight_001/circle3` (`circle`): `angle` references `endangle` on `/Streetlight_001/circle2`, which has no such parm - evaluates to 0
 - **R9** `/Streetlight_004/circle3` (`circle`): `angle` references `beginangle` on `/Streetlight_004/circle2`, which has no such parm - evaluates to 0
 - **R9** `/Streetlight_004/circle3` (`circle`): `angle` references `endangle` on `/Streetlight_004/circle2`, which has no such parm - evaluates to 0
+- **R12** _[dead branch]_ `/street_light_choice/switch6` (`switch`): menu `StreetLightStyle` has 4 entries but this Switch has 3 inputs
 
-## INFO (46)
+## INFO (54)
 
 - **I1** `/Streetlight_001/object_merge1` (`object_merge`): object merge from `../MainPoleToCarve`
 - **I1** `/Streetlight_001/object_merge2` (`object_merge`): object merge from `../StreetLightLightOut`
-- **R1** `/Streetlight_001/transform2` (`xform`): orientation constant: ry=-90
-- **R1** `/Streetlight_001/transform5` (`xform`): orientation constant: ry=-90
+- **R1** `/Streetlight_001/transform2` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/Streetlight_001/transform5` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/Streetlight_001/transform6` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/Streetlight_001/SrtreetLightArmAttatch1` (`object_merge`): object merge from `../SrtreetLightArmAttatch`
 - **I1** `/Streetlight_001/SrtreetLightArmAttatch2` (`object_merge`): object merge from `../StreetLightArmOut`
+- **R1** `/Streetlight_001/transform12` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/Streetlight_001/object_merge3` (`object_merge`): object merge from `../MainPoleOut`
 - **I1** `/Streetlight_001/object_merge4` (`object_merge`): object merge from `../PoleBaseOut`
 - **I1** `/StopLight_01/object_merge1` (`object_merge`): object merge from `../../CreateStopLightBase/BaseLightOut`
@@ -294,21 +303,24 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/subnet3/object_merge10` (`object_merge`): object merge from `../../SignOut_01`
 - **I1** `/subnet3/object_merge11` (`object_merge`): object merge from `../../SIGN_OUT_02`
 - **I1** `/Streetlight_002/object_merge1` (`object_merge`): object merge from `../../LIGHT_STEM_OUT`
-- **R1** `/Streetlight_002/transform1` (`xform`): orientation constant: rx=90
+- **R1** `/Streetlight_002/transform1` (`xform`): orientation / collapse constant: rx=90
 - **I1** `/Streetlight_003/object_merge1` (`object_merge`): object merge from `../../LIGHT_STEM_OUT`
+- **R1** `/CreateStopLightBase/transform4` (`xform`): orientation / collapse constant: sz=0 (collapse/flatten)
+- **R1** `/CreateStopLightBase/transform6` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/light_a_assembly/object_merge11` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_A_BASE`
 - **I1** `/light_a_assembly/object_merge12` (`object_merge`): object merge from `../../StopLightOut_03`
 - **I1** `/light_a_assembly/subnet1/object_merge1` (`object_merge`): object merge from `../../../WALK_01`
 - **I1** `/light_a_assembly/subnet2/object_merge1` (`object_merge`): object merge from `../../../CROSS_BUTTON`
 - **I1** `/light_c_assembly/object_merge8` (`object_merge`): object merge from `../../StopLightOut_02`
-- **R1** `/light_c_assembly/transform5` (`xform`): orientation constant: ry=-90
-- **R1** `/light_c_assembly/transform6` (`xform`): orientation constant: ry=90
+- **R1** `/light_c_assembly/transform5` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/light_c_assembly/transform6` (`xform`): orientation / collapse constant: ry=90
 - **I1** `/light_c_assembly/object_merge1` (`object_merge`): object merge from `../../WALK_01`
 - **I1** `/light_c_assembly/object_merge2` (`object_merge`): object merge from `../../CROSS_BUTTON`
-- **R1** `/light_c_assembly/transform7` (`xform`): orientation constant: ry=-90
+- **R1** `/light_c_assembly/transform7` (`xform`): orientation / collapse constant: ry=-90
 - **I1** `/light_b_assembly/object_merge1` (`object_merge`): object merge from `../../StopLightOut_02`
-- **R1** `/light_b_assembly/transform4` (`xform`): orientation constant: ry=90
+- **R1** `/light_b_assembly/transform4` (`xform`): orientation / collapse constant: ry=90
 - **I1** `/subnet2/object_merge13` (`object_merge`): object merge from `../LIGHT_POLE_OUT`
+- **R1** `/cross_button_create/transform2` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** _[dead branch]_ `/traffic_light_choice/object_merge2` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_A`
 - **I1** _[dead branch]_ `/traffic_light_choice/object_merge3` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_B`
 - **I1** _[dead branch]_ `/traffic_light_choice/object_merge4` (`object_merge`): object merge from `../../TRAFFIC_LIGHT_C`
@@ -317,10 +329,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** _[dead branch]_ `/street_light_choice/object_merge7` (`object_merge`): object merge from `../../StreetlightOut_003`
 - **I1** `/Streetlight_004/object_merge1` (`object_merge`): object merge from `../MainPoleToCarve`
 - **I1** `/Streetlight_004/object_merge2` (`object_merge`): object merge from `../StreetLightLightOut`
-- **R1** `/Streetlight_004/transform2` (`xform`): orientation constant: ry=-90
-- **R1** `/Streetlight_004/transform5` (`xform`): orientation constant: ry=-90
+- **R1** `/Streetlight_004/transform2` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/Streetlight_004/transform5` (`xform`): orientation / collapse constant: ry=-90
 - **I1** `/Streetlight_004/SrtreetLightArmAttatch1` (`object_merge`): object merge from `../SrtreetLightArmAttatch`
 - **I1** `/Streetlight_004/SrtreetLightArmAttatch2` (`object_merge`): object merge from `../StreetLightArmOut`
+- **R1** `/Streetlight_004/transform12` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/Streetlight_004/object_merge3` (`object_merge`): object merge from `../MainPoleOut`
 - **I1** `/Streetlight_004/object_merge4` (`object_merge`): object merge from `../PoleBaseOut`
-- **R1** `/Streetlight_004/transform1` (`xform`): orientation constant: ry=180
+- **R1** `/Streetlight_004/transform1` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/Streetlight_004/CreatePointAttrs/transform6` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **I2** `(interface)` (`DialogScript`): 15 interface parm(s) no node references: WorkMode, MaterialStyle, light2_adj_Z4, light2_adj_y4, add_sign1_corner_bev2, sign1_filletshape2, sgn2_sizeX3, sgn1_sizeY3, sgn1_sizeZ3, add_sign1_corner_bev3, sign1_corner_bevel_amt3, sign1_filletshape3, sign1_border_amt3, base_top_inset2, light2_adj_z

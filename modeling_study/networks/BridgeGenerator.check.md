@@ -9,8 +9,11 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H3 | 6 |
 | FAIL | H5 | 1 |
 | INFO | I1 | 43 |
-| INFO | R1 | 1 |
+| INFO | I2 | 1 |
+| INFO | R1 | 2 |
 | REVIEW | R1 | 31 |
+| REVIEW | R10 | 1 |
+| REVIEW | R12 | 2 |
 | REVIEW | R3 | 1 |
 | REVIEW | R7 | 51 |
 
@@ -24,7 +27,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/CreateCableArch/CreateMainSupport/deatil_base/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p13-12-23-22-21-20-19-18-17-16-15-14-13`
 - **H3** `/CreateCableArch/CreateInnerCables/movPts` (`groupcreate`): literal component list in `basegroup` = `1 3 5 7`
 
-## REVIEW (83)
+## REVIEW (86)
 
 - **R1** `/CreateStraightTruss/xform_SUPPORT_HEIGHT_BOTTOM` (`xform`): hand-typed transform: ty=-5
 - **R7** `/CreateStraightTruss/left_bridge_curve1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
@@ -44,6 +47,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/CreateArched/subnet1/xform_end_points1` (`xform`): hand-typed transform: sz=0.99980000000000002
 - **R1** `/CreateArched/subnet1/xform_top_points1` (`xform`): hand-typed transform: ty=-0.10000000000000001
 - **R7** `/CreateArched/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R10** `/CreateArched/subnet2/CreateCrossSupports/xform_end_primitive` (`xform`): fused literal in `t`: `-ch("../../ProcessVerticalPosts/polyextrude14/translatez")1`
 - **R1** `/CreateArched/subnet2/CreateCrossSupports/transform1` (`xform`): hand-typed transform: sz=1.1000000000000001
 - **R7** `/CreateArched/subnet2/CreateVerticalSupportLines/left_bridge_curve2` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/CreateArched/subnet2/CreateVerticalSupportLines/right_bridge_curve2` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
@@ -90,7 +94,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/CreateCableArch/CreateInnerCables/transform8` (`xform`): hand-typed transform: scale=0.5
 - **R7** `/CreateCableArch/CreateInnerCables/delete14` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** `/CreateCableArch/CreateInnerCables/transform9` (`xform`): hand-typed transform: scale=1.2
-- **R1** `/CreateCableArch/CreateInnerCables/transform12` (`xform`): hand-typed transform: ty=30, sx=0
+- **R1** `/CreateCableArch/CreateInnerCables/transform12` (`xform`): hand-typed transform: ty=30
 - **R1** `/CreateCableArch/CreateInnerCables/transform13` (`xform`): hand-typed transform: sx=1.2, sz=1.2
 - **R1** `/create_tied_arch_bridge/tied_arch_bridge_inv_ucurve_height1` (`xform`): hand-typed transform: ty=90
 - **R1** `/create_tied_arch_bridge/tied_arch_bridge_y_location1` (`xform`): hand-typed transform: ty=-20
@@ -109,14 +113,16 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/create_tied_arch_bridge/xform_bottom_points` (`xform`): hand-typed transform: ty=-1
 - **R1** `/create_tied_arch_bridge/xform_bottom_points2` (`xform`): hand-typed transform: ty=-0.59999999999999998
 - **R1** `/create_tied_arch_bridge/xform_top_points4` (`xform`): hand-typed transform: ty=-0.5
+- **R12** `/CreateArched/switch1` (`switch`): menu `BR_MaterialStyle` has 3 entries but this Switch has 2 inputs
+- **R12** `/CreateBridgeRoad/switch1` (`switch`): menu `BR_MaterialStyle` has 3 entries but this Switch has 2 inputs
 
-## INFO (44)
+## INFO (46)
 
 - **I1** `/CreateStraightTruss/object_merge1` (`object_merge`): object merge from `../../ROAD_IN`
 - **I1** `/CreateArched/object_merge12` (`object_merge`): object merge from `../LARGE_ARCH_OUT`
 - **I1** `/CreateArched/object_merge13` (`object_merge`): object merge from `../SMALL_ARCH_OUT`
 - **I1** `/CreateArched/object_merge14` (`object_merge`): object merge from `../subnet2/ARCH_VERTICAL_SUPPORT_OUT`
-- **I1** _[dead branch]_ `/CreateArched/object_merge3` (`object_merge`): object merge from `../subnet3/ARCH_BOOLEAN_REFERENCE`
+- **I1** `/CreateArched/object_merge3` (`object_merge`): object merge from `../subnet3/ARCH_BOOLEAN_REFERENCE`
 - **I1** `/CreateArched/subnet1/object_merge6` (`object_merge`): object merge from `../../subnet2/CreateVerticalSupportLines/ARCH_CURVE_IN`
 - **I1** `/CreateArched/subnet1/object_merge7` (`object_merge`): object merge from `../TRUSSED_ARCH_IN`
 - **I1** `/CreateArched/subnet1/object_merge8` (`object_merge`): object merge from `../object_merge7`
@@ -129,7 +135,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CreateArched/subnet3/object_merge2` (`object_merge`): object merge from `../../subnet2/CreateVerticalSupportLines/ARCH_CURVE_IN`
 - **I1** _[dead branch]_ `/create_stayed_cable_bridge/object_merge4` (`object_merge`): object merge from `../BRIDGE_TOWER_OUT`
 - **I1** _[dead branch]_ `/create_stayed_cable_bridge/object_merge5` (`object_merge`): object merge from `../ALL_CABLES_OUT`
-- **R1** _[dead branch]_ `/create_stayed_cable_bridge/transform1` (`xform`): orientation constant: rx=90
+- **R1** _[dead branch]_ `/create_stayed_cable_bridge/transform1` (`xform`): orientation / collapse constant: rx=90
 - **I1** _[dead branch]_ `/create_stayed_cable_bridge/object_merge1` (`object_merge`): object merge from `../ROAD_IN`
 - **I1** _[dead branch]_ `/create_stayed_cable_bridge/object_merge6` (`object_merge`): object merge from `../../ROAD_IN`
 - **I1** `/CreateCableArch/CreateMainSupport/object_merge7` (`object_merge`): object merge from `../../CreateInnerCables/SUPPORT_CURVES_OUT`
@@ -140,8 +146,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CreateCableArch/CreateMainSupport/object_merge3` (`object_merge`): object merge from `../BR_MAIN_SUPP_BASE_OUT`
 - **I1** `/CreateCableArch/CreateInnerCables/object_merge1` (`object_merge`): object merge from `../BRIDGE_SUPP_CURVES`
 - **I1** `/CreateCableArch/CreateInnerCables/object_merge4` (`object_merge`): object merge from `../ROAD_TOP_OUT`
+- **R1** `/CreateCableArch/CreateInnerCables/transform12` (`xform`): orientation / collapse constant: sx=0 (collapse/flatten)
 - **I1** `/CreateCableArch/CreateInnerCables/object_merge5` (`object_merge`): object merge from `../ROAD_CURVES_OUT`
-- **I1** _[dead branch]_ `/CreateCableArch/CreateInnerCables/object_merge6` (`object_merge`): object merge from `../../../ROAD_IN`
+- **I1** `/CreateCableArch/CreateInnerCables/object_merge6` (`object_merge`): object merge from `../../../ROAD_IN`
 - **I1** `/object_merge1` (`object_merge`): object merge from `../BRIDGE_SUPPORT_OUT`
 - **I1** `/CreateBridgeRoad/object_merge2` (`object_merge`): object merge from `../../ROAD_IN`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../ROAD_OUT`
@@ -154,5 +161,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/create_tied_arch_bridge/object_merge17` (`object_merge`): object merge from `../SOLID_TIED_ARCH_IN`
 - **I1** `/create_tied_arch_bridge/object_merge18` (`object_merge`): object merge from `../SOILD_TIED_ARCH_OUT1`
 - **I1** `/create_tied_arch_bridge/object_merge19` (`object_merge`): object merge from `../TRUSSED_ARCH_BOOL_REF`
-- **I1** _[dead branch]_ `/create_tied_arch_bridge/object_merge21` (`object_merge`): object merge from `../SOLID_TIED_ARCH_NO_CROSS_OUT1`
+- **I1** `/create_tied_arch_bridge/object_merge21` (`object_merge`): object merge from `../SOLID_TIED_ARCH_NO_CROSS_OUT1`
 - **I1** `/create_tied_arch_bridge/object_merge1` (`object_merge`): object merge from `../../ROAD_IN`
+- **I2** `(interface)` (`DialogScript`): 1 interface parm(s) no node references: BR_LightmapsOn

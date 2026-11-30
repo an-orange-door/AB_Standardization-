@@ -6,3 +6,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
+| INFO | I2 | 1 |
+
+## INFO (1)
+
+- **I2** `(interface)` (`DialogScript`): 6 interface parm(s) no node references: InfoName, InfoShape, InfoTexture, InfoSizeSource, InfoWarning, InfoAspect

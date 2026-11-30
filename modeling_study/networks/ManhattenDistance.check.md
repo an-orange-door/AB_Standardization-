@@ -6,8 +6,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| REVIEW | R6 | 1 |
+| REVIEW | R6 | 3 |
 
-## REVIEW (1)
+## REVIEW (3)
 
 - **R6** `/carve2` (`carve`): keyframed channel `domainu2` (2 segments)
+- **R6** `/timeshift1` (`timeshift`): time-dependent expression in `frame`: `$F-ch("Shift")`
+- **R6** `/timeshift1` (`timeshift`): time-dependent expression in `time`: `$T`

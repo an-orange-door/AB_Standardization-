@@ -19,6 +19,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## INFO (3)
 
-- **R1** `/Ladder_02/transform1` (`xform`): orientation constant: ry=90
+- **R1** `/Ladder_02/transform1` (`xform`): orientation / collapse constant: ry=90
 - **I1** `/Ladder_02/object_merge1` (`object_merge`): object merge from `../LadderOut`
-- **R1** `/Ladder_02/transform9` (`xform`): orientation constant: ry=180
+- **R1** `/Ladder_02/transform9` (`xform`): orientation / collapse constant: ry=180

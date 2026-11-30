@@ -11,12 +11,18 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H3 | 24 |
 | FAIL | H5 | 1 |
 | INFO | I1 | 35 |
-| INFO | R1 | 17 |
-| REVIEW | R1 | 42 |
+| INFO | I2 | 1 |
+| INFO | R1 | 21 |
+| REVIEW | R1 | 39 |
+| REVIEW | R11 | 2 |
+| REVIEW | R12 | 2 |
+| REVIEW | R15 | 1 |
 | REVIEW | R2 | 12 |
 | REVIEW | R3 | 7 |
+| REVIEW | R6 | 2 |
 | REVIEW | R7 | 23 |
 | REVIEW | R8 | 54 |
+| REVIEW | R9 | 4 |
 
 ## FAIL (50)
 
@@ -71,7 +77,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** _[dead branch]_ `/CreateSideMount/subnet2/polybevel3` (`polybevel::2.0`): literal component list in `group` = `p3-7 p4-0`
 - **H3** _[dead branch]_ `/CreateSideMount/subnet2/polybevel4` (`polybevel::2.0`): literal component list in `group` = `p6-22-26-34-7-35-27-15-11-28-36-4-37-29-17-5-8-16-23-12-6 p2-21-25-33-3-32-24-14-10-31-39-0-38-30-18-1-9-19-20-13-2 p6-2 p13-12 p8-9 p1-5`
 
-## REVIEW (138)
+## REVIEW (146)
 
 - **R2** _[dead branch]_ `/CurveTypes/add1` (`add`): family `pt` part-expression, part-literal: pt5[1]=1, pt6[0]=1, pt6[1]=1, pt7[0]=1, pt10[0]=1
 - **R2** _[dead branch]_ `/CurveTypes/add3` (`add`): family `pt` part-expression, part-literal: pt1[1]=1, pt2[0]=1, pt6[0]=1, pt7[0]=1
@@ -86,6 +92,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/SignShapes/Shape_001/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R1** `/SignShapes/Shape_001/transform10` (`xform`): hand-typed transform: tz=0.001, scale=0.80000000000000004
 - **R3** `/SignShapes/Shape_001/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R6** _[dead branch]_ `/SignShapes/Circular_01/RoundGraphics` (`cop2net`): time-dependent expression in `frame`: `$F`
 - **R8** _[dead branch]_ `/SignShapes/Circular_01/RoundGraphics/shape1` (`shape`): stored COP/CHOP data: shape1.cop2
 - **R8** _[dead branch]_ `/SignShapes/Circular_01/RoundGraphics/color1` (`color`): stored COP/CHOP data: color1.cop2
 - **R8** _[dead branch]_ `/SignShapes/Circular_01/RoundGraphics/over1` (`over`): stored COP/CHOP data: over1.cop2
@@ -111,11 +118,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/CreatePoles/transform7` (`xform`): hand-typed transform: scale=1.24
 - **R1** _[dead branch]_ `/CreatePoles/transform8` (`xform`): hand-typed transform: ty=0.20000000000000001
 - **R7** _[dead branch]_ `/CreatePoles/delete1` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
-- **R1** _[dead branch]_ `/CreatePoles/transform9` (`xform`): hand-typed transform: scale=0
 - **R1** `/CreatePoles/CreateRoundPole/transform2` (`xform`): hand-typed transform: scale=1.2
 - **R1** `/CreatePoles/CreateRoundPole/transform3` (`xform`): hand-typed transform: ty=0.20000000000000001
-- **R1** `/CreatePoles/CreateRoundPole/transform4` (`xform`): hand-typed transform: scale=0
-- **R1** `/CreatePoles/CreateRoundPole/transform5` (`xform`): hand-typed transform: scale=0
 - **R3** _[dead branch]_ `/CreatePoles/CreateSquarePole/grid2` (`grid`): family `size` part-expression, part-literal: size[0]=0.10000000000000001
 - **R1** _[dead branch]_ `/CreatePoles/CreateSquarePole/transform1` (`xform`): hand-typed transform: scale=0.80000000000000004
 - **R1** _[dead branch]_ `/CreatePoles/CreateSquarePole/transform3` (`xform`): hand-typed transform: sy=0.94999999999999996
@@ -145,6 +149,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R2** _[dead branch]_ `/CommercialSigns/subnet1/SideMountedSigns/subnet3/curve2` (`curve`): hand-drawn Curve SOP coords `1.25,1,0 1.25,1.75,0 1.75,1.75,0 1.75,1.5,0 1.625,1.5,0 1.625,1.25,0 1.5,1.25,0 1.5,1,0 1.25,1,0 `
 - **R2** _[dead branch]_ `/CommercialSigns/subnet1/SideMountedSigns/subnet4/curve1` (`curve`): hand-drawn Curve SOP coords `-1,0,0 -0.25,0.5,0 -0.25,0.25,0 0.75,0.25,0 0.75,1.75,0 1.25,1.75,0 1.27194,-0.252815,0 -0.25,-0.25,0 -0.25,-0.5,0 -1,0,`
 - **R2** _[dead branch]_ `/CommercialSigns/subnet1/SideMountedSigns/subnet5/curve5` (`curve`): hand-drawn Curve SOP coords `0.625,2.25,0 0.625,2.375,0 0.75,2.375,0 0.75,2.5,0 1.75,2.5,0 1.75,2.375,0 1.875,2.375,0 1.875,2.25,0 0.625,2.25,0 `
+- **R15** _[dead branch]_ `/CommercialSigns/subnet1/SideMountedSigns/XformHeight_01` (`groupcreate`): group by bounding box with typed size/centre: 3.3159275054931641 2.2957448959350586 1 1.157963752746582 1.8992998600006104 0
 - **R1** _[dead branch]_ `/CommercialSigns/subnet1/SideMountedSigns/transform4` (`xform`): hand-typed transform: ty=2.1000000000000001
 - **R1** `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform2` (`xform`): hand-typed transform: ty=-0.40000000000000002
 - **R1** `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform5` (`xform`): hand-typed transform: scale=0.40000000000000002
@@ -152,6 +157,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/CommercialSigns/AssembleSidemountedSign/transform6` (`xform`): hand-typed transform: ty=-0.29999999999999999
 - **R1** `/CommercialSigns/AssembleSidemountedSign/transform8` (`xform`): hand-typed transform: ty=0.20000000000000001
 - **R1** `/CommercialSigns/AssemblePoleMountedSigns/transform2` (`xform`): hand-typed transform: scale=2
+- **R6** _[dead branch]_ `/ImageProcessing` (`cop2net`): time-dependent expression in `frame`: `$F`
 - **R8** _[dead branch]_ `/ImageProcessing/CommercialSignMaker__4_8_Metal_Galvanized_01_basecolor_png` (`file`): stored COP/CHOP data: CommercialSignMaker__4_8_Metal_Galvanized_01_basecolor_png.cop2
 - **R8** _[dead branch]_ `/ImageProcessing/geometry1` (`geometry`): stored COP/CHOP data: geometry1.cop2
 - **R8** _[dead branch]_ `/ImageProcessing/color1` (`color`): stored COP/CHOP data: color1.cop2
@@ -205,25 +211,33 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/CreateSideMount/subnet1/transform2` (`xform`): hand-typed transform: tx=-0.10000000000000001, rz=26.551296798185732, sx=100, sz=0.90000000000000002
 - **R7** `/CreateSideMount/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R1** `/CreateSideMount/subnet1/transform3` (`xform`): hand-typed transform: sy=1.3999999999999999, sz=4
-- **R1** `/CreateSideMount/subnet1/transform4` (`xform`): hand-typed transform: sy=0.84999999999999998, sz=0
+- **R1** `/CreateSideMount/subnet1/transform4` (`xform`): hand-typed transform: sy=0.84999999999999998
 - **R1** `/CreateSideMount/subnet1/transform6` (`xform`): hand-typed transform: scale=2
 - **R7** _[dead branch]_ `/CreateSideMount/subnet2/edit1` (`edit`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/CreateSideMount/subnet2/blast1` (`blast`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/CreateSideMount/subnet2/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `11 20` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/CreateSideMount/subnet2/transform8` (`xform`): hand-typed transform: tx=-0.016090776771306992
+- **R9** _[dead branch]_ `/SignShapes/Circular_01/transform2` (`xform`): `t` references node `/SignShapes/Circular_01/Control`, which does not exist - evaluates to 0
+- **R9** _[dead branch]_ `/SignShapes/InsetTopBottom/transform2` (`xform`): `t` references node `/SignShapes/InsetTopBottom/Control`, which does not exist - evaluates to 0
+- **R9** _[dead branch]_ `/CreatePoles/transform1` (`xform`): `t` references node `/CreatePoles/Control`, which does not exist - evaluates to 0
+- **R9** _[dead branch]_ `/CreatePoles/transform2` (`xform`): `scale` references node `/CreatePoles/Control`, which does not exist - evaluates to 0
+- **R11** _[dead branch]_ `/Parts` (`subnet`): no Output node and the display flag is on `LightSign_001`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/CommercialSigns/subnet1/SideMountedSigns/create_supports` (`subnet`): no Output node and the display flag is on `merge8`, which feeds other nodes - the network returns it and bypasses what follows
+- **R12** `/CommercialSigns/AssembleSidemountedSign/switch3` (`switch`): menu `SignShapeStyle` has 4 entries but this Switch has 3 inputs
+- **R12** _[dead branch]_ `/CommercialSigns/AssembleSidemountedSign/CreateUnrealMaterials/switch1` (`switch`): menu `SignShapeStyle` has 4 entries but this Switch has 3 inputs
 
-## INFO (52)
+## INFO (57)
 
-- **R1** _[dead branch]_ `/CurveTypes/xform3` (`xform`): orientation constant: rx=-90
-- **R1** _[dead branch]_ `/CurveTypes/xform5` (`xform`): orientation constant: rx=-90
-- **R1** _[dead branch]_ `/CurveTypes/xform6` (`xform`): orientation constant: rx=-90
-- **R1** _[dead branch]_ `/CurveTypes/xform7` (`xform`): orientation constant: rx=-90
-- **R1** _[dead branch]_ `/Parts/LightSign_001/transform1` (`xform`): orientation constant: ry=90
-- **R1** `/SignShapes/CreateArrows/transform4` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/CurveTypes/xform3` (`xform`): orientation / collapse constant: rx=-90
+- **R1** _[dead branch]_ `/CurveTypes/xform5` (`xform`): orientation / collapse constant: rx=-90
+- **R1** _[dead branch]_ `/CurveTypes/xform6` (`xform`): orientation / collapse constant: rx=-90
+- **R1** _[dead branch]_ `/CurveTypes/xform7` (`xform`): orientation / collapse constant: rx=-90
+- **R1** _[dead branch]_ `/Parts/LightSign_001/transform1` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/SignShapes/CreateArrows/transform4` (`xform`): orientation / collapse constant: ry=-90
 - **I1** `/SignShapes/CreateArrows/object_merge1` (`object_merge`): object merge from `../ArrowOut_01`
 - **I1** `/SignShapes/CreateArrows/object_merge2` (`object_merge`): object merge from `../ArrowOut_02`
-- **R1** `/SignShapes/CreateArrows/transform9` (`xform`): orientation constant: rx=-90, ry=90
-- **R1** `/SignShapes/Shape_001/transform11` (`xform`): orientation constant: ry=180
+- **R1** `/SignShapes/CreateArrows/transform9` (`xform`): orientation / collapse constant: rx=-90, ry=90
+- **R1** `/SignShapes/Shape_001/transform11` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/SignShapes/Shape_001/SignFacesIn1` (`object_merge`): object merge from `../SignFacesOut`
 - **I1** `/SignShapes/Shape_001/SignFacesIn2` (`object_merge`): object merge from `../CasingOut`
 - **I1** `/SignShapes/Shape_001/SignFacesIn3` (`object_merge`): object merge from `../CasingNeonOut`
@@ -232,8 +246,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/SignShapes/Shape_001/AttatchPointsIn1` (`object_merge`): object merge from `../AttatchPointsOut`
 - **I1** `/SignShapes/Shape_001/SignToCleanUpIn1` (`object_merge`): object merge from `../SignToCleanUp`
 - **I1** `/SignShapes/Shape_001/SignToCleanUpIn2` (`object_merge`): object merge from `../SignToCleanUp`
-- **I1** _[dead branch]_ `/SignShapes/Shape_001/BaseSignIn1` (`object_merge`): object merge from `../BaseSignOut`
-- **R1** `/SignShapes/Circular_01/transform13` (`xform`): orientation constant: ry=180
+- **I1** `/SignShapes/Shape_001/BaseSignIn1` (`object_merge`): object merge from `../BaseSignOut`
+- **R1** `/SignShapes/Circular_01/transform13` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/SignShapes/InsetTopBottom/SignToCleanUpIn2` (`object_merge`): object merge from `../SignToCleanUp`
 - **I1** `/SignShapes/InsetTopBottom/SignBaseIn1` (`object_merge`): object merge from `../SignBaseOut`
 - **I1** `/SignShapes/InsetTopBottom/SignBaseIn2` (`object_merge`): object merge from `../SignBaseOut`
@@ -241,16 +255,19 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/SignShapes/InsetTopBottom/SignToCleanUpIn4` (`object_merge`): object merge from `../SignToCleanUp`
 - **I1** `/SignShapes/InsetTopBottom/object_merge1` (`object_merge`): object merge from `../NeonTextMainOut`
 - **I1** `/SignShapes/InsetTopBottom/object_merge2` (`object_merge`): object merge from `../SignOut`
-- **R1** `/SignShapes/InsetTopBottom/transform14` (`xform`): orientation constant: ry=180
+- **R1** `/SignShapes/InsetTopBottom/transform14` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/SignShapes/Rectangular/AttatchPointsIn` (`object_merge`): object merge from `../AttatchPointsOut`
-- **R1** _[dead branch]_ `/CreatePoles/CreateSquarePole/transform4` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/CreatePoles/transform9` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **R1** `/CreatePoles/CreateRoundPole/transform4` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **R1** `/CreatePoles/CreateRoundPole/transform5` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **R1** _[dead branch]_ `/CreatePoles/CreateSquarePole/transform4` (`xform`): orientation / collapse constant: ry=90
 - **I1** _[dead branch]_ `/CreatePoles/CreateSquarePole/SquarePoleIn` (`object_merge`): object merge from `../SquarePoleOut`
 - **I1** _[dead branch]_ `/CreatePoles/CreateSquarePole/SquarePoleHollowIn` (`object_merge`): object merge from `../SquarePoleHollowOut`
 - **I1** _[dead branch]_ `/CreatePoles/CreateSquarePole/SquarePoleHollowIn1` (`object_merge`): object merge from `../SquarePoleHollowHoles`
 - **I1** `/CommercialSigns/AssembleSidemountedSign/MainShapeIn` (`object_merge`): object merge from `../../../SignShapes/ShapeOut_001`
 - **I1** `/CommercialSigns/AssembleSidemountedSign/AddArrow/ArrowIn` (`object_merge`): object merge from `../../../../SignShapes/ArrowOut`
-- **R1** `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform3` (`xform`): orientation constant: rx=-90, ry=180, rz=-90
-- **R1** `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform5` (`xform`): orientation constant: ry=180
+- **R1** `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform3` (`xform`): orientation / collapse constant: rx=-90, ry=180, rz=-90
+- **R1** `/CommercialSigns/AssembleSidemountedSign/AddArrow/transform5` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/CommercialSigns/AssembleSidemountedSign/MainShapeIn1` (`object_merge`): object merge from `../../../SignShapes/ShapeOut_002`
 - **I1** `/CommercialSigns/AssembleSidemountedSign/MainShapeIn2` (`object_merge`): object merge from `../../../SignShapes/ShapeOut_003`
 - **I1** `/CommercialSigns/AssembleSidemountedSign/object_merge1` (`object_merge`): object merge from `../../../SideMountOut`
@@ -260,9 +277,11 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/CommercialSigns/AssemblePoleMountedSigns/object_merge4` (`object_merge`): object merge from `../../../SignShapes/ShapeOut_003`
 - **I1** `/CommercialSigns/AssemblePoleMountedSigns/object_merge6` (`object_merge`): object merge from `../../../PoleAttachPtOut`
 - **I1** `/CommercialSigns/AssemblePoleMountedSigns/object_merge7` (`object_merge`): object merge from `../../../PoleOut`
-- **R1** `/CommercialSigns/AssemblePoleMountedSigns/transform1` (`xform`): orientation constant: rx=90
+- **R1** `/CommercialSigns/AssemblePoleMountedSigns/transform1` (`xform`): orientation / collapse constant: rx=90
 - **I1** `/CommercialSigns/AssemblePoleMountedSigns/object_merge8` (`object_merge`): object merge from `../../../SignShapes/ShapeOut_004`
-- **R1** `/CreateSideMount/subnet1/transform7` (`xform`): orientation constant: ry=90
-- **R1** _[dead branch]_ `/CreateSideMount/subnet2/transform10` (`xform`): orientation constant: ry=-90
+- **R1** `/CreateSideMount/subnet1/transform4` (`xform`): orientation / collapse constant: sz=0 (collapse/flatten)
+- **R1** `/CreateSideMount/subnet1/transform7` (`xform`): orientation / collapse constant: ry=90
+- **R1** _[dead branch]_ `/CreateSideMount/subnet2/transform10` (`xform`): orientation / collapse constant: ry=-90
 - **I1** `/Arrows/object_merge1` (`object_merge`): object merge from `../../SignShapes/ArrowOut`
-- **R1** `/Arrows/transform1` (`xform`): orientation constant: ry=90
+- **R1** `/Arrows/transform1` (`xform`): orientation / collapse constant: ry=90
+- **I2** `(interface)` (`DialogScript`): 11 interface parm(s) no node references: MaterialStyle, AddUVLayoutSepBBFront, DCCEngine, VisUVs, AddNameAndPack, PrepUSD, DelMatPaths, ColorMaterialID, ToolModeOn, PoleShape, second_angle_translater

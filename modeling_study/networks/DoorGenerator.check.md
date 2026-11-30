@@ -6,69 +6,69 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 64 |
+| FAIL | H1 | 62 |
 | FAIL | H2 | 10 |
 | FAIL | H3 | 115 |
 | INFO | I1 | 30 |
-| INFO | R1 | 4 |
-| REVIEW | R1 | 14 |
+| INFO | I2 | 1 |
+| INFO | R1 | 6 |
+| REVIEW | R1 | 12 |
 | REVIEW | R2 | 1 |
 | REVIEW | R3 | 1 |
 | REVIEW | R7 | 34 |
 
-## FAIL (189)
+## FAIL (187)
 
 - **H3** `/RollUp/blast1` (`blast`): literal component list in `group` = `1-8`
 - **H1** `/RollUp/edit1` (`edit`): hand-edit node type
 - **H1** `/RollUp/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H2** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): saved data files: edit3.data
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `132-159`
-- **H2** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): saved data files: blast2.data
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `54 161 268 375 482 589 696 803 910 1017 1124 1231 1338 1445 1552 1659 1766 1873 1980 2087 2194 2301 2408 2515 2622 2729 2836 2943 3050 3157 3264 3371 3478 3585 3692 3799 3906 4013 4120 4227 4334 4441 `
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p67-66 p0-1`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p66-67 p71-70 p75-74 p79-78 p83-82 p87-86 p91-90 p95-94 p99-98 p103-102 p107-106 p111-110 p115-114 p119-118 p123-122`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-30 32`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p35-34`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p70-71`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): literal component list in `group` = `p1-35-69-37-39-41-43-45-47-49-51-53-55-57-59-61-63-65-67-33-31-29-27-25-23-21-19-17-15-13-11-9-7-5-3-1`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `0-34`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p18-51 p0-52`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `132-159`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `65-66 95 97`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p127-126-97-68`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p123-125 p122-123 p124-122`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p113-114 p122-121-120-119-118-117-116-115-114 p113-112-111-110 p123-110 p122-123 p97-98-99-100-101-102-103-104-105-106-107-108-109-125-97 p52-53-54-55-56-57-58-59-60-61-62-63-64-65-35-36-37-38-39-40-4`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit1` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p17-97 p34-17 p98-34`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p318-238-255-319`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `385-387`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit3` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `385-387`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p97-17-34-98 p319-255-238-318`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/edit1` (`edit`): hand-edit node type
-- **H1** `/Speciality/Speciality_02/CreateArchLR/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/edit1` (`edit`): literal component list in `group` = `0 17 217 234`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p449-447-444-445 p448-446-443-442`
-- **H2** `/Speciality/Speciality_02/CreateArchLR/normal5` (`normal`): saved data files: normal5.data
-- **H3** `/Speciality/Speciality_02/CreateArchLR/seam1` (`groupcreate`): literal component list in `basegroup` = `p309-310-297-298-299-300-301-302-303-304-305-306 p233-316 p331-218 p235-332 p234-457 p448-17 p114-115-116 p117-118-119-120-121-122-123-124-125-126-127-128-129-99-100-101-102-103-104-105-106-107-108-10`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
-- **H3** `/Speciality/Speciality_02/CreateArchLR/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
-- **H1** `/Speciality/Speciality_02/CreateArchLR/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Speciality/Speciality_02/CreateArchLR/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): saved data files: edit3.data
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `132-159`
+- **H2** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): saved data files: blast2.data
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `54 161 268 375 482 589 696 803 910 1017 1124 1231 1338 1445 1552 1659 1766 1873 1980 2087 2194 2301 2408 2515 2622 2729 2836 2943 3050 3157 3264 3371 3478 3585 3692 3799 3906 4013 4120 4227 4334 4441 `
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p67-66 p0-1`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p66-67 p71-70 p75-74 p79-78 p83-82 p87-86 p91-90 p95-94 p99-98 p103-102 p107-106 p111-110 p115-114 p119-118 p123-122`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-30 32`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p35-34`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p70-71`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): literal component list in `group` = `p1-35-69-37-39-41-43-45-47-49-51-53-55-57-59-61-63-65-67-33-31-29-27-25-23-21-19-17-15-13-11-9-7-5-3-1`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `0-34`
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p18-51 p0-52`
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `132-159`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `65-66 95 97`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p127-126-97-68`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p123-125 p122-123 p124-122`
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p113-114 p122-121-120-119-118-117-116-115-114 p113-112-111-110 p123-110 p122-123 p97-98-99-100-101-102-103-104-105-106-107-108-109-125-97 p52-53-54-55-56-57-58-59-60-61-62-63-64-65-35-36-37-38-39-40-4`
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p17-97 p34-17 p98-34`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p318-238-255-319`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `385-387`
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `385-387`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p97-17-34-98 p319-255-238-318`
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/edit1` (`edit`): literal component list in `group` = `0 17 217 234`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p449-447-444-445 p448-446-443-442`
+- **H2** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/normal5` (`normal`): saved data files: normal5.data
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/seam1` (`groupcreate`): literal component list in `basegroup` = `p309-310-297-298-299-300-301-302-303-304-305-306 p233-316 p331-218 p235-332 p234-457 p448-17 p114-115-116 p117-118-119-120-121-122-123-124-125-126-127-128-129-99-100-101-102-103-104-105-106-107-108-10`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
 - **H3** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
 - **H1** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
 - **H1** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
@@ -115,7 +115,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
 - **H3** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
 - **H3** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
-- **H1** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
 - **H3** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `415 418-419 425 433-434`
 - **H1** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/polysplit2` (`polysplit::2.0`): hand-edit node type
@@ -208,27 +207,25 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateMainDoor/subnet4/blast1` (`blast`): literal component list in `group` = `212-229`
 - **H3** _[dead branch]_ `/Speciality/Speciality_02/CreateMainDoor/subnet4/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p223-224-225-226-227 p236-237-238-239-222-223 p227-228-229-230-231-232-233-234-235-236 p27-26-25-24-23 p18-13-12-11-10-27 p23-17-16-15-14-22-21-20-19-18 p227-23 p27-223 p18-236 p232-22`
 
-## REVIEW (50)
+## REVIEW (48)
 
-- **R1** `/Residential/CreateAttatchPoint/transform1` (`xform`): hand-typed transform: scale=0
-- **R1** `/Commercial/DoorSingleLight/CreateHandle/transform1` (`xform`): hand-typed transform: scale=0
 - **R2** `/RollUp/curve1` (`curve`): hand-drawn Curve SOP coords `-2,1.99,0.025 -1.975,1.99,0.025 -1.97429,1.99,0.0497759 -2.025,1.99,0.05 -2.025,1.99,-0.025 -1.975,1.99,-0.025 -1.975,1.`
 - **R7** `/RollUp/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/RollUp/blast2` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/RollUp/blast3` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
-- **R1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-0.0027780532836914063, tz=-0.3988618850708008, px=6.24647331237793, py=3, pz=10.098861694335938
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/blast4` (`blast`): small literal index selection `group` = `97` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `64 95` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit3` (`edit`): small literal index selection `group` = `160` (holds only while upstream topology is fixed)
-- **R7** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `101` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-0.0027780532836914063, tz=-0.3988618850708008, px=6.24647331237793, py=3, pz=10.098861694335938
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/blast4` (`blast`): small literal index selection `group` = `97` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `64 95` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/edit3` (`edit`): small literal index selection `group` = `160` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `101` (holds only while upstream topology is fixed)
 - **R7** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
 - **R7** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
 - **R7** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
@@ -261,7 +258,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R3** `/Speciality/Speciality_01/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
 - **R1** `/Speciality/Speciality_01/transform12` (`xform`): hand-typed transform: ty=1
 
-## INFO (34)
+## INFO (37)
 
 - **I1** `/createDoorBanks/object_merge4` (`object_merge`): object merge from `../../DOOR_OUT`
 - **I1** `/Residential/CreateInterior/CreateSingleLight/object_merge2` (`object_merge`): object merge from `../../../CreateDoorParts/OUT_DOOR_INSIDE`
@@ -273,11 +270,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/Residential/object_merge1` (`object_merge`): object merge from `../DoorFrameOut`
 - **I1** `/Residential/object_merge4` (`object_merge`): object merge from `../DoorInteriorOut`
 - **I1** `/Residential/CreateAttatchPoint/object_merge5` (`object_merge`): object merge from `../../DoorFrameOut`
+- **R1** `/Residential/CreateAttatchPoint/transform1` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/Residential/object_merge5` (`object_merge`): object merge from `../AttatchPointOut`
 - **I1** `/Commercial/DoorSingleLight/CreateInterior/object_merge2` (`object_merge`): object merge from `../../CreateDoorParts/OUT_DOOR_INSIDE`
 - **I1** `/Commercial/DoorSingleLight/object_merge1` (`object_merge`): object merge from `../DOOR_FRAME_OUT`
 - **I1** `/Commercial/DoorSingleLight/object_merge4` (`object_merge`): object merge from `../DOOR_INTERIOR`
 - **I1** `/Commercial/DoorSingleLight/CreateHandle/object_merge5` (`object_merge`): object merge from `../../DOOR_FRAME_OUT`
+- **R1** `/Commercial/DoorSingleLight/CreateHandle/transform1` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/Commercial/DoorSingleLight/object_merge6` (`object_merge`): object merge from `../DoorHandleOut`
 - **I1** `/ResidentialDoorIn` (`object_merge`): object merge from `../ResidentialDoorOut`
 - **I1** `/CommercialDoorIn` (`object_merge`): object merge from `../CommercialDoorOut`
@@ -286,14 +285,15 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/Industrial/DoorSingleLight/object_merge4` (`object_merge`): object merge from `../DOOR_INTERIOR`
 - **I1** `/IndustrialDoorIn` (`object_merge`): object merge from `../IndustrialDoorOut`
 - **I1** `/RollUpDoorIn` (`object_merge`): object merge from `../RollUpDoorOut`
-- **I1** `/Speciality/Speciality_02/object_merge2` (`object_merge`): object merge from `../ArchLROut`
-- **R1** `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/transform2` (`xform`): orientation constant: ry=180
-- **R1** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/transform2` (`xform`): orientation constant: ry=180
+- **I1** _[dead branch]_ `/Speciality/Speciality_02/object_merge2` (`object_merge`): object merge from `../ArchLROut`
+- **R1** _[dead branch]_ `/Speciality/Speciality_02/CreateArchLR/subnet1/subnet2/subnet1/transform2` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/Speciality/Speciality_02/CreateArchHR/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/transform2` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Speciality/Speciality_02/object_merge3` (`object_merge`): object merge from `../ArchHROut`
 - **I1** _[dead branch]_ `/Speciality/Speciality_02/object_merge4` (`object_merge`): object merge from `../MainDoorOutLR`
 - **I1** `/Speciality/Speciality_02/object_merge5` (`object_merge`): object merge from `../MainDoorOutHR`
-- **R1** `/Speciality/Speciality_01/transform8` (`xform`): orientation constant: rx=-90, ry=180
+- **R1** `/Speciality/Speciality_01/transform8` (`xform`): orientation / collapse constant: rx=-90, ry=180
 - **I1** `/Speciality/Speciality_01/object_merge1` (`object_merge`): object merge from `../CircleOut`
 - **I1** `/Speciality/Speciality_01/object_merge2` (`object_merge`): object merge from `../CircleOut`
-- **R1** `/Speciality/Speciality_01/transform11` (`xform`): orientation constant: rz=180
+- **R1** `/Speciality/Speciality_01/transform11` (`xform`): orientation / collapse constant: rz=180
 - **I1** `/SpeciialityIn` (`object_merge`): object merge from `../SpeciialityDoorOut`
+- **I2** `(interface)` (`DialogScript`): 4 interface parm(s) no node references: lightmaps_on, CM_DoorStyle, IN_DoorStyle, RU_DoorDepth

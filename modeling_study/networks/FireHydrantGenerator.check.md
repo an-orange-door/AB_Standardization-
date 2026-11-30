@@ -11,7 +11,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H3 | 134 |
 | FAIL | H5 | 2 |
 | INFO | I1 | 6 |
-| INFO | R1 | 13 |
+| INFO | I2 | 1 |
+| INFO | R1 | 15 |
 | REVIEW | R1 | 339 |
 | REVIEW | R3 | 2 |
 | REVIEW | R7 | 64 |
@@ -359,7 +360,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/FireHydrant_001/CreateMainStem/transform15` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
 - **R1** `/FireHydrant_001/CreateMainStem/transform16` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
 - **R1** `/FireHydrant_001/CreateMainStem/transform17` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9859135057777166, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=1.03
-- **R1** `/FireHydrant_001/CreateMainStem/transform18` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=1.000917186960578, tz=-0.008014249615371227, scale=0
+- **R1** `/FireHydrant_001/CreateMainStem/transform18` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=1.000917186960578, tz=-0.008014249615371227
 - **R1** `/FireHydrant_001/CreateMainStem/transform19` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9941924717277288, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=0.68
 - **R1** `/FireHydrant_001/CreateArm_01/transform16` (`xform`): hand-typed transform: tx=-0.27488788962364197, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
 - **R1** `/FireHydrant_001/CreateArm_01/transform17` (`xform`): hand-typed transform: tx=-0.24639791250228882, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
@@ -538,7 +539,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/Parts/subnet1/transform15` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
 - **R1** _[dead branch]_ `/Parts/subnet1/transform16` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9737023022025824, tz=-0.008014249615371227, sx=0.6518068412103472, sy=0.6518068412103472, sz=0.6518068412103472, scale=1.07
 - **R1** _[dead branch]_ `/Parts/subnet1/transform17` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9859135057777166, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=1.03
-- **R1** _[dead branch]_ `/Parts/subnet1/transform18` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=1.000917186960578, tz=-0.008014249615371227, scale=0
+- **R1** _[dead branch]_ `/Parts/subnet1/transform18` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=1.000917186960578, tz=-0.008014249615371227
 - **R1** _[dead branch]_ `/Parts/subnet1/transform19` (`xform`): hand-typed transform: tx=-0.0010742079466581345, ty=0.9941924717277288, tz=-0.008014249615371227, sx=0.6056719986498935, sy=0.6056719986498935, sz=0.6056719986498935, scale=0.68
 - **R1** _[dead branch]_ `/Parts/subnet2/transform16` (`xform`): hand-typed transform: tx=-0.27488788962364197, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
 - **R1** _[dead branch]_ `/Parts/subnet2/transform17` (`xform`): hand-typed transform: tx=-0.24639791250228882, ty=0.6862603425979614, tz=-0.006351560354232788, rx=-18.3, sx=0.02402436413930694, sy=0.024024364139306937, sz=0.024024364139306937
@@ -628,24 +629,27 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/Parts/subnet5/transform16` (`xform`): hand-typed transform: tx=0.17630623281002045, ty=0.14288194105029106, tz=0.058920517563819885, ry=-14.7108949202937, sx=1.3910320758122983, sy=1.391032075812298, sz=1.3910320758122983
 - **R3** _[dead branch]_ `/Parts/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
 
-## INFO (19)
+## INFO (22)
 
-- **R1** `/FireHydrant_002/subnet7/transform3` (`xform`): orientation constant: rz=-90
-- **R1** `/FireHydrant_002/subnet7/transform4` (`xform`): orientation constant: rz=-90
-- **R1** `/FireHydrant_002/subnet7/transform5` (`xform`): orientation constant: rz=-90
-- **R1** `/FireHydrant_002/subnet7/transform6` (`xform`): orientation constant: rz=-90
-- **R1** `/FireHydrant_002/subnet7/transform7` (`xform`): orientation constant: rz=-90
-- **R1** `/FireHydrant_002/subnet7/transform8` (`xform`): orientation constant: rz=-90
-- **R1** `/FireHydrant_002/subnet7/transform10` (`xform`): orientation constant: rx=90
-- **R1** `/FireHydrant_002/subnet7/transform11` (`xform`): orientation constant: rx=90
-- **R1** `/FireHydrant_002/subnet7/transform12` (`xform`): orientation constant: rx=90
-- **R1** `/FireHydrant_002/subnet7/transform13` (`xform`): orientation constant: rx=90
-- **R1** `/FireHydrant_002/subnet7/transform14` (`xform`): orientation constant: rx=90
-- **R1** `/FireHydrant_002/subnet7/transform15` (`xform`): orientation constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform3` (`xform`): orientation / collapse constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform4` (`xform`): orientation / collapse constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform5` (`xform`): orientation / collapse constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform6` (`xform`): orientation / collapse constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform7` (`xform`): orientation / collapse constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform8` (`xform`): orientation / collapse constant: rz=-90
+- **R1** `/FireHydrant_002/subnet7/transform10` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform11` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform12` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform13` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform14` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/FireHydrant_002/subnet7/transform15` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/FireHydrant_001/CreateMainStem/transform18` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/FireHydrant_001/CreateMainStem/object_merge1` (`object_merge`): object merge from `../NURBS_OUT`
 - **I1** `/FireHydrant_001/CreateArm_03/object_merge1` (`object_merge`): object merge from `../ArmOut_01`
 - **I1** `/FireHydrant_001/CreateArm_03/object_merge2` (`object_merge`): object merge from `../ArmOut_02`
 - **I1** `/FireHydrant_001/CreateNutsAndBolts/object_merge1` (`object_merge`): object merge from `../../CreateMainStem/BaseCurve_01`
 - **I1** `/FireHydrant_001/CreateNutsAndBolts/object_merge2` (`object_merge`): object merge from `../../CreateMainStem/BaseCurve_02`
-- **R1** `/FireHydrant_001/CreateNutsAndBolts/transform1` (`xform`): orientation constant: rx=90
+- **R1** `/FireHydrant_001/CreateNutsAndBolts/transform1` (`xform`): orientation / collapse constant: rx=90
+- **R1** _[dead branch]_ `/Parts/subnet1/transform18` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** _[dead branch]_ `/Parts/subnet1/object_merge1` (`object_merge`): object merge from `../NURBS_OUT`
+- **I2** `(interface)` (`DialogScript`): 2 interface parm(s) no node references: UE_MAT_Galvanized, UE_MAT_PaintedMetal

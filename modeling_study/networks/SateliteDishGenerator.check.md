@@ -6,6 +6,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
+| INFO | I2 | 1 |
 | REVIEW | R1 | 8 |
 | REVIEW | R7 | 1 |
 
@@ -20,3 +21,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/CreateSateliteDish/transform7` (`xform`): hand-typed transform: scale=0.64200000000000002
 - **R1** `/CreateSateliteDish/transform8` (`xform`): hand-typed transform: tz=-0.5
 - **R1** `/CreateSateliteDish/transform12` (`xform`): hand-typed transform: tz=0.78787754103541374
+
+## INFO (1)
+
+- **I2** `(interface)` (`DialogScript`): 4 interface parm(s) no node references: MaterialStyle, PropTypeToolMode, uv_layout_on, light_map_uvs

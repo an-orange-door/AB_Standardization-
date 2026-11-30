@@ -17,9 +17,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## INFO (9)
 
-- **I1** _[dead branch]_ `/FootprintRoundCorner/object_merge1` (`object_merge`): object merge from `../../FootprintSquare`
+- **I1** `/FootprintRoundCorner/object_merge1` (`object_merge`): object merge from `../../FootprintSquare`
 - **I1** `/FootprintRoundCorner/Corner_01_IN` (`object_merge`): object merge from `../Corner_01`
-- **R1** `/FootprintRoundCorner/transform10` (`xform`): orientation constant: ry=180
+- **R1** `/FootprintRoundCorner/transform10` (`xform`): orientation / collapse constant: ry=180
 - **I1** _[dead branch]_ `/SquareFootprintIn` (`object_merge`): object merge from `../SquareFootprintOut`
 - **I1** `/SquareTrimIn` (`object_merge`): object merge from `../SquareTrimOut`
 - **I1** _[dead branch]_ `/LFootprintIn` (`object_merge`): object merge from `../LFootprintOut`

@@ -11,10 +11,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H3 | 94 |
 | FAIL | H5 | 3 |
 | INFO | I1 | 17 |
+| INFO | I2 | 1 |
 | REVIEW | R1 | 5 |
+| REVIEW | R14 | 2 |
+| REVIEW | R15 | 7 |
 | REVIEW | R3 | 9 |
 | REVIEW | R5 | 4 |
-| REVIEW | R6 | 3 |
+| REVIEW | R6 | 11 |
 | REVIEW | R7 | 89 |
 
 ## FAIL (319)
@@ -336,17 +339,21 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H1** `/CreatePattern_003/edit16` (`edit`): hand-edit node type
 - **H1** `/CreatePattern_003/edit16` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H5** `/ProcessPlanes/SubdivideLots1/BRUTE_FORCE_REMOVE_SHARED_EDGES/sop_delete_small_parts2` (`labs::delete_small_parts`): non-AB namespaced type (labs)
-- **H5** _[dead branch]_ `/ProcessPlanes/SubdivideLots1/sop_color_gradient1` (`labs::color_gradient`): non-AB namespaced type (labs)
-- **H5** _[dead branch]_ `/ProcessPlanes/SubdivideLots1/sop_color_adjustment1` (`labs::color_adjustment`): non-AB namespaced type (labs)
+- **H5** `/ProcessPlanes/SubdivideLots1/sop_color_gradient1` (`labs::color_gradient`): non-AB namespaced type (labs)
+- **H5** `/ProcessPlanes/SubdivideLots1/sop_color_adjustment1` (`labs::color_adjustment`): non-AB namespaced type (labs)
 
-## REVIEW (110)
+## REVIEW (127)
 
 - **R3** `/CreatePattern_001/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
 - **R3** `/CreatePattern_002/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=10
 - **R5** `/CreatePattern_002/ManhattenDistance3` (`AB::ManhattenDistance::2.0`): nested HDA instance is UNLOCKED (edited in place)
 - **R6** `/CreatePattern_002/ManhattenDistance3/carve2` (`carve`): keyframed channel `domainu2` (2 segments)
+- **R6** `/CreatePattern_002/ManhattenDistance3/timeshift1` (`timeshift`): time-dependent expression in `frame`: `$F-ch("Shift")`
+- **R6** `/CreatePattern_002/ManhattenDistance3/timeshift1` (`timeshift`): time-dependent expression in `time`: `$T`
 - **R5** `/CreatePattern_003/ManhattenDistance3` (`AB::ManhattenDistance::2.0`): nested HDA instance is UNLOCKED (edited in place)
 - **R6** `/CreatePattern_003/ManhattenDistance3/carve2` (`carve`): keyframed channel `domainu2` (2 segments)
+- **R6** `/CreatePattern_003/ManhattenDistance3/timeshift1` (`timeshift`): time-dependent expression in `frame`: `$F-ch("Shift")`
+- **R6** `/CreatePattern_003/ManhattenDistance3/timeshift1` (`timeshift`): time-dependent expression in `time`: `$T`
 - **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/edit2` (`edit`): small literal index selection `group` = `739` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast7` (`blast`): small literal index selection `group` = `739` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/subnet1/subnet2/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `138` (holds only while upstream topology is fixed)
@@ -371,6 +378,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/CreatePattern_003/subnet1/edit4` (`edit`): small literal index selection `group` = `551` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/subnet1/blast6` (`blast`): small literal index selection `group` = `551` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/blast6` (`blast`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
+- **R15** `/CreatePattern_003/subnet2/group3` (`groupcreate`): group by bounding box with typed size/centre: 1321 1321 1321 0 0 0
 - **R7** `/CreatePattern_003/subnet2/blast4` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/subnet2/blast5` (`blast`): small literal index selection `group` = `11` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/subnet2/blast9` (`blast`): small literal index selection `group` = `7 21` (holds only while upstream topology is fixed)
@@ -404,6 +412,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/CreatePattern_003/edit1` (`edit`): small literal index selection `group` = `818` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/blast3` (`blast`): small literal index selection `group` = `260 262` (holds only while upstream topology is fixed)
 - **R7** `/CreatePattern_003/blast11` (`blast`): small literal index selection `group` = `239 247` (holds only while upstream topology is fixed)
+- **R14** _[dead branch]_ `/CreatePattern_003/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/Honda_Accord_2002_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/CreatePattern_003/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/CreatePattern_003/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/Jaguar_XJ6_1978_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/CreatePattern_003/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** _[dead branch]_ `/CreatePattern_003/transform1` (`xform`): hand-typed transform: scale=0.01
 - **R1** _[dead branch]_ `/CreatePattern_003/transform18` (`xform`): hand-typed transform: scale=0.01
 - **R1** _[dead branch]_ `/CreatePattern_003/transform19` (`xform`): hand-typed transform: tx=-1.4533942341804504
@@ -448,11 +460,19 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R3** `/SidewalkPrep/divide2` (`divide`): family `size` part-expression, part-literal: size[0]=1
 - **R5** `/ProcessPlanes/SubdivideLots1` (`AB::SubdivideLots::2.0`): nested HDA instance is UNLOCKED (edited in place)
 - **R7** `/ProcessPlanes/SubdivideLots1/BRUTE_FORCE_REMOVE_SHARED_EDGES/cap_it` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R15** `/ProcessPlanes/subnet1/HighRes1` (`groupcreate`): group by bounding box with typed size/centre: 200 1 4096 0 0 0
+- **R15** `/ProcessPlanes/subnet1/HighRes2` (`groupcreate`): group by bounding box with typed size/centre: 4096 1 372.5317077636719 0 0 -511.58595275878906
+- **R15** `/ProcessPlanes/subnet1/HighRes3` (`groupcreate`): group by bounding box with typed size/centre: 4096 1 283.8335876464844 0 0 1099.7612915039063
+- **R15** `/ProcessPlanes/subnet1/MedRes1` (`groupcreate`): group by bounding box with typed size/centre: 1028.8969116210938 1 4334.376220703125 379.2431335449219 0 26.5152587890625
+- **R15** `/ProcessPlanes/subnet1/MedRes2` (`groupcreate`): group by bounding box with typed size/centre: 4096 1 1017.0704498291016 0 0 -579.5876998901367
+- **R15** `/ProcessPlanes/subnet1/MedRes3` (`groupcreate`): group by bounding box with typed size/centre: 4096 1 733.2369384765625 0 0 1099.7612915039063
 - **R3** _[dead branch]_ `/CreatePattern_002_Copy/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=10
 - **R5** _[dead branch]_ `/CreatePattern_002_Copy/ManhattenDistance3` (`AB::ManhattenDistance::2.0`): nested HDA instance is UNLOCKED (edited in place)
 - **R6** _[dead branch]_ `/CreatePattern_002_Copy/ManhattenDistance3/carve2` (`carve`): keyframed channel `domainu2` (2 segments)
+- **R6** _[dead branch]_ `/CreatePattern_002_Copy/ManhattenDistance3/timeshift1` (`timeshift`): time-dependent expression in `frame`: `$F-ch("Shift")`
+- **R6** _[dead branch]_ `/CreatePattern_002_Copy/ManhattenDistance3/timeshift1` (`timeshift`): time-dependent expression in `time`: `$T`
 
-## INFO (17)
+## INFO (18)
 
 - **I1** `/CreatePattern_001/object_merge1` (`object_merge`): object merge from `../../BaseGridOut`
 - **I1** _[dead branch]_ `/CreatePattern_002/object_merge1` (`object_merge`): object merge from `../../BaseGridOut`
@@ -471,3 +491,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/Vis/BuildingPlanesIn1` (`object_merge`): object merge from `../../OutBuildingPlanes`
 - **I1** `/Vis/BuildingPlanesIn2` (`object_merge`): object merge from `../../FinalOutput`
 - **I1** _[dead branch]_ `/CreatePattern_002_Copy/object_merge1` (`object_merge`): object merge from `../../BaseGridOut`
+- **I2** `(interface)` (`DialogScript`): 21 interface parm(s) no node references: UE_Attributes, npts5, npts4, npts3, DeleteSmallAreas, StreetBaseWidth, SidewalkMinWidth, SidewalkMaxWidth, curb_height, divisions, cuspangle, building_plane_color, sidewalk_color, curbs_color, asphalt_color, crosswalk_clr, streetlinmes_clr, streets_ctr_line_clr, con_pad_clr, PK_cornerRad, divisions2

@@ -12,8 +12,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | INFO | I1 | 6 |
 | INFO | R1 | 3 |
 | REVIEW | R1 | 29 |
+| REVIEW | R11 | 1 |
+| REVIEW | R14 | 6 |
+| REVIEW | R15 | 2 |
 | REVIEW | R2 | 8 |
 | REVIEW | R3 | 1 |
+| REVIEW | R6 | 3 |
 | REVIEW | R7 | 65 |
 
 ## FAIL (423)
@@ -442,7 +446,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** _[dead branch]_ `/WoodPaneling_001/edit2` (`edit`): literal component list in `group` = `1-2 27-28 318-321 766-767 794-795 822-823 850-851 878-879 906-907 934-935`
 - **H3** _[dead branch]_ `/WoodPaneling_001/blast8` (`blast`): literal component list in `group` = `1 3 7 10 29`
 
-## REVIEW (103)
+## REVIEW (115)
 
 - **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform1` (`xform`): hand-typed transform: tx=-1.4890717267990112, ty=0.75
 - **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform2` (`xform`): hand-typed transform: ty=-1.4997286796569824
@@ -450,7 +454,14 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform4` (`xform`): hand-typed transform: ty=-1.4997286796569824
 - **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform5` (`xform`): hand-typed transform: tx=0.5, ty=0.75
 - **R1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/transform6` (`xform`): hand-typed transform: ty=-1.4997286796569824
+- **R14** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/AD_PO_001_HR` (`rop_geometry`): $JOB path in `sopoutput`: `$JOB/bgeo/arch/plant_ons/ad/ad_po_001/$OS.bgeo.sc`
+- **R14** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/plant_ons/ad/ad_po_001/AD_PO_001_HR.bgeo.sc`
+- **R6** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/file1` (`file`): time-dependent expression in `index`: `$FF-1`
+- **R14** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/AD_PO_001_HR_KNALD` (`rop_geometry`): $JOB path in `sopoutput`: `$JOB/bgeo/arch/plant_ons/ad/ad_po_001/$OS.obj`
+- **R14** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/AD_PO_001_HR_MARI` (`rop_alembic`): $JOB path in `filename`: `$JOB/bgeo/arch/plant_ons/ad/ad_po_001/$OS.abc`
 - **R2** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/curve1` (`curve`): hand-drawn Curve SOP coords `5,6,0 4.6,6,0 4.6,5.3,0 5,5.1,0 5.4,5.4,0 5.4,6,0 4.6,6,0 `
+- **R15** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/group6` (`groupcreate`): group by bounding box with typed size/centre: 1.0629615783691406 1.6768155097961426 3.700000047683716 5.607527732849121 5.2594
+- **R15** `/ArtDecoPlantOns/ad_plant_on_001/subnet4/group7` (`groupcreate`): group by bounding box with typed size/centre: 1.1678729057312012 1.6768155097961426 3.700000047683716 5.555072069168091 5.2594
 - **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `3` (holds only while upstream topology is fixed)
 - **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `20` (holds only while upstream topology is fixed)
 - **R7** `/ArtDecoPlantOns/ad_plant_on_002/subnet2/subnet1/subnet2/subnet1/edit4` (`edit`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
@@ -481,6 +492,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/ClassicalPlantOns/CL_PlantOn_002/polyextrude15` (`polyextrude::2.0`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
 - **R7** `/ClassicalPlantOns/CL_PlantOn_002/polyextrude16` (`polyextrude::2.0`): small literal index selection `group` = `12` (holds only while upstream topology is fixed)
 - **R1** `/ClassicalPlantOns/subnet4/transform1` (`xform`): hand-typed transform: tz=0.125
+- **R14** `/ClassicalPlantOns/subnet4/subnet1/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
+- **R6** `/ClassicalPlantOns/subnet4/subnet1/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R2** `/Rosettes/rosette_001_HRE/curve1` (`curve`): hand-drawn Curve SOP coords `-2,13,0 -1.4,12.8,0 -0.3,12,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.4,11.3,0 -0.4,11.2,0 -0.3,11.2,0 -0.3,1`
 - **R1** `/Rosettes/rosette_001_HRE/transform3` (`xform`): hand-typed transform: ty=-0.7859878540039063
 - **R1** `/Rosettes/rosette_001_HRE/copy1` (`copyxform`): hand-typed transform: ry=30
@@ -500,6 +513,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R2** _[dead branch]_ `/GT_plant_on_001/LockedCurve1/curve1` (`curve`): hand-drawn Curve SOP coords `0,0,1.1 0,2,1.1 0,2,1.1 0,2,1.1 0,2,1.1 0,2.4,1.1 0,2.7,1.4 0,3,1.7 0,3,2 `
 - **R2** _[dead branch]_ `/GT_plant_on_001/LockedCurve2/curve2` (`curve`): hand-drawn Curve SOP coords `0.0974397,1.85352,1.02611 0.103369,1.97261,1.0277 0.119465,2.11173,1.03201 0.151468,2.26072,1.04059 0.207761,2.41758,1.0`
 - **R7** _[dead branch]_ `/GT_plant_on_001/LockedCurve2/edit6` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
+- **R14** _[dead branch]_ `/subnet1/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/details/GT_rect_tile_01_LR.bgeo.sc`
+- **R6** _[dead branch]_ `/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** `/Fireplaces/fireplace/transform2` (`xform`): hand-typed transform: ty=-67.85708618164063, scale=0.81
 - **R1** `/Fireplaces/fireplace/transform3` (`xform`): hand-typed transform: scale=0.01
 - **R2** `/Fireplaces/fireplace/subnet2/subnet1/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0,175.565,-526.694 0,175.565,-438.912 0,113.386,-438.912 0,113.386,-453.542 0,102.413,-453.542 0,102.413,-453.542 `
@@ -547,15 +562,16 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/WoodPaneling_001/polyextrude8` (`polyextrude::2.0`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/WoodPaneling_001/blast20` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R11** `/ArtDecoPlantOns/ad_plant_on_001/subnet5` (`subnet`): no Output node and the display flag is on `null1`, which feeds other nodes - the network returns it and bypasses what follows
 
 ## INFO (9)
 
 - **I1** _[dead branch]_ `/ArtDecoPlantOns/ad_plant_on_001/subnet3/file1` (`file`): File SOP reads `$JOB/bgeo/arch/plant_ons/ad/ad_po_001/AD_PO_001_HR.bgeo.sc`
 - **I1** `/ArtDecoPlantOns/object_merge1` (`object_merge`): object merge from `../AD_PO_001`
 - **I1** `/ArtDecoPlantOns/object_merge2` (`object_merge`): object merge from `../AD_PO_002`
-- **R1** `/ClassicalPlantOns/subnet1/transform1` (`xform`): orientation constant: ry=180
+- **R1** `/ClassicalPlantOns/subnet1/transform1` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/ClassicalPlantOns/subnet4/subnet1/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
-- **R1** `/Rosettes/rosette_001_HRE/transform1` (`xform`): orientation constant: rz=90
-- **R1** _[dead branch]_ `/GT_plant_on_001/transform2` (`xform`): orientation constant: ry=-90
+- **R1** `/Rosettes/rosette_001_HRE/transform1` (`xform`): orientation / collapse constant: rz=90
+- **R1** _[dead branch]_ `/GT_plant_on_001/transform2` (`xform`): orientation / collapse constant: ry=-90
 - **I1** _[dead branch]_ `/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_rect_tile_01_LR.bgeo.sc`
 - **I1** _[dead branch]_ `/WoodPaneling_001/object_merge1` (`object_merge`): object merge from `../../../../../trim/TRIM_BASE_001`

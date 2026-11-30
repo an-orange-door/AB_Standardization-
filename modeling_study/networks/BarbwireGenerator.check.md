@@ -35,4 +35,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## INFO (1)
 
-- **R1** `/transform4` (`xform`): orientation constant: rx=90
+- **R1** `/transform4` (`xform`): orientation / collapse constant: rx=90

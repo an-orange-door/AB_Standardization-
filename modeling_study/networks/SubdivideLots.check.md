@@ -12,8 +12,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 ## FAIL (3)
 
 - **H5** `/BRUTE_FORCE_REMOVE_SHARED_EDGES/sop_delete_small_parts2` (`labs::delete_small_parts`): non-AB namespaced type (labs)
-- **H5** _[dead branch]_ `/sop_color_gradient1` (`labs::color_gradient`): non-AB namespaced type (labs)
-- **H5** _[dead branch]_ `/sop_color_adjustment1` (`labs::color_adjustment`): non-AB namespaced type (labs)
+- **H5** `/sop_color_gradient1` (`labs::color_gradient`): non-AB namespaced type (labs)
+- **H5** `/sop_color_adjustment1` (`labs::color_adjustment`): non-AB namespaced type (labs)
 
 ## REVIEW (1)
 

@@ -6,11 +6,16 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| REVIEW | R1 | 1 |
+| INFO | I2 | 1 |
+| INFO | R1 | 1 |
 | REVIEW | R7 | 2 |
 
-## REVIEW (3)
+## REVIEW (2)
 
 - **R7** `/CreateElectricBoxes/delete7` (`delete`): small literal index selection `group` = `17` (holds only while upstream topology is fixed)
 - **R7** `/CreateElectricBoxes/delete8` (`delete`): small literal index selection `group` = `17` (holds only while upstream topology is fixed)
-- **R1** `/CreateElectricBoxes/subnet1/transform3` (`xform`): hand-typed transform: scale=0
+
+## INFO (2)
+
+- **R1** `/CreateElectricBoxes/subnet1/transform3` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **I2** `(interface)` (`DialogScript`): 2 interface parm(s) no node references: tool_mode_on, mbox_leg_height

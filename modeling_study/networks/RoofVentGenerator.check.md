@@ -8,6 +8,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 |---|---|---|
 | FAIL | H3 | 1 |
 | INFO | I1 | 3 |
+| INFO | I2 | 1 |
 | REVIEW | R7 | 4 |
 
 ## FAIL (1)
@@ -21,8 +22,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/CreateVents/VentStyle_02/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** `/CreateVents/VentStyle_03/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 
-## INFO (3)
+## INFO (4)
 
 - **I1** `/CreateVents/VENT_IN_01` (`object_merge`): object merge from `../VENT_OUT_01`
 - **I1** `/CreateVents/VENT_IN_02` (`object_merge`): object merge from `../VentStyle_02`
 - **I1** `/CreateVents/VENT_IN_03` (`object_merge`): object merge from `../VentStyle_03`
+- **I2** `(interface)` (`DialogScript`): 4 interface parm(s) no node references: MaterialStyle, PropTypeToolMode, uv_layout_on, light_map_uvs

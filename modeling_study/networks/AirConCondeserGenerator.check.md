@@ -7,6 +7,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 3 |
+| INFO | I2 | 1 |
 | INFO | R1 | 1 |
 | REVIEW | R1 | 3 |
 | REVIEW | R3 | 1 |
@@ -20,9 +21,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/create_ac_condensers/create_cutters/delete2` (`delete`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R1** `/create_ac_condensers/create_cutters/transform3` (`xform`): hand-typed transform: tz=0.13495723307132712
 
-## INFO (4)
+## INFO (5)
 
 - **I1** `/create_ac_condensers/object_merge2` (`object_merge`): object merge from `../AC_BASE_OUT`
-- **R1** `/create_ac_condensers/transform5` (`xform`): orientation constant: ry=180
+- **R1** `/create_ac_condensers/transform5` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/create_ac_condensers/CUTTER_IN` (`object_merge`): object merge from `../CUTTERS_OUT`
 - **I1** `/create_ac_condensers/create_cutters/object_merge1` (`object_merge`): object merge from `../../AC_BASE_OUT`
+- **I2** `(interface)` (`DialogScript`): 4 interface parm(s) no node references: MaterialStyle, PropTypeToolMode, uv_layout_on, light_map_uvs

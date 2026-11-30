@@ -7,10 +7,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 55 |
+| INFO | I2 | 1 |
+| REVIEW | R11 | 1 |
 | REVIEW | R3 | 2 |
 | REVIEW | R7 | 12 |
 
-## REVIEW (14)
+## REVIEW (15)
 
 - **R7** `/ProcessBuildings/CreateBuildings/CreateBuilding_LR/CreateBuildings/CreateRoof/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R7** `/ProcessBuildings/CreateBuildings/CreateBuilding_MR/CreateBuildings/CreateRoof/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
@@ -26,8 +28,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** _[dead branch]_ `/process_building_planes/delete1` (`delete`): small literal index selection `group` = `5` (holds only while upstream topology is fixed)
 - **R3** `/divide2` (`divide`): family `size` part-expression, part-literal: size[0]=1
 - **R3** `/divide3` (`divide`): family `size` part-expression, part-literal: size[0]=1
+- **R11** `/ProcessBuildings/ProcessBuildingHeights/PointBasedHeight` (`subnet`): no Output node and the display flag is on `get_radiant`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (55)
+## INFO (56)
 
 - **I1** `/ProcessBuildings/CreateBuildings/object_merge9` (`object_merge`): object merge from `../../ProcessBuildingHeightsOut`
 - **I1** `/ProcessBuildings/CreateBuildings/CreateBuilding_LR/object_merge3` (`object_merge`): object merge from `../../BuildingPlanesOut`
@@ -84,3 +87,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** _[dead branch]_ `/object_merge1` (`object_merge`): object merge from `../ProcessBuildingsOut`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../ProcessBuildingsOut`
 - **I1** `/object_merge3` (`object_merge`): object merge from `../ProcessBuildingsOut`
+- **I2** `(interface)` (`DialogScript`): 9 interface parm(s) no node references: vis_uv, turn_off_color, LG_CornerSize_HR, Gen_CornerSize, Gen_GroundFloorBelowWindows, Gen_RoofDepth, Gen_GroundFloorWindowHeight, Gen_WindowInset, Gen_DoorHeight

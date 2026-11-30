@@ -10,8 +10,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H2 | 12 |
 | FAIL | H3 | 285 |
 | INFO | I1 | 23 |
+| INFO | I2 | 1 |
 | INFO | R1 | 8 |
 | REVIEW | R1 | 139 |
+| REVIEW | R10 | 1 |
+| REVIEW | R11 | 8 |
+| REVIEW | R12 | 1 |
+| REVIEW | R15 | 1 |
 | REVIEW | R2 | 8 |
 | REVIEW | R7 | 51 |
 
@@ -592,7 +597,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet2/edit1` (`edit`): literal component list in `group` = `1978-1981 3965-3968 3981-3983 7927-7930 9903-9905 9918-9921 11905-11908 15863-15866 17850-17853 17866-17869`
 
-## REVIEW (198)
+## REVIEW (209)
 
 - **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/copy1` (`copyxform`): hand-typed transform: rz=36
 - **R2** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `-0.25,0,0 -0.25,0,0.075 -0.25,0,0.075 -0.25,0,0.075 -0.25,0,0.075 -0.25,0,0.125 -0.2,0,0.125 -0.1,0,0.125 -0.1,0,0.125 -`
@@ -629,6 +634,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform11` (`xform`): hand-typed transform: scale=1.1
 - **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform12` (`xform`): hand-typed transform: tz=-0.0059561654925346375
 - **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/transform13` (`xform`): hand-typed transform: tz=-0.005
+- **R10** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/transform17` (`xform`): fused literal in `s`: `ch("../transform16/sx")0000000000000001`
 - **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/transform1` (`xform`): hand-typed transform: scale=0.8
 - **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/transform2` (`xform`): hand-typed transform: tz=-0.005
 - **R7** `/Parts/DoorHandles/PullBars/PullBar_001/polybevel1` (`polybevel::3.0`): small literal index selection `group` = `1 2` (holds only while upstream topology is fixed)
@@ -731,6 +737,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** _[dead branch]_ `/Hardware/Hinges/Hinge_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `19870` (holds only while upstream topology is fixed)
 - **R2** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/curve1` (`curve`): hand-drawn Curve SOP coords `-0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.5,0.075,0 0.6,0.075,0 0.6,0.175,0 0.55,0.225,0 0.45,0.175,0 0.4,0.15,`
 - **R7** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit1` (`edit`): small literal index selection `group` = `7` (holds only while upstream topology is fixed)
+- **R15** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.9937432110309601 0.01930294930934906 1 0.0031283944845199585 0.072338260710239
 - **R7** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/blast1` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Hardware/Hinges/hinge_create_002/edit3` (`edit`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4/subnet3/transform35` (`xform`): hand-typed transform: tx=-0.3787762224674225, ty=-0.5489367842674255, rz=43.51473794881322, scale=0.2
@@ -792,8 +799,17 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R2** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0.463678,-0.577856,0 0.427281,-0.579194,0 0.39878,-0.579194,0 0.38018,-0.575849,0 0.364391,-0.566884,0 0.356496,-0.55912`
 - **R7** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): small literal index selection `group` = `1980` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Hardware/Hinges/HINGE_010/hinge/subnet3/subnet1/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `19870` (holds only while upstream topology is fixed)
+- **R12** `/Handles/AssemblePullBars/switch1` (`switch`): menu `HW_PullBarStyle` has 3 entries but this Switch has 2 inputs
+- **R11** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential` (`subnet`): no Output node and the display flag is on `RS_DoorHandle_003`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_003/subnet1/subnet10` (`subnet`): no Output node and the display flag is on `convert2`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Parts/DoorHandles/PullBars` (`subnet`): no Output node and the display flag is on `PullBar_001`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Parts/DoorPlates` (`subnet`): no Output node and the display flag is on `CreateDoorPlate_002`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets` (`subnet`): no Output node and the display flag is on `HardwareMaker2`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Hardware/Hinges/Hinge_010/create_rivets/subnet4` (`subnet`): no Output node and the display flag is on `subnet1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets` (`subnet`): no Output node and the display flag is on `HardwareMaker2`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Hardware/Hinges/HINGE_010/create_rivets/subnet4` (`subnet`): no Output node and the display flag is on `subnet1`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (31)
+## INFO (32)
 
 - **I1** `/Handles/AssembleResidential/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandleOut_001`
 - **I1** `/Handles/AssembleResidential/object_merge3` (`object_merge`): object merge from `../../../Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandleOut_003`
@@ -801,12 +817,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/Handles/AssembleResidential/object_merge5` (`object_merge`): object merge from `../../../Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandleOut_002`
 - **I1** `/Handles/AssemblePullBars/object_merge1` (`object_merge`): object merge from `../../../Parts/DoorHandles/PullBars/PB_OUT_01`
 - **I1** `/Handles/AssemblePullBars/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorHandles/PullBars/PB_OUT_02`
-- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/transform10` (`xform`): orientation constant: ry=90
-- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/XForm_FinalAdj` (`xform`): orientation constant: rz=180
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/subnet1/subnet4/transform10` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_004/XForm_FinalAdj` (`xform`): orientation / collapse constant: rz=180
 - **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateBackplate/object_merge1` (`object_merge`): object merge from `../../CreateHandleStem/CoreCircleout`
 - **I1** _[dead branch]_ `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge5` (`object_merge`): object merge from `../HandleStemOut`
-- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandleStem/transform1` (`xform`): orientation constant: rz=180
-- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandleStem/transform2` (`xform`): orientation constant: rz=180
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandleStem/transform1` (`xform`): orientation / collapse constant: rz=180
+- **R1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandleStem/transform2` (`xform`): orientation / collapse constant: rz=180
 - **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge1` (`object_merge`): object merge from `../HandleBackOut`
 - **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/object_merge4` (`object_merge`): object merge from `../HandleFrontOut`
 - **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/CreateHandle/CreateHandleSides/object_merge2` (`object_merge`): object merge from `../../HandleBackOut`
@@ -818,11 +834,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge1` (`object_merge`): object merge from `../HandleStemOut`
 - **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge2` (`object_merge`): object merge from `../HandleBackplateOut`
 - **I1** `/Parts/DoorHandles/DoorHandlesResidential/RS_DoorHandle_002/object_merge6` (`object_merge`): object merge from `../CreateHandleOut`
-- **R1** `/Parts/DoorHandles/PullBars/PullBar_001/transform2` (`xform`): orientation constant: rz=90
-- **R1** `/Parts/DoorHandles/PullBars/PullBar_002/transform2` (`xform`): orientation constant: rz=90
+- **R1** `/Parts/DoorHandles/PullBars/PullBar_001/transform2` (`xform`): orientation / collapse constant: rz=90
+- **R1** `/Parts/DoorHandles/PullBars/PullBar_002/transform2` (`xform`): orientation / collapse constant: rz=90
 - **I1** _[dead branch]_ `/Parts/DoorPlates/CreateDoorPlate_001/object_merge1` (`object_merge`): object merge from `../DoorPlateOut`
 - **I1** _[dead branch]_ `/Hardware/DoorPlates/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorPlates/DoorPlate_001`
 - **I1** _[dead branch]_ `/Hardware/DoorKnockers/object_merge2` (`object_merge`): object merge from `../../../Parts/DoorKnockers/DoorKnocker_01`
 - **I1** _[dead branch]_ `/Hardware/DoorLocks/object_merge1` (`object_merge`): object merge from `../../../Parts/DoorLocks/GT_DOOR_LOCK_001`
-- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/transform2` (`xform`): orientation constant: ry=180
-- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/transform2` (`xform`): orientation constant: ry=180
+- **R1** _[dead branch]_ `/Hardware/Hinges/Hinge_010/transform2` (`xform`): orientation / collapse constant: ry=180
+- **R1** _[dead branch]_ `/Hardware/Hinges/HINGE_010/transform2` (`xform`): orientation / collapse constant: ry=180
+- **I2** `(interface)` (`DialogScript`): 1 interface parm(s) no node references: RS_HandlePos

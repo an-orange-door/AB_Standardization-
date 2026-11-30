@@ -17,4 +17,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## INFO (1)
 
-- **R1** `/xform2` (`xform`): orientation constant: ry=-90
+- **R1** `/xform2` (`xform`): orientation / collapse constant: ry=-90

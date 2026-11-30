@@ -10,16 +10,16 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | INFO | I1 | 8 |
 | INFO | R1 | 9 |
 | REVIEW | R1 | 13 |
+| REVIEW | R6 | 5 |
 | REVIEW | R7 | 5 |
 | REVIEW | R8 | 41 |
-| REVIEW | R9 | 15 |
 
 ## FAIL (2)
 
 - **H3** `/CarvedCircles/delete2` (`delete`): literal component list in `group` = `0-2`
 - **H3** `/Orbit/delete2` (`delete`): literal component list in `group` = `0-2`
 
-## REVIEW (74)
+## REVIEW (64)
 
 - **R1** _[dead branch]_ `/CarvedCircles/xform16` (`xform`): hand-typed transform: scale=0.9
 - **R1** `/CarvedCircles/xform1` (`xform`): hand-typed transform: px=0.5, py=0.5
@@ -29,7 +29,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/HexPattern_01/box_grid_out/xform4` (`xform`): hand-typed transform: tx=1
 - **R1** `/HexPattern_01/box_grid_out/xform5` (`xform`): hand-typed transform: ty=1
 - **R7** `/GridOut/delete1` (`delete`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
+- **R6** `/Orbit/xform15` (`xform`): time-dependent expression in `r`: `stamp("../copy_rotate","rand_rot", 1)+$F*1`
+- **R6** `/Orbit/xform15` (`xform`): time-dependent expression in `r`: `stamp("../copy_rotate","rand_rot", 1)+$F*.05`
 - **R1** `/Orbit/xform16` (`xform`): hand-typed transform: scale=0.9
+- **R6** `/Orbit/attribcreate1` (`attribcreate::2.0`): time-dependent expression in `value2v`: `$F`
+- **R6** `/Orbit/foreach1/sort2` (`sort`): time-dependent expression in `pointoffset`: `$F`
+- **R6** `/Orbit/xform2` (`xform`): time-dependent expression in `r`: `$F*.5`
 - **R1** `/Orbit/xform3` (`xform`): hand-typed transform: rx=40, rz=-0.89
 - **R1** `/Orbit/xform20` (`xform`): hand-typed transform: tz=-0.5
 - **R1** `/Orbit/box_grid_out1/xform4` (`xform`): hand-typed transform: tx=1
@@ -80,34 +85,19 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R8** _[dead branch]_ `/chops/shift2` (`shift`): stored COP/CHOP data: shift2.chop
 - **R8** _[dead branch]_ `/chops/ROT_01_OUT` (`null`): stored COP/CHOP data: ROT_01_OUT.chop
 - **R8** _[dead branch]_ `/chops/math7` (`math`): stored COP/CHOP data: math7.chop
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp1pos` references asset parm `ramp2_1pos` (via `../../ramp2_1pos`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp1c` references asset parm `ramp2_1cr` (via `../../ramp2_1cr`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp1c` references asset parm `ramp2_1cg` (via `../../ramp2_1cg`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp1c` references asset parm `ramp2_1cb` (via `../../ramp2_1cb`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp1interp` references asset parm `ramp2_1interp` (via `../../ramp2_1interp`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp2pos` references asset parm `ramp2_2pos` (via `../../ramp2_2pos`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp2c` references asset parm `ramp2_2cr` (via `../../ramp2_2cr`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp2c` references asset parm `ramp2_2cg` (via `../../ramp2_2cg`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp2c` references asset parm `ramp2_2cb` (via `../../ramp2_2cb`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp2interp` references asset parm `ramp2_2interp` (via `../../ramp2_2interp`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp3pos` references asset parm `ramp2_3pos` (via `../../ramp2_3pos`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp3c` references asset parm `ramp2_3cr` (via `../../ramp2_3cr`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp3c` references asset parm `ramp2_3cg` (via `../../ramp2_3cg`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp3c` references asset parm `ramp2_3cb` (via `../../ramp2_3cb`) which is NOT on the interface - evaluates to 0
-- **R9** `/Orbit/vopsop6` (`vopsop`): `ramp3interp` references asset parm `ramp2_3interp` (via `../../ramp2_3interp`) which is NOT on the interface - evaluates to 0
 
 ## INFO (17)
 
-- **R1** `/HexPattern_01/box_grid_out/xform6` (`xform`): orientation constant: ry=90
-- **R1** `/HexPattern_01/box_grid_out/xform7` (`xform`): orientation constant: ry=180
-- **R1** `/HexPattern_01/box_grid_out/xform8` (`xform`): orientation constant: rx=90
-- **R1** `/HexPattern_01/box_grid_out/xform9` (`xform`): orientation constant: rx=-90
-- **R1** `/Orbit/box_grid_out1/xform6` (`xform`): orientation constant: ry=90
-- **R1** `/Orbit/box_grid_out1/xform7` (`xform`): orientation constant: ry=180
-- **R1** `/Orbit/box_grid_out1/xform8` (`xform`): orientation constant: rx=90
-- **R1** `/Orbit/box_grid_out1/xform9` (`xform`): orientation constant: rx=-90
+- **R1** `/HexPattern_01/box_grid_out/xform6` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/HexPattern_01/box_grid_out/xform7` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/HexPattern_01/box_grid_out/xform8` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/HexPattern_01/box_grid_out/xform9` (`xform`): orientation / collapse constant: rx=-90
+- **R1** `/Orbit/box_grid_out1/xform6` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/Orbit/box_grid_out1/xform7` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/Orbit/box_grid_out1/xform8` (`xform`): orientation / collapse constant: rx=90
+- **R1** `/Orbit/box_grid_out1/xform9` (`xform`): orientation / collapse constant: rx=-90
 - **I1** `/CreateBoxGrid/object_merge1` (`object_merge`): object merge from `../OUT_GNOMONS`
-- **R1** `/CreateBoxGrid/xform14` (`xform`): orientation constant: ry=180
+- **R1** `/CreateBoxGrid/xform14` (`xform`): orientation / collapse constant: ry=180
 - **I1** _[dead branch]_ `/CreateBoxGrid/object_merge4` (`object_merge`): object merge from `../OUT_GNOMONS`
 - **I1** _[dead branch]_ `/CreateBoxGrid/object_merge_SMALL_DIVS` (`object_merge`): object merge from `../SMALL_DIVISIONS_OUT`
 - **I1** `/CreateBoxGrid/object_merge_GNOMONS` (`object_merge`): object merge from `../MAIN_GNOMONS_OUT`

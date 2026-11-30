@@ -12,7 +12,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | INFO | I1 | 24 |
 | INFO | R1 | 5 |
 | REVIEW | R1 | 30 |
+| REVIEW | R11 | 6 |
+| REVIEW | R14 | 4 |
 | REVIEW | R2 | 2 |
+| REVIEW | R6 | 4 |
 | REVIEW | R7 | 9 |
 
 ## FAIL (91)
@@ -109,7 +112,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H2** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/subnet1/file3` (`file`): saved data files: file3.data
 - **H2** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/subnet1/file3` (`file`): saved data files: file3.data
 
-## REVIEW (41)
+## REVIEW (55)
 
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_001/base_construct/transform1` (`xform`): hand-typed transform: tx=-10
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_001/base_construct/transform3` (`xform`): hand-typed transform: tx=-10.5, tz=-10.5
@@ -135,6 +138,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/ArtDeco/AD_BD_001/base_construct/transform11` (`xform`): hand-typed transform: tx=-5
 - **R1** `/ArtDeco/AD_BD_001/base_construct/transform12` (`xform`): hand-typed transform: tx=-5
 - **R1** `/ArtDeco/AD_BD_001/base_construct/subnet1/transform13` (`xform`): hand-typed transform: tx=-0.099999904632568359
+- **R14** `/ArtDeco/AD_BD_001/base_construct/subnet3/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
+- **R6** `/ArtDeco/AD_BD_001/base_construct/subnet3/file3` (`file`): time-dependent expression in `index`: `$FF-1`
 - **R7** `/ArtDeco/AD_BD_001/base_construct/subnet4/subnet2/blast3` (`blast`): small literal index selection `group` = `180` (holds only while upstream topology is fixed)
 - **R7** `/ArtDeco/AD_BD_001/base_construct/subnet4/subnet2/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `180 182` (holds only while upstream topology is fixed)
 - **R7** `/ArtDeco/AD_BD_001/base_construct/subnet4/blast8` (`blast`): small literal index selection `group` = `123` (holds only while upstream topology is fixed)
@@ -142,24 +147,36 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_001/building_construct/copy3` (`copyxform`): hand-typed transform: tx=10
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/transform1` (`xform`): hand-typed transform: tx=-10
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/transform3` (`xform`): hand-typed transform: tx=-10.5, tz=-10.5
+- **R14** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/subnet1/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
+- **R6** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/subnet1/file3` (`file`): time-dependent expression in `index`: `$FF-1`
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_002/building_construct/copy1` (`copyxform`): hand-typed transform: ty=4
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_002/building_construct/copy3` (`copyxform`): hand-typed transform: tx=10
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/transform1` (`xform`): hand-typed transform: tx=-10
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/transform3` (`xform`): hand-typed transform: tx=-10.5, tz=-10.5
+- **R14** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/subnet1/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
+- **R6** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/subnet1/file3` (`file`): time-dependent expression in `index`: `$FF-1`
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_003/building_construct/copy1` (`copyxform`): hand-typed transform: ty=4
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_003/building_construct/copy3` (`copyxform`): hand-typed transform: tx=10
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/transform1` (`xform`): hand-typed transform: tx=-10
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/transform3` (`xform`): hand-typed transform: tx=-10.5, tz=-10.5
+- **R14** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/subnet1/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
+- **R6** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/subnet1/file3` (`file`): time-dependent expression in `index`: `$FF-1`
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_004/building_construct/copy1` (`copyxform`): hand-typed transform: ty=4
 - **R1** _[dead branch]_ `/ArtDeco/AD_BD_004/building_construct/copy3` (`copyxform`): hand-typed transform: tx=10
+- **R11** `/ArtDeco/AD_BD_001` (`subnet`): no Output node and the display flag is on `base_construct`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/ArtDeco/AD_BD_002` (`subnet`): no Output node and the display flag is on `building_construct`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct` (`subnet`): no Output node and the display flag is on `subnet1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/ArtDeco/AD_BD_003` (`subnet`): no Output node and the display flag is on `building_construct`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct` (`subnet`): no Output node and the display flag is on `subnet1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/ArtDeco/AD_BD_004` (`subnet`): no Output node and the display flag is on `building_construct`, which feeds other nodes - the network returns it and bypasses what follows
 
 ## INFO (29)
 
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_001/base_construct/object_merge1` (`object_merge`): object merge from `../WALL_MOD_OUT`
-- **R1** _[dead branch]_ `/ArtDeco/AD_BD_001/base_construct/transform2` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/ArtDeco/AD_BD_001/base_construct/transform2` (`xform`): orientation / collapse constant: ry=-90
 - **I1** `/ArtDeco/AD_BD_001/base_construct/mf_window_bay_create/object_merge1` (`object_merge`): object merge from `../AD_PO_002_MR_OUT`
 - **I1** `/ArtDeco/AD_BD_001/base_construct/object_merge2` (`object_merge`): object merge from `../WINDOW_COLUM_OUT`
-- **R1** `/ArtDeco/AD_BD_001/base_construct/transform8` (`xform`): orientation constant: rx=-90
+- **R1** `/ArtDeco/AD_BD_001/base_construct/transform8` (`xform`): orientation / collapse constant: rx=-90
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_001/base_construct/object_merge3` (`object_merge`): object merge from `../WALL_MOD_OUT1`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_001/base_construct/object_merge4` (`object_merge`): object merge from `../WALL_MOD_OUT`
 - **I1** `/ArtDeco/AD_BD_001/base_construct/subnet3/file3` (`file`): File SOP reads `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
@@ -170,17 +187,17 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** _[dead branch]_ `/ArtDeco/object_merge3` (`object_merge`): object merge from `../AD_BD_003_OUT`
 - **I1** _[dead branch]_ `/ArtDeco/object_merge4` (`object_merge`): object merge from `../AD_BD_004_OUT`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/object_merge1` (`object_merge`): object merge from `../WALL_MOD_OUT`
-- **R1** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/transform2` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/transform2` (`xform`): orientation / collapse constant: ry=-90
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_002/base_construct/subnet1/file3` (`file`): File SOP reads `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_002/building_construct/object_merge1` (`object_merge`): object merge from `../../BASE_OUT`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_002/building_construct/object_merge2` (`object_merge`): object merge from `../../BASE_OUT`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/object_merge1` (`object_merge`): object merge from `../WALL_MOD_OUT`
-- **R1** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/transform2` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/transform2` (`xform`): orientation / collapse constant: ry=-90
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_003/base_construct/subnet1/file3` (`file`): File SOP reads `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_003/building_construct/object_merge1` (`object_merge`): object merge from `../../BASE_OUT`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_003/building_construct/object_merge2` (`object_merge`): object merge from `../../BASE_OUT`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/object_merge1` (`object_merge`): object merge from `../WALL_MOD_OUT`
-- **R1** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/transform2` (`xform`): orientation constant: ry=-90
+- **R1** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/transform2` (`xform`): orientation / collapse constant: ry=-90
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_004/base_construct/subnet1/file3` (`file`): File SOP reads `$JOB/bgeo/arch/clas/CL_basic_module_MASTER_001.bgeo.sc`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_004/building_construct/object_merge1` (`object_merge`): object merge from `../../BASE_OUT`
 - **I1** _[dead branch]_ `/ArtDeco/AD_BD_004/building_construct/object_merge2` (`object_merge`): object merge from `../../BASE_OUT`

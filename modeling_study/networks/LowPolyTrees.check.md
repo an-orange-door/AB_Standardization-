@@ -7,6 +7,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | FAIL | H5 | 1 |
+| INFO | I2 | 1 |
+| INFO | R1 | 1 |
 | REVIEW | R1 | 7 |
 
 ## FAIL (1)
@@ -21,4 +23,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/transform5` (`xform`): hand-typed transform: ty=0.3
 - **R1** `/transform6` (`xform`): hand-typed transform: ty=3.6
 - **R1** `/transform7` (`xform`): hand-typed transform: ty=0.4, scale=2.48
-- **R1** `/transform8` (`xform`): hand-typed transform: ty=7, scale=0
+- **R1** `/transform8` (`xform`): hand-typed transform: ty=7
+
+## INFO (2)
+
+- **R1** `/transform8` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **I2** `(interface)` (`DialogScript`): 3 interface parm(s) no node references: amount, lBound, hBound

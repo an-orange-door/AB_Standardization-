@@ -10,6 +10,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H5 | 3 |
 | FAIL | H6 | 24 |
 | INFO | I1 | 24 |
+| REVIEW | R12 | 1 |
+| REVIEW | R6 | 24 |
 
 ## FAIL (74)
 
@@ -87,6 +89,34 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H2** _[dead branch]_ `/Architectural/ArchitecturalRoofs/file1` (`file`): saved data files: file1.data
 - **H6** _[dead branch]_ `/Architectural/ArchitecturalRoofs/file1` (`file`): absolute file path in `file`: `Z:/BGEO/Urban/Architecture/PlantOns/PlantOnsFuturistic/Roofs/FT_Roof_001.bgeo.sc`
 - **H2** _[dead branch]_ `/Architectural/ArchitecturalRoofs/stash1` (`stash`): stash SOP (stored geometry)
+
+## REVIEW (25)
+
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0001/FUT_VerticalPlantsOns_0001` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0002/FUT_VerticalPlantsOns_0002` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0003/FUT_VerticalPlantsOns_0003` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0004/FUT_VerticalPlantsOns_0004` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0005/FUT_VerticalPlantsOns_0005` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0006/FUT_VerticalPlantsOns_0006` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0007/FUT_VerticalPlantsOns_0007` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0008/FUT_VerticalPlantsOns_0008` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0009/FUT_VerticalPlantsOns_0009` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0010/FUT_VerticalPlantsOns_0010` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0011/FUT_VerticalPlantsOns_0011` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0012/FUT_VerticalPlantsOns_0012` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0013/FUT_VerticalPlantsOns_0013` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0014/FUT_VerticalPlantsOns_0014` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0015/FUT_VerticalPlantsOns_0015` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0016/FUT_VerticalPlantsOns_0016` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0017/FUT_VerticalPlantsOns_0017` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Vertical/FUT_VerticalPlantsOns_0018/FUT_VerticalPlantsOns_0018` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** `/Architectural/ArchitecturalParts_001/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** _[dead branch]_ `/Architectural/ArchitecturalSkins/ArchitecuralSkin_001/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** _[dead branch]_ `/Architectural/ArchitecturalSkins/ArchitecuralSkin_002/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** _[dead branch]_ `/Architectural/ArchitecturalSkins/ArchitecuralSkin_003/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** _[dead branch]_ `/Architectural/ArchitecturalSkins/ArchitecuralSkin_004/file4` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R6** _[dead branch]_ `/Architectural/ArchitecturalRoofs/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R12** `/switch1` (`switch`): menu `PlantOnType` has 4 entries but this Switch has 2 inputs
 
 ## INFO (24)
 

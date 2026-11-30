@@ -7,7 +7,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 9 |
-| INFO | R1 | 1 |
+| INFO | I2 | 1 |
+| INFO | R1 | 2 |
 | REVIEW | R1 | 3 |
 | REVIEW | R2 | 1 |
 | REVIEW | R3 | 1 |
@@ -20,13 +21,14 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/attribcopy_A` (`attribcopy`): small literal index selection `srcgroup` = `0` (holds only while upstream topology is fixed)
 - **R7** `/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R3** `/divide1` (`divide`): family `size` part-expression, part-literal: size[0]=1
-- **R1** `/transform4` (`xform`): hand-typed transform: tx=-5, sx=0
+- **R1** `/transform4` (`xform`): hand-typed transform: tx=-5
 - **R1** `/transform5` (`xform`): hand-typed transform: ty=1
 
-## INFO (10)
+## INFO (12)
 
-- **R1** `/transform1` (`xform`): orientation constant: ry=180
+- **R1** `/transform1` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/object_merge1` (`object_merge`): object merge from `../SweepCurveOut`
+- **R1** `/transform4` (`xform`): orientation / collapse constant: sx=0 (collapse/flatten)
 - **I1** `/object_merge2` (`object_merge`): object merge from `../ARC_CURVE`
 - **I1** _[dead branch]_ `/DoorPlaneIn1` (`object_merge`): object merge from `../DoorPlaneOut`
 - **I1** `/DoorPlaneIn2` (`object_merge`): object merge from `../DoorPlaneOut`
@@ -35,3 +37,4 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/ArchIn1` (`object_merge`): object merge from `../ArchOut`
 - **I1** `/SweepIn1` (`object_merge`): object merge from `../SweepOut`
 - **I1** `/SweepIn2` (`object_merge`): object merge from `../SweepOut`
+- **I2** `(interface)` (`DialogScript`): 2 interface parm(s) no node references: MaterialStyle, AddDetailedDoor

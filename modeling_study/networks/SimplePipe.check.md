@@ -12,8 +12,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## FAIL (5)
 
-- **H4** _[dead branch]_ `/delete1` (`delete`): Delete by Pattern with literal numbers `1`
-- **H4** _[dead branch]_ `/delete2` (`delete`): Delete by Pattern with literal numbers `1`
+- **H4** `/delete1` (`delete`): Delete by Pattern with literal numbers `1`
+- **H4** `/delete2` (`delete`): Delete by Pattern with literal numbers `1`
 - **H4** _[dead branch]_ `/delete5` (`delete`): Delete by Pattern with literal numbers `1`
 - **H4** `/delete6` (`delete`): Delete by Pattern with literal numbers `1`
 - **H4** `/delete7` (`delete`): Delete by Pattern with literal numbers `1`
@@ -24,6 +24,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## INFO (3)
 
-- **R1** `/xform2` (`xform`): orientation constant: rx=-90, rz=-90
-- **R1** `/xform5` (`xform`): orientation constant: ry=-90
-- **R1** `/xform6` (`xform`): orientation constant: ry=180
+- **R1** `/xform2` (`xform`): orientation / collapse constant: rx=-90, rz=-90
+- **R1** `/xform5` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/xform6` (`xform`): orientation / collapse constant: ry=180

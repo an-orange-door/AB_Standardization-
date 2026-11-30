@@ -6,3 +6,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
+| REVIEW | R6 | 1 |
+
+## REVIEW (1)
+
+- **R6** `/attribwrangle2` (`attribwrangle`): time-dependent code in `snippet` (@Frame/@Time/$F)

@@ -6,3 +6,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
+| INFO | I2 | 1 |
+
+## INFO (1)
+
+- **I2** `(interface)` (`DialogScript`): 4 interface parm(s) no node references: label1, label2, label3, label4

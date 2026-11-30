@@ -7,6 +7,11 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 1 |
+| REVIEW | R15 | 1 |
+
+## REVIEW (1)
+
+- **R15** `/group2` (`groupcreate`): group by bounding box with typed size/centre: 1.4 3.4 1.5 0 1.4 0
 
 ## INFO (1)
 

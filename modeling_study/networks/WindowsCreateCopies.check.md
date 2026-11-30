@@ -7,16 +7,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | severity | rule | count |
 |---|---|---|
 | INFO | I1 | 4 |
-| REVIEW | R1 | 2 |
+| INFO | R1 | 2 |
 
-## REVIEW (2)
-
-- **R1** `/transform4` (`xform`): hand-typed transform: scale=0
-- **R1** `/transform7` (`xform`): hand-typed transform: scale=0
-
-## INFO (4)
+## INFO (6)
 
 - **I1** `/object_merge1` (`object_merge`): object merge from `../WinWalls`
+- **R1** `/transform4` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **R1** `/transform7` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/object_merge2` (`object_merge`): object merge from `../WinPlanes`
 - **I1** `/object_merge5` (`object_merge`): object merge from `../WindowPlanesOut`
 - **I1** `/object_merge6` (`object_merge`): object merge from `../WindowWallsOut`

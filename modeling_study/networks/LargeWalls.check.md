@@ -9,8 +9,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H1 | 29 |
 | FAIL | H2 | 3 |
 | FAIL | H3 | 38 |
-| INFO | R1 | 4 |
-| REVIEW | R1 | 20 |
+| INFO | R1 | 5 |
+| REVIEW | R1 | 19 |
 | REVIEW | R2 | 1 |
 | REVIEW | R7 | 6 |
 | REVIEW | R9 | 78 |
@@ -88,13 +88,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/CreateUpperDetail/CreateUpperDetail/CreateUpperDetails1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p57-56-55-54-58 p121-120-119-118-122 p180-179-178-177-181`
 - **H2** `/CreateCorbels/CurveLocked/curve3` (`curve`): saved data files: curve3.data
 
-## REVIEW (105)
+## REVIEW (104)
 
 - **R7** `/CreateWallBase/CreateWallBase/subnet1/subnet4/blast19` (`blast`): small literal index selection `group` = `1` (holds only while upstream topology is fixed)
 - **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform17` (`xform`): hand-typed transform: tx=2.1519780158996582
 - **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform18` (`xform`): hand-typed transform: tz=-20
 - **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform19` (`xform`): hand-typed transform: tz=-60
-- **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform20` (`xform`): hand-typed transform: sx=-0
 - **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform21` (`xform`): hand-typed transform: tx=2.2000000476837158
 - **R7** `/CreateWallBase/blast10` (`blast`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
 - **R7** `/CreateWallBase/blast12` (`blast`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
@@ -196,9 +195,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R9** `/CreateCorbels/uvtransform24` (`uvtransform::2.0`): `uvglobal` references `../../../uvtransform12/uvglobal`, which climbs above the asset root
 - **R9** `/CreateCorbels/uvtransform24` (`uvtransform::2.0`): `visualizefalloff` references `../../../uvtransform12/visualizefalloff`, which climbs above the asset root
 
-## INFO (4)
+## INFO (5)
 
-- **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform27` (`xform`): orientation constant: ry=90
-- **R1** `/CreateWallBase/transform26` (`xform`): orientation constant: ry=180
-- **R1** `/CreateUpperDetail/CreateUpperDetail/CreateUpperDetails2/transform2` (`xform`): orientation constant: ry=-90
-- **R1** `/CreateUpperDetail/CreateUpperDetail/CreateUpperDetails1/transform2` (`xform`): orientation constant: ry=-90
+- **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform20` (`xform`): orientation / collapse constant: sx=-0 (collapse/flatten)
+- **R1** `/CreateWallBase/CreateWallBase/subnet1/subnet4/transform27` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/CreateWallBase/transform26` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/CreateUpperDetail/CreateUpperDetail/CreateUpperDetails2/transform2` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/CreateUpperDetail/CreateUpperDetail/CreateUpperDetails1/transform2` (`xform`): orientation / collapse constant: ry=-90

@@ -6,21 +6,25 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 606 |
+| FAIL | H1 | 599 |
 | FAIL | H2 | 99 |
 | FAIL | H3 | 982 |
 | FAIL | H5 | 6 |
 | INFO | I1 | 105 |
-| INFO | R1 | 64 |
-| REVIEW | R1 | 207 |
+| INFO | R1 | 68 |
+| REVIEW | R1 | 203 |
+| REVIEW | R11 | 13 |
+| REVIEW | R14 | 46 |
+| REVIEW | R15 | 16 |
 | REVIEW | R2 | 19 |
 | REVIEW | R3 | 14 |
 | REVIEW | R4 | 10 |
 | REVIEW | R5 | 2 |
+| REVIEW | R6 | 39 |
 | REVIEW | R7 | 215 |
-| REVIEW | R9 | 22 |
+| REVIEW | R9 | 26 |
 
-## FAIL (1693)
+## FAIL (1686)
 
 - **H2** `/Towers/subnet8/arch_creator1` (`AOD::arch_creator::1.0`): saved data files: arch_creator1.data
 - **H5** `/Towers/subnet8/arch_creator1` (`AOD::arch_creator::1.0`): non-AB namespaced type (AOD)
@@ -270,7 +274,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/Towers/edit8` (`edit`): literal component list in `group` = `0-75 988-1063 1900-1975 3278-3353`
 - **H1** `/Towers/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** `/Towers/blast12` (`blast`): literal component list in `group` = `0-73 854 900 937 1800-1873 3066 3083 3120 4442-4477 4479-4515 4592-4627 4629-4665`
-- **H1** `/Towers/uvedit2` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** `/Towers/blast13` (`blast`): literal component list in `group` = `0-73 854 900 937 1800-1873 3066 3083 3120 4442-4477 4479-4515 4592-4627 4629-4665`
 - **H3** `/Towers/blast14` (`blast`): literal component list in `group` = `42-62`
 - **H3** `/Towers/blast15` (`blast`): literal component list in `group` = `42-62`
@@ -394,54 +397,53 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H2** `/Doors/Door_001/subnet1/file4` (`file`): saved data files: file4.data
 - **H2** `/Doors/Door_001/subnet1/uvlayout1` (`uvlayout::3.0`): saved data files: uvlayout1.data
 - **H2** _[dead branch]_ `/Doors/Door_001/subnet2/file6` (`file`): saved data files: file6.data
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H2** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): saved data files: edit3.data
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `132-159`
-- **H2** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): saved data files: blast2.data
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `54 161 268 375 482 589 696 803 910 1017 1124 1231 1338 1445 1552 1659 1766 1873 1980 2087 2194 2301 2408 2515 2622 2729 2836 2943 3050 3157 3264 3371 3478 3585 3692 3799 3906 4013 4120 4227 4334 4441 `
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p67-66 p0-1`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p66-67 p71-70 p75-74 p79-78 p83-82 p87-86 p91-90 p95-94 p99-98 p103-102 p107-106 p111-110 p115-114 p119-118 p123-122`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-30 32`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p35-34`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p70-71`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): literal component list in `group` = `p1-35-69-37-39-41-43-45-47-49-51-53-55-57-59-61-63-65-67-33-31-29-27-25-23-21-19-17-15-13-11-9-7-5-3-1`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `0-34`
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p18-51 p0-52`
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `132-159`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `65-66 95 97`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p127-126-97-68`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p123-125 p122-123 p124-122`
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p113-114 p122-121-120-119-118-117-116-115-114 p113-112-111-110 p123-110 p122-123 p97-98-99-100-101-102-103-104-105-106-107-108-109-125-97 p52-53-54-55-56-57-58-59-60-61-62-63-64-65-35-36-37-38-39-40-4`
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p17-97 p34-17 p98-34`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p318-238-255-319`
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `385-387`
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `385-387`
-- **H3** `/Doors/GT_door_single_002/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p97-17-34-98 p319-255-238-318`
-- **H1** `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): hand-edit node type
-- **H1** `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): literal component list in `group` = `0 17 217 234`
-- **H3** `/Doors/GT_door_single_002/subnet2/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p449-447-444-445 p448-446-443-442`
-- **H2** `/Doors/GT_door_single_002/subnet2/normal5` (`normal`): saved data files: normal5.data
-- **H3** `/Doors/GT_door_single_002/subnet2/seam1` (`groupcreate`): literal component list in `basegroup` = `p309-310-297-298-299-300-301-302-303-304-305-306 p233-316 p331-218 p235-332 p234-457 p448-17 p114-115-116 p117-118-119-120-121-122-123-124-125-126-127-128-129-99-100-101-102-103-104-105-106-107-108-10`
-- **H3** `/Doors/GT_door_single_002/subnet2/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
-- **H3** `/Doors/GT_door_single_002/subnet2/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
-- **H3** `/Doors/GT_door_single_002/subnet2/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
-- **H1** `/Doors/GT_door_single_002/subnet2/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H3** `/Doors/GT_door_single_002/subnet2/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H2** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): saved data files: edit3.data
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `132-159`
+- **H2** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): saved data files: blast2.data
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast2` (`blast`): literal component list in `group` = `54 161 268 375 482 589 696 803 910 1017 1124 1231 1338 1445 1552 1659 1766 1873 1980 2087 2194 2301 2408 2515 2622 2729 2836 2943 3050 3157 3264 3371 3478 3585 3692 3799 3906 4013 4120 4227 4334 4441 `
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p67-66 p0-1`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve2` (`dissolve::2.0`): literal component list in `group` = `p66-67 p71-70 p75-74 p79-78 p83-82 p87-86 p91-90 p95-94 p99-98 p103-102 p107-106 p111-110 p115-114 p119-118 p123-122`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): literal component list in `group` = `0-30 32`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p35-34`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p70-71`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): literal component list in `group` = `p1-35-69-37-39-41-43-45-47-49-51-53-55-57-59-61-63-65-67-33-31-29-27-25-23-21-19-17-15-13-11-9-7-5-3-1`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/blast5` (`blast`): literal component list in `group` = `0-34`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/dissolve4` (`dissolve::2.0`): literal component list in `group` = `p18-51 p0-52`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): literal component list in `group` = `132-159`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast1` (`blast`): literal component list in `group` = `65-66 95 97`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p127-126-97-68`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p123-125 p122-123 p124-122`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p113-114 p122-121-120-119-118-117-116-115-114 p113-112-111-110 p123-110 p122-123 p97-98-99-100-101-102-103-104-105-106-107-108-109-125-97 p52-53-54-55-56-57-58-59-60-61-62-63-64-65-35-36-37-38-39-40-4`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `srcgroup` = `p17-97 p34-17 p98-34`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polybridge1` (`polybridge`): literal component list in `dstgroup` = `p318-238-255-319`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `385-387`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit3` (`edit`): literal component list in `group` = `385-387`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p97-17-34-98 p319-255-238-318`
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): hand-edit node type
+- **H1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/edit1` (`edit`): literal component list in `group` = `0 17 217 234`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/polybevel2` (`polybevel::3.0`): literal component list in `group` = `p449-447-444-445 p448-446-443-442`
+- **H2** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/normal5` (`normal`): saved data files: normal5.data
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/seam1` (`groupcreate`): literal component list in `basegroup` = `p309-310-297-298-299-300-301-302-303-304-305-306 p233-316 p331-218 p235-332 p234-457 p448-17 p114-115-116 p117-118-119-120-121-122-123-124-125-126-127-128-129-99-100-101-102-103-104-105-106-107-108-10`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
+- **H3** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
 - **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/polyextrude18` (`polyextrude::2.0`): literal component list in `group` = `p0-17 p34-18`
 - **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): hand-edit node type
 - **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
@@ -488,7 +490,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast1` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
 - **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast4` (`blast`): literal component list in `group` = `94-95 283-284`
 - **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast8` (`blast`): literal component list in `group` = `124-125 315-316 382 384-385 387-388 390-391 393-395 397-399 401-402 404-405 407-408 410`
-- **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/blast9` (`blast`): literal component list in `group` = `94-95 283-284`
 - **H3** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/polyextrude16` (`polyextrude::2.0`): literal component list in `group` = `415 418-419 425 433-434`
 - **H1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/polysplit2` (`polysplit::2.0`): hand-edit node type
@@ -697,7 +698,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit5` (`edit`): hand-edit node type
 - **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit5` (`edit`): literal component list in `group` = `0-37 506-544 974-1012 1469-1506 1925-1962 2431-2469 2899-2937 3394-3431`
-- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/uvedit1` (`uvedit`): literal component list in `group` = `0-37 506-544 974-1012 1469-1506 1925-1962 2431-2469 2899-2937 3394-3431`
 - **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit6` (`edit`): hand-edit node type
 - **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/edit6` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
@@ -737,10 +737,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast10` (`blast`): literal component list in `group` = `16-29 31-36 39`
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast11` (`blast`): literal component list in `group` = `16-29 31-36 39`
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast12` (`blast`): literal component list in `group` = `21-22 42`
-- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit1` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit1` (`uvedit`): literal component list in `group` = `40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55`
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast13` (`blast`): literal component list in `group` = `21-22 42`
-- **H1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit2` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/uvedit2` (`uvedit`): literal component list in `group` = `0 1 2`
 - **H3** `/Walls/WallStyle_03/arched_wall_03/blast1` (`blast`): literal component list in `group` = `0-177`
 - **H3** `/Walls/WallStyle_03/arched_wall_03/blast2` (`blast`): literal component list in `group` = `0-177`
@@ -1399,7 +1397,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/polyextrude6` (`polyextrude::2.0`): literal component list in `group` = `p59-110 p414-363 p0-58 p362-304 p52-1 p305-356`
 - **H3** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/seam1` (`groupcreate`): literal component list in `basegroup` = `515e2 516e2 517e2 518e2 519e2 520e2 p50-49-48-47-46-45-44-43-42-41-121-119-117-17-18-19-20-21-22-23-24-25-83-82-81-80-79-78-77-76-75-123-125-127-99-100-101-102-103-104-105-106-107-108 p412-411-410-409`
 - **H3** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/polybevel1` (`polybevel::3.0`): literal component list in `group` = `p141-108-110-111-112-113-114-115-116-117-118-119-120-121-122-123-124-97-125-126-127-128-129-130-131-132-133-134-135-136-137-138-139-109-140-141`
-- **H1** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/uvedit2` (`uvedit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/uvedit2` (`uvedit`): literal component list in `group` = `64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 `
 - **H2** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/Locked/uvlayout1` (`uvlayout::3.0`): saved data files: uvlayout1.data
 - **H2** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/CatherdralUpperModule/Locked/uvlayout2` (`uvlayout::3.0`): saved data files: uvlayout2.data
@@ -1716,7 +1713,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H1** _[dead branch]_ `/Furniture/GH_plate_metal/edit5` (`edit`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** _[dead branch]_ `/Furniture/GH_plate_metal/edit5` (`edit`): literal component list in `group` = `p64-65 p67-66-65 p64-79-78-77 p67-68-69-70-71-72-73-74-75-76-77`
 
-## REVIEW (489)
+## REVIEW (603)
 
 - **R5** `/Towers/subnet8/arch_creator1` (`AOD::arch_creator::1.0`): nested HDA instance is UNLOCKED (edited in place)
 - **R1** `/Towers/subnet8/arch_creator1/transform1` (`xform`): hand-typed transform: scale=0.614
@@ -1737,6 +1734,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/Towers/tower_top/blast18` (`blast`): small literal index selection `group` = `80` (holds only while upstream topology is fixed)
 - **R7** `/Towers/tower_top/edit1` (`edit`): small literal index selection `group` = `153` (holds only while upstream topology is fixed)
 - **R1** `/Towers/subnet1/transform1` (`xform`): hand-typed transform: ty=-9.999996185302734, px=1.1380562782287598, py=20, pz=-7.1854047775268555
+- **R15** `/Towers/tower_round_base/group1` (`groupcreate`): group by bounding box with typed size/centre: 10.074576377868652 3.828526735305786 2.941694140434265 3.537288188934326 1.41426
 - **R7** `/Towers/tower_round_base/blast1` (`blast`): small literal index selection `group` = `1 38` (holds only while upstream topology is fixed)
 - **R7** `/Towers/tower_round_base/blast2` (`blast`): small literal index selection `group` = `1 38` (holds only while upstream topology is fixed)
 - **R7** `/Towers/tower_round_base/edit1` (`edit`): small literal index selection `group` = `240` (holds only while upstream topology is fixed)
@@ -1758,7 +1756,6 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/Towers/wall_base/subnet8/subnet4/transform17` (`xform`): hand-typed transform: tx=2.151978015899658
 - **R1** `/Towers/wall_base/subnet8/subnet4/transform18` (`xform`): hand-typed transform: tz=-20
 - **R1** `/Towers/wall_base/subnet8/subnet4/transform19` (`xform`): hand-typed transform: tz=-60
-- **R1** `/Towers/wall_base/subnet8/subnet4/transform20` (`xform`): hand-typed transform: sx=-0
 - **R1** `/Towers/wall_base/subnet8/subnet4/transform21` (`xform`): hand-typed transform: tx=2.200000047683716
 - **R7** `/Towers/wall_base/blast10` (`blast`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
 - **R7** `/Towers/wall_base/blast12` (`blast`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
@@ -1784,10 +1781,15 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/Towers/copy6` (`copyxform`): hand-typed transform: tx=20
 - **R1** `/Towers/copy7` (`copyxform`): hand-typed transform: tx=20
 - **R1** `/Towers/transform27` (`xform`): hand-typed transform: tz=-2.207520365715027
+- **R15** _[dead branch]_ `/RoofsInterior/create_modules_03/celDel1` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 5 0 5
 - **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/copy11` (`copyxform`): hand-typed transform: tx=10
 - **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/transform34` (`xform`): hand-typed transform: scale=5
-- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/subnet1/transform2` (`xform`): hand-typed transform: scale=0
+- **R15** _[dead branch]_ `/RoofsInterior/create_modules_03/celDel2` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 5 0 15
+- **R15** _[dead branch]_ `/RoofsInterior/create_modules_03/celDel3` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 15 0 15
+- **R15** _[dead branch]_ `/RoofsInterior/create_modules_03/celDel4` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 15 0 5
 - **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/transform2` (`xform`): hand-typed transform: scale=5
+- **R14** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/GT_fancy_roof_001_LR` (`rop_alembic`): $JOB path in `filename`: `$JOB/assets/gothic/roofs/GT_fancy_roof_001/geo/$OS.abc`
+- **R14** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/GT_fancy_roof_001_HR` (`rop_alembic`): $JOB path in `filename`: `$JOB/assets/gothic/roofs/GT_fancy_roof_001/geo/$OS.abc`
 - **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/circGuides/transform21` (`xform`): hand-typed transform: px=1, pz=1, scale=0.4
 - **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/circGuides/transform25` (`xform`): hand-typed transform: px=1, pz=1, scale=0.9
 - **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/circGuides/transform26` (`xform`): hand-typed transform: px=1, pz=1, scale=0.95
@@ -1828,37 +1830,45 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform29` (`xform`): hand-typed transform: ty=-0.20000000298023224, px=1, pz=1, scale=0.5
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform30` (`xform`): hand-typed transform: ty=-0.800000011920929, px=1, pz=1, scale=0.2
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform31` (`xform`): hand-typed transform: ty=-1.5, px=1, pz=1, scale=0.1
+- **R15** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.21 0.21 0.21 1 0 1
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/copy8` (`copyxform`): hand-typed transform: ry=22.5, px=1, pz=1
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/transform33` (`xform`): hand-typed transform: px=1, pz=1, scale=0.977
 - **R2** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/curve1` (`curve`): hand-drawn Curve SOP coords `0.828218,0,0.110766 0.843778,0,0.0671057 0.870337,0,0.0326326 0.901983,0,0.00481527 0.901983,0,0.00481527 0.901983,0,0.0`
 - **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit2` (`edit`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
 - **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/blast5` (`blast`): small literal index selection `group` = `10` (holds only while upstream topology is fixed)
 - **R7** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet2/edit3` (`edit`): small literal index selection `group` = `1 9` (holds only while upstream topology is fixed)
+- **R15** `/RoofsInterior/roof_fancy_create_001/create_modules_01/celDel1` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 5 0 5
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/copy11` (`copyxform`): hand-typed transform: tx=10
-- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet1/transform2` (`xform`): hand-typed transform: scale=0
+- **R15** `/RoofsInterior/roof_fancy_create_001/create_modules_01/celDel2` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 5 0 15
+- **R15** `/RoofsInterior/roof_fancy_create_001/create_modules_01/celDel3` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 15 0 15
+- **R15** `/RoofsInterior/roof_fancy_create_001/create_modules_01/celDel4` (`groupcreate`): group by bounding box with typed size/centre: 9.75 20 9.75 15 0 5
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/transform2` (`xform`): hand-typed transform: scale=5
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_02/transform35` (`xform`): hand-typed transform: scale=5
+- **R15** `/RoofsInterior/roof_fancy_create_001/create_modules_02/group2` (`groupcreate`): group by bounding box with typed size/centre: 20 30 20 10 0 10
 - **R1** `/RoofsInterior/roof_fancy_create_001/subnet1/copy8` (`copyxform`): hand-typed transform: ry=22.5, px=1, pz=1
 - **R1** `/RoofsInterior/roof_fancy_create_001/subnet1/copy9` (`copyxform`): hand-typed transform: px=1, pz=1
 - **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/copy6` (`copyxform`): hand-typed transform: px=1, pz=1
-- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/transform1` (`xform`): hand-typed transform: sy=0
 - **R7** `/RoofsInterior/roof_fancy_create_001/create_walls1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/transform1` (`xform`): hand-typed transform: tx=5
 - **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_LR/transform1` (`xform`): hand-typed transform: tx=5
 - **R1** `/RoofsInterior/roof_fancy_create_001/transform34` (`xform`): hand-typed transform: scale=5
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
-- **R1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-0.0027780532836914063, tz=-0.3988618850708008, px=6.24647331237793, py=3, pz=10.098861694335938
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): small literal index selection `group` = `97` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `64 95` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): small literal index selection `group` = `160` (holds only while upstream topology is fixed)
-- **R7** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `101` (holds only while upstream topology is fixed)
+- **R14** `/Doors/Door_001/subnet1/file4` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/doors/AB_gothic_door_001/GT_door_001_LR.bgeo.sc`
+- **R6** `/Doors/Door_001/subnet1/file4` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/Doors/Door_001/subnet2/file6` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/doors/AB_gothic_door_001/GT_door_001_HR.bgeo.sc`
+- **R6** _[dead branch]_ `/Doors/Door_001/subnet2/file6` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/edit2` (`edit`): small literal index selection `group` = `186` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude6` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
+- **R1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/transform1` (`xform`): hand-typed transform: tx=-0.0027780532836914063, tz=-0.3988618850708008, px=6.24647331237793, py=3, pz=10.098861694335938
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/subnet2/subnet1/edit1` (`edit`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast4` (`blast`): small literal index selection `group` = `97` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/blast8` (`blast`): small literal index selection `group` = `64 95` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/edit3` (`edit`): small literal index selection `group` = `160` (holds only while upstream topology is fixed)
+- **R7** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/edit1` (`edit`): small literal index selection `group` = `101` (holds only while upstream topology is fixed)
 - **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/blast1` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
 - **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/blast8` (`blast`): small literal index selection `group` = `31` (holds only while upstream topology is fixed)
 - **R7** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/subnet2/polyextrude17` (`polyextrude::2.0`): small literal index selection `group` = `32 36` (holds only while upstream topology is fixed)
@@ -1885,6 +1895,18 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/Doors/GT_door_single_002/subnet4/copy1` (`copyxform`): hand-typed transform: ty=0.8
 - **R1** `/Doors/GT_door_single_002/subnet4/copy2` (`copyxform`): hand-typed transform: tx=-0.8
 - **R1** `/Doors/GT_door_single_002/transform4` (`xform`): hand-typed transform: scale=3
+- **R14** `/RoofsExterior/ROOF_MOD_01_02/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_02_v005.bgeo.sc`
+- **R6** `/RoofsExterior/ROOF_MOD_01_02/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/RoofsExterior/ROOF_MOD_01_03/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_03_v005.bgeo.sc`
+- **R6** `/RoofsExterior/ROOF_MOD_01_03/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/RoofsExterior/ROOF_MOD_01_01/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_01_v005.bgeo.sc`
+- **R6** `/RoofsExterior/ROOF_MOD_01_01/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/RoofsExterior/roof_mod_01_02/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_02_v005.bgeo.sc`
+- **R6** _[dead branch]_ `/RoofsExterior/roof_mod_01_02/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/RoofsExterior/roof_mod_01_01/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_01_v005.bgeo.sc`
+- **R6** _[dead branch]_ `/RoofsExterior/roof_mod_01_01/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/RoofsExterior/roof_mod_01_03/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/roof_modules/lr/GT_roof_mod_01_03_v005.bgeo.sc`
+- **R6** _[dead branch]_ `/RoofsExterior/roof_mod_01_03/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box2` (`box`): family `size` part-expression, part-literal: size[0]=1.3127517700195313, size[1]=6
 - **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box3` (`box`): family `size` part-expression, part-literal: size[0]=1.3500003814697266, size[1]=6
 - **R3** `/Walls/WallStyle_01/GH_wall_mod_001/CreateUnrealCollisonGeo/box4` (`box`): family `size` part-expression, part-literal: size[0]=13.44027042388916, size[1]=3.603403091430664
@@ -1899,6 +1921,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R3** `/Walls/WallStyle_01/GH_wall_mod_003/CreateUnrealCollisonGeo/box2` (`box`): family `size` part-expression, part-literal: size[0]=13.436219215393066, size[1]=4.613673210144043
 - **R3** `/Walls/WallStyle_01/GH_wall_mod_004/CreateUnrealCollisonGeo/box2` (`box`): family `size` part-expression, part-literal: size[0]=13.436219215393066, size[1]=2.6886730194091797
 - **R3** `/Walls/WallStyle_01/GH_wall_mod_004/CreateUnrealCollisonGeo/box3` (`box`): family `size` part-expression, part-literal: size[0]=1.7750000953674316, size[1]=1.3708772659301758
+- **R14** `/Walls/WallStyle_01/LokedFile/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/walls/GT_GH_wall_modules_v002.bgeo.sc`
+- **R6** `/Walls/WallStyle_01/LokedFile/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/Walls/WallStyle_01/AddWindow/FileIn/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/windows_great_hall_small/windows_great_hall_small_MR.bgeo.sc`
+- **R6** `/Walls/WallStyle_01/AddWindow/FileIn/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/transform3` (`xform`): hand-typed transform: px=-5.000009536743164, pz=-0.12125015258789063
 - **R4** `/Walls/WallStyle_02/GT_BS_wall_mod_001/object_merge1` (`object_merge`): absolute node path in `objpath1`: `/obj/geo1/ModulesGothic1/Windows/WIN_BAS_ARCH_001_HR`
 - **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/transform4` (`xform`): hand-typed transform: tx=-2.5, ty=3.470116376876831, tz=0.435740202665329
@@ -1906,10 +1932,14 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_003/transform3` (`xform`): hand-typed transform: px=-5.000009059906006, pz=-0.07352638244628906
 - **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_004/transform3` (`xform`): hand-typed transform: px=-5.000009536743164, pz=-0.22211456298828125
 - **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_005/transform3` (`xform`): hand-typed transform: px=-5, pz=-4.373818874359131
+- **R14** `/Walls/WallStyle_02/subnet2/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/wall_modules/GT_basilica_mods/GT_basilica_mods_v006.bgeo.sc`
+- **R6** `/Walls/WallStyle_02/subnet2/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R7** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `3 8` (holds only while upstream topology is fixed)
 - **R1** `/Walls/WallStyle_03/open_arched_wall_mod_01/transform3` (`xform`): hand-typed transform: tx=-9
 - **R7** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R7** `/Walls/WallStyle_03/open_arched_wall_mod_01/polyfill2` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R14** `/Walls/WallStyle_03/GT_arched_opening_001/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/arches/GT_arched_opening_001_LR_v004.bgeo.sc`
+- **R6** `/Walls/WallStyle_03/GT_arched_opening_001/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/subnet1/blast5` (`blast`): small literal index selection `group` = `14 29` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/subnet1/subnet4/subnet1/subnet4/edit7` (`edit`): small literal index selection `group` = `3 15` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet5/subnet4/edit5` (`edit`): small literal index selection `group` = `110` (holds only while upstream topology is fixed)
@@ -1922,7 +1952,26 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/blast4` (`blast`): small literal index selection `group` = `35` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet6/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/polyfill1` (`polyfill`): small literal index selection `groups` = `0` (holds only while upstream topology is fixed)
+- **R14** `/Walls/WallStyle_03/arched_wall_03/subnet1/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/walls/GT_open_arched_wall_mod_03_v001.bgeo.sc`
+- **R6** `/Walls/WallStyle_03/arched_wall_03/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/Walls/WallStyle_03/arched_wall_02/subnet2/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/arches/arched_col_wall_003_lr_v001.bgeo.sc`
+- **R6** `/Walls/WallStyle_03/arched_wall_02/subnet2/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/Walls/WallStyle_03/arched_wall_03_ruin/subnet2/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/walls/GT_open_arched_wall_mod_03_ruins_v001.bgeo.sc`
+- **R6** `/Walls/WallStyle_03/arched_wall_03_ruin/subnet2/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/Trim/Trim_01/subnet1/file5` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_straight_v001.bgeo.sc`
+- **R6** `/Trim/Trim_01/subnet1/file5` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/Trim/Trim_02/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_arch_v001.bgeo.sc`
+- **R6** `/Trim/Trim_02/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/Trim/Trim_03/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_round_v001.bgeo.sc`
+- **R6** `/Trim/Trim_03/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R4** _[dead branch]_ `/Trim/trim_crown_create_002/GT_trim_002` (`rop_geometry`): absolute node path in `soppath`: `/obj/trim/trim_crown_create_002/uvunwrap2`
+- **R14** _[dead branch]_ `/Trim/trim_crown_create_002/GT_trim_002` (`rop_geometry`): $JOB path in `sopoutput`: `$JOB/bgeo/arch/gothic/trim/$OS.bgeo.sc`
+- **R14** `/Trim/trim_crown_create_002/subnet1/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/trim/GT_trim_002.bgeo.sc`
+- **R6** `/Trim/trim_crown_create_002/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/Trim/trim_crown_create_001/subnet1/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/trim/crown/GT_trim_crown_001_LR_v001.bgeo.sc`
+- **R6** `/Trim/trim_crown_create_001/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/PlantOns/Rectangular/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/details/GT_rect_tile_01_LR.bgeo.sc`
+- **R6** `/PlantOns/Rectangular/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R2** _[dead branch]_ `/PlantOns/rosettes/rosette_001/curve1` (`curve`): hand-drawn Curve SOP coords `-2,13,0 -1.4,12.8,0 -0.3,12,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.3,11.3,0 -0.4,11.3,0 -0.4,11.2,0 -0.3,11.2,0 -0.3,1`
 - **R1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/transform3` (`xform`): hand-typed transform: ty=-0.7859878540039063
 - **R1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/copy1` (`copyxform`): hand-typed transform: ry=30
@@ -1931,6 +1980,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R2** _[dead branch]_ `/PlantOns/rosettes/rosette_001/curve2` (`curve`): hand-drawn Curve SOP coords `-1.9,13,0 -1.9,12.875,0 -1.925,12.875,0 -1.925,12.85,0 -2,12.85,0 -2,12.825,0 -2.05,12.825,0 -2.1,12.875,0 -2.1,13,0 `
 - **R7** _[dead branch]_ `/PlantOns/rosettes/rosette_001/edit4` (`edit`): small literal index selection `group` = `8` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/transform1` (`xform`): hand-typed transform: tz=0.125
+- **R14** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
+- **R6** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** `/PlantOns/Square/subnet3/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_HR.bgeo.sc`
+- **R6** `/PlantOns/Square/subnet3/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/PlantOns/Square/subnet4/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
+- **R6** _[dead branch]_ `/PlantOns/Square/subnet4/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** `/SetDressing/Fountains/subnet13/subnet9/subnet2/transform4` (`xform`): hand-typed transform: ry=-45
 - **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude9` (`polyextrude::2.0`): small literal index selection `group` = `32` (holds only while upstream topology is fixed)
 - **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet2/polyextrude10` (`polyextrude::2.0`): small literal index selection `group` = `32 67` (holds only while upstream topology is fixed)
@@ -1940,6 +1995,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R4** `/SetDressing/Fountains/subnet13/subnet9/object_merge2` (`object_merge`): absolute node path in `objpath1`: `/obj/trim/TILE_SQ_01_LR`
 - **R1** `/SetDressing/Fountains/subnet13/subnet9/transform9` (`xform`): hand-typed transform: tx=1.0191680192947388, ty=5.547758549451828, tz=-1.9873167276382446, sx=0.6018086385430753, sy=0.6018086385430753, sz=0.6018086385430753
 - **R1** `/SetDressing/Fountains/subnet13/subnet9/copy3` (`copyxform`): hand-typed transform: tx=-1.022
+- **R15** `/SetDressing/Fountains/subnet13/subnet9/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.652582049369812 0.6291203498840332 5.283594131469727 -2.0511587262153625 5.345
 - **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit14` (`edit`): small literal index selection `group` = `177` (holds only while upstream topology is fixed)
 - **R7** `/SetDressing/Fountains/subnet13/subnet9/subnet3/edit15` (`edit`): small literal index selection `group` = `129` (holds only while upstream topology is fixed)
 - **R1** `/SetDressing/Fountains/subnet13/subnet9/transform10` (`xform`): hand-typed transform: tx=0.8769962787628174, ty=12.000050604343414, tz=-1.9873167276382446, sx=0.5182097985901356, sy=0.5182097985901356, sz=0.5182097985901356
@@ -1961,6 +2017,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/SetDressing/Fountains/subnet13/subnet12/blast37` (`blast`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
 - **R7** `/SetDressing/Fountains/subnet13/subnet12/blast38` (`blast`): small literal index selection `group` = `15` (holds only while upstream topology is fixed)
 - **R7** `/SetDressing/Fountains/subnet13/subnet12/edit15` (`edit`): small literal index selection `group` = `22` (holds only while upstream topology is fixed)
+- **R15** `/SetDressing/Fountains/subnet13/subnet12/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.8534865379333496 5.826945781707764 3.8043880462646484 1.9524691104888916 2.413
+- **R15** `/SetDressing/Fountains/subnet13/subnet12/group2` (`groupcreate`): group by bounding box with typed size/centre: 0.8534865379333496 5.826945781707764 3.8043880462646484 -1.9318645000457764 2.41
+- **R15** `/SetDressing/Fountains/subnet13/group1` (`groupcreate`): group by bounding box with typed size/centre: 0.6964377164840698 1.0925812721252441 3.8043880462646484 2.0309935212135315 5.30
+- **R15** `/SetDressing/Fountains/subnet13/group2` (`groupcreate`): group by bounding box with typed size/centre: 0.6836076974868774 1.5497746467590332 3.8043880462646484 -2.0168039202690125 5.5
 - **R7** `/SetDressing/Fountains/subnet13/edit1` (`edit`): small literal index selection `group` = `496 1037` (holds only while upstream topology is fixed)
 - **R1** `/SetDressing/Fountains/subnet13/subnet1/transform1` (`xform`): hand-typed transform: ty=2.5, tz=-1.65165376663208
 - **R7** `/SetDressing/Fountains/subnet13/blast2` (`blast`): small literal index selection `group` = `2438` (holds only while upstream topology is fixed)
@@ -2028,6 +2088,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude7` (`polyextrude::2.0`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
 - **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/polyextrude8` (`polyextrude::2.0`): small literal index selection `group` = `36` (holds only while upstream topology is fixed)
 - **R7** `/SetDressing/WoodPaneling/GT_wood_paneling_001/blast20` (`blast`): small literal index selection `group` = `2` (holds only while upstream topology is fixed)
+- **R6** `/SetDressing/ArchitecturalPlantOns/GT_plant_on_001/Locked/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R2** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/curve1` (`curve`): hand-drawn Curve SOP coords `0,175.565,-526.694 0,175.565,-438.912 0,113.386,-438.912 0,113.386,-453.542 0,102.413,-453.542 0,102.413,-453.542 `
 - **R2** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/curve2` (`curve`): hand-drawn Curve SOP coords `0,102.413,-453.542 0,102.413,-471.83 0,91.44,-490.118 0,74.5577,-490.273 `
 - **R2** `/SetDressing/Fireplaces/fireplace/Locked/subnet2/subnet1/curve3` (`curve`): hand-drawn Curve SOP coords `0,73.152,-490.118 0,73.152,-515.722 0,175.565,-515.722 `
@@ -2066,12 +2127,31 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** _[dead branch]_ `/Columns/column_cathedral_001/blast3` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Columns/column_cathedral_001/blast4` (`blast`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R4** _[dead branch]_ `/Columns/column_cathedral_001/GT_cath_colum_001_v002` (`rop_geometry`): absolute node path in `soppath`: `/obj/columns/column_cathedral_001/uvlayout1`
+- **R14** _[dead branch]_ `/Columns/column_cathedral_001/GT_cath_colum_001_v002` (`rop_geometry`): $JOB path in `sopoutput`: `$JOB/bgeo/arch/gothic/columns/$OS.bgeo.sc`
+- **R14** _[dead branch]_ `/Columns/column_cathedral_001/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/columns/GT_cath_colum_001_v002.bgeo.sc`
+- **R6** _[dead branch]_ `/Columns/column_cathedral_001/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/Floors/FloorModule_001/subnet1/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/floors/great_hall/GT_GH_floor_modules_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Floors/FloorModule_001/subnet1/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/Floors/FloorModule_002/subnet1/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/floors/great_hall/GT_GH_floor_modules_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Floors/FloorModule_002/subnet1/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/Floors/FloorModule_003/subnet1/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/floors/great_hall/GT_GH_floor_modules_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Floors/FloorModule_003/subnet1/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** _[dead branch]_ `/Windows/subnet1/transform4` (`xform`): hand-typed transform: tx=7.192903995513916, ty=4.094346046447754, tz=10.028266668319702
 - **R7** _[dead branch]_ `/Windows/subnet1/edit4` (`edit`): small literal index selection `group` = `55312` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/Windows/subnet2/transform1` (`xform`): hand-typed transform: tx=7.192903995513916, ty=4.094346046447754, tz=10.028266668319702
 - **R7** _[dead branch]_ `/Windows/subnet2/edit2` (`edit`): small literal index selection `group` = `2662` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/Windows/subnet2/transform3` (`xform`): hand-typed transform: tx=-1.8930819928646088
 - **R4** _[dead branch]_ `/Windows/subnet2/windows_great_hall_small_MR` (`rop_geometry`): absolute node path in `soppath`: `/obj/windows/subnet2/transform2`
+- **R14** _[dead branch]_ `/Windows/subnet2/windows_great_hall_small_MR` (`rop_geometry`): $JOB path in `sopoutput`: `$JOB/bgeo/arch/gothic/windows/windows_great_hall_small/$OS.bgeo.sc`
+- **R14** _[dead branch]_ `/Windows/subnet2/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/windows_great_hall_small/windows_great_hall_small_MR.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/subnet2/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/Windows/GH_win_large_001_HR/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/window_great_hall_large/window_great_hall_large_HR.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/GH_win_large_001_HR/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/Windows/GH_win_large_001_MR/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/window_great_hall_large/window_great_hall_large_MR.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/GH_win_large_001_MR/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
+- **R14** _[dead branch]_ `/Windows/GH_win_large_001_MR/window_great_hall_large_MR` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/gothic/windows/GT_window_great_hall_large/$OS.fbx`
+- **R14** _[dead branch]_ `/Windows/GH_win_large_001_LR/file3` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/window_great_hall_large/window_great_hall_large_LR.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/GH_win_large_001_LR/file3` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** _[dead branch]_ `/Windows/subnet6/transform1` (`xform`): hand-typed transform: tx=7.192903995513916, ty=4.094346046447754, tz=10.028266668319702
 - **R1** _[dead branch]_ `/Windows/subnet6/transform3` (`xform`): hand-typed transform: tx=-1.8930819928646088
 - **R7** _[dead branch]_ `/Windows/subnet6/edit1` (`edit`): small literal index selection `group` = `0 7` (holds only while upstream topology is fixed)
@@ -2079,6 +2159,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R4** _[dead branch]_ `/Windows/subnet6/material1` (`material`): absolute node path in `shop_materialpath1`: `/mat/mat_1001`
 - **R4** _[dead branch]_ `/Windows/subnet6/material1` (`material`): absolute node path in `shop_materialpath2`: `/mat/mat_1002`
 - **R1** _[dead branch]_ `/Windows/subnet6/transform5` (`xform`): hand-typed transform: scale=100
+- **R14** _[dead branch]_ `/Windows/subnet6/GT_window_001_lr` (`rop_fbx`): $JOB path in `sopoutput`: `$JOB/fbx/gothic/windows/GT_window_001/$OS.fbx`
+- **R14** _[dead branch]_ `/Windows/win_rossette_001/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/window_rossette_001/window_rossette_001_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/win_rossette_001/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R2** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/curve1` (`curve`): hand-drawn Curve SOP coords `6.09547e-07,29.2501,-0.625648 1.87361,28.3935,-0.625648 3.7215,26.819,-0.625648 4.79333,25.4253,-0.625648 5.58457,24.060`
 - **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/edit19` (`edit`): small literal index selection `group` = `4` (holds only while upstream topology is fixed)
 - **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/transform3` (`xform`): hand-typed transform: ty=22, sx=5.735630434296085, sy=5.735630434296085, sz=5.735630434296085, scale=0.9339
@@ -2089,6 +2172,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast3` (`blast`): small literal index selection `group` = `201 285` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast4` (`blast`): small literal index selection `group` = `117 161` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/blast5` (`blast`): small literal index selection `group` = `96 145` (holds only while upstream topology is fixed)
+- **R14** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/arches/GT_arched_opening_001_LR_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/transform1` (`xform`): hand-typed transform: ty=19.727523803710938, tz=-2.528806835412979, sx=4.001756151012957, sy=4.001756151012957, sz=4.001756151012957, py=7.543153762817383, pz=0.4360407888889313
 - **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/subnet2/transform2` (`xform`): hand-typed transform: ty=0.75, tz=1.3376948833465576, sx=1.27561, sy=1.27561, sz=1.27561
 - **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/transform1` (`xform`): hand-typed transform: ty=2.75, sx=0.823919, sy=0.823919, sz=0.823919
@@ -2105,7 +2190,11 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet1/transform2` (`xform`): hand-typed transform: ty=22, tz=-2.5, sx=-0.9999999735090468, sy=-0.9999999735090468, scale=0.9
 - **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet1/transform5` (`xform`): hand-typed transform: sz=2.5
 - **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/edit3` (`edit`): small literal index selection `group` = `153` (holds only while upstream topology is fixed)
+- **R14** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/subnet2/file4` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/GT_main_cath_upper_molding_PCU_v001/GT_main_cath_upper_molding_PCU_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/subnet2/file4` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R7** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/edit2` (`edit`): small literal index selection `group` = `231` (holds only while upstream topology is fixed)
+- **R14** _[dead branch]_ `/Windows/win_bas_arch_001_LR/Locked/file1` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/GT_win_basillica_001/GT_win_basillica_001_LR_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/win_bas_arch_001_LR/Locked/file1` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/transform15` (`xform`): hand-typed transform: tz=-0.0038867993280291557
 - **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/copy1` (`copyxform`): hand-typed transform: ty=0.162
 - **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/copy2` (`copyxform`): hand-typed transform: tx=0.164
@@ -2120,6 +2209,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform13` (`xform`): hand-typed transform: tx=-0.39882088452577596, ty=0.07529016584157944, rz=-69
 - **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform14` (`xform`): hand-typed transform: tx=0.45
 - **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/transform1` (`xform`): hand-typed transform: tx=-0.0021
+- **R14** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/Locked/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/GT_arched_window_frame_001/GT_arched_window_frame_001_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/Locked/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/transform15` (`xform`): hand-typed transform: tz=-0.0038867993280291557
 - **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/copy1` (`copyxform`): hand-typed transform: ty=0.162
 - **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/copy2` (`copyxform`): hand-typed transform: tx=0.164
@@ -2134,6 +2225,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform13` (`xform`): hand-typed transform: tx=-0.39882088452577596, ty=0.07529016584157944, rz=-69
 - **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform14` (`xform`): hand-typed transform: tx=0.45
 - **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/transform1` (`xform`): hand-typed transform: tx=-0.0021
+- **R14** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/Locked/file2` (`file`): $JOB path in `file`: `$JOB/bgeo/arch/gothic/windows/GT_arched_window_frame_001/GT_arched_window_frame_001_v001.bgeo.sc`
+- **R6** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/Locked/file2` (`file`): time-dependent expression in `index`: `$FF-ch("f1")`
 - **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polyextrude1` (`polyextrude::2.0`): small literal index selection `group` = `8 14` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `17` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Windows/win_casing_001_HR/subnet3/blast12` (`blast`): small literal index selection `group` = `8 15` (holds only while upstream topology is fixed)
@@ -2177,6 +2270,7 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R2** _[dead branch]_ `/Furniture/GH_goblet/curve1` (`curve`): hand-drawn Curve SOP coords `0,131.674,0 -43.8912,131.674,0 -47.5488,131.674,0 -51.2064,131.674,0 -51.2064,135.331,0 -47.5488,135.331,0 -43.8912,135.`
 - **R7** _[dead branch]_ `/Furniture/GH_goblet/edit1` (`edit`): small literal index selection `group` = `39` (holds only while upstream topology is fixed)
 - **R4** _[dead branch]_ `/Furniture/GH_goblet/HP_GH_goblet` (`rop_geometry`): absolute node path in `soppath`: `/obj/furniture/Furniture/GH_goblet/OUT`
+- **R14** _[dead branch]_ `/Furniture/GH_goblet/HP_GH_goblet` (`rop_geometry`): $JOB path in `sopoutput`: `$JOB/bgeo/great_hall/props/$OS.bgeo.sc`
 - **R7** _[dead branch]_ `/Furniture/GH_goblet/edit3` (`edit`): small literal index selection `group` = `41` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude2` (`polyextrude::2.0`): small literal index selection `group` = `0` (holds only while upstream topology is fixed)
 - **R7** _[dead branch]_ `/Furniture/GH_plate_metal/polyextrude3` (`polyextrude::2.0`): small literal index selection `group` = `16` (holds only while upstream topology is fixed)
@@ -2207,59 +2301,80 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R9** `/Towers/uvtransform25` (`uvtransform::2.0`): `tandeg` references `endtandeg` on `/Towers/uvtransform12`, which has no such parm - evaluates to 0
 - **R9** _[dead branch]_ `/RoofsExterior/switch1` (`switch`): `input` references asset parm `roofType` (via `../../roofType`) which is NOT on the interface - evaluates to 0
 - **R9** _[dead branch]_ `/Floors/switch2` (`switch`): `input` references asset parm `newparameter` (via `../../newparameter`) which is NOT on the interface - evaluates to 0
+- **R9** _[dead branch]_ `/Windows/win_cath_upper_001/subnet6/switch1` (`switch`): `input` references node `/Windows/win_cath_upper_001/CONTROL`, which does not exist - evaluates to 0
+- **R9** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet1/switch1` (`switch`): `input` references node `/Windows/win_cath_upper_001/CONTROL`, which does not exist - evaluates to 0
+- **R9** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/switch2` (`switch`): `input` references node `/Windows/win_cath_upper_001/CONTROL`, which does not exist - evaluates to 0
+- **R9** _[dead branch]_ `/Windows/win_cath_upper_001/CatherdralUpperModule/switch1` (`switch`): `input` references node `/Windows/win_cath_upper_001/CONTROL`, which does not exist - evaluates to 0
+- **R11** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ` (`subnet`): no Output node and the display flag is on `clean_up_sweep`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/RoofsInterior/roof_fancy_create_001/create_walls1` (`subnet`): no Output node and the display flag is on `uvtransform1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/Trim/trim_crown_create_001` (`subnet`): no Output node and the display flag is on `subnet1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/PlantOns/rosettes` (`subnet`): no Output node and the display flag is on `rosette_001`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/SetDressing/ArchitecturalPlantOns` (`subnet`): no Output node and the display flag is on `GT_plant_on_001`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/SetDressing/ArchitecturalPlantOns/GT_plant_on_001` (`subnet`): no Output node and the display flag is on `Locked`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/SetDressing/Fireplaces/fireplace` (`subnet`): no Output node and the display flag is on `Locked`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Columns/column_cathedral_001` (`subnet`): no Output node and the display flag is on `uvlayout1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Windows/GH_win_large_001_MR` (`subnet`): no Output node and the display flag is on `normal7`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Windows/subnet6` (`subnet`): no Output node and the display flag is on `transform5`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3` (`subnet`): no Output node and the display flag is on `transform1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Windows/win_casing_001_HR` (`subnet`): no Output node and the display flag is on `transform1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/Furniture/GH_goblet` (`subnet`): no Output node and the display flag is on `OUT`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (169)
+## INFO (173)
 
-- **R1** `/Towers/subnet8/arch_creator1/transform1` (`xform`): orientation constant: ry=180
-- **R1** `/Towers/subnet8/arch_creator1/transform13` (`xform`): orientation constant: ry=90
-- **R1** `/Towers/subnet8/arch_creator2/transform1` (`xform`): orientation constant: ry=180
-- **R1** `/Towers/subnet8/arch_creator2/transform13` (`xform`): orientation constant: ry=90
+- **R1** `/Towers/subnet8/arch_creator1/transform1` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/Towers/subnet8/arch_creator1/transform13` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/Towers/subnet8/arch_creator2/transform1` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/Towers/subnet8/arch_creator2/transform13` (`xform`): orientation / collapse constant: ry=90
 - **I1** _[dead branch]_ `/Towers/object_merge1` (`object_merge`): object merge from `../TOWER_BOTTOM_01`
 - **I1** _[dead branch]_ `/Towers/object_merge2` (`object_merge`): object merge from `../TOWER_MID_01`
 - **I1** _[dead branch]_ `/Towers/object_merge3` (`object_merge`): object merge from `../TOWER_TOP_01`
 - **I1** _[dead branch]_ `/Towers/object_merge4` (`object_merge`): object merge from `../TOWER_BOT_assemble`
 - **I1** _[dead branch]_ `/Towers/object_merge5` (`object_merge`): object merge from `../TOWER_MID_assemble`
 - **I1** _[dead branch]_ `/Towers/object_merge6` (`object_merge`): object merge from `../TOWER_TOP_assemble`
-- **R1** _[dead branch]_ `/Towers/end_to_rampart/copy1` (`copyxform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/Towers/end_to_rampart/copy1` (`copyxform`): orientation / collapse constant: ry=90
 - **I1** _[dead branch]_ `/Towers/end_to_rampart/object_merge1` (`object_merge`): object merge from `../edit6`
-- **R1** `/Towers/subnet7/transform2` (`xform`): orientation constant: ry=-90
-- **R1** `/Towers/walls_detail_upper/transform2` (`xform`): orientation constant: ry=-90
-- **R1** `/Towers/wall_base/subnet8/subnet4/transform27` (`xform`): orientation constant: ry=90
-- **R1** `/Towers/wall_base/transform26` (`xform`): orientation constant: ry=180
+- **R1** `/Towers/subnet7/transform2` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/Towers/walls_detail_upper/transform2` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform20` (`xform`): orientation / collapse constant: sx=-0 (collapse/flatten)
+- **R1** `/Towers/wall_base/subnet8/subnet4/transform27` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/Towers/wall_base/transform26` (`xform`): orientation / collapse constant: ry=180
 - **I1** _[dead branch]_ `/Towers/object_merge7` (`object_merge`): object merge from `../TOWER_LOWER_01`
 - **I1** _[dead branch]_ `/Towers/object_merge8` (`object_merge`): object merge from `../TOWER_BOT_assemble1`
 - **I1** `/Towers/object_merge9` (`object_merge`): object merge from `../TOWER_LOWER_01`
 - **I1** `/Towers/object_merge10` (`object_merge`): object merge from `../TOWER_BOTTOM_01`
 - **I1** `/Towers/object_merge11` (`object_merge`): object merge from `../TOWER_MID_01`
 - **I1** `/Towers/object_merge12` (`object_merge`): object merge from `../TOWER_TOP_01`
-- **R1** `/Towers/transform21` (`xform`): orientation constant: ry=90
-- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/transform2` (`xform`): orientation constant: rx=-90
+- **R1** `/Towers/transform21` (`xform`): orientation / collapse constant: ry=90
+- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/subnet1/transform2` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
+- **R1** _[dead branch]_ `/RoofsInterior/create_modules_03/transform2` (`xform`): orientation / collapse constant: rx=-90
 - **I1** _[dead branch]_ `/RoofsInterior/subnet1/object_merge5` (`object_merge`): object merge from `../../../../../WALLS_OUT`
 - **I1** `/RoofsInterior/roof_fancy_create_001/object_merge1` (`object_merge`): object merge from `../WALLS_OUT`
 - **I1** `/RoofsInterior/roof_fancy_create_001/object_merge2` (`object_merge`): object merge from `../TRIIM_CIRC`
 - **I1** `/RoofsInterior/roof_fancy_create_001/object_merge3` (`object_merge`): object merge from `../CTR_DETAILS`
 - **I1** `/RoofsInterior/roof_fancy_create_001/object_merge4` (`object_merge`): object merge from `../FLUTED_DETAILS`
-- **R1** `/RoofsInterior/roof_fancy_create_001/diagGuides/transform1` (`xform`): orientation constant: ry=-180
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/diagGuides/transform16` (`xform`): orientation constant: ry=-180
-- **R1** `/RoofsInterior/roof_fancy_create_001/create_ctr_star_trim/copy13` (`copyxform`): orientation constant: ry=90
-- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls/copy6` (`copyxform`): orientation constant: ry=-90
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/transform23` (`xform`): orientation constant: rx=180
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/copy7` (`copyxform`): orientation constant: ry=-90
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform7` (`xform`): orientation constant: ry=-90
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform8` (`xform`): orientation constant: ry=-90
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform9` (`xform`): orientation constant: ry=-90
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform11` (`xform`): orientation constant: ry=-90
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform12` (`xform`): orientation constant: ry=-90
-- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform13` (`xform`): orientation constant: ry=-90
+- **R1** `/RoofsInterior/roof_fancy_create_001/diagGuides/transform1` (`xform`): orientation / collapse constant: ry=-180
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/diagGuides/transform16` (`xform`): orientation / collapse constant: ry=-180
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_ctr_star_trim/copy13` (`copyxform`): orientation / collapse constant: ry=90
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls/copy6` (`copyxform`): orientation / collapse constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/transform23` (`xform`): orientation / collapse constant: rx=180
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/copy7` (`copyxform`): orientation / collapse constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform7` (`xform`): orientation / collapse constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform8` (`xform`): orientation / collapse constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform9` (`xform`): orientation / collapse constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform11` (`xform`): orientation / collapse constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform12` (`xform`): orientation / collapse constant: ry=-90
+- **R1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/create_4_circ/transform13` (`xform`): orientation / collapse constant: ry=-90
 - **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/center_details/object_merge1` (`object_merge`): object merge from `../../TRIIM_CIRC`
-- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/copy4` (`copyxform`): orientation constant: ry=-90
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/copy4` (`copyxform`): orientation / collapse constant: ry=-90
 - **I1** `/RoofsInterior/roof_fancy_create_001/create_fluted_details/subnet1/object_merge5` (`object_merge`): object merge from `../../../diagGuides/MAIN_CTR_DIAG`
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet1/transform2` (`xform`): orientation / collapse constant: scale=0 (collapse/flatten)
 - **I1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/object_merge1` (`object_merge`): object merge from `../../../ROOF_FLAT_ROUND`
 - **I1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/object_merge2` (`object_merge`): object merge from `../../../FLAT_ROUND_DETAILS`
-- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/transform2` (`xform`): orientation constant: rx=-90
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_modules_01/subnet2/transform2` (`xform`): orientation / collapse constant: rx=-90
 - **I1** `/RoofsInterior/roof_fancy_create_001/subnet1/object_merge9` (`object_merge`): object merge from `../../create_fluted_details/PRE_RAY_OUT`
-- **R1** `/RoofsInterior/roof_fancy_create_001/subnet1/copy9` (`copyxform`): orientation constant: ry=90
-- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/copy6` (`copyxform`): orientation constant: ry=-90
+- **R1** `/RoofsInterior/roof_fancy_create_001/subnet1/copy9` (`copyxform`): orientation / collapse constant: ry=90
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/copy6` (`copyxform`): orientation / collapse constant: ry=-90
+- **R1** `/RoofsInterior/roof_fancy_create_001/create_walls1/transform1` (`xform`): orientation / collapse constant: sy=0 (collapse/flatten)
 - **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge5` (`object_merge`): object merge from `../../WALLS_OUT`
 - **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge7` (`object_merge`): object merge from `../../CTR_DETAILS`
 - **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_HR/object_merge8` (`object_merge`): object merge from `../../FLUTED_DETAILS`
@@ -2269,9 +2384,9 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** _[dead branch]_ `/RoofsInterior/roof_fancy_create_001/bake_LR/object_merge10` (`object_merge`): object merge from `../../ROOF_FLAT_ROUND`
 - **I1** `/Doors/Door_001/subnet1/file4` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/doors/AB_gothic_door_001/GT_door_001_LR.bgeo.sc`
 - **I1** _[dead branch]_ `/Doors/Door_001/subnet2/file6` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/doors/AB_gothic_door_001/GT_door_001_HR.bgeo.sc`
-- **I1** `/Doors/GT_door_single_002/object_merge2` (`object_merge`): object merge from `../ARCH_TOP_LR_OUT`
-- **R1** `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/transform2` (`xform`): orientation constant: ry=180
-- **R1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/transform2` (`xform`): orientation constant: ry=180
+- **I1** _[dead branch]_ `/Doors/GT_door_single_002/object_merge2` (`object_merge`): object merge from `../ARCH_TOP_LR_OUT`
+- **R1** _[dead branch]_ `/Doors/GT_door_single_002/subnet2/subnet1/subnet2/subnet1/transform2` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/Doors/GT_door_single_002/subnet3/subnet1/subnet3/subnet1/subnet3/subnet1/subnet2/subnet1/transform2` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Doors/GT_door_single_002/object_merge3` (`object_merge`): object merge from `../ARCH_TOP_HR_OUT`
 - **I1** _[dead branch]_ `/Doors/GT_door_single_002/object_merge4` (`object_merge`): object merge from `../DOOR_OUT_LR`
 - **I1** `/Doors/GT_door_single_002/object_merge5` (`object_merge`): object merge from `../DOOR_OUT_HR`
@@ -2287,60 +2402,60 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** `/Walls/WallStyle_01/WallModsIn1` (`object_merge`): object merge from `../WallModsOut`
 - **I1** `/Walls/WallStyle_01/WallModsIn2` (`object_merge`): object merge from `../WallModsOut`
 - **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/object_merge7` (`object_merge`): object merge from `../../../../GT_BS_wall_mod_001/ENDS_OUT`
-- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/transform2` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_001/object_merge1` (`object_merge`): object merge from `/obj/geo1/ModulesGothic1/Windows/WIN_BAS_ARCH_001_HR`
-- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_002/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_002/transform2` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_002/subnet1/object_merge7` (`object_merge`): object merge from `../../../../../GT_BS_wall_mod_002/ENDS_OUT`
 - **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_003/object_merge7` (`object_merge`): object merge from `../../../../GT_BS_wall_mod_003/ENDS_OUT`
-- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_003/transform2` (`xform`): orientation constant: ry=180
-- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_004/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_003/transform2` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_004/transform2` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_004/subnet1/object_merge7` (`object_merge`): object merge from `../../../../../GT_BS_wall_mod_004/ENDS_OUT`
 - **I1** `/Walls/WallStyle_02/GT_BS_wall_mod_005/object_merge7` (`object_merge`): object merge from `../../../../GT_BS_wall_mod_005/ENDS_OUT`
-- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_005/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/Walls/WallStyle_02/GT_BS_wall_mod_005/transform2` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Walls/WallStyle_02/subnet2/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/wall_modules/GT_basilica_mods/GT_basilica_mods_v006.bgeo.sc`
 - **I1** `/Walls/WallStyle_03/GT_arched_opening_001/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/arches/GT_arched_opening_001_LR_v004.bgeo.sc`
 - **I1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/object_merge1` (`object_merge`): object merge from `../../../../../../../arch_create_001/ARCH_01_LR`
-- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform4` (`xform`): orientation constant: ry=90
-- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform5` (`xform`): orientation constant: ry=90
-- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/transform1` (`xform`): orientation constant: ry=90
-- **R1** `/Walls/WallStyle_03/arched_wall_03/transform1` (`xform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform4` (`xform`): orientation / collapse constant: ry=90
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/subnet4/subnet1/subnet5/subnet4/transform5` (`xform`): orientation / collapse constant: ry=90
+- **R1** _[dead branch]_ `/Walls/WallStyle_03/open_arched_wall_mod_04/transform1` (`xform`): orientation / collapse constant: ry=90
+- **R1** `/Walls/WallStyle_03/arched_wall_03/transform1` (`xform`): orientation / collapse constant: ry=90
 - **I1** `/Walls/WallStyle_03/arched_wall_03/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/walls/GT_open_arched_wall_mod_03_v001.bgeo.sc`
 - **I1** `/Walls/WallStyle_03/arched_wall_02/subnet2/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/arches/arched_col_wall_003_lr_v001.bgeo.sc`
 - **I1** `/Walls/WallStyle_03/arched_wall_03_ruin/subnet2/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/walls/GT_open_arched_wall_mod_03_ruins_v001.bgeo.sc`
 - **I1** `/Trim/Trim_01/subnet1/file5` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_straight_v001.bgeo.sc`
-- **R1** `/Trim/Trim_01/subnet1/transform1` (`xform`): orientation constant: rz=-90
-- **R1** `/Trim/Trim_01/subnet1/transform3` (`xform`): orientation constant: ry=180
+- **R1** `/Trim/Trim_01/subnet1/transform1` (`xform`): orientation / collapse constant: rz=-90
+- **R1** `/Trim/Trim_01/subnet1/transform3` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Trim/Trim_02/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_arch_v001.bgeo.sc`
-- **R1** `/Trim/Trim_02/transform1` (`xform`): orientation constant: ry=180
+- **R1** `/Trim/Trim_02/transform1` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/Trim/Trim_03/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/fancy_trim_001/GT_fancy_trim_001_round_v001.bgeo.sc`
 - **I1** `/Trim/trim_crown_create_002/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/GT_trim_002.bgeo.sc`
 - **I1** `/Trim/trim_crown_create_001/subnet1/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/trim/crown/GT_trim_crown_001_LR_v001.bgeo.sc`
-- **R1** `/Trim/trim_crown_create_001/subnet1/transform2` (`xform`): orientation constant: ry=180
+- **R1** `/Trim/trim_crown_create_001/subnet1/transform2` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/PlantOns/Rectangular/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_rect_tile_01_LR.bgeo.sc`
-- **R1** `/PlantOns/Rectangular/transform1` (`xform`): orientation constant: ry=180
-- **R1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/transform1` (`xform`): orientation constant: rz=90
+- **R1** `/PlantOns/Rectangular/transform1` (`xform`): orientation / collapse constant: ry=180
+- **R1** _[dead branch]_ `/PlantOns/rosettes/rosette_001/transform1` (`xform`): orientation / collapse constant: rz=90
 - **I1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/Locked/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
-- **R1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/transform3` (`xform`): orientation constant: ry=180
+- **R1** _[dead branch]_ `/PlantOns/round/CreateRoundPlantOn_02/transform3` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/PlantOns/Square/subnet3/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_HR.bgeo.sc`
-- **R1** `/PlantOns/Square/subnet3/transform1` (`xform`): orientation constant: ry=180
+- **R1** `/PlantOns/Square/subnet3/transform1` (`xform`): orientation / collapse constant: ry=180
 - **I1** _[dead branch]_ `/PlantOns/Square/subnet4/file3` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/details/GT_square_tile_01_LR.bgeo.sc`
-- **R1** _[dead branch]_ `/PlantOns/Square/subnet4/transform1` (`xform`): orientation constant: ry=180
+- **R1** _[dead branch]_ `/PlantOns/Square/subnet4/transform1` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/SetDressing/Fountains/subnet13/subnet9/object_merge1` (`object_merge`): object merge from `/obj/trim/TILE_RECT_01_LR`
-- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform8` (`xform`): orientation constant: ry=180
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform8` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/SetDressing/Fountains/subnet13/subnet9/object_merge2` (`object_merge`): object merge from `/obj/trim/TILE_SQ_01_LR`
-- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform9` (`xform`): orientation constant: ry=180
-- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform10` (`xform`): orientation constant: ry=180
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform9` (`xform`): orientation / collapse constant: ry=180
+- **R1** `/SetDressing/Fountains/subnet13/subnet9/transform10` (`xform`): orientation / collapse constant: ry=180
 - **I1** `/SetDressing/Fountains/subnet13/subnet9/object_merge6` (`object_merge`): object merge from `/obj/trim/TILE_RECT_01_LR`
-- **R1** `/SetDressing/Fountains/subnet10/transform5` (`xform`): orientation constant: ry=-90
-- **R1** `/SetDressing/Fountains/subnet10/transform6` (`xform`): orientation constant: ry=-90
-- **R1** `/SetDressing/Fountains/subnet10/transform13` (`xform`): orientation constant: ry=-90
-- **R1** `/SetDressing/Fountains/subnet10/subnet7/copy8` (`copyxform`): orientation constant: ry=90
-- **R1** `/SetDressing/Fountains/subnet5/copy9` (`copyxform`): orientation constant: ry=90
-- **R1** `/SetDressing/Fountains/copy1` (`copyxform`): orientation constant: ry=90
-- **R1** `/SetDressing/Fountains/copy4` (`copyxform`): orientation constant: ry=90
+- **R1** `/SetDressing/Fountains/subnet10/transform5` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/SetDressing/Fountains/subnet10/transform6` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/SetDressing/Fountains/subnet10/transform13` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/SetDressing/Fountains/subnet10/subnet7/copy8` (`copyxform`): orientation / collapse constant: ry=90
+- **R1** `/SetDressing/Fountains/subnet5/copy9` (`copyxform`): orientation / collapse constant: ry=90
+- **R1** `/SetDressing/Fountains/copy1` (`copyxform`): orientation / collapse constant: ry=90
+- **R1** `/SetDressing/Fountains/copy4` (`copyxform`): orientation / collapse constant: ry=90
 - **I1** `/SetDressing/Fountains/object_merge3` (`object_merge`): object merge from `../MAIN_FRONT`
 - **I1** `/SetDressing/Fountains/object_merge4` (`object_merge`): object merge from `../MAIN_FRONT1`
-- **R1** `/SetDressing/Fountains/copy8` (`copyxform`): orientation constant: ry=90
+- **R1** `/SetDressing/Fountains/copy8` (`copyxform`): orientation / collapse constant: ry=90
 - **I1** `/SetDressing/Fountains/object_merge1` (`object_merge`): object merge from `../MAIN_FRONT2`
 - **I1** `/SetDressing/Fountains/object_merge5` (`object_merge`): object merge from `../MAIN_FRONT3`
 - **I1** `/SetDressing/Fountains/object_merge6` (`object_merge`): object merge from `../MAIN_FRONT4`
@@ -2364,18 +2479,18 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** _[dead branch]_ `/Windows/subnet6/object_merge2` (`object_merge`): object merge from `../../WIN_SMALL_01_MR`
 - **I1** _[dead branch]_ `/Windows/win_rossette_001/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/window_rossette_001/window_rossette_001_v001.bgeo.sc`
 - **I1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet7/subnet3/subnet2/subnet6/subnet4/subnet3/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/arches/GT_arched_opening_001_LR_v001.bgeo.sc`
-- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet1/transform2` (`xform`): orientation constant: rz=180
+- **R1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet1/transform2` (`xform`): orientation / collapse constant: rz=180
 - **I1** _[dead branch]_ `/Windows/win_cath_upper_001/subnet3/subnet1/subnet5/subnet4/subnet3/subnet2/file4` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_main_cath_upper_molding_PCU_v001/GT_main_cath_upper_molding_PCU_v001.bgeo.sc`
 - **I1** _[dead branch]_ `/Windows/win_bas_arch_001_LR/Locked/file1` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_win_basillica_001/GT_win_basillica_001_LR_v001.bgeo.sc`
-- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform8` (`xform`): orientation constant: rz=90
-- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform9` (`xform`): orientation constant: rz=90
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform8` (`xform`): orientation / collapse constant: rz=90
+- **R1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/transform9` (`xform`): orientation / collapse constant: rz=90
 - **I1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet1/object_merge2` (`object_merge`): object merge from `../null3`
 - **I1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/CreateWindow/Locked/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_arched_window_frame_001/GT_arched_window_frame_001_v001.bgeo.sc`
 - **I1** _[dead branch]_ `/Windows/win_bas_arch_001_HR/subnet3/object_merge3` (`object_merge`): object merge from `../../../../../plant_ons/round/PO_ROUND_OUT_01`
-- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform8` (`xform`): orientation constant: rz=90
-- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform9` (`xform`): orientation constant: rz=90
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform8` (`xform`): orientation / collapse constant: rz=90
+- **R1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/transform9` (`xform`): orientation / collapse constant: rz=90
 - **I1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet1/object_merge2` (`object_merge`): object merge from `../null3`
 - **I1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/CreateWindow/Locked/file2` (`file`): File SOP reads `$JOB/bgeo/arch/gothic/windows/GT_arched_window_frame_001/GT_arched_window_frame_001_v001.bgeo.sc`
 - **I1** _[dead branch]_ `/Windows/WIN_BAS_ARCH_001_HR/subnet3/object_merge3` (`object_merge`): object merge from `../../../../../plant_ons/round/PO_ROUND_OUT_01`
-- **R1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/copy2` (`copyxform`): orientation constant: ry=90
+- **R1** _[dead branch]_ `/Collonades/roof/subnet2/collonade_roof_001/copy2` (`copyxform`): orientation / collapse constant: ry=90
 - **I1** _[dead branch]_ `/Collonades/columns/object_merge2` (`object_merge`): object merge from `../../../../columns/col_collonade_001/OUT`

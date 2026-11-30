@@ -6,13 +6,8 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 1 |
 | INFO | I1 | 1 |
 | REVIEW | R1 | 2 |
-
-## FAIL (1)
-
-- **H1** `/link_01/uvtransform1` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 
 ## REVIEW (2)
 

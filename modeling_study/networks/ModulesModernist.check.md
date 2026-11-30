@@ -10,8 +10,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 | FAIL | H2 | 2 |
 | FAIL | H3 | 51 |
 | INFO | I1 | 10 |
-| INFO | R1 | 2 |
-| REVIEW | R1 | 9 |
+| INFO | R1 | 3 |
+| REVIEW | R1 | 8 |
+| REVIEW | R11 | 3 |
+| REVIEW | R15 | 4 |
 | REVIEW | R2 | 1 |
 | REVIEW | R7 | 11 |
 
@@ -94,10 +96,12 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **H3** `/MODERNISM_01/MO_BD_001/subnet1/create_window/edit4` (`edit`): literal component list in `group` = `192-209 217 225`
 - **H3** `/MODERNISM_01/MO_BD_001/subnet1/blast5` (`blast`): literal component list in `group` = `13 17-25`
 
-## REVIEW (21)
+## REVIEW (27)
 
 - **R7** `/MODERNISM_01/MO_BD_001/MO_GF_01/subnet4/subnet1/edit3` (`edit`): small literal index selection `group` = `22 34` (holds only while upstream topology is fixed)
 - **R7** `/MODERNISM_01/MO_BD_001/MO_GF_01/subnet4/subnet1/blast7` (`blast`): small literal index selection `group` = `22 34` (holds only while upstream topology is fixed)
+- **R15** `/MODERNISM_01/MO_BD_001/MO_GF_01/subnet4/subnet3/subnet2/subnet1/group1` (`groupcreate`): group by bounding box with typed size/centre: 1 2.0015349388122559 2.8652839660644531 0.30000001192092896 4.9483096599578857 0
+- **R15** `/MODERNISM_01/MO_BD_001/MO_GF_01/subnet4/subnet3/subnet2/subnet1/group2` (`groupcreate`): group by bounding box with typed size/centre: 1 3.7147808074951172 1.322203516960144 0.30000001192092896 5.8049325942993164 1.
 - **R7** `/MODERNISM_01/MO_BD_001/MO_GF_01/subnet4/subnet3/subnet2/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `49` (holds only while upstream topology is fixed)
 - **R7** `/MODERNISM_01/MO_BD_001/MO_GF_01/subnet4/subnet3/polyextrude4` (`polyextrude::2.0`): small literal index selection `group` = `126 134` (holds only while upstream topology is fixed)
 - **R7** `/MODERNISM_01/MO_BD_001/MO_GF_01/blast7` (`blast`): small literal index selection `group` = `116 133` (holds only while upstream topology is fixed)
@@ -113,12 +117,16 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **R1** `/MODERNISM_01/MO_BD_001/subnet1/copy1` (`copyxform`): hand-typed transform: tx=2.2000000000000002
 - **R7** `/MODERNISM_01/MO_BD_001/subnet1/polyextrude5` (`polyextrude::2.0`): small literal index selection `group` = `6` (holds only while upstream topology is fixed)
 - **R2** `/MODERNISM_01/MO_BD_001/subnet1/create_window/curve1` (`curve`): hand-drawn Curve SOP coords `0,-1.5,0 -0.3,-1.5,0 -0.6,-1.5,0 -0.9,-1.2,0 -0.9,-0.9,0 -0.9,0,0 -0.9,0.9,0 -0.9,1.2,0 -0.6,1.5,0 -0.3,1.5,0 0,1.5,0 0.`
+- **R15** `/MODERNISM_01/MO_BD_001/subnet1/create_window/group1` (`groupcreate`): group by bounding box with typed size/centre: 2.1000000238418579 1.6000000238418579 1 -0.050000011920928955 0 0
+- **R15** `/MODERNISM_01/MO_BD_001/subnet1/create_window/group2` (`groupcreate`): group by bounding box with typed size/centre: 0.60000002384185791 3.6880602836608887 1 0 -0.079781770706176758 0
 - **R7** `/MODERNISM_01/MO_BD_001/subnet1/create_window/edit3` (`edit`): small literal index selection `group` = `14` (holds only while upstream topology is fixed)
-- **R1** `/MODERNISM_01/MO_BD_001/subnet1/create_window/transform4` (`xform`): hand-typed transform: sz=0
 - **R1** `/MODERNISM_01/MO_BD_001/transform1` (`xform`): hand-typed transform: tx=10
 - **R1** `/MODERNISM_01/MO_BD_001/copy1` (`copyxform`): hand-typed transform: ty=4
+- **R11** `/MODERNISM_01` (`subnet`): no Output node and the display flag is on `MO_BD_001`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** _[dead branch]_ `/MODERNISM_01/10_METER_BASE` (`subnet`): no Output node and the display flag is on `object_merge1`, which feeds other nodes - the network returns it and bypasses what follows
+- **R11** `/MODERNISM_01/MO_BD_001` (`subnet`): no Output node and the display flag is on `merge4`, which feeds other nodes - the network returns it and bypasses what follows
 
-## INFO (12)
+## INFO (13)
 
 - **I1** _[dead branch]_ `/MODERNISM_01/10_METER_BASE/object_merge1` (`object_merge`): object merge from `../../../TOP_FLOOR_OUT`
 - **I1** _[dead branch]_ `/MODERNISM_01/10_METER_BASE/object_merge2` (`object_merge`): object merge from `../../../MID_FLOOR_OUT`
@@ -126,9 +134,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 - **I1** _[dead branch]_ `/MODERNISM_01/MO_BD_001/object_merge3` (`object_merge`): object merge from `../../../GroundFloorModuleOut`
 - **I1** _[dead branch]_ `/MODERNISM_01/MO_BD_001/object_merge1` (`object_merge`): object merge from `../../MO_BD_002/MD_MID_OUT_01`
 - **I1** `/MODERNISM_01/MO_BD_001/object_merge4` (`object_merge`): object merge from `../MO_GF_CORNER_01`
-- **R1** `/MODERNISM_01/MO_BD_001/MO_GF_corner_create/subnet2/transform1` (`xform`): orientation constant: ry=-90
-- **R1** `/MODERNISM_01/MO_BD_001/MO_GF_corner_create/subnet2/transform3` (`xform`): orientation constant: ry=90
+- **R1** `/MODERNISM_01/MO_BD_001/MO_GF_corner_create/subnet2/transform1` (`xform`): orientation / collapse constant: ry=-90
+- **R1** `/MODERNISM_01/MO_BD_001/MO_GF_corner_create/subnet2/transform3` (`xform`): orientation / collapse constant: ry=90
 - **I1** `/MODERNISM_01/MO_BD_001/MO_GF_corner_create/object_merge4` (`object_merge`): object merge from `../../MO_GF_01_OUT`
 - **I1** `/MODERNISM_01/MO_BD_001/subnet1/object_merge2` (`object_merge`): object merge from `../../../../MID_FLOOR_OUT`
+- **R1** `/MODERNISM_01/MO_BD_001/subnet1/create_window/transform4` (`xform`): orientation / collapse constant: sz=0 (collapse/flatten)
 - **I1** `/MODERNISM_01/MO_BD_001/object_merge5` (`object_merge`): object merge from `../MO_GF_01_OUT`
 - **I1** `/MODERNISM_01/MO_BD_001/object_merge6` (`object_merge`): object merge from `../MO_GF_01_OUT1`

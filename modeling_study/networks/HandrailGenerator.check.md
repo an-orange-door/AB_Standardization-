@@ -6,22 +6,17 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 4 |
 | FAIL | H4 | 3 |
 | INFO | I1 | 5 |
 | INFO | R1 | 2 |
 | REVIEW | R1 | 1 |
 | REVIEW | R7 | 2 |
 
-## FAIL (7)
+## FAIL (3)
 
 - **H4** `/delete4` (`delete`): Delete by Pattern with literal numbers `0`
 - **H4** `/delete5` (`delete`): Delete by Pattern with literal numbers `0`
 - **H4** `/delete1` (`delete`): Delete by Pattern with literal numbers `0`
-- **H1** `/uvtransform2` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H1** `/uvtransform3` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H1** `/uvtransform4` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
-- **H1** `/uvtransform5` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 
 ## REVIEW (3)
 
@@ -31,10 +26,10 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 ## INFO (7)
 
-- **R1** `/xform15` (`xform`): orientation constant: rz=180
+- **R1** `/xform15` (`xform`): orientation / collapse constant: rz=180
 - **I1** `/object_line_02` (`object_merge`): object merge from `../HEIGHT_LINE_OUT`
 - **I1** `/object_merge2` (`object_merge`): object merge from `../HEIGHT_LINE_OUT`
 - **I1** `/object_circle_main1` (`object_merge`): object merge from `../MAIN_RAD_OUT`
 - **I1** `/object_merge7` (`object_merge`): object merge from `../MAIN_LINE_OUT`
-- **R1** `/xform1` (`xform`): orientation constant: rx=90, rz=90
+- **R1** `/xform1` (`xform`): orientation / collapse constant: rx=90, rz=90
 - **I1** `/object_merge8` (`object_merge`): object merge from `../MAIN_LINE_OUT`

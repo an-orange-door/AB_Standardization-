@@ -6,15 +6,13 @@ Findings in nodes the output does not depend on (unwired, or behind a Switch who
 
 | severity | rule | count |
 |---|---|---|
-| FAIL | H1 | 1 |
 | FAIL | H3 | 4 |
 | INFO | I1 | 14 |
 | REVIEW | R1 | 26 |
 | REVIEW | R7 | 1 |
 
-## FAIL (5)
+## FAIL (4)
 
-- **H1** `/Assembly/uvtransform1` (`uvtransform`): stored geometry delta (.gdelta) - an interactive edit is baked into this node
 - **H3** `/CreateEndGeo/CreateEnd_03/dissolve1` (`dissolve::2.0`): literal component list in `group` = `p1436-1437-1438-1439-1380-1381-1382-1383-1384-1385-1386-1387-1388-1389-1390-1391-1392-1393-1394-1395-1396-1397-1398-1399-1400-1401-1402-1403-1404-1405-1406-1407-1408-1409-1410-1411-1412-1413-1414-1415`
 - **H3** `/CreateEndGeo/CreateEnd_03/polybevel1` (`polybevel::2.0`): literal component list in `group` = `p605-606-607-608-609-610-611-612-613-614-615-616-617-618-619-620-621-622-623-624-625-626-627-628-629-630-631-632-633-634-635-636-637-638-639-640-641-642-643-644-645-646-647-648-649-650-651-652-653-654`
 - **H3** `/CreateEndGeo/CreateEnd_03/polybevel2` (`polybevel::2.0`): literal component list in `group` = `p303-302-301-300-359-358-357-356-355-354-353-352-351-350-349-348-347-346-345-344-343-342-341-340-339-338-337-336-335-334-333-332-331-330-329-328-327-326-325-324-323-322-321-320-319-318-317-316-315-314`
