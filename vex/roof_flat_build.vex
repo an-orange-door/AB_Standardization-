@@ -1,0 +1,287 @@
+// AB::Roof::1.0 — flat roof, parapet and deck (Phase B1 = roof_build_plan_v001 S2).
+// Detail wrangle. Input 0: CLASSIFIED edges (AB::OutlineClassify output, or RoofRegions' RegionEdges later):
+// one 2-point polyline per edge, house winding (outers negative shoelace, holes positive), so
+// edge_out = (-dir.z, 0, dir.x) points away from the roof on outers and holes alike.
+//
+// Everything is emitted here and split downstream by the prim string `ab_stream`:
+//   deck      one polygon per loop (holes bridged afterwards by a Hole SOP), facing up
+//   parapet   outer face, inner face, top, and an end cap wherever the neighbouring edge has no parapet
+//   roofedge  the outline edges, classed Parapet / Eave / Abutment
+//   deckedge  the deck boundary, classed Parapet / PartyWall / Open / Abutment
+//
+// THE DECK is the outline with every edge moved inward by ITS OWN distance: the parapet thickness where the
+// edge carries a parapet, 0 where it does not (no parapet, or an abutment against a wall above). Two
+// neighbouring edge lines are intersected; where they are PARALLEL with different distances (a parapet that
+// stops part-way along a straight wall) the deck boundary takes a jog, and the parapet gets an end cap there.
+//
+// Houdini's polygon normal is cross(p2 - p0, p1 - p0): a house-wound loop faces DOWN, so the deck is reversed.
+
+function int addquad(vector a; vector b; vector c; vector d; vector want; int src) {
+    vector n = cross(c - a, b - a);
+    int p0 = addpoint(0, a), p1 = addpoint(0, b), p2 = addpoint(0, c), p3 = addpoint(0, d);
+    int pr = -1;
+    if (dot(n, want) >= 0) pr = addprim(0, "poly", p0, p1, p2, p3);
+    else                   pr = addprim(0, "poly", p3, p2, p1, p0);
+    setprimattrib(0, "ab_stream", pr, "parapet");
+    setprimattrib(0, "src_edge", pr, src);
+    return pr;
+}
+
+function float segdist(vector p; vector a; vector b) {
+    vector ab = b - a;
+    float l2 = dot(ab, ab);
+    float u = l2 > 0 ? clamp(dot(p - a, ab) / l2, 0.0, 1.0) : 0.0;
+    return distance(p, a + u * ab);
+}
+
+float H    = max(chf("../ParapetHeight"), 0.0);
+float T    = max(chf("../ParapetThickness"), 0.0);
+int   MODE = chi("../ParapetEdges");          // 0 all perimeter, 1 street only, 2 none
+float TOL  = 1e-7;
+
+int np = nprimitives(0);
+if (np < 3) { error("AB Roof needs a closed outline of at least 3 edges."); return; }
+string need[] = {"edge_index", "loop_id", "loop_is_hole", "edge_out", "edge_dir", "edge_role"};
+foreach (string a; need)
+    if (!hasprimattrib(0, a)) { error("AB Roof: the classified outline is missing the primitive attribute '%s'. Feed a closed outline, or the output of AB Outline Classify.", a); return; }
+int has_region = hasprimattrib(0, "region_edge");
+
+// ── index the edges by (loop_id, edge_index) ─────────────────────────────────────────────────────────
+int nloop = 0;
+for (int pr = 0; pr < np; pr++) { int l = prim(0, "loop_id", pr); nloop = max(nloop, l + 1); }
+int llen[];  resize(llen, nloop);
+for (int pr = 0; pr < np; pr++) { int l = prim(0, "loop_id", pr); llen[l] = llen[l] + 1; }
+int lstart[];  int acc = 0;
+for (int l = 0; l < nloop; l++) { append(lstart, acc); acc += llen[l]; }
+int eprim[];  resize(eprim, np);
+for (int i = 0; i < np; i++) eprim[i] = -1;
+for (int pr = 0; pr < np; pr++) {
+    int l = prim(0, "loop_id", pr);
+    int ei = prim(0, "edge_index", pr);
+    if (ei < 1 || ei > llen[l] || eprim[lstart[l] + ei - 1] != -1)
+        { error("AB Roof: edge_index is not 1..n within loop %d (primitive %d). The outline was not classified by AB Outline Classify.", l, pr); return; }
+    eprim[lstart[l] + ei - 1] = pr;
+}
+
+// ── per-edge data ────────────────────────────────────────────────────────────────────────────────────
+vector A[], B[], DIR[], OUT[];  float TT[];  int PAR[], ABUT[], SRC[], LOOP[];  string ROLE[];
+for (int k = 0; k < np; k++) {
+    int pr = eprim[k];
+    int pts[] = primpoints(0, pr);
+    vector a = point(0, "P", pts[0]), b = point(0, "P", pts[1]);
+    vector d = normalize(b - a);
+    string role = prim(0, "edge_role", pr);
+    int abut = 0;
+    if (has_region) { string re = prim(0, "region_edge", pr); abut = (re == "Abutment"); }
+    int par = !abut && H > 0 && T > 0 && (MODE == 0 || (MODE == 1 && role == "Street"));
+    int ei = prim(0, "edge_index", pr);
+    int li = prim(0, "loop_id", pr);
+    append(A, a); append(B, b); append(DIR, d); append(OUT, set(-d.z, 0, d.x));
+    append(TT, par ? T : 0.0); append(PAR, par); append(ABUT, abut); append(ROLE, role);
+    append(SRC, ei); append(LOOP, li);
+}
+float roof_y = A[0].y;
+
+// ── inset: where each edge's deck line starts (SA) and ends (EB) ─────────────────────────────────────
+vector SA[], EB[];  resize(SA, np);  resize(EB, np);
+for (int l = 0; l < nloop; l++) {
+    int s = lstart[l], m = llen[l];
+    if (m < 3) { error("AB Roof: loop %d has %d edges; a roof outline needs at least 3.", l, m); return; }
+    for (int i = 0; i < m; i++) {
+        int e1 = s + i, e0 = s + (i - 1 + m) % m;          // corner i sits between e0 (arriving) and e1 (leaving)
+        vector a0 = A[e0] - OUT[e0] * TT[e0], a1 = A[e1] - OUT[e1] * TT[e1];
+        vector d0 = DIR[e0], d1 = DIR[e1];
+        float den = d0.x * d1.z - d0.z * d1.x;
+        if (abs(den) < 1e-4) {                              // parallel (within 0.006 deg): intersecting is unstable
+            if (abs(TT[e0] - TT[e1]) < 1e-9) {              // same distance: one shared point, no jog
+                vector x = A[e1] - normalize(OUT[e0] + OUT[e1]) * TT[e1];
+                EB[e0] = x;  SA[e1] = x;
+            } else {                                        // different distances: the boundary jogs
+                EB[e0] = A[e1] - OUT[e0] * TT[e0];
+                SA[e1] = a1;
+            }
+        } else {
+            float u = ((a1.x - a0.x) * d1.z - (a1.z - a0.z) * d1.x) / den;
+            vector x = a0 + u * d0;
+            EB[e0] = x;  SA[e1] = x;
+        }
+    }
+}
+for (int k = 0; k < np; k++)
+    if (dot(EB[k] - SA[k], DIR[k]) <= TOL)
+        { error("AB Roof: Parapet Thickness %g m leaves no deck along edge %d of loop %d (the edge is %g m long). Reduce the thickness.", T, SRC[k], LOOP[k], distance(A[k], B[k])); return; }
+
+// ── deck boundary segments (edges + jogs), deck loops, area ────────────────────────────────────────
+vector GA[], GB[], GN[];        // segment ends and the normal pointing INTO the deck
+float area2 = 0;
+int deckprims[];
+vector up = set(0, H, 0);
+int has_abut = 0;
+for (int l = 0; l < nloop; l++) {
+    int s = lstart[l], m = llen[l];
+    vector ring[];
+    for (int i = 0; i < m; i++) {
+        int k = s + i, kn = s + (i + 1) % m;
+        append(ring, SA[k]);
+        append(GA, SA[k]); append(GB, EB[k]); append(GN, -OUT[k]);
+        int pr = addprim(0, "polyline", addpoint(0, SA[k]), addpoint(0, EB[k]));
+        string cls = ABUT[k] ? "Abutment" : (PAR[k] ? (ROLE[k] == "Party" ? "PartyWall" : "Parapet") : "Open");
+        setprimattrib(0, "ab_stream", pr, "deckedge");
+        setprimattrib(0, "deck_edge", pr, cls);
+        setprimattrib(0, "edge_role", pr, ROLE[k]);
+        setprimattrib(0, "edge_out", pr, OUT[k]);
+        setprimattrib(0, "edge_height", pr, PAR[k] ? H : 0.0);
+        setprimattrib(0, "edge_length", pr, distance(SA[k], EB[k]));
+        setprimattrib(0, "src_edge", pr, SRC[k]);
+        setprimattrib(0, "loop_id", pr, LOOP[k]);
+        has_abut = has_abut || ABUT[k];
+        if (distance(EB[k], SA[kn]) > TOL) {               // the jog: the end of a parapet seen from the deck
+            append(ring, EB[k]);
+            int own = PAR[k] ? k : kn;                      // the edge whose parapet ends here
+            vector jout = PAR[k] ? -DIR[k] : DIR[kn];       // from the deck toward that parapet's body
+            append(GA, EB[k]); append(GB, SA[kn]); append(GN, -jout);
+            int jp = addprim(0, "polyline", addpoint(0, EB[k]), addpoint(0, SA[kn]));
+            setprimattrib(0, "ab_stream", jp, "deckedge");
+            setprimattrib(0, "deck_edge", jp, ROLE[own] == "Party" ? "PartyWall" : "Parapet");
+            setprimattrib(0, "edge_role", jp, ROLE[own]);
+            setprimattrib(0, "edge_out", jp, jout);
+            setprimattrib(0, "edge_height", jp, H);
+            setprimattrib(0, "edge_length", jp, distance(EB[k], SA[kn]));
+            setprimattrib(0, "src_edge", jp, SRC[own]);
+            setprimattrib(0, "loop_id", jp, LOOP[own]);
+        }
+    }
+    int rn = len(ring);
+    for (int i = 0; i < rn; i++) { vector a = ring[i], b = ring[(i + 1) % rn]; area2 += a.x * b.z - b.x * a.z; }
+    int rp[];
+    for (int i = rn - 1; i >= 0; i--) append(rp, addpoint(0, ring[i]));     // reversed: faces up
+    int dp = addprim(0, "poly", rp);
+    append(deckprims, dp);
+    setprimattrib(0, "ab_stream", dp, "deck");
+    setprimattrib(0, "src_edge", dp, -1);
+    setprimattrib(0, "loop_id", dp, l);
+}
+float deck_area = -area2 / 2.0;
+if (deck_area <= 0) { error("AB Roof: Parapet Thickness %g m leaves no deck at all. Reduce the thickness.", T); return; }
+// parapets that meet across a narrow part of the roof: the deck boundary would cross itself
+int ngs = len(GA);
+for (int i = 0; i < ngs; i++)
+    for (int j = i + 1; j < ngs; j++) {
+        vector a = GA[i], b = GB[i], c = GA[j], d = GB[j];
+        float d1 = (d.x-c.x)*(a.z-c.z) - (d.z-c.z)*(a.x-c.x);
+        float d2 = (d.x-c.x)*(b.z-c.z) - (d.z-c.z)*(b.x-c.x);
+        float d3 = (b.x-a.x)*(c.z-a.z) - (b.z-a.z)*(c.x-a.x);
+        float d4 = (b.x-a.x)*(d.z-a.z) - (b.z-a.z)*(d.x-a.x);
+        if (((d1 > 0) != (d2 > 0)) && ((d3 > 0) != (d4 > 0)) && abs(d1) > 1e-9 && abs(d2) > 1e-9 && abs(d3) > 1e-9 && abs(d4) > 1e-9)
+            { error("AB Roof: Parapet Thickness %g m leaves no deck where the roof is narrow (the parapets meet). Reduce the thickness.", T); return; }
+    }
+// ... or swallow each other whole: every loop's deck line must sit as deep inside the others as its outline did
+for (int l = 0; l < nloop; l++) {
+    int depth_out = 0, depth_deck = 0;
+    for (int o = 0; o < nloop; o++) {
+        if (o == l) continue;
+        int in_out = 0, in_deck = 0;
+        vector q0 = A[lstart[l]], q1 = SA[lstart[l]];
+        for (int i = 0; i < llen[o]; i++) {
+            int k = lstart[o] + i, kn = lstart[o] + (i + 1) % llen[o];
+            vector a = A[k], b = B[k];
+            if ((a.z > q0.z) != (b.z > q0.z)) { if (a.x + (q0.z - a.z) * (b.x - a.x) / (b.z - a.z) > q0.x) in_out = !in_out; }
+            a = SA[k]; b = EB[k];
+            if ((a.z > q1.z) != (b.z > q1.z)) { if (a.x + (q1.z - a.z) * (b.x - a.x) / (b.z - a.z) > q1.x) in_deck = !in_deck; }
+            a = EB[k]; b = SA[kn];
+            if ((a.z > q1.z) != (b.z > q1.z)) { if (a.x + (q1.z - a.z) * (b.x - a.x) / (b.z - a.z) > q1.x) in_deck = !in_deck; }
+        }
+        depth_out += in_out;  depth_deck += in_deck;
+    }
+    if (depth_out != depth_deck)
+        { error("AB Roof: Parapet Thickness %g m leaves no deck where the roof is narrow (the parapets meet). Reduce the thickness.", T); return; }
+}
+
+// ── parapet bodies and the outline edges ─────────────────────────────────────────────────────────────
+for (int l = 0; l < nloop; l++) {
+    int s = lstart[l], m = llen[l];
+    for (int i = 0; i < m; i++) {
+        int k = s + i, kp = s + (i - 1 + m) % m, kn = s + (i + 1) % m;
+        int ep = addprim(0, "polyline", addpoint(0, A[k]), addpoint(0, B[k]));
+        setprimattrib(0, "ab_stream", ep, "roofedge");
+        setprimattrib(0, "roof_edge", ep, PAR[k] ? "Parapet" : (ABUT[k] ? "Abutment" : "Eave"));
+        setprimattrib(0, "edge_role", ep, ROLE[k]);
+        setprimattrib(0, "edge_out", ep, OUT[k]);
+        setprimattrib(0, "edge_length", ep, distance(A[k], B[k]));
+        setprimattrib(0, "parapet_height", ep, PAR[k] ? H : 0.0);
+        setprimattrib(0, "parapet_thickness", ep, PAR[k] ? T : 0.0);
+        setprimattrib(0, "src_edge", ep, SRC[k]);
+        setprimattrib(0, "loop_id", ep, LOOP[k]);
+        if (!PAR[k]) continue;
+        addquad(A[k], B[k], B[k] + up, A[k] + up, OUT[k], SRC[k]);                 // outer face
+        addquad(SA[k], EB[k], EB[k] + up, SA[k] + up, -OUT[k], SRC[k]);            // inner face
+        addquad(A[k] + up, B[k] + up, EB[k] + up, SA[k] + up, {0, 1, 0}, SRC[k]);  // top
+        if (!PAR[kp]) addquad(A[k], SA[k], SA[k] + up, A[k] + up, -DIR[k], SRC[k]);    // start cap
+        if (!PAR[kn]) addquad(B[k], EB[k], EB[k] + up, B[k] + up, DIR[k], SRC[k]);     // end cap
+    }
+}
+
+// ── deck axis: the direction of the longest edge that is not an abutment ─────────────────────────────
+vector axis = DIR[0];  float best_len = -1;
+for (int pass = 0; pass < 2 && best_len < 0; pass++)
+    for (int k = 0; k < np; k++) {
+        if (pass == 0 && ABUT[k]) continue;
+        float ln = distance(A[k], B[k]);
+        if (ln > best_len + 1e-6) { best_len = ln; axis = DIR[k]; }
+    }
+
+// ── max clearance: the radius of the largest circle that touches three deck edges and stays on the deck.
+// Exact when the widest spot is bounded by three edges (every convex deck, every strip and ring). Where the
+// widest spot leans on a re-entrant corner instead (the elbow of an L) this is a safe UNDERESTIMATE.
+// Skipped (-1) above 160 boundary segments: the search is cubic.
+float clearance = -1;
+int ng = len(GA);
+if (ng <= 160) {
+    clearance = 0;
+    for (int i = 0; i < ng; i++)
+        for (int j = i + 1; j < ng; j++)
+            for (int k = j + 1; k < ng; k++) {
+                // n . p - t = n . a   for the three lines, unknowns (x, z, t)
+                vector n1 = GN[i], n2 = GN[j], n3 = GN[k];
+                float c1 = n1.x * GA[i].x + n1.z * GA[i].z, c2 = n2.x * GA[j].x + n2.z * GA[j].z, c3 = n3.x * GA[k].x + n3.z * GA[k].z;
+                float det = n1.x * (n3.z - n2.z) - n1.z * (n3.x - n2.x) - (n2.x * n3.z - n2.z * n3.x);
+                if (abs(det) < 1e-9) continue;
+                float dt = n1.x * (n2.z * c3 - n3.z * c2) - n1.z * (n2.x * c3 - n3.x * c2) + c1 * (n2.x * n3.z - n2.z * n3.x);
+                float t = dt / det;
+                if (t <= clearance + 1e-6) continue;
+                float dx = c1 * (n3.z - n2.z) - n1.z * (c3 - c2) - (c2 * n3.z - n2.z * c3);
+                float dz = n1.x * (c3 - c2) - c1 * (n3.x - n2.x) - (n2.x * c3 - c2 * n3.x);
+                vector p = set(dx / det, roof_y, dz / det);
+                int ok = 1, inside = 0;
+                for (int q = 0; q < ng && ok; q++) {
+                    if (segdist(p, GA[q], GB[q]) < t - 1e-4) ok = 0;
+                    vector a = GA[q], b = GB[q];
+                    if ((a.z > p.z) != (b.z > p.z)) {
+                        float xc = a.x + (p.z - a.z) * (b.x - a.x) / (b.z - a.z);
+                        if (xc > p.x) inside = !inside;
+                    }
+                }
+                if (ok && inside) clearance = t;
+            }
+}
+
+// ── the dressing contract (roof_build_plan_v001.md 2.7): every deck face carries these ──────────────
+// Written here, not downstream, so every stream leaves this node with the same attribute set.
+foreach (int dp; deckprims) {
+    setprimattrib(0, "region_id", dp, 0);
+    setprimattrib(0, "tier", dp, 0);
+    setprimattrib(0, "tier_above", dp, -1);
+    setprimattrib(0, "is_terrace", dp, has_abut);
+    setprimattrib(0, "is_ledge", dp, 0);
+    setprimattrib(0, "deck_y", dp, roof_y);
+    setprimattrib(0, "usable_area", dp, deck_area);
+    setprimattrib(0, "deck_axis", dp, axis);
+    setprimattrib(0, "max_clearance", dp, clearance);
+    setprimattrib(0, "roof_form", dp, has_abut ? "Terrace" : "Flat");
+}
+
+// remove the classified input edges (a detail wrangle starts from a copy of input 0)
+for (int pr = 0; pr < np; pr++) removeprim(0, pr, 1);
+
+setdetailattrib(0, "roof_contract_version", 1);
+setdetailattrib(0, "deck_area_total", deck_area);
