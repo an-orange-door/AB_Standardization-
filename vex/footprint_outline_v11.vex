@@ -1,0 +1,100 @@
+// AB::BuildingFootprintGenerator 1.1 — outline generation. Detail wrangle.
+//
+// Emits the building outline as closed polygon(s) — ONE for every shape except Courtyard, which emits the
+// outer loop plus one hole — with per-corner `corner_style` / `corner_radius` point attributes. It feeds
+// footprint_classify_v11.vex (Corner_k / Wall_k; courtyard elements prefixed Court1_).
+//
+// ⚠ MENU ORDER IS APPEND-ONLY (the ordinal is stored in every saved scene). 1.0 had 0–2; 1.1 appends 3–10:
+//   0 Rectangular   1 L   2 Rounded Corner          (unchanged from 1.0 — parity-gated)
+//   3 U             court open to the FRONT (+Z, Jordan's front convention); width/depth sliders
+//   4 T             bar across the BACK (-Z), stem toward the front
+//   5 Cross         arm width (fraction of W) and arm depth (fraction of D)
+//   6 Courtyard     outer W x D, centred hole; court width/depth fractions
+//   7 Chamfered     all four corners cut by Chamfer Size — the cuts are REAL walls with their own corners
+//                   (CornerStyle=Chamfer still exists; it only shapes the small corner pieces)
+//   8 Parallelogram front/back edges W long, sides skewed by Skew Angle
+//   9 Trapezoid     front edge W, sides tapering inward by Side Angle toward the back
+//  10 Wedge         triangle in W x D; apex position 0 = above the left front corner (Flatiron-like right
+//                   triangle) .. 0.5 = centred (isosceles) .. 1 = right
+// Per-shape sliders are named <Shape>_<Thing> and hidden unless that shape is selected (Jordan, 12/01).
+// All shapes are centred on the origin like 1.0.
+
+int   SHAPE = chi("../BuildingShape");
+float W     = chf("../BuildingWidth");
+float D     = chf("../BuildingDepth");
+float RRATIO = ch("../RoundCornerRatio");
+float hw = W * 0.5;
+float hd = D * 0.5;
+
+vector P[];   float style[];   float radius[];
+vector H[];                    // hole loop (Courtyard only)
+
+if (SHAPE == 1) {
+    P = array(set(0, 0, 0), set(0, 0, hd), set(-hw, 0, hd), set(-hw, 0, -hd), set(hw, 0, -hd), set(hw, 0, 0));
+} else if (SHAPE == 3) {
+    // U — court open to +Z (front). Court width/depth as fractions of W / D, clamped to leave real arms/base.
+    float cw = clamp(chf("../U_CourtWidth"), 0.05, 0.9) * W;
+    float cd = clamp(chf("../U_CourtDepth"), 0.05, 0.9) * D;
+    P = array(set(-hw, 0, -hd), set(hw, 0, -hd), set(hw, 0, hd), set(cw * 0.5, 0, hd),
+              set(cw * 0.5, 0, hd - cd), set(-cw * 0.5, 0, hd - cd), set(-cw * 0.5, 0, hd), set(-hw, 0, hd));
+} else if (SHAPE == 4) {
+    // T — bar across the back (-Z) of depth T_BarDepth*D, centred stem of width T_StemWidth*W to the front.
+    float sw = clamp(chf("../T_StemWidth"), 0.05, 0.95) * W;
+    float bd = clamp(chf("../T_BarDepth"), 0.05, 0.95) * D;
+    P = array(set(-hw, 0, -hd), set(hw, 0, -hd), set(hw, 0, -hd + bd), set(sw * 0.5, 0, -hd + bd),
+              set(sw * 0.5, 0, hd), set(-sw * 0.5, 0, hd), set(-sw * 0.5, 0, -hd + bd), set(-hw, 0, -hd + bd));
+} else if (SHAPE == 5) {
+    // Cross — vertical arm Cross_ArmWidth*W wide, horizontal arm Cross_ArmDepth*D deep, both centred.
+    float aw = clamp(chf("../Cross_ArmWidth"), 0.05, 0.95) * W * 0.5;
+    float ad = clamp(chf("../Cross_ArmDepth"), 0.05, 0.95) * D * 0.5;
+    P = array(set(-aw, 0, -hd), set(aw, 0, -hd), set(aw, 0, -ad), set(hw, 0, -ad), set(hw, 0, ad), set(aw, 0, ad),
+              set(aw, 0, hd), set(-aw, 0, hd), set(-aw, 0, ad), set(-hw, 0, ad), set(-hw, 0, -ad), set(-aw, 0, -ad));
+} else if (SHAPE == 6) {
+    // Courtyard — outer rectangle + centred hole (a separate primitive; the classifier finds it by containment)
+    float cw = clamp(chf("../Courtyard_Width"), 0.05, 0.9) * W * 0.5;
+    float cd = clamp(chf("../Courtyard_Depth"), 0.05, 0.9) * D * 0.5;
+    P = array(set(-hw, 0, -hd), set(-hw, 0, hd), set(hw, 0, hd), set(hw, 0, -hd));
+    H = array(set(-cw, 0, -cd), set(cw, 0, -cd), set(cw, 0, cd), set(-cw, 0, cd));
+} else if (SHAPE == 7) {
+    // Chamfered — 45-degree cuts of Chamfer_Size along each wall, clamped to leave a straight wall
+    float c = clamp(chf("../Chamfer_Size"), 0.0, 0.45 * min(W, D));
+    P = array(set(-hw + c, 0, -hd), set(hw - c, 0, -hd), set(hw, 0, -hd + c), set(hw, 0, hd - c),
+              set(hw - c, 0, hd), set(-hw + c, 0, hd), set(-hw, 0, hd - c), set(-hw, 0, -hd + c));
+} else if (SHAPE == 8) {
+    // Parallelogram — front and back W long, sides leaning by Parallelogram_Angle (deg from perpendicular)
+    float off = D * tan(radians(clamp(chf("../Parallelogram_Angle"), -60.0, 60.0)));
+    P = array(set(-hw - off * 0.5, 0, -hd), set(hw - off * 0.5, 0, -hd), set(hw + off * 0.5, 0, hd), set(-hw + off * 0.5, 0, hd));
+} else if (SHAPE == 9) {
+    // Trapezoid — front (+Z) edge W; each side leans inward by Trapezoid_Angle toward the back
+    float inset = D * tan(radians(clamp(chf("../Trapezoid_Angle"), 0.0, 60.0)));
+    inset = min(inset, hw * 0.9);
+    P = array(set(-hw + inset, 0, -hd), set(hw - inset, 0, -hd), set(hw, 0, hd), set(-hw, 0, hd));
+} else if (SHAPE == 10) {
+    // Wedge — base on the front (+Z) edge, apex on the back edge at Wedge_Apex (0 left .. 1 right)
+    float ax = -hw + clamp(chf("../Wedge_Apex"), 0.0, 1.0) * W;
+    P = array(set(-hw, 0, hd), set(hw, 0, hd), set(ax, 0, -hd));
+} else {
+    // 0 Rectangular and 2 Rounded Corner (unchanged from 1.0)
+    P = array(set(-hw, 0, -hd), set(-hw, 0, hd), set(hw, 0, hd), set(hw, 0, -hd));
+}
+for (int i = 0; i < len(P); i++) { append(style, -1); append(radius, 0.0); }
+if (SHAPE == 2) { style[2] = 2; radius[2] = W * RRATIO; }
+
+int poly = addprim(0, "poly");
+for (int i = 0; i < len(P); i++) {
+    int pt = addpoint(0, P[i]);
+    setpointattrib(0, "corner_style",  pt, style[i]);
+    setpointattrib(0, "corner_radius", pt, radius[i]);
+    addvertex(0, poly, pt);
+}
+setprimintrinsic(0, "closed", poly, 1);
+if (len(H) > 0) {
+    int hp = addprim(0, "poly");
+    foreach (vector p; H) {
+        int pt = addpoint(0, p);
+        setpointattrib(0, "corner_style",  pt, -1.0);
+        setpointattrib(0, "corner_radius", pt, 0.0);
+        addvertex(0, hp, pt);
+    }
+    setprimintrinsic(0, "closed", hp, 1);
+}
