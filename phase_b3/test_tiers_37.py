@@ -352,5 +352,21 @@ for dval in (55, 47):                       # other diameters give other bay cou
     r.parm("BuildingDiameter").set(dval); db = door_bays(r)
     chk(len(db) == 5 and sum(1 for c in db if c[2] > dval / 2 * 0.85) == 2, f"I6 diameter {dval}: still 5 doors, 2 at the front")
 r.destroy()
+# ── J: nothing rides out on the building that the Square shape does not carry ──────────────────────────
+say("-- J: attributes on the output, every shape against Square (30 x 24)")
+def attr_set(n):
+    gg = n.geometry(0)
+    return (sorted(a.name() for a in gg.globalAttribs()), sorted(a.name() for a in gg.pointAttribs()),
+            sorted(a.name() for a in gg.primAttribs()), sorted(a.name() for a in gg.vertexAttribs()), sorted(x.name() for x in gg.primGroups()),
+            sorted(a.name() for a in n.geometry(1).globalAttribs()))
+base_attrs = None; diffs = {}
+for shp, lab in ((0, "Square"), (1, "L"), (2, "Arced Corner"), (3, "U"), (4, "Circular")):
+    m = make(BuildingShape=shp, NumOfFloor=1, BuildingWidth=30, BuildingDepth=24)
+    at = attr_set(m)
+    if base_attrs is None: base_attrs = at
+    elif at != base_attrs: diffs[lab] = [sorted(set(x) ^ set(y)) for x, y in zip(at, base_attrs)]
+    m.destroy()
+# output 2 (roof prop points) is compared on its detail attributes only: its point data depends on the roof's size
+chk(not diffs and base_attrs[0] == [] and base_attrs[5] == [], f"J1 every shape's building output carries the same attributes and groups as Square's, and no detail attributes on either output {diffs or ''}")
 say(f"RESULT: {'PASS' if not fails else 'FAIL'} ({fails} failing)")
 open("U:/AB_Standardization/phase_b3/test_tiers_37.log", "w").write("\n".join(log) + "\n")
