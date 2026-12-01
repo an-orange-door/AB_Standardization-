@@ -43,7 +43,7 @@ int   DERIVE_STREET = chi("../DeriveStreetFromFront");
 float EPS = 1e-6;
 
 int nprim = nprimitives(0);
-if (nprim < 1) error("OutlineClassify needs at least one closed polygon on input 0.");
+if (nprim < 1) { error("OutlineClassify needs at least one closed polygon on input 0."); return; }
 
 int has_role_v  = hasvertexattrib(0, "edge_role"),  has_role_p  = haspointattrib(0, "edge_role");
 int has_pitch_v = hasvertexattrib(0, "roof_pitch"), has_pitch_p = haspointattrib(0, "roof_pitch");
@@ -54,19 +54,61 @@ vector LP[];  string LROLE[];  float LPITCH[];  int LGABLE[];
 int lstart[], llen[];
 float base_y = 0;  int have_y = 0;
 
+// ── gather loops as vertex lists ───────────────────────────────────────────────────────────────────────
+// Closed polygons are loops as they are. OPEN polylines are JOINED end to end into loops: that is what
+// AB::BuildingFootprintGenerator emits (Corner_01, Wall_01, Corner_02, ... as separate open pieces), so the
+// two tools can be wired together. Open pieces that do not close into a loop are an error.
+float JTOL = max(QSTEP, 1e-4);
+int LV[];  int lvstart[], lvlen[];
+int isclosed[], used[];
+for (int pr = 0; pr < nprim; pr++) { int c = primintrinsic(0, "closed", pr); append(isclosed, c); append(used, 0); }
 for (int pr = 0; pr < nprim; pr++) {
-    int pts[] = primpoints(0, pr);
-    int vtx[] = primvertices(0, pr);
+    if (isclosed[pr]) {
+        int vv[] = primvertices(0, pr);
+        append(lvstart, len(LV)); append(lvlen, len(vv));
+        foreach (int v; vv) append(LV, v);
+        continue;
+    }
+    if (used[pr]) continue;
+    int chain[] = primvertices(0, pr);
+    used[pr] = 1;
+    int closed_ok = 0;
+    for (int guard = 0; guard <= nprim; guard++) {
+        vector head = point(0, "P", vertexpoint(0, chain[0]));
+        vector tail = point(0, "P", vertexpoint(0, chain[len(chain) - 1]));
+        if (len(chain) > 2 && distance(head, tail) < JTOL) { removeindex(chain, len(chain) - 1); closed_ok = 1; break; }
+        int found = -1, rev = 0;
+        for (int k = 0; k < nprim; k++) {
+            if (isclosed[k] || used[k]) continue;
+            int vk[] = primvertices(0, k);
+            if (distance(point(0, "P", vertexpoint(0, vk[0])), tail) < JTOL) { found = k; rev = 0; break; }
+            if (distance(point(0, "P", vertexpoint(0, vk[len(vk) - 1])), tail) < JTOL) { found = k; rev = 1; break; }
+        }
+        if (found < 0) break;
+        used[found] = 1;
+        int vk[] = primvertices(0, found);
+        if (rev) vk = reverse(vk);
+        chain[len(chain) - 1] = vk[0];          // the joint takes the vertex that STARTS the next edge
+        for (int i = 1; i < len(vk); i++) append(chain, vk[i]);
+    }
+    if (!closed_ok) {
+        { error("Input has open pieces that do not join into a closed loop (the chain starting at primitive %d stays open). Feed closed polygons, or open pieces that meet end to end, like the output of AB Building Footprint Generator.", pr); return; }
+    }
+    append(lvstart, len(LV)); append(lvlen, len(chain));
+    foreach (int v; chain) append(LV, v);
+}
+
+for (int pr = 0; pr < len(lvstart); pr++) {
+    int vtx[];  int pts[];
+    for (int i = 0; i < lvlen[pr]; i++) { append(vtx, LV[lvstart[pr] + i]); append(pts, vertexpoint(0, LV[lvstart[pr] + i])); }
     int n = len(pts);
-    if (n < 3) error("Primitive %d has %d points; an outline needs at least 3.", pr, n);
-    if (primintrinsic(0, "closed", pr) == 0)
-        error("Primitive %d is an OPEN polyline. Close it; an open outline would get a phantom edge.", pr);
+    if (n < 3) { error("Loop %d has %d points; an outline needs at least 3.", pr, n); return; }
     vector P[];  string R[];  float PCH[];  int G[];
     for (int i = 0; i < n; i++) {
         vector p = point(0, "P", pts[i]);
         if (!have_y) { base_y = p.y; have_y = 1; }
         if (abs(p.y - base_y) > 1e-3)
-            error("Outline is not planar: primitive %d point %d is at y=%g, the first point at y=%g.", pr, i, p.y, base_y);
+            { error("Outline is not planar: loop %d point %d is at y=%g, the first point at y=%g.", pr, i, p.y, base_y); return; }
         if (QSTEP > 0) { p.x = rint(p.x / QSTEP) * QSTEP; p.z = rint(p.z / QSTEP) * QSTEP; }
         p.y = base_y;
         append(P, p);
@@ -78,7 +120,7 @@ for (int pr = 0; pr < nprim; pr++) {
     }
     for (int i = 0; i < n; i++)
         if (distance(P[i], P[(i + 1) % n]) < max(QSTEP, 1e-5))
-            error("Primitive %d has duplicate consecutive points at index %d (a zero-length edge).", pr, i);
+            { error("Loop %d has duplicate consecutive points at index %d (a zero-length edge).", pr, i); return; }
 
     // optional: dissolve straight-through vertices (module-resampled outlines). Kept if the two edges carry
     // different data — merging them would lose a role or pitch boundary silently.
@@ -137,14 +179,14 @@ for (int L = 0; L < nloop; L++) {
         for (int j = i + 2; j < m; j++) {
             if (i == 0 && j == m - 1) continue;
             if (segx(LP[s+i], LP[s+(i+1)%m], LP[s+j], LP[s+(j+1)%m]))
-                error("Loop %d SELF-INTERSECTS between edges %d and %d.", L, i, j);
+                { error("Loop %d SELF-INTERSECTS between edges %d and %d.", L, i, j); return; }
         }
     for (int K = L + 1; K < nloop; K++) {
         int t = lstart[K], k = llen[K];
         for (int i = 0; i < m; i++)
             for (int j = 0; j < k; j++)
                 if (segx(LP[s+i], LP[s+(i+1)%m], LP[t+j], LP[t+(j+1)%k]))
-                    error("Loops %d and %d CROSS each other (edges %d and %d).", L, K, i, j);
+                    { error("Loops %d and %d CROSS each other (edges %d and %d).", L, K, i, j); return; }
     }
 }
 
@@ -171,7 +213,7 @@ for (int L = 0; L < nloop; L++) {
             int found = -1;
             for (int i = 0; i < m; i++)
                 if ((distance(P[i], b) < EPS && distance(P[(i+1)%m], a) < EPS)) { found = i; break; }
-            if (found < 0) error("Internal: edge data transport failed on loop %d.", L);
+            if (found < 0) { error("Internal: edge data transport failed on loop %d.", L); return; }
             append(rR, R[found]); append(rPCH, PCH[found]); append(rG, G[found]);
         }
         P = rP; R = rR; PCH = rPCH; G = rG;

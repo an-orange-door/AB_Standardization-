@@ -74,5 +74,31 @@ tsrc = tsrc.replace('LOG = ROOT + "/phase_a/test_outline_classify.log"',
                     'LOG = ROOT + "/phase_a/test_outline_classify_hda.log"')
 exec(tsrc, tg)
 say(tg["_result"])
+
+# --- chain test: classify(footprint output 0, open corner/wall pieces) == classify(footprint trim outline) --
+FP = "U:/Git/AssetBashTools/Sops/Buildings/AB.BuildingFootprintGenerator.1.1.hda"
+hou.hda.installFile(FP)
+cg = hou.node("/obj").createNode("geo", "ChainTest")
+fp = cg.createNode("AB::BuildingFootprintGenerator::1.1", "fp")
+fp.parm("CornerStyle").set(0)
+oc0 = cg.createNode(g["TYPE"], "from_pieces"); oc0.setInput(0, fp, 0)
+oc1 = cg.createNode(g["TYPE"], "from_trim");   oc1.setInput(0, fp, 1)
+def sig(node):
+    gg = node.geometry()
+    return sorted((round(p.vertices()[0].point().position()[0], 4), round(p.vertices()[0].point().position()[2], 4),
+                   round(p.vertices()[1].point().position()[0], 4), round(p.vertices()[1].point().position()[2], 4),
+                   p.attribValue("edge_index"), p.attribValue("loop_is_hole")) for p in gg.prims())
+labels = fp.parm("BuildingShape").menuLabels()
+chain_fail = 0
+for shp in range(len(labels)):
+    if shp == 2:      # Rounded: the trim line is the 1.0 subnet's resampled arc, not the classifier's arc -- skip
+        continue
+    fp.parm("BuildingShape").set(shp)
+    e0, e1 = oc0.errors(), oc1.errors()
+    same = (not e0 and not e1 and sig(oc0) == sig(oc1))
+    chain_fail += 0 if same else 1
+    say(("PASS" if same else "FAIL") + f" chain: footprint 1.1 '{labels[shp]}' pieces -> same edges as its outline"
+        + ("" if same else f"  errors={e0 or e1}  n={len(oc0.geometry().prims())}/{len(oc1.geometry().prims())}"))
+say(f"chain test: {'PASS' if not chain_fail else 'FAIL'} ({chain_fail} failing)")
 say(f"[{time.time()-t0:6.2f}s] done")
 open(ROOT + "hython_build_and_test.log", "w").write("\n".join(log) + "\n")

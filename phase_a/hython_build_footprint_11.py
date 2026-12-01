@@ -86,6 +86,7 @@ help_add = ("\n\n== Shapes added in 1.1 ==\n\nU (opens to the front), T (bar at 
             "when it is selected. Shapes 0-2 are identical to 1.0.\n")
 if "Help" in d11.sections():
     d11.sections()["Help"].setContents(d11.sections()["Help"].contents() + help_add)
+d11.setMaxNumOutputs(2)        # 1.0 declared ONE output, so its outline (output 1) could never be wired outside
 d11.updateFromNode(n)
 d11.save(NEW, n)
 hou.hda.reloadFile(NEW)
@@ -95,6 +96,7 @@ say(f"[{time.time()-t0:5.2f}s] saved {NEW}")
 fresh = work.createNode(T11, "fresh")
 names = [p.name() for p in fresh.parms()]
 check(all(x in names for x in [p[0] for p in NEWP]) and "BuildingShape" in names, "G3 fresh instance carries every new slider")
+check(fresh.type().maxNumOutputs() == 2, "G3 both outputs exposed (footprint pieces, outline)")
 mi = fresh.parm("BuildingShape").menuItems()
 check(mi[:3] == ("0", "1", "2") and len(mi) == 11, f"G3 menu: 0-2 unchanged, 3-10 appended {mi}")
 # isHidden() does not evaluate hide-when rules headless, so check the rules themselves (the viewport check is

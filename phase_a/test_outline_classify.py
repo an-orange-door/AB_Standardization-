@@ -23,7 +23,7 @@ TOL = 1e-6
 ANG_TOL = 1e-4
 # the classifier's own message for each malformed input -- a compile error must not count as a rejection
 MAL_KEYS = {"duplicate pt": ("duplicate consecutive",), "bowtie": ("SELF-INTERSECTS",), "two points": ("at least 3",),
-            "crossing loops": ("CROSS each other",), "non-planar": ("not planar",), "open polyline": ("OPEN polyline",)}
+            "crossing loops": ("CROSS each other",), "non-planar": ("not planar",), "open polyline": ("do not join into a closed loop",)}
 
 PARMS = [("QuantiseStep", "float", 1e-4), ("DissolveCollinear", "int", 1), ("CollinearAngle", "float", 0.01),
          ("DeriveStreetFromFront", "int", 0)]
