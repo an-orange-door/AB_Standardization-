@@ -1,0 +1,1941 @@
+{
+ "schema": "massing_precedents",
+ "version": "v001",
+ "date": "2026-11-30",
+ "units": "feet unless a field name ends in _m",
+ "confidence_marks": {
+  "cited": "read from a primary document fetched live (zoning text, LPC designation report, NRHP nomination, HABS data pages, original publication)",
+  "cited-2": "read live from a secondary compiler (Wikipedia, CTBUH Skyscraper Center, SOM project page); the compiler's own footnote is named where given",
+  "snippet": "seen only in a search-engine summary of a source that could not be fetched",
+  "trade": "vendor / enthusiast database (e.g. skyscraperpage); directionally right, not authoritative",
+  "derived": "arithmetic on the numbers in this file; reproduced by massing_check_v001.py",
+  "UNVERIFIED": "recalled or inferred, not read; placeholder only"
+ },
+ "data_levels": {
+  "full": "every tier has plan dimensions (or an explicit area) from a source",
+  "partial": "some tiers have plan dimensions or bay counts; others only floor ranges",
+  "floors_only": "setback floors known, plan dimensions not read",
+  "height_only": "only total height and floor count were read; NO tier dimensions are asserted"
+ },
+ "floor_types": [
+  "ground",
+  "base",
+  "mid",
+  "top",
+  "mechanical",
+  "crown",
+  "podium",
+  "residential",
+  "skylobby"
+ ],
+ "sources": {
+  "ZR1916": "NYC Board of Estimate, Building Zone Resolution, adopted 1916-07-25, sections 8, 9, 11-14. https://www.nyc.gov/assets/planning/download/pdf/about/city-planning-history/1916_zoning_resolution.pdf (read from page images 2026-11-30)",
+  "ZH1961": "NYC Dept of City Planning, Zoning Handbook (1961), pp. 18, 21. https://www.nyc.gov/assets/planning/download/pdf/about/city-planning-history/zoning_handbook_1961.pdf",
+  "CHI1923": "Chicago Zoning Ordinance 1923, sections 19-21 and diagrams. https://archive.org/details/ChicagoZoningCode1923",
+  "FERRISS1929": "Hugh Ferriss, The Metropolis of Tomorrow (1929), pp. 72-80. https://archive.org/details/mettomo00ferr",
+  "SULLIVAN1896": "Louis H. Sullivan, The Tall Office Building Artistically Considered (Lippincott's, March 1896). https://archive.org/details/tallofficebuildi00sull",
+  "LP2000": "NYC LPC, Empire State Building, LP-2000, 1981-05-19. https://s-media.nyc.gov/agencies/lpc/lp/2000.pdf",
+  "LP0992": "NYC LPC, Chrysler Building, LP-0992, 1978-09-12. https://s-media.nyc.gov/agencies/lpc/lp/0992.pdf",
+  "LP1273": "NYC LPC, Woolworth Building, LP-1273, 1983-04-12. https://s-media.nyc.gov/agencies/lpc/lp/1273.pdf",
+  "LP1935": "NYC LPC, Equitable Building, LP-1935, 1996-06-25. https://s-media.nyc.gov/agencies/lpc/lp/1935.pdf",
+  "LP1745": "NYC LPC, Barclay-Vesey Building, LP-1745, 1991-10-01. https://s-media.nyc.gov/agencies/lpc/lp/1745.pdf",
+  "LP1049": "NYC LPC, Daily News Building, LP-1049, 1981-07-28. https://s-media.nyc.gov/agencies/lpc/lp/1049.pdf",
+  "LP1664": "NYC LPC, Seagram Building incl. plaza, LP-1664, 1989-10-03. https://s-media.nyc.gov/agencies/lpc/lp/1664.pdf",
+  "LP1277": "NYC LPC, Lever House, LP-1277, 1982-11-09. https://s-media.nyc.gov/agencies/lpc/lp/1277.pdf",
+  "LP1446": "NYC LPC, Rockefeller Center, LP-1446, 1985. https://s-media.nyc.gov/agencies/lpc/lp/1446.pdf",
+  "LP0878": "NYC LPC, American Radiator Building, LP-0878, 1974-11-12. https://s-media.nyc.gov/agencies/lpc/lp/0878.pdf",
+  "NRHP_WAIN": "NRHP/NHL nomination, Wainwright Building, 68000054. https://npgallery.nps.gov/NRHP/GetAsset/NHLS/68000054_text",
+  "HABS_MO1140": "HABS MO-1140 data pages, Wainwright Building. https://tile.loc.gov/storage-services/master/pnp/habshaer/mo/mo0200/mo0297/data/mo0297data.pdf",
+  "NRHP_GUAR": "NRHP/NHL nomination, Prudential (Guaranty) Building, 1975. https://npgallery.nps.gov/GetAsset/60eb559a-ea6b-4b6f-b356-ce74c4678874",
+  "NRHP_FLAT": "NRHP/NHL nomination, Flatiron Building, 79001603 (1989). https://npgallery.nps.gov/NRHP/GetAsset/NHLS/79001603_text",
+  "NRHP_BW": "NRHP nomination, Bullock's Wilshire, 78000685. https://npgallery.nps.gov/NRHP/GetAsset/NRHP/78000685_text",
+  "NRHP_BWAY": "NRHP nomination, Broadway Theater and Commercial District, 79000484. https://npgallery.nps.gov/pdfhost/docs/NRHP/Text/79000484.pdf",
+  "MPDF_CHI": "NRHP Multiple Property Documentation Form, Chicago Courtyard Apartment Buildings 1889-1969 (Illinois SHPO). https://dnrhistoric.illinois.gov/content/dam/soi/en/web/dnrhistoric/documents/Chicago%20Courtyard%20Apartments%20Multiple%20Property%20Document%20Form.pdf",
+  "NRHP_WMANOR": "NRHP nomination, Washington Manor Apartments, 5113-5123 W Washington Blvd, Chicago. https://dnrhistoric.illinois.gov/content/dam/soi/en/web/dnrhistoric/documents/Chicago%20-%20Washington%20Mannor%20Apartments%20(5113-5123%20W%20Washington%20Blvd).pdf",
+  "CTBUH": "CTBUH Skyscraper Center building pages (Empire State 261, Willis 169, Tribune Tower 9017). https://www.skyscrapercenter.com/",
+  "SOM_875": "SOM project page, 875 North Michigan Avenue. https://www.som.com/projects/875-north-michigan-avenue/",
+  "PARIS_TS": "techno-science.net, 'Reglements d'urbanisme de Paris' (secondary). https://www.techno-science.net/fr/definitions/reglements-d-urbanisme-de-paris",
+  "RICHARD_BAZIRE": "A. Richard-Bazire, 'Les immeubles', Livraisons de l'histoire de l'architecture 36 (2018) 103-121. https://journals.openedition.org/lha/1036",
+  "WP": "English Wikipedia article of the same name, wikitext read via the MediaWiki API 2026-11-30"
+ },
+ "buildings": [
+  {
+   "id": "equitable",
+   "name": "Equitable Building (120 Broadway)",
+   "city": "New York",
+   "year": 1915,
+   "height_ft": 545,
+   "height_basis": "LPC: 'reaches a height of 545 feet'",
+   "height_conf": "cited",
+   "height_src": "LP1935",
+   "floors": 40,
+   "floors_note": "38 stories plus two-story setback penthouses (LP1935); total of 40 is [derived]",
+   "lot": {
+    "shape": "quadrilateral",
+    "sides_ft": {
+     "Broadway": 168,
+     "Cedar": 310,
+     "Nassau": 152,
+     "Pine": 305
+    },
+    "area_sf_stated": 48000,
+    "conf": "cited",
+    "src": "LP1935"
+   },
+   "data_level": "partial",
+   "typology": "h_plan_block_no_setback",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 6,
+     "type": "base",
+     "width": null,
+     "depth": null,
+     "footprint": "full lot",
+     "ops": [
+      "LOT"
+     ],
+     "bays": {
+      "Broadway": 7,
+      "Cedar": 18
+     },
+     "setback_note": "six-story base at the lot line; 7 bays on Broadway/Nassau, 18 on Cedar/Pine",
+     "floor_to_floor": null,
+     "source": "LP1935",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 7,
+     "to_floor": 38,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "H: light courts carved into the Broadway and Nassau faces",
+     "ops": [
+      "CARVE(edge=Broadway,bays=1)",
+      "CARVE(edge=Nassau,bays=1)"
+     ],
+     "court_width_bays": 1,
+     "setback_note": "no setback; H court = the middle 'link' bay of the 7-bay Broadway face; each wing 3 bays",
+     "floor_to_floor": null,
+     "source": "LP1935",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 39,
+     "to_floor": 40,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "two-story penthouses on each wing set back slightly from cornice, plus a temple-form penthouse spanning the wings",
+     "ops": [
+      "CROWN(penthouse)"
+     ],
+     "setback_note": "slight",
+     "floor_to_floor": null,
+     "source": "LP1935",
+     "confidence": "cited"
+    }
+   ],
+   "notes": "Shaft decorative bands at 7th and 31st floors; arcade 32-35; cornices 37 and 38 (LP1935). Base:shaft:top by ornament = 6:25:7 [derived]."
+  },
+  {
+   "id": "woolworth",
+   "name": "Woolworth Building",
+   "city": "New York",
+   "year": 1913,
+   "height_ft": 792,
+   "height_basis": "LPC: '792 feet above street level'",
+   "height_conf": "cited",
+   "height_src": "LP1273",
+   "floors": 60,
+   "floors_note": "LP1273 says 60-story; WP infobox 55; WP: 53rd is top occupiable floor. CONFLICT kept.",
+   "lot": {
+    "shape": "block front",
+    "note": "entire west blockfront of Broadway between Park Place and Barclay Street; plan dimensions of the final site not read",
+    "conf": "cited",
+    "src": "LP1273"
+   },
+   "data_level": "partial",
+   "typology": "base_plus_tower",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 30,
+     "type": "base",
+     "width": null,
+     "depth": null,
+     "footprint": "base with three unbroken street elevations; divides into two wings on the west face (U open to the west)",
+     "ops": [
+      "LOT",
+      "CARVE(edge=west,U)"
+     ],
+     "setback_note": "30-story base; floors 1-4 differentiated (limestone)",
+     "floor_to_floor": null,
+     "source": "LP1273",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 31,
+     "to_floor": 45,
+     "type": "mid",
+     "width": 84,
+     "depth": 86,
+     "footprint": "square tower, meets lot line on Broadway",
+     "ops": [
+      "PLACE(anchor=Broadway)"
+     ],
+     "window_groups": "2-3-2",
+     "setback_note": "tower 84 x 86 at its base",
+     "floor_to_floor": null,
+     "source": "LP1273",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 46,
+     "to_floor": 50,
+     "type": "mid",
+     "width": 69,
+     "depth": 71,
+     "footprint": "square",
+     "ops": [
+      "OFFSET(uniform, windows=1 each side)"
+     ],
+     "window_groups": "1-3-1",
+     "setback_note": "setbacks on all sides at the 45th floor",
+     "floor_to_floor": null,
+     "source": "LP1273",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 51,
+     "to_floor": 53,
+     "type": "top",
+     "width": 69,
+     "depth": 61,
+     "footprint": "LP1273: 69 x 61; WP (citing Reynolds 1994 p.218): octagonal above the 50th. CONFLICT",
+     "ops": [
+      "OFFSET(per-edge)"
+     ],
+     "setback_note": "setback at the 50th floor",
+     "floor_to_floor": null,
+     "source": "LP1273",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 54,
+     "to_floor": 60,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "pyramid 105 ft high (LP1273 quoting original publication), observation gallery above 55th at 730 ft",
+     "ops": [
+      "CROWN(SKELETON pyramid)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "LP1273",
+     "confidence": "cited"
+    }
+   ]
+  },
+  {
+   "id": "american_radiator",
+   "name": "American Radiator Building",
+   "city": "New York",
+   "year": 1924,
+   "height_ft": 338,
+   "height_basis": "WP infobox roof",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 23,
+   "floors_note": "WP: eighteen-story tower above a base of five stories",
+   "lot": {
+    "shape": "rectangle",
+    "width": 77,
+    "depth": 98,
+    "area_sf_stated": 7604,
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "data_level": "partial",
+   "typology": "setback_tower_small_lot",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 5,
+     "type": "base",
+     "width": 77,
+     "depth": 98,
+     "footprint": "lot",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "WP: first setback on the 4th floor; LP0878: 'tower rises up fifteen stories before it begins a series of setbacks'. CONFLICT",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 6,
+     "to_floor": 15,
+     "type": "mid",
+     "width": 63,
+     "depth": 79,
+     "footprint": "tower 79 x 63 (WP); orientation on the lot not stated, 63 assumed along 40th St [UNVERIFIED]",
+     "ops": [
+      "PLACE"
+     ],
+     "setback_note": "set back from side lot lines so the tower reads freestanding (WP)",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 16,
+     "to_floor": 23,
+     "type": "top",
+     "width": null,
+     "depth": null,
+     "footprint": "above the 15th story the sides are indented at the corners (LP0878); setbacks at 17, 22, 23 (WP)",
+     "ops": [
+      "CORNER(notch)",
+      "OFFSET"
+     ],
+     "setback_note": "corner notches + stepped crown",
+     "floor_to_floor": null,
+     "source": "LP0878",
+     "confidence": "cited"
+    }
+   ],
+   "notes": "Design rule recorded: 90 percent of office space at most 25 ft from a window (WP)."
+  },
+  {
+   "id": "barclay_vesey",
+   "name": "Barclay-Vesey Building",
+   "city": "New York",
+   "year": 1927,
+   "height_ft": null,
+   "height_basis": "not read",
+   "height_conf": "UNVERIFIED",
+   "height_src": null,
+   "floors": 32,
+   "floors_note": "32 stories plus mezzanines above 1st, 17th and 31st (LP1745)",
+   "lot": {
+    "shape": "parallelogram",
+    "width": 210,
+    "depth": 250,
+    "area_sf_stated": 52000,
+    "conf": "cited",
+    "src": "LP1745"
+   },
+   "zoning": {
+    "district_multiple": 1.5,
+    "street_width_ft": 100,
+    "street_wall_ft": 150,
+    "src": "LP1745 note 12",
+    "conf": "cited"
+   },
+   "data_level": "partial",
+   "typology": "setback_tower_zoning_envelope",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 10,
+     "type": "base",
+     "width": 210,
+     "depth": 250,
+     "footprint": "full parallelogram site; 19 bays E/W, 23 bays N/S",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "rises straight to the 10th",
+     "floor_to_floor": null,
+     "source": "LP1745",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 11,
+     "to_floor": 17,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "setbacks along N and S; light courts at the centre of E and W faces -> H plan; minor corner setbacks at 13th",
+     "ops": [
+      "OFFSET(edges=N,S)",
+      "CARVE(edge=E)",
+      "CARVE(edge=W)"
+     ],
+     "setback_note": "17th story = mechanical floor serving the tower ('basement for the tower')",
+     "floor_to_floor": null,
+     "source": "LP1745",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 18,
+     "to_floor": 32,
+     "type": "mid",
+     "width": 108,
+     "depth": 116,
+     "footprint": "rectangular tower aligned to the Manhattan grid, appearing rotated on the parallelogram base",
+     "ops": [
+      "PLACE(rotate=align_grid)"
+     ],
+     "setback_note": "major setback on all faces at 17th; wings at 18-19 (WP)",
+     "floor_to_floor": null,
+     "source": "LP1745",
+     "confidence": "cited"
+    }
+   ],
+   "notes": "Piers continue above the setback rooflines (LP1745) - a STYLE choice, contrast Empire State."
+  },
+  {
+   "id": "empire_state",
+   "name": "Empire State Building",
+   "city": "New York",
+   "year": 1931,
+   "height_ft": 1250,
+   "height_basis": "CTBUH architectural; top occupied floor 1224 ft",
+   "height_conf": "cited-2",
+   "height_src": "CTBUH",
+   "top_floor_height_ft": 1224,
+   "top_floor_number": 102,
+   "floors": 102,
+   "floors_note": "LPC: 80 office stories + 5 executive + observatory at 86; mast counted as 14 stories by management",
+   "lot": {
+    "shape": "rectangle",
+    "width": 425,
+    "depth": 200,
+    "alt": "WP infobox (Emporis): 424 x 187",
+    "conf": "cited-2",
+    "src": "WP citing Reynolds / NYT 1929"
+   },
+   "data_level": "partial",
+   "typology": "setback_tower_on_base",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 5,
+     "type": "base",
+     "width": 425,
+     "depth": 200,
+     "footprint": "full lot",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "five-story base at the lot line",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 6,
+     "to_floor": 21,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "bays_long": 15,
+     "bays_short": 9,
+     "footprint": "set back 60 ft on all sides (WP citing Reynolds p.290)",
+     "ops": [
+      "OFFSET(uniform, 60ft)"
+     ],
+     "setback_note": "N/S faces 15 bays, E/W faces 9 bays",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 22,
+     "to_floor": 25,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "bays_long": 11,
+     "bays_short": 9,
+     "footprint": "",
+     "ops": [
+      "OFFSET(edges=E,W of N/S faces, 2 bays each end)"
+     ],
+     "setback_note": "shallow setback at 21st",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 26,
+     "to_floor": 30,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "bays_long": 11,
+     "bays_short": 7,
+     "footprint": "",
+     "ops": [
+      "OFFSET(1 bay each end of E/W faces)"
+     ],
+     "setback_note": "shallow setback at 25th",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 31,
+     "to_floor": 72,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "bays_long": 9,
+     "bays_short": 7,
+     "footprint": "tower; 30th floor plan = 'one-quarter the lot size' (LPC)",
+     "ops": [
+      "OFFSET(1 bay each end of N/S faces)"
+     ],
+     "setback_note": "setback at 30th",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 73,
+     "to_floor": 81,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "bays_long": 9,
+     "bays_short": 6,
+     "footprint": "flanking projecting sections set back",
+     "ops": [
+      "OFFSET(per-edge)"
+     ],
+     "setback_note": "setback at 72nd",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 82,
+     "to_floor": 85,
+     "type": "top",
+     "width": null,
+     "depth": null,
+     "bays_long": 9,
+     "bays_short": 5,
+     "footprint": "executive suite",
+     "ops": [
+      "OFFSET(per-edge)"
+     ],
+     "setback_note": "setback at 81st",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 86,
+     "to_floor": 86,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "observatory; mooring mast above (158 ft shaft, WP citing Tauranac / LPC p.17)",
+     "ops": [
+      "CROWN(INSERT mast)"
+     ],
+     "setback_note": "final setback at 85th",
+     "floor_to_floor": null,
+     "source": "LP2000",
+     "confidence": "cited"
+    }
+   ],
+   "notes": "Program: no space more than 28 ft from window to corridor; setbacks follow elevator bank drop-offs (LP2000 quoting Lamb). Window strips end in caps at each setback and begin again above it (LP2000)."
+  },
+  {
+   "id": "chrysler",
+   "name": "Chrysler Building",
+   "city": "New York",
+   "year": 1930,
+   "height_ft": 925,
+   "height_basis": "WP roof; spire 1046 ft (LP0992 and WP); top floor 899 ft (WP)",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "top_floor_height_ft": 899,
+   "top_floor_number": 77,
+   "floors": 77,
+   "floors_note": "LP0992 and WP agree",
+   "lot": {
+    "shape": "rectangle",
+    "note": "'about half a block' (LP0992); dimensions not read",
+    "conf": "cited",
+    "src": "LP0992"
+   },
+   "data_level": "floors_only",
+   "typology": "setback_tower_on_base",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 4,
+     "type": "base",
+     "width": null,
+     "depth": null,
+     "footprint": "first four stories cover the entire site",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "LP0992",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 5,
+     "to_floor": 16,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "E and W faces penetrated by light courts to the tower face; N and S rise in setbacks",
+     "ops": [
+      "CARVE(edge=E)",
+      "CARVE(edge=W)"
+     ],
+     "setback_note": "first setback at 16th",
+     "floor_to_floor": null,
+     "source": "LP0992",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 17,
+     "to_floor": 24,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "",
+     "ops": [
+      "OFFSET(edges=N,S)"
+     ],
+     "setback_note": "setback ending at 24th",
+     "floor_to_floor": null,
+     "source": "LP0992",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 25,
+     "to_floor": 27,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "",
+     "ops": [
+      "OFFSET(edges=N,S)"
+     ],
+     "setback_note": "third setback through 27th",
+     "floor_to_floor": null,
+     "source": "LP0992",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 28,
+     "to_floor": 31,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "corners extended outward at 31st (radiator caps)",
+     "ops": [
+      "OFFSET",
+      "CORNER(project)"
+     ],
+     "setback_note": "fourth setback to 31st",
+     "floor_to_floor": null,
+     "source": "LP0992",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 32,
+     "to_floor": 59,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "tower shaft; corners banded",
+     "ops": [
+      "OFFSET"
+     ],
+     "setback_note": "slight setback at 59th",
+     "floor_to_floor": null,
+     "source": "LP0992",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 60,
+     "to_floor": 77,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "Maltese-cross funnel into terraced steel arches",
+     "ops": [
+      "CROWN(radial terraced arches)"
+     ],
+     "setback_note": "WP gives setbacks at 16, 18, 23, 28, 31 and 60 instead of LPC's 16, 24, 27, 31, 59. CONFLICT",
+     "floor_to_floor": null,
+     "source": "LP0992",
+     "confidence": "cited"
+    }
+   ]
+  },
+  {
+   "id": "daily_news",
+   "name": "Daily News Building",
+   "city": "New York",
+   "year": 1930,
+   "height_ft": 476,
+   "height_basis": "WP roof",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 36,
+   "floors_note": "LP1049 and WP agree",
+   "lot": {
+    "shape": "rectangle",
+    "note": "LP1049: plot with 125 ft on 42nd St through to 275 ft on 41st; WP: combined frontage 90 ft on 42nd and 300 ft on 41st. CONFLICT",
+    "conf": "cited",
+    "src": "LP1049"
+   },
+   "bay_ft": 9.0,
+   "bay_conf": "cited-2",
+   "bay_note": "WP: one window every 9 ft; window bays 4.75 ft wide",
+   "data_level": "partial",
+   "typology": "slab_with_bay_setbacks",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 9,
+     "type": "base",
+     "width": null,
+     "depth": null,
+     "footprint": "tower base; nine-story printing plant attached on 41st St",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "zoning permitted 9 stories at the lot line (LP1049)",
+     "floor_to_floor": null,
+     "source": "LP1049",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 10,
+     "to_floor": 33,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "north face set back two bays deep at the 9th, not pulled in from the sides -> slab; south face one-bay setbacks at 7th and 13th, two-bay at 27th",
+     "ops": [
+      "OFFSET(edge=N, bays=2)",
+      "OFFSET(edge=S, bays=1,1,2)"
+     ],
+     "setback_note": "setback depths stated IN BAYS",
+     "floor_to_floor": null,
+     "source": "LP1049",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 34,
+     "to_floor": 36,
+     "type": "top",
+     "width": null,
+     "depth": null,
+     "footprint": "at the 33rd the outer two bays on either end are inset one bay; walls rise to hide service shafts",
+     "ops": [
+      "CORNER(notch, 2x1 bays)",
+      "CROWN(screen wall)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "LP1049",
+     "confidence": "cited"
+    }
+   ],
+   "notes": "The ten southernmost bays have smaller floor heights (LP1049): two floor-to-floor heights side by side in one tier."
+  },
+  {
+   "id": "rockefeller_30",
+   "name": "30 Rockefeller Plaza (RCA Building)",
+   "city": "New York",
+   "year": 1933,
+   "height_ft": 850,
+   "height_basis": "WP roof; LPC '850 foot tapered shaft'",
+   "height_conf": "cited",
+   "height_src": "LP1446",
+   "floors": 70,
+   "floors_note": "LP1446: 70-story; WP infobox 66. CONFLICT",
+   "lot": {
+    "shape": "rectangle",
+    "width": 200,
+    "depth": 670,
+    "conf": "cited-2",
+    "src": "WP (base 200 x 535 within the 200 x 670 plot)"
+   },
+   "data_level": "partial",
+   "typology": "slab",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 2,
+     "type": "base",
+     "width": 200,
+     "depth": 535,
+     "footprint": "two-story base of storefronts wrapping the tower at the lot line",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "LP1446",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 3,
+     "to_floor": 33,
+     "type": "mid",
+     "width": 103,
+     "depth": 327,
+     "footprint": "slab; N and S rise sheer for 33 stories; east face: 6 central bays rise from lot line, flanking 2-bay portions recessed 2 bays, outer 3-bay portions recessed 5 bays rise ~12 stories",
+     "ops": [
+      "PLACE",
+      "OFFSET(per-edge, bays=0/2/5)"
+     ],
+     "setback_note": "tower dims 103 x 327 from WP (citing Kayden/MAS 2000)",
+     "floor_to_floor": null,
+     "source": "LP1446",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 34,
+     "to_floor": 70,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "gentle setbacks express elimination of three elevator banks; 42 shafts at ground narrowing to 10 at the 53rd; one-bay-deep setbacks on east face",
+     "ops": [
+      "OFFSET(edges=N,S, elevator-driven)",
+      "OFFSET(edge=E, bays=1)"
+     ],
+     "setback_note": "constant 27.5 ft office-to-core depth maintained (LP1446)",
+     "floor_to_floor": null,
+     "source": "LP1446",
+     "confidence": "cited"
+    }
+   ]
+  },
+  {
+   "id": "seagram",
+   "name": "Seagram Building",
+   "city": "New York",
+   "year": 1958,
+   "height_ft": 516,
+   "height_basis": "WP roof (515 alt.); top floor 465",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "top_floor_height_ft": 465,
+   "top_floor_number": 38,
+   "floors": 39,
+   "floors_note": "38-story tower surmounted by a tall mechanical story (LP1664)",
+   "lot": {
+    "shape": "trapezoid",
+    "sides_ft": {
+     "Park": 200,
+     "52nd": 295,
+     "53rd": 302
+    },
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "structural_bay_ft": 27.75,
+   "module_ft": 4.625,
+   "bay_conf": "cited",
+   "bay_src": "LP1664 (27'-9\" columns, 4'-7.5\" module)",
+   "data_level": "full",
+   "typology": "tower_in_plaza_with_bustle",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 5,
+     "type": "base",
+     "area_sf": 39425,
+     "width": null,
+     "depth": null,
+     "components": [
+      {
+       "name": "slab",
+       "w": 145,
+       "d": 95
+      },
+      {
+       "name": "bustle",
+       "w": 90,
+       "d": 85
+      },
+      {
+       "name": "wings",
+       "w": 200,
+       "d": 90
+      }
+     ],
+     "footprint": "slab + 10-story bustle + 5-story wings (WP 'as planned')",
+     "ops": [
+      "PLACE(setback 100 ft from Park)",
+      "MERGE"
+     ],
+     "setback_note": "tower 100 ft back from Park Ave (LP1664); plaza 90 x 150 (WP). CONFLICT on depth",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 6,
+     "to_floor": 10,
+     "type": "mid",
+     "area_sf": 21425,
+     "width": null,
+     "depth": null,
+     "components": [
+      {
+       "name": "slab",
+       "w": 145,
+       "d": 95
+      },
+      {
+       "name": "bustle",
+       "w": 90,
+       "d": 85
+      }
+     ],
+     "footprint": "slab + bustle",
+     "ops": [
+      "CELLS(drop wings)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 11,
+     "to_floor": 38,
+     "type": "mid",
+     "width": 145,
+     "depth": 95,
+     "footprint": "slab, no setbacks",
+     "ops": [
+      "CELLS(drop bustle)"
+     ],
+     "setback_note": "'a no-setback building but a building all set back' (Architectural Forum 1955 via WP)",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 39,
+     "to_floor": 39,
+     "type": "mechanical",
+     "width": 145,
+     "depth": 95,
+     "footprint": "tall mechanical story",
+     "ops": [
+      "CROWN(mechanical band)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "LP1664",
+     "confidence": "cited"
+    }
+   ],
+   "notes": "Tier areas are [derived] sums of the WP component rectangles; overlaps not deducted. LP1664 states the tower 'occupies only fifty-two percent of the entire site' - not reconcilable with the component sizes without the plan."
+  },
+  {
+   "id": "lever",
+   "name": "Lever House",
+   "city": "New York",
+   "year": 1952,
+   "height_ft": 307,
+   "height_basis": "WP",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 24,
+   "floors_note": "LP1277: 2 + 19 office + 3 mechanical = 24; WP infobox 21. CONFLICT",
+   "lot": {
+    "shape": "L (slight)",
+    "sides_ft": {
+     "Park": 200,
+     "54th": 192,
+     "53rd": 155
+    },
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "data_level": "partial",
+   "typology": "podium_plus_slab",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 1,
+     "type": "ground",
+     "width": null,
+     "depth": null,
+     "footprint": "open colonnade; only ~30 percent of ground floor is indoor (LP1277)",
+     "ops": [
+      "LOT",
+      "PILOTIS"
+     ],
+     "setback_note": "",
+     "floor_to_floor": 12,
+     "source": "LP1277",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 2,
+     "to_floor": 2,
+     "type": "podium",
+     "width": 200,
+     "depth": 192,
+     "footprint": "horizontal slab hovering over the entire site wrapped around an open central courtyard (O-court)",
+     "ops": [
+      "LOT",
+      "CARVE(O-court)"
+     ],
+     "setback_note": "continues the street wall on Park and side streets",
+     "floor_to_floor": 12,
+     "source": "LP1277",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 3,
+     "to_floor": 21,
+     "type": "mid",
+     "width": 180,
+     "depth": 53,
+     "footprint": "vertical slab perpendicular to Park Ave, 53 ft wide (LP1277), 180 ft long, set back 40 ft from 54th St (WP); core at west end",
+     "ops": [
+      "PLACE(anchor=54th, setback=40)"
+     ],
+     "setback_note": "no setbacks: tower covers 25 percent of lot (LP1277)",
+     "floor_to_floor": 12,
+     "source": "LP1277",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 22,
+     "to_floor": 24,
+     "type": "mechanical",
+     "width": 180,
+     "depth": 53,
+     "footprint": "three mechanical floors",
+     "ops": [
+      "CROWN(mechanical band)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": 12,
+     "source": "LP1277",
+     "confidence": "cited"
+    }
+   ],
+   "notes": "floor_to_floor 12 ft from WP ('as measured between floor plates'); applied to all tiers [derived assumption]. Ground floor (open) and podium depth 192 uses the 54th St frontage as a rectangle approximation [derived]."
+  },
+  {
+   "id": "willis",
+   "name": "Willis (Sears) Tower",
+   "city": "Chicago",
+   "year": 1974,
+   "height_ft": 1451,
+   "height_basis": "CTBUH architectural; top occupied 1354",
+   "height_conf": "cited-2",
+   "height_src": "CTBUH",
+   "top_floor_height_ft": 1354,
+   "top_floor_number": 108,
+   "floors": 108,
+   "floors_note": "owners count 110 (WP)",
+   "lot": {
+    "shape": "rectangle",
+    "note": "lot not read; tower base 225 x 225",
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "cell_ft": 75,
+   "cell_conf": "cited-2",
+   "data_level": "full",
+   "typology": "bundled_tube",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 50,
+     "type": "mid",
+     "width": 225,
+     "depth": 225,
+     "cells": 9,
+     "area_sf_stated": 52000,
+     "footprint": "3x3 tubes of 75 x 75",
+     "ops": [
+      "CELLS(3x3)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 51,
+     "to_floor": 66,
+     "type": "mid",
+     "width": 225,
+     "depth": 225,
+     "cells": 7,
+     "area_sf_stated": 41420,
+     "footprint": "NW and SE tubes terminate at 50",
+     "ops": [
+      "CELLS(drop NW,SE)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 67,
+     "to_floor": 90,
+     "type": "mid",
+     "width": 225,
+     "depth": 225,
+     "cells": 5,
+     "area_sf_stated": 30170,
+     "footprint": "cross; NE and SW tubes end at 66",
+     "ops": [
+      "CELLS(drop NE,SW)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 91,
+     "to_floor": 108,
+     "type": "top",
+     "width": 150,
+     "depth": 75,
+     "cells": 2,
+     "area_sf_stated": null,
+     "footprint": "west and centre tubes only (side by side E-W: 150 x 75); N, E, S end at 90. Orientation corrected by massing_check_v001 section E1",
+     "ops": [
+      "CELLS(drop N,E,S)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    }
+   ]
+  },
+  {
+   "id": "hancock_875",
+   "name": "John Hancock Center (875 North Michigan Avenue)",
+   "city": "Chicago",
+   "year": 1970,
+   "height_ft": 1128,
+   "height_basis": "CTBUH via WP; SOM states 1,127 ft",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "top_floor_height_ft": 1054,
+   "top_floor_number": 100,
+   "floors": 100,
+   "floors_note": "SOM and WP agree; one WP passage says 99",
+   "lot": {
+    "shape": "rectangle",
+    "area_sf_stated": 104000,
+    "conf": "cited-2",
+    "src": "SOM_875"
+   },
+   "data_level": "partial",
+   "typology": "tapered_tower",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 43,
+     "type": "mid",
+     "width": 265,
+     "depth": 165,
+     "footprint": "base plate 80.77 x 50.29 m (skyscraperpage) - base of a continuous taper; commercial, parking (lower levels) and offices",
+     "ops": [
+      "TAPER"
+     ],
+     "setback_note": "continuous batter, X-bracing generally 20 stories high (SOM)",
+     "floor_to_floor": null,
+     "source": "skyscraperpage",
+     "confidence": "trade"
+    },
+    {
+     "from_floor": 44,
+     "to_floor": 44,
+     "type": "skylobby",
+     "width": null,
+     "depth": null,
+     "footprint": "sky lobby; office -> residential transition (WP)",
+     "ops": [
+      "TAPER"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 45,
+     "to_floor": 92,
+     "type": "residential",
+     "width": null,
+     "depth": null,
+     "footprint": "residential floors (WP: 44 to 92)",
+     "ops": [
+      "TAPER"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 93,
+     "to_floor": 100,
+     "type": "top",
+     "width": 105,
+     "depth": 65,
+     "footprint": "top plate 32 x 19.8 m (skyscraperpage). CONFLICTS with 'shrinks from 40,000 sf to 18,000 sf' [snippet]",
+     "ops": [
+      "TAPER"
+     ],
+     "setback_note": "observatory at 94, restaurant 95-96 (WP)",
+     "floor_to_floor": null,
+     "source": "skyscraperpage",
+     "confidence": "trade"
+    }
+   ]
+  },
+  {
+   "id": "wainwright",
+   "name": "Wainwright Building",
+   "city": "St. Louis",
+   "year": 1891,
+   "height_ft": 135,
+   "height_basis": "WP",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 10,
+   "floors_note": "NRHP and HABS agree",
+   "lot": {
+    "shape": "rectangle",
+    "width": 127.5,
+    "depth": 114,
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "data_level": "partial",
+   "typology": "tripartite_light_court",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 1,
+     "type": "ground",
+     "width": 127.5,
+     "depth": 114,
+     "footprint": "skylighted ground floor covering the lot",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_WAIN",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 2,
+     "to_floor": 2,
+     "type": "base",
+     "width": 127.5,
+     "depth": 114,
+     "footprint": "U-shaped, court open to the north (HABS: 'U-shaped around court on north side')",
+     "ops": [
+      "CARVE(edge=N,U)"
+     ],
+     "setback_note": "first two floors faced in brown sandstone = base",
+     "floor_to_floor": null,
+     "source": "NRHP_WAIN",
+     "confidence": "cited",
+     "bbox_only": true
+    },
+    {
+     "from_floor": 3,
+     "to_floor": 9,
+     "type": "mid",
+     "width": 127.5,
+     "depth": 114,
+     "footprint": "U-shaped",
+     "ops": [],
+     "setback_note": "seven stories of continuous piers; corner piers 3x the width of intermediate piers",
+     "floor_to_floor": null,
+     "source": "NRHP_WAIN",
+     "confidence": "cited",
+     "bbox_only": true
+    },
+    {
+     "from_floor": 10,
+     "to_floor": 10,
+     "type": "top",
+     "width": 127.5,
+     "depth": 114,
+     "footprint": "U-shaped attic frieze with circular windows, overhanging roof slab",
+     "ops": [
+      "CROWN(TRIM cornice)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_WAIN",
+     "confidence": "cited",
+     "bbox_only": true
+    }
+   ]
+  },
+  {
+   "id": "guaranty",
+   "name": "Guaranty (Prudential) Building",
+   "city": "Buffalo",
+   "year": 1896,
+   "height_ft": 167,
+   "height_basis": "WP; other sources give 152 and 164 ft. CONFLICT",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 13,
+   "floors_note": "NRHP and WP agree",
+   "lot": {
+    "shape": "rectangle",
+    "width": 116,
+    "depth": 93,
+    "area_sf_stated": 10790,
+    "bays": {
+     "Church": 7,
+     "Pearl": 6
+    },
+    "conf": "cited",
+    "src": "NRHP_GUAR (dims, bays); WP (area)"
+   },
+   "data_level": "partial",
+   "typology": "tripartite_light_court",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 1,
+     "type": "ground",
+     "width": 116,
+     "depth": 93,
+     "footprint": "rectangular on the first floor",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_GUAR",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 2,
+     "to_floor": 12,
+     "type": "mid",
+     "width": 116,
+     "depth": 93,
+     "footprint": "U-shaped above, light well at the rear (south)",
+     "ops": [
+      "CARVE(edge=S,U)"
+     ],
+     "setback_note": "piers divide into double windows for eleven stories (NRHP)",
+     "floor_to_floor": null,
+     "source": "NRHP_GUAR",
+     "confidence": "cited",
+     "bbox_only": true
+    },
+    {
+     "from_floor": 13,
+     "to_floor": 13,
+     "type": "top",
+     "width": 116,
+     "depth": 93,
+     "footprint": "U-shaped attic; concave cornice, two circular windows per bay",
+     "ops": [
+      "CROWN(TRIM cornice)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_GUAR",
+     "confidence": "cited",
+     "bbox_only": true
+    }
+   ],
+   "notes": "NRHP's 'eleven stories' of double windows makes the base one story (+ second-floor transition); many accounts call it a two-story base [UNVERIFIED]."
+  },
+  {
+   "id": "flatiron",
+   "name": "Flatiron (Fuller) Building",
+   "city": "New York",
+   "year": 1902,
+   "height_ft": 307,
+   "height_basis": "WP (22 stories incl. 1905 penthouse)",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 22,
+   "floors_note": "NRHP: 21 stories; penthouse added 1905 (WP) = 22",
+   "lot": {
+    "shape": "triangle",
+    "sides_ft": {
+     "Fifth": 197.5,
+     "Broadway": 214.5,
+     "22nd": 86
+    },
+    "alt_sides_ft": {
+     "Fifth": 200,
+     "Broadway": 300,
+     "22nd": 85
+    },
+    "alt_src": "NRHP_FLAT",
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "data_level": "partial",
+   "typology": "triangular_block_tripartite",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 5,
+     "type": "base",
+     "width": null,
+     "depth": null,
+     "footprint": "fills the triangular lot; three corners rounded above ground (WP)",
+     "ops": [
+      "LOT",
+      "CORNER(round)"
+     ],
+     "setback_note": "lower five floors = base",
+     "floor_to_floor": null,
+     "source": "NRHP_FLAT",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 6,
+     "to_floor": 17,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "same; three rows of eight-story oriels on Fifth and Broadway",
+     "ops": [],
+     "setback_note": "twelve-story shaft",
+     "floor_to_floor": null,
+     "source": "NRHP_FLAT",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 18,
+     "to_floor": 21,
+     "type": "top",
+     "width": null,
+     "depth": null,
+     "footprint": "same",
+     "ops": [
+      "CROWN(TRIM cornice + balustrade)"
+     ],
+     "setback_note": "capital 18th-21st",
+     "floor_to_floor": null,
+     "source": "NRHP_FLAT",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 22,
+     "to_floor": 22,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "penthouse added 1905 (WP)",
+     "ops": [
+      "CROWN(INSERT penthouse)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    }
+   ]
+  },
+  {
+   "id": "tribune",
+   "name": "Tribune Tower",
+   "city": "Chicago",
+   "year": 1925,
+   "height_ft": 465,
+   "height_basis": "CTBUH architectural (WP roof 463)",
+   "height_conf": "cited-2",
+   "height_src": "CTBUH",
+   "top_floor_height_ft": 406,
+   "top_floor_number": 34,
+   "floors": 34,
+   "floors_note": "CTBUH 34; WP 36. CONFLICT",
+   "lot": null,
+   "data_level": "height_only",
+   "typology": "tower_with_crown",
+   "tiers": [],
+   "notes": "Chicago Landmarks report (chicago.gov) returned 403; no tier data asserted."
+  },
+  {
+   "id": "carbide_carbon",
+   "name": "Carbide & Carbon Building",
+   "city": "Chicago",
+   "year": 1929,
+   "height_ft": 503,
+   "height_basis": "WP roof 153.32 m converted [derived]",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 37,
+   "floors_note": "WP",
+   "lot": null,
+   "data_level": "height_only",
+   "typology": "setback_tower_on_base",
+   "tiers": [],
+   "notes": "Chicago Landmarks report returned 403; no tier data asserted."
+  },
+  {
+   "id": "la_city_hall",
+   "name": "Los Angeles City Hall",
+   "city": "Los Angeles",
+   "year": 1928,
+   "height_ft": 454,
+   "height_basis": "WP / LA Conservancy",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 32,
+   "floors_note": "WP 32; other sources 27-32 depending on basements. CONFLICT",
+   "lot": null,
+   "zoning": {
+    "limit_ft": 150,
+    "limit_stories": 13,
+    "note": "public building exempt from the 150 ft / 13-story limit (WP)",
+    "conf": "cited-2"
+   },
+   "data_level": "height_only",
+   "typology": "civic_tower_on_base",
+   "tiers": [],
+   "notes": "No tier dimensions read."
+  },
+  {
+   "id": "eastern_columbia",
+   "name": "Eastern Columbia Building",
+   "city": "Los Angeles",
+   "year": 1930,
+   "height_ft": 264,
+   "height_basis": "to top of clock tower (WP)",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 13,
+   "floors_note": "WP 13; NRHP district nomination '14-story'. CONFLICT",
+   "lot": {
+    "shape": "corner lot",
+    "note": "Broadway and Ninth St corner; dimensions not read",
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "zoning": {
+    "limit_ft": 150,
+    "note": "decorative clock tower exempted from the 150 ft limit (WP)",
+    "conf": "cited-2"
+   },
+   "data_level": "partial",
+   "typology": "height_limited_block_with_tower",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 13,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "block to the 150 ft limit",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 14,
+     "to_floor": 14,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "four-sided clock tower to 264 ft, exempt as decorative",
+     "ops": [
+      "CROWN(INSERT clock tower)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    }
+   ]
+  },
+  {
+   "id": "bullocks_wilshire",
+   "name": "Bullock's Wilshire",
+   "city": "Los Angeles",
+   "year": 1929,
+   "height_ft": 241,
+   "height_basis": "tower top; several secondary sources (not read in NRHP)",
+   "height_conf": "snippet",
+   "height_src": null,
+   "floors": 5,
+   "floors_note": "NRHP: five-story building; six-story tower with a three-story copper extension",
+   "lot": null,
+   "data_level": "floors_only",
+   "typology": "low_stepped_block_with_tower",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 2,
+     "type": "base",
+     "width": null,
+     "depth": null,
+     "footprint": "two stories at both Wilshire intersections",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_BW",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 3,
+     "to_floor": 4,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "graduated three- and four-story sections; 'irregular setback construction for three stories'",
+     "ops": [
+      "OFFSET(per-edge)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_BW",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 5,
+     "to_floor": 6,
+     "type": "top",
+     "width": null,
+     "depth": null,
+     "footprint": "six-story tower on the facade",
+     "ops": [
+      "PLACE(anchor=Wilshire)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_BW",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 7,
+     "to_floor": 9,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "three-story copper-sheathed extension",
+     "ops": [
+      "CROWN"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "NRHP_BW",
+     "confidence": "cited"
+    }
+   ]
+  },
+  {
+   "id": "nyc_dumbbell",
+   "name": "Old Law ('dumbbell') tenement - type",
+   "city": "New York",
+   "year": 1879,
+   "height_ft": null,
+   "height_basis": "not read",
+   "height_conf": "UNVERIFIED",
+   "height_src": null,
+   "floors": 6,
+   "floors_note": "WP citing The Living City: each dumbbell reached six stories",
+   "lot": {
+    "shape": "rectangle",
+    "width": 25,
+    "depth": 100,
+    "conf": "cited-2",
+    "src": "WP"
+   },
+   "data_level": "partial",
+   "typology": "row_tenement",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 6,
+     "type": "mid",
+     "width": 25,
+     "depth": null,
+     "footprint": "sides indented 3 ft to form an airshaft between abutting buildings (WP citing Lockwood, NYT 1978); four apartments per floor",
+     "ops": [
+      "LOT",
+      "CARVE(edge=side, depth=3)"
+     ],
+     "setback_note": "building depth not read",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    }
+   ],
+   "notes": "1879 lot-coverage 65% and 1901 'new law' 70% are [snippet] and disagree in kind; not used."
+  },
+  {
+   "id": "chicago_courtyard",
+   "name": "Chicago courtyard apartment building - Washington Manor (type example)",
+   "city": "Chicago",
+   "year": 1922,
+   "height_ft": null,
+   "height_basis": "not read",
+   "height_conf": "UNVERIFIED",
+   "height_src": null,
+   "floors": 3,
+   "floors_note": "three stories on a raised basement (NRHP_WMANOR); type: most commonly three (MPDF_CHI)",
+   "lot": {
+    "shape": "rectangle",
+    "width": 100,
+    "depth": 180,
+    "conf": "cited",
+    "src": "NRHP_WMANOR"
+   },
+   "data_level": "partial",
+   "typology": "courtyard_walkup",
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 3,
+     "type": "residential",
+     "width": 100,
+     "depth": null,
+     "footprint": "U-shaped, court open to the street; set back ~20 ft from sidewalk; street ends of the two wings three bays wide",
+     "ops": [
+      "LOT",
+      "OFFSET(edge=street, 20ft)",
+      "CARVE(edge=street,U)"
+     ],
+     "setback_note": "type rules (MPDF_CHI): 1902 code coverage <=75% interior lots, 85-90% corner; courts typically 20-40% of site; 2 units per floor per stair entry",
+     "floor_to_floor": null,
+     "source": "NRHP_WMANOR",
+     "confidence": "cited"
+    }
+   ]
+  },
+  {
+   "id": "haussmann_type",
+   "name": "Haussmann immeuble de rapport - type (1859 rules)",
+   "city": "Paris",
+   "year": 1859,
+   "height_ft": null,
+   "height_basis": "facade 20 m to cornice on streets wider than 20 m (PARIS_TS)",
+   "height_conf": "cited-2",
+   "height_src": "PARIS_TS",
+   "facade_height_m": 20.0,
+   "floors": 7,
+   "floors_note": "ground + entresol + five 'etages carres' (1859 allowed the fifth on streets > 20 m, RICHARD_BAZIRE) + roof storey",
+   "lot": null,
+   "data_level": "partial",
+   "typology": "regulated_section_block",
+   "tiers": [
+    {
+     "from_floor": 0,
+     "to_floor": 1,
+     "type": "ground",
+     "width": null,
+     "depth": null,
+     "footprint": "rez-de-chaussee + entresol",
+     "ops": [
+      "LOT"
+     ],
+     "setback_note": "combined height [derived] = 20 m - 5 x 2.92 m",
+     "floor_to_floor_m": null,
+     "floor_to_floor": null,
+     "source": "RICHARD_BAZIRE",
+     "confidence": "derived"
+    },
+    {
+     "from_floor": 2,
+     "to_floor": 6,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "street wall",
+     "ops": [],
+     "setback_note": "five etages carres of 2.92 m at 197 bd Saint-Germain (1882)",
+     "floor_to_floor_m": 2.92,
+     "floor_to_floor": 9.58,
+     "source": "RICHARD_BAZIRE",
+     "confidence": "cited"
+    },
+    {
+     "from_floor": 7,
+     "to_floor": 7,
+     "type": "crown",
+     "width": null,
+     "depth": null,
+     "footprint": "comble under a 45-degree line (1859); arc of circle from 1884 allowing one extra set-back storey; 1/8 circle then 45 deg from 1902 (PARIS_TS)",
+     "ops": [
+      "CROWN(SKELETON mansard)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "PARIS_TS",
+     "confidence": "cited-2"
+    }
+   ]
+  },
+  {
+   "id": "london_terrace",
+   "name": "London Georgian terraced house - type (Building Act 1774 rates)",
+   "city": "London",
+   "year": 1774,
+   "height_ft": null,
+   "height_basis": "not read",
+   "height_conf": "UNVERIFIED",
+   "height_src": null,
+   "floors": null,
+   "floors_note": "rates are defined by value and floor area, not storeys [snippet]",
+   "lot": null,
+   "data_level": "height_only",
+   "typology": "row_house",
+   "rates_snippet": {
+    "first": ">900 sq ft, >GBP 850",
+    "second": "500-900 sq ft",
+    "third": "350-500 sq ft",
+    "fourth": "<350 sq ft"
+   },
+   "tiers": [],
+   "notes": "All rate figures [snippet]; sources disagree on second-rate value band. Not used for any derived figure."
+  },
+  {
+   "id": "turning_torso",
+   "name": "Turning Torso",
+   "city": "Malmo",
+   "year": 2005,
+   "height_ft": 623,
+   "height_basis": "WP roof 190 m converted [derived]",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "floors": 54,
+   "floors_note": "WP",
+   "lot": null,
+   "data_level": "partial",
+   "typology": "twisting_tower",
+   "segments": 9,
+   "segment_floors": 5,
+   "total_twist_deg": 90,
+   "tiers": [
+    {
+     "from_floor": 1,
+     "to_floor": 10,
+     "type": "mid",
+     "width": null,
+     "depth": null,
+     "footprint": "pentagonal plate about a core; segments 1-2 offices",
+     "ops": [
+      "XFORM(rotate per segment)"
+     ],
+     "setback_note": "",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    },
+    {
+     "from_floor": 11,
+     "to_floor": 54,
+     "type": "residential",
+     "width": null,
+     "depth": null,
+     "footprint": "segments 3-9 apartments; top segment rotated 90 deg from the ground floor",
+     "ops": [
+      "XFORM(rotate per segment)"
+     ],
+     "setback_note": "9 segments x 5 storeys = 45 storeys < 54 floors: the segment model does not account for all floors [derived]",
+     "floor_to_floor": null,
+     "source": "WP",
+     "confidence": "cited-2"
+    }
+   ]
+  },
+  {
+   "id": "habitat67",
+   "name": "Habitat 67",
+   "city": "Montreal",
+   "year": 1967,
+   "height_ft": null,
+   "height_basis": "not read",
+   "height_conf": "UNVERIFIED",
+   "height_src": null,
+   "floors": 12,
+   "floors_note": "up to 12 residential storeys (WP)",
+   "lot": null,
+   "module_m": [
+    11.7,
+    5.3,
+    3.0
+   ],
+   "modules": 354,
+   "data_level": "partial",
+   "typology": "stacked_modules",
+   "tiers": [],
+   "notes": "NOT a tier stack: 354 identical boxes 11.7 x 5.3 x 3 m (WP) aggregated in three pyramids. Listed as a counter-example."
+  },
+  {
+   "id": "petronas",
+   "name": "Petronas Towers",
+   "city": "Kuala Lumpur",
+   "year": 1998,
+   "height_ft": null,
+   "height_basis": "not read",
+   "height_conf": "UNVERIFIED",
+   "height_src": null,
+   "floors": null,
+   "floors_note": "",
+   "lot": null,
+   "data_level": "floors_only",
+   "typology": "bridged_twin_towers",
+   "bridge_floors": [
+    41,
+    42
+   ],
+   "tiers": [],
+   "notes": "Double-deck skybridge on the 41st and 42nd floors (WP). Example of BRIDGE only."
+  },
+  {
+   "id": "leonard56",
+   "name": "56 Leonard Street",
+   "city": "New York",
+   "year": 2017,
+   "height_ft": 821,
+   "height_basis": "WP roof",
+   "height_conf": "cited-2",
+   "height_src": "WP",
+   "top_floor_height_ft": 796,
+   "top_floor_number": 60,
+   "floors": 60,
+   "floors_note": "WP",
+   "lot": null,
+   "data_level": "height_only",
+   "typology": "stacked_cantilevered",
+   "tiers": [],
+   "notes": "'houses stacked in the sky' (architect via WP). No per-floor data read. Example of SHIFT/cantilever only."
+  }
+ ]
+}
