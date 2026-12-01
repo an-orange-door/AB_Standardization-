@@ -1,0 +1,258 @@
+// AB::OutlineClassify::1.0 — the shared classification layer (footprints, massing tiers, roofs).
+// Detail wrangle. Input 0: closed planar polygons — outer loops and hole loops as separate prims.
+// Holes are found by CONTAINMENT, not by order. Spec: research/roof_build_plan_v001.md §2.4 and §3.1.
+//
+// Output: one 2-point open polyline per edge, points SHARED between adjacent edges, so per-vertex data
+// lives on points and per-edge data on prims.
+//   point  corner_index (1-based in its loop), corner_angle (interior deg, material side),
+//          corner_convex (+1 convex, 0 collinear, -1 reflex), corner_turn (signed), loop_id
+//   prim   edge_index (1-based, house order), loop_id, loop_is_hole, edge_length, edge_dir, edge_out,
+//          edge_role, roof_pitch, roof_gable
+//   detail outline_area (signed; outers negative + holes positive), edge_count, loop_count
+//
+// CONVENTIONS — identical to footprint_classify.vex, tied to the shoelace, never to intuition:
+//   * (x,z) shoelace area2 = sum(a.x*b.z - b.x*a.z). Jordan: "running counter clockwise creates negative
+//     winding". OUTER loops are made NEGATIVE (CCW seen from above); HOLES are made POSITIVE.
+//   * With that winding, edge_out = (-dir.z, 0, dir.x) points OUT OF THE MATERIAL for outers AND holes,
+//     and a material-convex corner turns NEGATIVE (holes' corners come out reflex, as they should).
+//   * Start vertex of each loop = the vertex nearest that loop's bounding-box minimum.
+//   * Loop order: outers first, then holes; within each, by start vertex x then z.
+//
+// PER-EDGE INPUT DATA rides on VERTICES (a polygon has no per-edge class): the value on vertex i belongs
+// to edge (i -> i+1). When a loop is REVERSED, edge (i -> i+1) becomes (i+1 -> i), so the value must move
+// to the other endpoint. Done here by keying every edge on its unordered endpoint pair before reordering.
+// Transported: s@edge_role, f@roof_pitch, i@roof_gable (vertex OR point class accepted on input).
+//
+// ERRORS (never silent): fewer than 3 points, open polyline, non-planar (all points must share one Y),
+// duplicate consecutive points, self-intersection within a loop, loops crossing each other.
+
+// segment intersection (proper crossings only), on the ground plane
+function int segx(vector a; vector b; vector c; vector d) {
+    float d1 = (d.x-c.x)*(a.z-c.z) - (d.z-c.z)*(a.x-c.x);
+    float d2 = (d.x-c.x)*(b.z-c.z) - (d.z-c.z)*(b.x-c.x);
+    float d3 = (b.x-a.x)*(c.z-a.z) - (b.z-a.z)*(c.x-a.x);
+    float d4 = (b.x-a.x)*(d.z-a.z) - (b.z-a.z)*(d.x-a.x);
+    return ((d1 > 0) != (d2 > 0)) && ((d3 > 0) != (d4 > 0)) && abs(d1) > 1e-12 && abs(d2) > 1e-12;
+}
+
+float QSTEP   = max(chf("../QuantiseStep"), 0.0);
+int   DISSOLVE = chi("../DissolveCollinear");
+float COLL_DEG = max(chf("../CollinearAngle"), 0.0);
+vector FRONT  = chv("../FrontDirection");
+int   DERIVE_STREET = chi("../DeriveStreetFromFront");
+float EPS = 1e-6;
+
+int nprim = nprimitives(0);
+if (nprim < 1) error("OutlineClassify needs at least one closed polygon on input 0.");
+
+int has_role_v  = hasvertexattrib(0, "edge_role"),  has_role_p  = haspointattrib(0, "edge_role");
+int has_pitch_v = hasvertexattrib(0, "roof_pitch"), has_pitch_p = haspointattrib(0, "roof_pitch");
+int has_gable_v = hasvertexattrib(0, "roof_gable"), has_gable_p = haspointattrib(0, "roof_gable");
+
+// flat storage of every loop
+vector LP[];  string LROLE[];  float LPITCH[];  int LGABLE[];
+int lstart[], llen[];
+float base_y = 0;  int have_y = 0;
+
+for (int pr = 0; pr < nprim; pr++) {
+    int pts[] = primpoints(0, pr);
+    int vtx[] = primvertices(0, pr);
+    int n = len(pts);
+    if (n < 3) error("Primitive %d has %d points; an outline needs at least 3.", pr, n);
+    if (primintrinsic(0, "closed", pr) == 0)
+        error("Primitive %d is an OPEN polyline. Close it; an open outline would get a phantom edge.", pr);
+    vector P[];  string R[];  float PCH[];  int G[];
+    for (int i = 0; i < n; i++) {
+        vector p = point(0, "P", pts[i]);
+        if (!have_y) { base_y = p.y; have_y = 1; }
+        if (abs(p.y - base_y) > 1e-3)
+            error("Outline is not planar: primitive %d point %d is at y=%g, the first point at y=%g.", pr, i, p.y, base_y);
+        if (QSTEP > 0) { p.x = rint(p.x / QSTEP) * QSTEP; p.z = rint(p.z / QSTEP) * QSTEP; }
+        p.y = base_y;
+        append(P, p);
+        string role = "";  float pitch = -1;  int gab = -1;
+        if (has_role_v) role = vertex(0, "edge_role", vtx[i]); else if (has_role_p) role = point(0, "edge_role", pts[i]);
+        if (has_pitch_v) pitch = vertex(0, "roof_pitch", vtx[i]); else if (has_pitch_p) pitch = point(0, "roof_pitch", pts[i]);
+        if (has_gable_v) gab = vertex(0, "roof_gable", vtx[i]); else if (has_gable_p) gab = point(0, "roof_gable", pts[i]);
+        append(R, role); append(PCH, pitch); append(G, gab);
+    }
+    for (int i = 0; i < n; i++)
+        if (distance(P[i], P[(i + 1) % n]) < max(QSTEP, 1e-5))
+            error("Primitive %d has duplicate consecutive points at index %d (a zero-length edge).", pr, i);
+
+    // optional: dissolve straight-through vertices (module-resampled outlines). Kept if the two edges carry
+    // different data — merging them would lose a role or pitch boundary silently.
+    if (DISSOLVE) {
+        int changed = 1;
+        while (changed && len(P) > 3) {
+            changed = 0;
+            int m = len(P);
+            for (int i = 0; i < m; i++) {
+                vector a = P[(i - 1 + m) % m], b = P[i], c = P[(i + 1) % m];
+                vector d1 = normalize(b - a), d2 = normalize(c - b);
+                float ang = degrees(acos(clamp(dot(d1, d2), -1.0, 1.0)));
+                int ip = (i - 1 + m) % m;
+                if (ang <= COLL_DEG && R[ip] == R[i] && abs(PCH[ip] - PCH[i]) < 1e-9 && G[ip] == G[i]) {
+                    removeindex(P, i); removeindex(R, i); removeindex(PCH, i); removeindex(G, i);
+                    changed = 1;
+                    break;
+                }
+            }
+        }
+    }
+    int s0 = len(LP);
+    append(lstart, s0); append(llen, len(P));
+    foreach (vector p; P) append(LP, p);
+    foreach (string r; R) append(LROLE, r);
+    foreach (float f; PCH) append(LPITCH, f);
+    foreach (int g; G) append(LGABLE, g);
+}
+int nloop = len(lstart);
+
+// ── containment: a loop is a hole if an odd number of OTHER loops contain its first vertex ────────────
+int ishole[];
+for (int L = 0; L < nloop; L++) {
+    vector q = LP[lstart[L]];
+    int depth = 0;
+    for (int K = 0; K < nloop; K++) {
+        if (K == L) continue;
+        int inside = 0;
+        int s = lstart[K], m = llen[K];
+        for (int i = 0; i < m; i++) {
+            vector a = LP[s + i], b = LP[s + (i + 1) % m];
+            if ((a.z > q.z) != (b.z > q.z)) {
+                float xc = a.x + (q.z - a.z) * (b.x - a.x) / (b.z - a.z);
+                if (xc > q.x) inside = !inside;
+            }
+        }
+        depth += inside;
+    }
+    append(ishole, depth % 2);
+}
+
+// ── intersection checks, within and across loops (segx is defined at the top) ──
+for (int L = 0; L < nloop; L++) {
+    int s = lstart[L], m = llen[L];
+    for (int i = 0; i < m; i++)
+        for (int j = i + 2; j < m; j++) {
+            if (i == 0 && j == m - 1) continue;
+            if (segx(LP[s+i], LP[s+(i+1)%m], LP[s+j], LP[s+(j+1)%m]))
+                error("Loop %d SELF-INTERSECTS between edges %d and %d.", L, i, j);
+        }
+    for (int K = L + 1; K < nloop; K++) {
+        int t = lstart[K], k = llen[K];
+        for (int i = 0; i < m; i++)
+            for (int j = 0; j < k; j++)
+                if (segx(LP[s+i], LP[s+(i+1)%m], LP[t+j], LP[t+(j+1)%k]))
+                    error("Loops %d and %d CROSS each other (edges %d and %d).", L, K, i, j);
+    }
+}
+
+// ── per loop: wind, carry edge data across the reversal, normalise the start ───────────────────────
+// result arrays per loop, flattened again
+vector OP[];  string OR[];  float OPI[];  int OG[];  int ostart[], olen[], ohole[];
+float total_area2 = 0;
+for (int L = 0; L < nloop; L++) {
+    int s = lstart[L], m = llen[L];
+    vector P[];  string R[];  float PCH[];  int G[];
+    for (int i = 0; i < m; i++) { append(P, LP[s+i]); append(R, LROLE[s+i]); append(PCH, LPITCH[s+i]); append(G, LGABLE[s+i]); }
+    float a2 = 0;
+    for (int i = 0; i < m; i++) { vector a = P[i], b = P[(i+1)%m]; a2 += a.x*b.z - b.x*a.z; }
+    int want_neg = !ishole[L];
+    if ((want_neg && a2 > 0) || (!want_neg && a2 < 0)) {
+        // reverse, keeping P[0] first. Old edge (i -> i+1) carried data on vertex i; after reversal the
+        // same physical edge runs (i+1 -> i) and its data must sit on the vertex that now STARTS it.
+        vector rP[];  string rR[];  float rPCH[];  int rG[];
+        append(rP, P[0]);
+        for (int i = m - 1; i >= 1; i--) append(rP, P[i]);
+        for (int j = 0; j < m; j++) {
+            // new edge j runs rP[j] -> rP[j+1]; find the old edge with those endpoints
+            vector a = rP[j], b = rP[(j+1)%m];
+            int found = -1;
+            for (int i = 0; i < m; i++)
+                if ((distance(P[i], b) < EPS && distance(P[(i+1)%m], a) < EPS)) { found = i; break; }
+            if (found < 0) error("Internal: edge data transport failed on loop %d.", L);
+            append(rR, R[found]); append(rPCH, PCH[found]); append(rG, G[found]);
+        }
+        P = rP; R = rR; PCH = rPCH; G = rG;
+        a2 = -a2;
+    }
+    total_area2 += a2;
+    vector lo = P[0];
+    foreach (vector p; P) { lo.x = min(lo.x, p.x); lo.z = min(lo.z, p.z); }
+    int st = 0;  float best = 1e30;
+    for (int i = 0; i < m; i++) {
+        float d = (P[i].x-lo.x)*(P[i].x-lo.x) + (P[i].z-lo.z)*(P[i].z-lo.z);
+        if (d < best - 1e-9) { best = d; st = i; }
+    }
+    append(ostart, len(OP)); append(olen, m); append(ohole, ishole[L]);
+    for (int i = 0; i < m; i++) {
+        int k = (st + i) % m;
+        append(OP, P[k]); append(OR, R[k]); append(OPI, PCH[k]); append(OG, G[k]);
+    }
+}
+
+// loop order: outers first, then holes; each by start vertex x then z (simple selection sort on keys)
+int order[];
+for (int pass = 0; pass < 2; pass++) {
+    int cand[];
+    for (int L = 0; L < nloop; L++) if (ohole[L] == pass) append(cand, L);
+    while (len(cand) > 0) {
+        int bi = 0;
+        for (int c = 1; c < len(cand); c++) {
+            vector a = OP[ostart[cand[c]]], b = OP[ostart[cand[bi]]];
+            if (a.x < b.x - 1e-9 || (abs(a.x - b.x) <= 1e-9 && a.z < b.z - 1e-9)) bi = c;
+        }
+        append(order, cand[bi]);
+        removeindex(cand, bi);
+    }
+}
+
+// ── emit ─────────────────────────────────────────────────────────────────────────────────────────────
+int ecount = 0;
+float cos45 = cos(radians(45.0));
+vector fdir = length(FRONT) > 0 ? normalize(set(FRONT.x, 0, FRONT.z)) : {0, 0, 1};
+for (int oi = 0; oi < nloop; oi++) {
+    int L = order[oi];
+    int s = ostart[L], m = olen[L];
+    int ptn[];
+    for (int i = 0; i < m; i++) {
+        vector prev = OP[s + (i - 1 + m) % m], cur = OP[s + i], nxt = OP[s + (i + 1) % m];
+        vector din = normalize(cur - prev), dout = normalize(nxt - cur);
+        float turn = din.x * dout.z - din.z * dout.x;
+        float interior = degrees(acos(clamp(dot(-din, dout), -1.0, 1.0)));
+        if (turn > 0) interior = 360.0 - interior;
+        int cvx = (abs(turn) < 1e-9) ? 0 : (turn < 0 ? 1 : -1);
+        if (cvx == 0) interior = 180.0;
+        int p = addpoint(0, cur);
+        setpointattrib(0, "corner_index", p, i + 1);
+        setpointattrib(0, "corner_angle", p, interior);
+        setpointattrib(0, "corner_convex", p, cvx);
+        setpointattrib(0, "corner_turn", p, turn);
+        setpointattrib(0, "loop_id", p, oi);
+        append(ptn, p);
+    }
+    for (int i = 0; i < m; i++) {
+        vector a = OP[s + i], b = OP[s + (i + 1) % m];
+        vector d = normalize(b - a);
+        vector outn = set(-d.z, 0, d.x);
+        int pr = addprim(0, "polyline", ptn[i], ptn[(i + 1) % m]);
+        string role = OR[s + i];
+        if (role == "") role = (DERIVE_STREET && dot(outn, fdir) > cos45) ? "Street" : "Exterior";
+        setprimattrib(0, "edge_index", pr, i + 1);
+        setprimattrib(0, "loop_id", pr, oi);
+        setprimattrib(0, "loop_is_hole", pr, ohole[L]);
+        setprimattrib(0, "edge_length", pr, distance(a, b));
+        setprimattrib(0, "edge_dir", pr, d);
+        setprimattrib(0, "edge_out", pr, outn);
+        setprimattrib(0, "edge_role", pr, role);
+        setprimattrib(0, "roof_pitch", pr, OPI[s + i]);
+        setprimattrib(0, "roof_gable", pr, OG[s + i]);
+        ecount++;
+    }
+}
+// remove the input geometry (a detail wrangle starts from a copy of input 0)
+for (int pr = 0; pr < nprim; pr++) removeprim(0, pr, 1);
+setdetailattrib(0, "outline_area", total_area2 / 2.0);
+setdetailattrib(0, "edge_count", ecount);
+setdetailattrib(0, "loop_count", nloop);
