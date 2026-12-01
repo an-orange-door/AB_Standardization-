@@ -1,0 +1,106 @@
+// Ground-floor bays by side of the building (AB::DowntownBuilding::3.7). Detail wrangle on the ground-floor module
+// faces, which AB Group Walls has already grouped by the way they face: z1 = FRONT (+Z), z2 = back, x1 / x2 = sides.
+//
+//   front   a block of doors in the middle of the main front wall, shop windows everywhere else
+//   sides   mostly solid bays; doors spread evenly along the longest side wall; a chosen share of bays get windows
+//   back    the same, with its own numbers
+//
+// A WALL RUN is a row of bays on one face of the building (same facing, same plane, no court between them). Doors go on one run per side only:
+// the front run nearest the middle of the building (the back of a U's court), the longest run on each side and back.
+// Writes prim groups gf_door / gf_window / gf_solid. Faces in none of the four facing groups (arcs, slanted walls)
+// are left alone: the network sends those to windows, as before.
+string R = "../../../../../../";
+int   front_doors = max(chi(R + "GF_FrontDoors"), 0);
+int   side_doors  = max(chi(R + "GF_SideDoors"), 0);
+int   back_doors  = max(chi(R + "GF_BackDoors"), 0);
+float side_win    = clamp(chf(R + "GF_SideWindows"), 0.0, 1.0);
+float back_win    = clamp(chf(R + "GF_BackWindows"), 0.0, 1.0);
+
+string facing[] = {"z1", "z2", "x1", "x2"};
+vector bbmin = getbbox_min(0), bbmax = getbbox_max(0);
+float cx = (bbmin.x + bbmax.x) / 2;
+
+for (int fi = 0; fi < 4; fi++) {
+    string grp = facing[fi];
+    int prims[] = expandprimgroup(0, grp);
+    if (len(prims) == 0) continue;
+    int along_x = fi < 2;                           // front / back walls run along X, side walls along Z
+    // split this facing into runs: bays on the same plane that follow one another. A gap wider than a bay (a court,
+    // another wing) starts a new run; a gap of one bay does not (Solid Bays On removes every other bay).
+    float plane_of[], alongv[], lo_[], hi_[];
+    foreach (int pr; prims) {
+        int pts[] = primpoints(0, pr);
+        vector c = 0;  float lo = 1e30, hi = -1e30;
+        foreach (int p; pts) {
+            vector q = point(0, "P", p);
+            c += q;
+            float a = along_x ? q.x : q.z;
+            lo = min(lo, a);  hi = max(hi, a);
+        }
+        c /= len(pts);
+        append(plane_of, along_x ? c.z : c.x);  append(alongv, along_x ? c.x : c.z);  append(lo_, lo);  append(hi_, hi);
+    }
+    int by_along[] = argsort(alongv);
+    float planes[];  int run_of[];  resize(run_of, len(prims));
+    int open_run[];  float open_plane[], open_hi[], open_w[];             // the last bay seen on each plane
+    foreach (int i; by_along) {
+        int slot = -1;
+        for (int k = 0; k < len(open_plane); k++) if (abs(open_plane[k] - plane_of[i]) < 0.01) { slot = k; break; }
+        float w = hi_[i] - lo_[i];
+        if (slot >= 0 && lo_[i] - open_hi[slot] <= 1.05 * max(w, open_w[slot])) run_of[i] = open_run[slot];
+        else {
+            run_of[i] = len(planes);  append(planes, plane_of[i]);
+            if (slot < 0) { slot = len(open_plane); append(open_plane, plane_of[i]); append(open_run, 0); append(open_hi, 0.0); append(open_w, 0.0); }
+        }
+        open_run[slot] = run_of[i];  open_hi[slot] = hi_[i];  open_w[slot] = w;
+    }
+    int nrun = len(planes);
+    // the run that takes this side's doors
+    int main = 0;
+    if (fi == 0) {                                  // front: the run whose middle is nearest the building's middle; tie -> furthest forward
+        float best = 1e30;
+        for (int r = 0; r < nrun; r++) {
+            float lo = 1e30, hi = -1e30;
+            for (int i = 0; i < len(prims); i++) if (run_of[i] == r) { lo = min(lo, alongv[i]); hi = max(hi, alongv[i]); }
+            float d = abs((lo + hi) / 2 - cx);
+            if (d < best - 0.01 || (abs(d - best) <= 0.01 && planes[r] > planes[main])) { best = d; main = r; }
+        }
+    } else {                                        // sides and back: the run with the most bays; tie -> the outermost
+        int bestn = -1;
+        for (int r = 0; r < nrun; r++) {
+            int cnt = 0;
+            for (int i = 0; i < len(prims); i++) cnt += run_of[i] == r;
+            float outward = (fi == 1 || fi == 3) ? -planes[r] : planes[r];        // z2 and x2 face the negative axis
+            float outward_main = (fi == 1 || fi == 3) ? -planes[main] : planes[main];
+            if (cnt > bestn || (cnt == bestn && outward > outward_main)) { bestn = cnt; main = r; }
+        }
+    }
+    int   ndoor = fi == 0 ? front_doors : (fi == 1 ? back_doors : side_doors);
+    float wfrac = fi == 0 ? 1.0 : (fi == 1 ? back_win : side_win);
+    for (int r = 0; r < nrun; r++) {
+        int members[];  float keys[];
+        for (int i = 0; i < len(prims); i++) if (run_of[i] == r) { append(members, prims[i]); append(keys, alongv[i]); }
+        int ord[] = argsort(keys);
+        int n = len(members);
+        int isdoor[];  resize(isdoor, n);
+        if (r == main) {
+            int d = min(ndoor, n);
+            if (fi == 0) {                          // front: one block of doors in the middle
+                int start = (n - d) / 2;
+                for (int k = 0; k < d; k++) isdoor[start + k] = 1;
+            } else                                  // sides and back: spread evenly (one door = the middle bay)
+                for (int k = 0; k < d; k++) isdoor[int(floor((k + 0.5) * n / d))] = 1;
+        }
+        int rest = 0;
+        for (int i = 0; i < n; i++) rest += !isdoor[i];
+        int nwin = int(rint(wfrac * rest));
+        int j = 0;
+        for (int i = 0; i < n; i++) {
+            int pr = members[ord[i]];
+            if (isdoor[i]) { setprimgroup(0, "gf_door", pr, 1); continue; }
+            int win = nwin > 0 && (((j + 1) * nwin) / rest) > ((j * nwin) / rest);        // nwin bays spread evenly over the rest
+            setprimgroup(0, win ? "gf_window" : "gf_solid", pr, 1);
+            j++;
+        }
+    }
+}

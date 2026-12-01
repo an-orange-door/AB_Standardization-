@@ -237,5 +237,60 @@ ug = u.geometry(); rp = zone_prims(ug, "RoofPlane")
 want2 = (W * Dp - 0.6 * W * 0.3 * Dp) - (2 * (W + Dp) + 2 * 0.3 * Dp) * 0.5 + 1.0
 chk(not u.errors() and abs(rp[0].intrinsicValue("measuredarea") - want2) < 0.01, f"G4 U Court Width / Depth drive the court ({rp[0].intrinsicValue('measuredarea'):.2f} == {want2:.2f})")
 u.destroy()
+# ── H: ground floor by side of the building ────────────────────────────────────────────────────────────
+LW = "Classical/ProcessWalls/ProcessWalls/GF_walls/LowerWalls/"
+def bays(n): return tuple(len(n.node(LW + nm).geometry().prims()) for nm in ("WindowWallsOut", "DoorWallsOut", "SolidWallsOut"))
+def door_bays(n): return [tuple(round(c, 2) for c in p.boundingBox().center()) for p in n.node(LW + "DoorWallsOut").geometry().prims()]
+h = make(NumOfFloor=1)
+say("-- H: ground floor layout, 54 x 64 defaults (44 bays: 10 front, 10 back, 12 per side)")
+chk(bays(h) == (8, 5, 31), f"H1 defaults: 8 shop windows, 5 doors, 31 solid bays (windows, doors, solid) = {bays(h)}")
+db = door_bays(h)
+front = [c for c in db if abs(c[2] - 32) < 0.01]; back = [c for c in db if abs(c[2] + 32) < 0.01]
+left = [c for c in db if abs(c[0] + 27) < 0.01]; right = [c for c in db if abs(c[0] - 27) < 0.01]
+mod_x, mod_z = 48 / 10, 58 / 12
+chk(len(front) == 2 and sorted(round(c[0], 2) for c in front) == [round(-mod_x / 2, 2), round(mod_x / 2, 2)], f"H2 two front doors side by side on the centre line {front}")
+chk(len(back) == 1 and len(left) == 1 and len(right) == 1 and abs(back[0][0]) <= mod_x and abs(left[0][2]) <= mod_z and abs(right[0][2]) <= mod_z,
+    f"H3 one door in the middle of the back and of each side (back {back}, left {left}, right {right})")
+hg = h.geometry()
+chk(not h.errors() and len(zone_prims(hg, "DoorGlass")) == 2 * 5, f"H4 the building cooks with 5 doors ({len(zone_prims(hg, 'DoorGlass'))} door glass panes, 2 per door)")
+# solid bays are whole walls: on the left side wall plane, below the lower-wall height, wall area ~ 11 of 12 bays
+low = h.parm("GF_LowerWallHeight").eval()
+area = sum(p.intrinsicValue("measuredarea") for p in zone_prims(hg, "Walls")
+           if all(abs(v.point().position()[0] + 27) < 1e-3 and v.point().position()[1] <= low + 1e-3 for v in p.vertices()))
+chk(abs(area - 11 * mod_z * low) < 0.6 or area > 11 * mod_z * low, f"H5 the 11 solid bays of the left side are complete walls ({area:.2f} m2 on the wall plane; 11 bays = {11 * mod_z * low:.2f})")
+zones_new = {p.attribValue("name") for p in hg.prims()}
+h.parm("GF_Layout").set(0)
+chk(bays(h) == (8, 36, 34), f"H6 As 3.6: a door in every side and back bay, as 3.6 routes them {bays(h)}")
+zones_old = {p.attribValue("name") for p in h.geometry().prims()}
+chk(zones_new == zones_old, f"H7 the new layout adds or removes no zone name {sorted(zones_new ^ zones_old) or ''}")
+h.parm("GF_Layout").set(1); h.parm("GF_SideWindows").set(0.5); h.parm("GF_BackWindows").set(1.0)
+chk(bays(h) == (8 + 2 * 6 + 9, 5, 2 * 5), f"H8 Side Windows 0.5 and Back Windows 1: 6 of 11 bays per side and all 9 back bays become windows {bays(h)}")
+h.parm("GF_SideDoors").set(3); h.parm("GF_BackDoors").set(2); h.parm("GF_FrontDoors").set(4); h.parm("GF_SideWindows").set(0); h.parm("GF_BackWindows").set(0)
+db = door_bays(h); lz = sorted(c[2] for c in db if abs(c[0] + 27) < 0.01)
+chk(bays(h)[1] == 4 + 3 + 3 + 2 and len(lz) == 3 and abs((lz[1] - lz[0]) - (lz[2] - lz[1])) < 0.05, f"H9 4 front, 3 per side, 2 back doors; side doors evenly spaced {lz}")
+h.parm("GF_SideDoors").set(0); h.parm("GF_BackDoors").set(0); h.parm("GF_FrontDoors").set(0)
+hg = h.geometry()
+h.parm("SolidBaysOn").set(1); h.parm("GF_SideDoors").set(1); h.parm("GF_BackDoors").set(1); h.parm("GF_FrontDoors").set(2)
+sb = bays(h); dsb = door_bays(h)
+chk(sb[1] == 5 and sum(1 for c in dsb if abs(c[2] - 32) < 0.01) == 2, f"H9b Solid Bays On (every other bay removed): still one run per wall, 5 doors {sb}")
+h.parm("SolidBaysOn").set(0); h.parm("GF_SideDoors").set(0); h.parm("GF_BackDoors").set(0); h.parm("GF_FrontDoors").set(0)
+hg = h.geometry()
+chk(not h.errors() and bays(h) == (10, 0, 34) and len(zone_prims(hg, "DoorGlass")) == 0, f"H10 no doors at all still cooks {bays(h)} {str(h.errors())[-80:] if h.errors() else ''}")
+h.destroy()
+hu = make(BuildingShape=3, NumOfFloor=1)
+db = door_bays(hu)
+court_back = [c for c in db if abs(c[2]) < 0.01 and abs(c[0]) < 10.8]
+chk(len(court_back) == 2 and len(db) == 5 and not hu.errors() and hu.geometry() is not None, f"H11 on a U the entrance is at the back of the court; one door per outer side and back ({len(db)} door bays: {db})")
+hu.destroy()
+hc = make(NumOfFloor=1)
+rect_in = g.createNode("add", "in_rect")
+rect_in.parm("points").set(4); rect_in.parm("stdswitcher1").set(1); rect_in.parm("switcher1").set(1); rect_in.parm("closedall").set(1)
+for i, (x, z) in enumerate(((-15, -10), (-15, 10), (15, 10), (15, -10))):
+    rect_in.parm(f"usept{i}").set(1); rect_in.parm(f"pt{i}x").set(x); rect_in.parm(f"pt{i}z").set(z)
+hc.setInput(0, rect_in)
+bc = bays(hc); db = door_bays(hc)
+chk(not hc.errors() and hc.geometry() is not None and bc[1] == 5 and sum(1 for c in db if abs(c[2] - 10) < 0.01) == 2,
+    f"H12 curve input (30 x 20 rectangle): the same layout, entrance on the +Z wall {bc}")
+hc.destroy()
 say(f"RESULT: {'PASS' if not fails else 'FAIL'} ({fails} failing)")
 open("U:/AB_Standardization/phase_b3/test_tiers_37.log", "w").write("\n".join(log) + "\n")

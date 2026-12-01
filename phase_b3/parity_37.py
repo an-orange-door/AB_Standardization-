@@ -48,7 +48,8 @@ if ONLY: CASES = [c for c in CASES if c[0] in ONLY]
 fails = 0
 for label, both, only_new, use_curve in CASES:
     sigs, times = [], []
-    for typ, extra in ((OLD, {}), (NEW, only_new)):
+    # 3.7's ground floor defaults to the new layout; parity with 3.6 is claimed for GF_Layout = As 3.6
+    for typ, extra in ((OLD, {}), (NEW, {**only_new, "GF_Layout": 0})):
         n = g.createNode(typ)
         if use_curve: n.setInput(0, box)
         for k, v in {**both, **extra}.items(): n.parm(k).set(v)

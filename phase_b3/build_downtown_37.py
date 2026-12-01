@@ -73,6 +73,26 @@ for nm, lab, dv, hlp in (("U_CourtWidth", "U Court Width", 0.4, "Court width as 
     pt = hou.FloatParmTemplate(nm, lab, 1, (dv,), min=0.05, max=0.9, help=hlp)
     pt.setConditional(hou.parmCondType.HideWhen, "{ BuildingShape != 3 }")
     ptg.insertAfter(after, pt); after = nm
+# Ground floor by side of the building. In 3.6 every side and back bay became a door (the nodes meant to share the
+# bays out between doors, solid walls and windows are empty placeholders).
+OLD_GF = "{ GF_Layout == 0 }"
+gf = [hou.MenuParmTemplate("GF_Layout", "Ground Floor Layout", ("0", "1"),
+                           ("As 3.6: A Door In Every Side And Back Bay", "Street Front, Service Sides And Back"), default_value=1,
+                           help="Street Front, Service Sides And Back: the front (+Z) has the entrance and shop windows; the sides and "
+                                "the back are solid bays with a few doors. As 3.6 keeps the old result for scenes that depend on it."),
+      hou.IntParmTemplate("GF_FrontDoors", "Front Doors", 1, (2,), min=0, max=6, min_is_strict=True, disable_when=OLD_GF,
+                          help="Door bays side by side in the middle of the front wall. Every other front bay is a shop window."),
+      hou.IntParmTemplate("GF_SideDoors", "Side Doors", 1, (1,), min=0, max=4, min_is_strict=True, disable_when=OLD_GF,
+                          help="Doors on each side wall, spread evenly (1 = the middle bay)."),
+      hou.FloatParmTemplate("GF_SideWindows", "Side Windows", 1, (0.0,), min=0.0, max=1.0, min_is_strict=True, max_is_strict=True, disable_when=OLD_GF,
+                            help="Share of the remaining side bays that get a window, spread evenly. 0 = all solid, 1 = all windows."),
+      hou.IntParmTemplate("GF_BackDoors", "Back Doors", 1, (1,), min=0, max=4, min_is_strict=True, disable_when=OLD_GF,
+                          help="Doors on the back wall, spread evenly (1 = the middle bay)."),
+      hou.FloatParmTemplate("GF_BackWindows", "Back Windows", 1, (0.0,), min=0.0, max=1.0, min_is_strict=True, max_is_strict=True, disable_when=OLD_GF,
+                            help="Share of the remaining back bays that get a window. 0 = all solid, 1 = all windows.")]
+after = "GroundFloorOptions2"
+for p in gf:
+    ptg.insertAfter(after, p); after = p.name()
 d.setParmTemplateGroup(ptg)
 say("interface: Tiers section added after Solid Bays On")
 
@@ -285,6 +305,32 @@ assert [i.name() for i in m2.inputs()] == ["color2", "color3"]
 m2.setInput(2, swt)
 say("roof: terraces branch added")
 
+# ── ground floor: bays by side of the building ──────────────────────────────────────────────────────
+lw = n.node("Classical/ProcessWalls/ProcessWalls/GF_walls/LowerWalls")
+gb = right_of(lw)
+roles = lw.createNode("attribwrangle", "ground_bay_roles"); roles.setInput(0, lw.node("GroupedWallsOut")); roles.setPosition(gb); mark(roles)
+roles.parm("class").set(0); roles.parm("snippet").set(open("U:/AB_Standardization/phase_b3/gf_bay_roles.vex", encoding="utf-8").read())
+arc = lw.createNode("object_merge", "ArcWallsIn"); arc.parm("objpath1").set("../GroupedWalls/ArcOut"); arc.setPosition(gb + hou.Vector2(-2, -1)); omerge_style(arc); mark(arc)
+streams = {}
+for i, (kind, target, legacy) in enumerate((("window", "WindowWallsOut", "ProcessWindowWalls"), ("door", "DoorWallsOut", "ProcessDoorWalls"),
+                                            ("solid", "SolidWallsOut", "ProcessSolidWalls"))):
+    col = gb + hou.Vector2(i * 2, -1)
+    b = lw.createNode("blast", f"bays_{kind}"); b.setInput(0, roles); b.setPosition(col); mark(b)
+    b.parm("group").set(f"gf_{kind}"); b.parm("grouptype").set("prims"); b.parm("negate").set(1)
+    gd = lw.createNode("groupdelete", f"bays_{kind}_ungroup"); gd.setInput(0, b); gd.parm("group1").set("*"); gd.setPosition(col + hou.Vector2(0, -1)); mark(gd)
+    last = gd
+    if kind == "window":                    # arcs and slanted walls stay windows, as before
+        mw = lw.createNode("merge", "bays_window_and_arcs"); mw.setInput(0, gd); mw.setInput(1, arc); mw.setPosition(col + hou.Vector2(0, -2)); mark(mw); last = mw
+    if kind == "solid":                     # Create Solid Wall keeps only the bays in a group called group1
+        g1 = lw.createNode("groupcreate", "group1"); g1.setInput(0, gd); g1.parm("groupname").set("$OS"); g1.setPosition(col + hou.Vector2(0, -2)); mark(g1); last = g1
+    out = lw.node(target)
+    assert out.inputs()[0].name() == legacy, (target, out.inputs()[0].name())
+    sw = lw.createNode("switch", f"switch_GF_Layout_{kind}"); sw.setInput(0, lw.node(legacy)); sw.setInput(1, last)
+    sw.parm("input").setExpression('ch("../../../../../../GF_Layout")', hou.exprLanguage.Hscript)
+    sw.setPosition(col + hou.Vector2(0, -3)); mark(sw)
+    out.setInput(0, sw)
+say("ground floor: bays shared out by side of the building (GF_Layout)")
+
 # ── help, save ───────────────────────────────────────────────────────────────────────────────────────
 help_add = ("\n\n== Tiers (added in 3.7) ==\n\nTiers 2 or 3 makes the building step back. Each tier is a smaller rectangle standing on the "
             "tier below, set by its front, back and side setbacks (0 = flush with the wall below) and its own number of mid floors. "
@@ -295,7 +341,12 @@ help_add = ("\n\n== Tiers (added in 3.7) ==\n\nTiers 2 or 3 makes the building s
             "Tiers apply to the Square footprint in the Classical style. With Tiers = 1 the tool is identical to 3.6.\n\n"
             "== U shape (built in 3.7) ==\n\nBuilding Shape U now makes a U-shaped block whose court opens to the front; U Court Width and "
             "U Court Depth set the court as fractions of the building. In 3.6 the U entry made the Arced Corner shape. Circular is "
-            "still not built and still makes the Arced Corner shape.\n")
+            "still not built and still makes the Arced Corner shape.\n\n"
+            "== Ground floor by side (new in 3.7) ==\n\nThe front of the building faces +Z. Ground Floor Layout = Street Front, Service "
+            "Sides And Back puts the entrance (Front Doors) and shop windows on the front, and makes the sides and the back solid "
+            "bays with Side Doors / Back Doors spread along the longest wall; Side Windows and Back Windows turn a share of the "
+            "solid bays into windows. On a U the entrance is at the back of the court. As 3.6 puts a door in every side and back "
+            "bay, which is what 3.6 did.\n")
 if "Help" in d.sections():
     d.sections()["Help"].setContents(d.sections()["Help"].contents().replace("DowntownBuilding::3.6", "DowntownBuilding::3.7") + help_add)
 else:

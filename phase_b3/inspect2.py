@@ -3,7 +3,7 @@ sys.path.insert(0, "U:/AB_Standardization/phase_b3")
 from common import *
 install_library()
 g = hou.node("/obj").createNode("geo", "insp")
-n = g.createNode(OLD, "b"); n.syncDelayedDefinition()
+n = g.createNode(NEW, "b"); n.syncDelayedDefinition()
 def dump(path, depth=0, maxdepth=0):
     node = n.node(path) if path else n
     for c in sorted(node.children(), key=lambda c: -c.position()[1]):

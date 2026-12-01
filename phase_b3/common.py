@@ -2,7 +2,10 @@
 import hou, os, hashlib, time
 LIB = "U:/Git/AssetBashTools/Sops"
 OLD_FILE, OLD = LIB + "/Buildings/AB.DowntownBuilding.3.6.hda", "AB::DowntownBuilding::3.6"
-NEW_FILE, NEW = LIB + "/Buildings/AB.DowntownBuilding.3.7.hda", "AB::DowntownBuilding::3.7"
+LIVE_FILE, NEW = LIB + "/Buildings/AB.DowntownBuilding.3.7.hda", "AB::DowntownBuilding::3.7"
+# Build and test in STAGING. The library copy is replaced only by publish_37.py, which refuses while Houdini is open:
+# on 2026-12-01 the library file was overwritten under Jordan's live session and Houdini crashed 2.5 minutes later.
+NEW_FILE = "U:/AB_Standardization/phase_b3/staging/AB.DowntownBuilding.3.7.hda"
 SKIP = ("/backup/", "/OLD/", "/_Archive/")
 
 def install_library():
@@ -11,9 +14,10 @@ def install_library():
         r = root.replace("\\", "/") + "/"
         if any(s in r for s in SKIP): continue
         for f in sorted(files):
-            if f.lower().endswith(".hda"):
+            if f.lower().endswith(".hda") and os.path.join(root, f).replace("\\", "/") != LIVE_FILE:      # 3.7 comes from staging
                 try: hou.hda.installFile(os.path.join(root, f).replace("\\", "/")); n += 1
                 except Exception: pass
+    if os.path.exists(NEW_FILE): hou.hda.installFile(NEW_FILE)
     return n
 
 def signature(geo):
