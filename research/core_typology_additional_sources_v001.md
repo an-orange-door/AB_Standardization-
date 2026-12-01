@@ -1,5 +1,8 @@
 # Core typology and houses — additional sources (unreviewed notes)
 
+> **ARCHIVED 2026-12-01.** Kept for the record. Superseded by `core_typology_and_houses_v002.md`, which folds
+> in every item below and checks the numbers in `core_typology_v002_check.py`. Read v002 instead.
+
 2026-11-30. Reported by a second research agent that was asked for the same study after `core_typology_and_houses_v001.md` already existed. It wrote nothing into that document. These are its notes on sources the v001 report does not cite. **None of this has been through a skeptic review**; treat every figure as the agent's reading of the source, to be checked before use. Candidates for a v002 of the main report.
 
 1. **HABS CA-2903, Eames House data pages.** Measured house 59'-0" × 20'-10" × 18'-6"; studio 37'-1" × 20'-10". Columns "approximately 7 feet 4 inches" apart; bays 8 (house) + 4 (court) + 5 (studio) = 17. The HABS *narrative* contradicts its own data: it gives 7½ ft bays and a house "51 feet long, 20 feet wide, and 20 feet high". Arithmetic: 8 × 7'-4" = 58.7 ft and 5 × 7'-4" = 36.7 ft match the measured lengths; the narrative's 51 ft fits neither bay width. (Consistent with the landmark nomination figures the review verified.)
