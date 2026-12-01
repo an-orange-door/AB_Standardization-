@@ -43,18 +43,19 @@ def mark(x): x.setComment("Tiers (3.7)"); x.setGenericFlag(hou.nodeFlag.DisplayC
 # ── interface ────────────────────────────────────────────────────────────────────────────────────────
 d = n.type().definition()
 ptg = d.parmTemplateGroup()
-TIERS_OFF = "{ NumTiers < 2 }"
+NOT_SQUARE = "{ BuildingShape != 0 ToolModeOn == 0 }"       # tiers apply to the Square footprint (Tool Mode forces Square)
+TIERS_OFF = "{ NumTiers < 2 } " + NOT_SQUARE
 new = [hou.LabelParmTemplate("TierOptions", "Tier Options", column_labels=("Tier Options",)),
        hou.IntParmTemplate("NumTiers", "Tiers", 1, (1,), min=1, max=3, min_is_strict=True, max_is_strict=True,
                            help="1 = one block, as before. 2 or 3 = the building steps back: each tier is a smaller footprint "
-                                "standing on the tier below. Square footprint, Classical style."),
+                                "standing on the tier below. Square footprint, Classical style.", disable_when=NOT_SQUARE),
        hou.MenuParmTemplate("TierAlignment", "Tier Alignment", ("0", "1"), ("Centre", "Recompose Per Tier"), default_value=0,
                             help="Centre: every tier keeps the same middle (a window or a pier on the centre line), by giving "
                                  "each wall the same odd or even number of modules as the wall below. Lines up when the side "
                                  "setbacks are equal. Recompose Per Tier: each tier divides its own walls independently.",
                             disable_when=TIERS_OFF)]
 for t, floors in ((2, 4), (3, 6)):
-    off = "{ NumTiers < %d }" % t
+    off = "{ NumTiers < %d } " % t + NOT_SQUARE
     new += [hou.IntParmTemplate(f"Tier{t}Floors", f"Tier {t} Floors", 1, (floors,), min=1, max=40, min_is_strict=True, disable_when=off,
                                 help="Mid floors in this tier. Number of Mid Floors is the count for tier 1."),
             hou.FloatParmTemplate(f"Tier{t}SetbackFront", f"Tier {t} Setback Front", 1, (5.0,), min=0.0, max=20.0, min_is_strict=True, disable_when=off,
@@ -65,6 +66,13 @@ for t, floors in ((2, 4), (3, 6)):
 after = "SolidBaysOn"
 for p in new:
     ptg.insertAfter(after, p); after = p.name()
+# U shape: 3.6 lists U in the menu but never built it (it fell through to Arced Corner). 3.7 builds it.
+after = "BuildingDiameter"
+for nm, lab, dv, hlp in (("U_CourtWidth", "U Court Width", 0.4, "Court width as a fraction of Building Width."),
+                         ("U_CourtDepth", "U Court Depth", 0.5, "Court depth as a fraction of Building Depth. The court opens to the front (+Z).")):
+    pt = hou.FloatParmTemplate(nm, lab, 1, (dv,), min=0.05, max=0.9, help=hlp)
+    pt.setConditional(hou.parmCondType.HideWhen, "{ BuildingShape != 3 }")
+    ptg.insertAfter(after, pt); after = nm
 d.setParmTemplateGroup(ptg)
 say("interface: Tiers section added after Solid Bays On")
 
@@ -155,6 +163,36 @@ tf_om = cb.node("TF_ModBase/object_merge3")
 assert tf_om.parm("objpath1").eval() == "../../BLD_FOOTPRINT_IN"
 tf_om.parm("objpath1").set("../../TOP_FOOTPRINT")
 say("/CreateBldBase: FootprintTier2/3, MF_ModBase_T2/T3, TOP_FOOTPRINT, TOP_TRIMLINE")
+
+# ── U shape from the shared footprint tool ───────────────────────────────────────────────────────────
+# AB Building Footprint Generator 1.1 emits the same pieces this building's own footprints do (corner pieces and
+# wall runs, in order, centred). What it does not do is cut the walls into modules or colour corners red.
+ub = base + hou.Vector2(18, 0)
+fu = cb.createNode("AB::BuildingFootprintGenerator::1.1", "FootprintU_Shared"); fu.setPosition(ub); mark(fu)
+fu.parm("BuildingShape").set(3)
+for k in ("BuildingWidth", "BuildingDepth", "BldCornerSize", "U_CourtWidth", "U_CourtDepth"):
+    fu.parm(k).setExpression(f'ch("../../{k}")', hou.exprLanguage.Hscript)
+rs = cb.createNode("resample", "U_wall_modules"); rs.setInput(0, fu, 0); rs.setPosition(ub + hou.Vector2(0, -1)); mark(rs)
+rs.parm("group").set("@element=wall"); rs.parm("maintainprimorder").set(1); rs.parm("edge").set(1)
+rs.parm("length").setExpression('ch("../../BaseModSize")', hou.exprLanguage.Hscript)
+cw = cb.createNode("attribwrangle", "U_corner_colour"); cw.setInput(0, rs); cw.setPosition(ub + hou.Vector2(0, -2)); mark(cw)
+cw.parm("class").set("primitive")
+cw.parm("snippet").set('// this building tells corner pieces from walls by colour: corners red, walls yellow\n'
+                       'if (!hasprimattrib(0, "element")) { error("The footprint tool did not mark its pieces (prim attribute element)."); return; }\n'
+                       'v@Cd = s@element == "corner" ? {1, 0, 0} : {1, 1, 0};')
+cu = cb.createNode("attribdelete", "U_clean"); cu.setInput(0, cw); cu.setPosition(ub + hou.Vector2(0, -3)); mark(cu)
+cu.parm("ptdel").set("* ^P"); cu.parm("primdel").set("* ^Cd")
+uo = cb.createNode("null", "UFootprintOut"); uo.setInput(0, cu); uo.setPosition(ub + hou.Vector2(0, -4)); null_style(uo); mark(uo)
+ct = cb.createNode("attribdelete", "U_trim_clean"); ct.setInput(0, fu, 1); ct.setPosition(ub + hou.Vector2(2, -3)); mark(ct)
+ct.parm("ptdel").set("* ^P")
+ut = cb.createNode("null", "UTrimOut"); ut.setInput(0, ct); ut.setPosition(ub + hou.Vector2(2, -4)); null_style(ut); mark(ut)
+for swn, usrc in (("switch1", uo), ("switch4", ut)):
+    sw = cb.node(swn)
+    assert len(sw.inputs()) == 3, swn
+    third = sw.inputs()[2]
+    sw.setInput(3, usrc)                    # menu entry 3 = U
+    sw.setInput(4, third)                   # menu entry 4 = Circular: still not built, stays on Arced Corner as in 3.6
+say("/CreateBldBase: U footprint wired from AB Building Footprint Generator 1.1")
 
 # ── top cornice follows the highest tier ─────────────────────────────────────────────────────────────
 om = n.node("Classical/ProcessWalls/ProcessWalls/TF_top/CreateCornice/object_merge4")
@@ -254,7 +292,10 @@ help_add = ("\n\n== Tiers (added in 3.7) ==\n\nTiers 2 or 3 makes the building s
             "setback gets a terrace with a parapet on its open edges and none against the wall above.\n\n"
             "Tier Alignment: Centre gives each wall the same odd or even number of modules as the wall below, so the middle of the "
             "facade stays a window or stays a pier all the way up. Recompose Per Tier divides each tier's walls independently.\n\n"
-            "Tiers apply to the Square footprint in the Classical style. With Tiers = 1 the tool is identical to 3.6.\n")
+            "Tiers apply to the Square footprint in the Classical style. With Tiers = 1 the tool is identical to 3.6.\n\n"
+            "== U shape (built in 3.7) ==\n\nBuilding Shape U now makes a U-shaped block whose court opens to the front; U Court Width and "
+            "U Court Depth set the court as fractions of the building. In 3.6 the U entry made the Arced Corner shape. Circular is "
+            "still not built and still makes the Arced Corner shape.\n")
 if "Help" in d.sections():
     d.sections()["Help"].setContents(d.sections()["Help"].contents().replace("DowntownBuilding::3.6", "DowntownBuilding::3.7") + help_add)
 else:

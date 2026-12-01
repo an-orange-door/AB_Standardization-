@@ -216,5 +216,26 @@ chk(fg is not None and not f.errors() and len(packed) > 0 and len(packed) == len
 top = max((p.vertices()[0].point().position()[1] for p in packed), default=0)
 chk(len(packed) > glass > 0 and top > tiers_of(fu)[2]["base"], f"F2 one window instance per glass pane ({glass} panes unpacked; {len(packed)} packed prims), up to the top tier (y {top:.1f})")
 f.destroy(); fu.destroy()
+# ── G: Building Shape U (3.6 listed it but built Arced Corner) ─────────────────────────────────────────
+t0 = time.time()
+u = make(BuildingShape=3, NumOfFloor=2, NumTiers=3)
+ug = u.geometry()
+say(f"-- G: Building Shape U, 54 x 64, court 0.4 x 0.5, tiers set to 3 (must be ignored)   (cook {time.time()-t0:.1f}s)")
+W, Dp, cwid, cdep = 54.0, 64.0, 0.4 * 54, 0.5 * 64
+want_roof = (W * Dp - cwid * cdep) - (2 * (W + Dp) + 2 * cdep) * 0.5 + (6 - 2) * 0.25       # A - P t + (convex - reflex) t^2, t = 0.5
+rp = zone_prims(ug, "RoofPlane")
+chk(not u.errors() and len(rp) == 1 and abs(rp[0].intrinsicValue("measuredarea") - want_roof) < 0.01,
+    f"G1 U cooks; one roof of {rp[0].intrinsicValue('measuredarea') if rp else 0:.2f} m2 == the U outline inset by the parapet ({want_roof:.2f}); tiers ignored")
+gl = pts_of(zone_prims(ug, "WindowGlass"))
+side = sum(1 for q in gl if cwid / 2 - 0.3 < abs(q[0]) < cwid / 2 + 1.0 and q[2] > 1)
+back = sum(1 for q in gl if abs(q[0]) < cwid / 2 - 1 and -1 < q[2] < 1)
+chk(side > 0 and back > 0, f"G2 windows on the court's side walls ({side} glass points) and on its back wall ({back})")
+wl = pts_of(zone_prims(ug, "Walls"))
+chk(not any(abs(q[0]) < cwid / 2 - 0.05 and q[2] > 0.05 for q in wl), "G3 no wall stands inside the court")
+u.parm("U_CourtWidth").set(0.6); u.parm("U_CourtDepth").set(0.3)
+ug = u.geometry(); rp = zone_prims(ug, "RoofPlane")
+want2 = (W * Dp - 0.6 * W * 0.3 * Dp) - (2 * (W + Dp) + 2 * 0.3 * Dp) * 0.5 + 1.0
+chk(not u.errors() and abs(rp[0].intrinsicValue("measuredarea") - want2) < 0.01, f"G4 U Court Width / Depth drive the court ({rp[0].intrinsicValue('measuredarea'):.2f} == {want2:.2f})")
+u.destroy()
 say(f"RESULT: {'PASS' if not fails else 'FAIL'} ({fails} failing)")
 open("U:/AB_Standardization/phase_b3/test_tiers_37.log", "w").write("\n".join(log) + "\n")

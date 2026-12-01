@@ -19,7 +19,8 @@ CASES = [  # (label, parms for both, parms for 3.7 only, curve input?)
     ("Modern style", dict(BuildingStyle=1, **SMALL), {}, False),
     ("shape L", dict(BuildingShape=1, **SMALL), {}, False),
     ("shape Arced Corner", dict(BuildingShape=2, **SMALL), {}, False),
-    ("shape U (menu entry)", dict(BuildingShape=3, **SMALL), {}, False),
+    # U is the one INTENDED difference: 3.6 lists U but builds Arced Corner; 3.7 builds a U. It must differ.
+    ("CHANGED: shape U is now a U", dict(BuildingShape=3, **SMALL), {}, False),
     ("shape Circular (menu entry)", dict(BuildingShape=4, **SMALL), {}, False),
     ("Solid Bays", dict(SolidBaysOn=1, **SMALL), {}, False),
     ("Pack (refused without Unreal)", dict(Pack=1, **SMALL), {}, False),      # both versions refuse with the same message
@@ -32,6 +33,7 @@ CASES = [  # (label, parms for both, parms for 3.7 only, curve input?)
     ("curve input, Modern", dict(BuildingStyle=1, **SMALL), {}, True),
     # tier parameters set where tiers do NOT apply: the result must still be 3.6's
     ("tiers ignored on shape L", dict(BuildingShape=1, **SMALL), T3, False),
+    ("Circular still as 3.6, tiers set", dict(BuildingShape=4, **SMALL), T3, False),
     ("tiers ignored on curve input", dict(**SMALL), T3, True),
     ("tiers ignored in Modern style", dict(BuildingStyle=1, **SMALL), T3, False),
 ]
@@ -60,6 +62,8 @@ for label, both, only_new, use_curve in CASES:
     same = sigs[0] == sigs[1] and not str(sigs[0][0]).startswith("EXC")
     if same and isinstance(sigs[0][0], dict) and sigs[0][0].get("none") and "refused" not in label:
         same = False                                    # two empty results are not a parity pass
+    if label.startswith("CHANGED"):
+        same = (not same) and isinstance(sigs[1][0], dict) and not sigs[1][0].get("none") and sigs[1][2] == "()"
     fails += not same
     detail = "" if same else "  " + "; ".join(f"out{i} {k}: {a.get(k)} != {b.get(k)}" for i, (a, b) in enumerate(zip(sigs[0][:2], sigs[1][:2]))
                                                if isinstance(a, dict) and isinstance(b, dict) for k in a if a[k] != b.get(k))[:500]
