@@ -294,7 +294,8 @@ class Packer:
     def __init__(self, R, door):
         self.W, self.H, self.door = R.W, R.H, door
         bulk = {1 << R.idx[n] for n in R.name if n.startswith("Bulk")}
-        self.base = [0 if m & (m - 1) else (-2 if m in bulk else -1) for m in R.init]
+        wall = (1 << R.idx["Q"]) if "Q" in R.idx else -1
+        self.base = [0 if m & (m - 1) else (-2 if m in bulk else (-3 if m == wall else -1)) for m in R.init]
         self.interior = [c for c, v in enumerate(self.base) if v == 0]
 
     def fits(self, lab, ut, k, w, h, x0, y0):
@@ -307,7 +308,7 @@ class Packer:
             for d in range(4):
                 n = nbr(W, H, c, d)
                 if n < 0: return None
-                if n in cs or lab[n] == 0: continue
+                if n in cs or lab[n] == 0 or lab[n] == -3: continue   # -3 = tower wall: units may stand against it
                 if d in (1, 3) and k in BANK and ut.get(lab[n]) == k: continue
                 return None
         return cells
@@ -413,7 +414,7 @@ def ring_roof(OW, OH, depth, inner_wall):
     return R
 
 
-def exp_F(seeds=100):
+def exp_F(seeds=30):
     OW, OH = 30, 22
     print("\n== F. Setback rings around a tower, 1 m cells, outline %dx%d; depth = outline to tower face ==" % (OW, OH))
     for inner_wall in (0, 1):
@@ -429,11 +430,11 @@ def exp_F(seeds=100):
                 if o is None: fail += 1; continue
                 wres.append(labels_from_wfc(R, o))
             viol, cov, u1, r1, u2, r2, rel, cnt = score(OW, OH, wres, door, inter)
-            pres = [P.run(s, 0.5, access=2) for s in range(seeds)]
+            pres = [P.run(s, 0.5, access=2, tries=20) for s in range(seeds)]
             pv, pcov, pu1, pr1, pu2, pr2, prel, pcnt = score(OW, OH, pres, door, inter)
             dn = float(max(len(wres), 1))
             print("depth %d, tower edge %-7s | free %3d cells (%d deep) | WFC: unsolved %d cover %4.1f%% big units/roof %.2f small %.2f,"
-                  " reach w2 %5.1f%% | pack+access w2 (density cap 50%%): cover %4.1f%% big %.2f small %.2f"
+                  " reach w2 %5.1f%% | pack+access w2 (density cap 50%%, 20 tries/unit): cover %4.1f%% big %.2f small %.2f"
                   % (depth, "wall" if inner_wall else "parapet", inter, depth - 2, fail, 100 * cov,
                      sum(cnt[k] for k in BIG) / dn, sum(cnt[k] for k in SMALL) / dn, u2,
                      100 * pcov, sum(pcnt[k] for k in BIG) / float(seeds), sum(pcnt[k] for k in SMALL) / float(seeds)))

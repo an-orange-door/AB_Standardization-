@@ -6,7 +6,7 @@ and roof_reference_v001.py.  Standard library only.  Does NOT modify either file
 Sections
   A  independent re-derivation of gate values (own code; nothing imported from the reference)
   B  the August independent L face table vs the L-inf oracle over the whole L
-  C  uniform-weight counter-example search (unequal L, narrow U, unequal T, off-centre hole, notch)
+  C  brute-force kinetic straight skeleton vs the L-inf closed form (unequal L, narrow U, T, hole, notches)
   D  weights {0, w}: the plan rule "leave stationary edges out of the minimum"
   E  region difference on an L podium: collinear Perimeter/Abutment runs
   F  audit of the reference checks (a disjunct that cannot fail)
@@ -184,46 +184,201 @@ for _ in range(20000):
 rep("B1", worst<1e-9, "%d random points in the L: max abs(August face plane - L-inf oracle) = %.2e" % (n, worst))
 
 # ================================================================ C
-print("\n=== C. uniform weights: drainage test of the L-inf surface on harder plans ===")
-def drain_ok(p, loops, S):
-    """Skeleton-face property: p lies on the plane of an edge whose perpendicular foot is ON that
-    edge, and walking to the foot the arrival time falls at exactly unit rate."""
-    t=linf_t(p,S)
-    for a,b in S:
-        if a[1]==b[1]:
-            nrm=(0, 1 if inside(((a[0]+b[0])/2, a[1]+1e-6),loops) else -1); perp=(p[1]-a[1])*nrm[1]
-            lo_,hi_=sorted((a[0],b[0])); on = lo_-1e-9<=p[0]<=hi_+1e-9
+print(chr(10) + "=== C. brute-force kinetic straight skeleton (event simulation, own code) vs the L-inf closed form ===")
+# Exact wavefront simulator: loops of vertices moving at constant velocity between events; events = edge
+# collapse and vertex-hits-edge (split, or merge with another loop). Weighted: an edge weight is the speed of
+# its supporting line. Arrival time of a point = when it leaves every wavefront loop (bisection on t).
+def _norm(a, b):
+    dx, dz = b[0]-a[0], b[1]-a[1]; Lg = math.hypot(dx, dz)
+    return (-dz/Lg, dx/Lg), (dx/Lg, dz/Lg)
+def _vel(pin, p, pout, win, wout):
+    n1, _ = _norm(pin, p); n2, _ = _norm(p, pout)
+    det = n1[0]*n2[1]-n1[1]*n2[0]
+    if abs(det) < 1e-12:
+        if n1[0]*n2[0]+n1[1]*n2[1] > 0 and abs(win-wout) < 1e-12:
+            return (n1[0]*win, n1[1]*win)
+        raise ValueError("parallel adjacent edges with different weight or antiparallel: ill-posed")
+    return ((win*n2[1]-wout*n1[1])/det, (n1[0]*wout-n2[0]*win)/det)
+def _clean(loop):
+    changed = True
+    while changed and len(loop) >= 3:
+        changed = False
+        n = len(loop)
+        for i in range(n):
+            a, b, c = loop[i-1], loop[i], loop[(i+1) % n]
+            if math.hypot(b[0]-a[0], b[1]-a[1]) < 1e-7:
+                loop.pop(i); changed = True; break
+            ux, uz = b[0]-a[0], b[1]-a[1]; vx, vz = c[0]-b[0], c[1]-b[1]
+            cr = ux*vz-uz*vx; dt = ux*vx+uz*vz
+            lu, lv = math.hypot(ux, uz), math.hypot(vx, vz)
+            if lv < 1e-7: continue
+            if abs(cr) < 1e-7*lu*lv and dt < 0:
+                loop.pop(i); changed = True; break
+            if abs(cr) < 1e-7*lu*lv and dt > 0 and abs(a[2]-b[2]) < 1e-12:
+                loop.pop(i); changed = True; break
+    return loop
+def _area(loop):
+    return sum(loop[i][0]*loop[(i+1) % len(loop)][1]-loop[(i+1) % len(loop)][0]*loop[i][1] for i in range(len(loop)))/2
+def simulate(loops_in, weights_in, tmax=1e3):
+    """loops_in: outer loop with positive (x,z) area, holes negative. weights_in: per loop, per edge."""
+    loops = [[[p[0], p[1], w] for p, w in zip(Lp, W)] for Lp, W in zip(loops_in, weights_in)]
+    t = 0.0; snaps = []
+    for _it in range(500):
+        loops = [_clean(Lp) for Lp in loops]
+        loops = [Lp for Lp in loops if len(Lp) >= 3 and abs(_area(Lp)) > 1e-9]
+        if not loops:
+            snaps.append((t, [], []))
+            break
+        vel = []
+        for Lp in loops:
+            n = len(Lp); vel.append([_vel(Lp[i-1], Lp[i], Lp[(i+1) % n], Lp[i-1][2], Lp[i][2]) for i in range(n)])
+        snaps.append((t, [[tuple(p) for p in Lp] for Lp in loops], vel))
+        best = (tmax, None)
+        for li, Lp in enumerate(loops):
+            n = len(Lp)
+            for i in range(n):
+                a, b = Lp[i], Lp[(i+1) % n]; _, d = _norm(a, b)
+                rate = (vel[li][(i+1) % n][0]-vel[li][i][0])*d[0]+(vel[li][(i+1) % n][1]-vel[li][i][1])*d[1]
+                if rate < -1e-12:
+                    tc = -math.hypot(b[0]-a[0], b[1]-a[1])/rate
+                    if tc < best[0]: best = (tc, ("edge", li, i))
+        for lj, Lv in enumerate(loops):
+            for j in range(len(Lv)):
+                V = Lv[j]; vj = vel[lj][j]
+                for li, Lp in enumerate(loops):
+                    n = len(Lp)
+                    for i in range(n):
+                        if li == lj and (i == j or (i+1) % n == j): continue
+                        A, B = Lp[i], Lp[(i+1) % n]; nrm, d = _norm(A, B); we = A[2]
+                        s0 = nrm[0]*(V[0]-A[0])+nrm[1]*(V[1]-A[1]); rate = nrm[0]*vj[0]+nrm[1]*vj[1]-we
+                        if s0 <= 1e-9 or rate >= -1e-12: continue
+                        tc = -s0/rate
+                        if tc >= best[0]: continue
+                        At = (A[0]+vel[li][i][0]*tc, A[1]+vel[li][i][1]*tc)
+                        Bt = (B[0]+vel[li][(i+1) % n][0]*tc, B[1]+vel[li][(i+1) % n][1]*tc)
+                        Vt = (V[0]+vj[0]*tc, V[1]+vj[1]*tc)
+                        Lt = math.hypot(Bt[0]-At[0], Bt[1]-At[1])
+                        if Lt < 1e-9: continue
+                        u = ((Vt[0]-At[0])*(Bt[0]-At[0])+(Vt[1]-At[1])*(Bt[1]-At[1]))/(Lt*Lt)
+                        if 1e-9 < u < 1-1e-9:
+                            best = (tc, ("split", lj, j, li, i))
+        dt, ev = best
+        if ev is None:
+            break
+        for li, Lp in enumerate(loops):
+            for i in range(len(Lp)):
+                Lp[i][0] += vel[li][i][0]*dt; Lp[i][1] += vel[li][i][1]*dt
+        t += dt
+        if ev[0] == "edge":
+            _, li, i = ev; Lp = loops[li]; n = len(Lp)
+            a, b = Lp[i], Lp[(i+1) % n]
+            b[0], b[1] = a[0], a[1]
         else:
-            nrm=(1 if inside((a[0]+1e-6,(a[1]+b[1])/2),loops) else -1, 0); perp=(p[0]-a[0])*nrm[0]
-            lo_,hi_=sorted((a[1],b[1])); on = lo_-1e-9<=p[1]<=hi_+1e-9
-        if not on or abs(perp-t)>1e-9: continue
-        if all(abs(linf_t((p[0]-nrm[0]*s*t, p[1]-nrm[1]*s*t),S)-(1-s)*t)<1e-9 for s in (0.25,0.5,0.75,0.999)):
-            return True
-    return False
-def naive_planes(p, loops, S):
-    v=[]
-    for a,b in S:
-        if a[1]==b[1]: nz=1 if inside(((a[0]+b[0])/2,a[1]+1e-6),loops) else -1; v.append((p[1]-a[1])*nz)
-        else: nx=1 if inside((a[0]+1e-6,(a[1]+b[1])/2),loops) else -1; v.append((p[0]-a[0])*nx)
-    return min(v)
+            _, lj, j, li, i = ev
+            Lv = loops[lj]; V = Lv[j]
+            X = [V[0], V[1], V[2]]
+            if li == lj:
+                Lp = loops[li]; n = len(Lp)
+                A = Lp[i]; Xb = [V[0], V[1], A[2]]
+                seq = Lp[j:]+Lp[:j]
+                k = (i - j) % n
+                loop1 = [X] + [list(p) for p in seq[1:k+1]]
+                loop2 = [Xb] + [list(p) for p in seq[k+1:]]
+                loops = [Lp_ for idx, Lp_ in enumerate(loops) if idx != li] + [loop1, loop2]
+            else:
+                Lp = loops[li]; n = len(Lp); A = Lp[i]
+                Xb = [V[0], V[1], A[2]]
+                seqv = Lv[j:]+Lv[:j]; seqe = Lp[(i+1) % n:]+Lp[:(i+1) % n]
+                merged = [X] + [list(p) for p in seqv[1:]] + [Xb] + [list(p) for p in seqe]
+                loops = [Lp_ for idx, Lp_ in enumerate(loops) if idx not in (li, lj)] + [merged]
+    return snaps
+def wavefront_at(snaps, t):
+    k = max(i for i in range(len(snaps)) if snaps[i][0] <= t+1e-15)
+    t0, L0, V0 = snaps[k]
+    return [[(p[0]+v[0]*(t-t0), p[1]+v[1]*(t-t0)) for p, v in zip(Lp, Vl)] for Lp, Vl in zip(L0, V0)]
+def arrival(snaps, p, hi=200.0):
+    lo_ = 0.0
+    for _ in range(45):
+        mid = (lo_+hi)/2
+        if inside(p, wavefront_at(snaps, mid)): lo_ = mid
+        else: hi = mid
+    return lo_
+def pos(loop):
+    return loop if shoelace(loop) > 0 else loop[::-1]
+def neg(loop):
+    return loop if shoelace(loop) < 0 else loop[::-1]
+
+snapsL = simulate([pos(L)], [[1.0]*6])
+random.seed(3); worst = 0
+for _ in range(400):
+    p = (random.uniform(0, 32), random.uniform(0, 44))
+    if not inside(p, [L]): continue
+    worst = max(worst, abs(arrival(snapsL, p)-linf_t(p, segs([L]))))
+rep("C0", worst < 1e-6, "simulator vs the August-verified L: max abs difference %.2e over random points" % worst)
+
 plans = {
  "L unequal arms (main 40x10, wing 6 wide x 30)": [[(0,0),(40,0),(40,10),(6,10),(6,40),(0,40)]],
  "U narrow arms (base 30x14, arms 4 wide x 12)":  [[(0,0),(30,0),(30,26),(26,26),(26,14),(4,14),(4,26),(0,26)]],
  "T unequal (bar 30x10, stem 6 wide x 20)":       [[(0,0),(30,0),(30,10),(18,10),(18,30),(12,30),(12,10),(0,10)]],
  "rect 30x20, off-centre hole 4..12 x 3..9, all edges moving": [[(0,0),(30,0),(30,20),(0,20)], [(4,3),(4,9),(12,9),(12,3)]],
- "rect 20x12 with a 2 m wide, 6 m deep notch (< half-span 6)": [[(0,0),(20,0),(20,12),(11,12),(11,6),(9,6),(9,12),(0,12)]],
+ "rect 20x12 with a 2 m wide, 6 m deep notch (narrower than half-span 6)": [[(0,0),(20,0),(20,12),(11,12),(11,6),(9,6),(9,12),(0,12)]],
+ "rect 21x13 with a 3 m wide, 5 m deep off-centre notch":  [[(0,0),(21,0),(21,13),(9,13),(9,8),(6,8),(6,13),(0,13)]],
 }
 random.seed(7)
 for name, loops in plans.items():
-    S=segs(loops); bad=0; tot_=0; diff=0
-    xs=[p[0] for Lp in loops for p in Lp]; zs=[p[1] for Lp in loops for p in Lp]
-    for _ in range(4000):
-        p=(round(random.uniform(min(xs),max(xs)),3), round(random.uniform(min(zs),max(zs)),3))
-        if not inside(p,loops): continue
-        tot_+=1
-        if not drain_ok(p,loops,S): bad+=1
-        if abs(naive_planes(p,loops,S)-linf_t(p,S))>1e-6: diff+=1
-    rep("C", bad==0, "%s: %d pts, drainage violations %d; naive min-of-planes differs at %d pts" % (name, tot_, bad, diff))
+    lp = [pos(loops[0])] + [neg(hh) for hh in loops[1:]]
+    snaps = simulate(lp, [[1.0]*len(x) for x in lp])
+    S = segs(loops); worst = 0; npt = 0; wpt = None
+    xs = [p[0] for Lp in loops for p in Lp]; zs = [p[1] for Lp in loops for p in Lp]
+    for _ in range(600):
+        p = (random.uniform(min(xs), max(xs)), random.uniform(min(zs), max(zs)))
+        if not inside(p, loops): continue
+        npt += 1; dlt = abs(arrival(snaps, p)-linf_t(p, S))
+        if dlt > worst: worst, wpt = dlt, p
+    tail = "" if worst < 1e-6 else " at (%.3f, %.3f)" % wpt
+    rep("C", worst < 1e-6, "%s: %d pts, %d snapshots, max abs(simulated - L-inf) = %.2e%s" % (name, npt, len(snaps), worst, tail))
+
+Lpos = pos(L)
+wts = []
+for i in range(6):
+    ends = sorted([Lpos[i], Lpos[(i+1) % 6]])
+    wts.append(0.0 if ends == [(16, 20), (32, 20)] else 1.0)
+movingW = [s for s, w in zip(segs([Lpos]), wts) if w > 0]
+try:
+    snapsW = simulate([Lpos], [wts])
+    for p in ((10.0, 19.9), (12.0, 18.0), (6.0, 19.0), (20.0, 10.0)):
+        ts, tc = arrival(snapsW, p), linf_t(p, movingW)
+        rep("C-w", abs(ts-tc) < 1e-6, "weighted L (Edge_04 w=0) at %s: simulated t = %.4f, plan closed form t = %.4f" % (p, ts, tc))
+except ValueError as ex:
+    print("[C-w] simulator stopped: %s" % ex)
+
+# C2: the plan's OWN weighted test cases (gables at convex ends, shed on a rectangle): closed form vs simulator
+def wcase(name, loop, zero_edges):
+    Lp_ = pos(loop); n = len(Lp_)
+    zs_ = [sorted(e) for e in zero_edges]
+    w = [0.0 if sorted([Lp_[i], Lp_[(i+1) % n]]) in zs_ else 1.0 for i in range(n)]
+    mv = [s for s, ww in zip(segs([Lp_]), w) if ww > 0]
+    try:
+        sn = simulate([Lp_], [w])
+    except ValueError as ex:
+        print("[C2] %s: simulator stopped (%s)" % (name, ex)); return
+    random.seed(11); worst = 0; wp = None; npt = 0
+    xs_ = [p[0] for p in loop]; zz_ = [p[1] for p in loop]
+    for _ in range(500):
+        p = (random.uniform(min(xs_), max(xs_)), random.uniform(min(zz_), max(zz_)))
+        if not inside(p, [loop]): continue
+        npt += 1; dlt = abs(arrival(sn, p)-linf_t(p, mv))
+        if dlt > worst: worst, wp = dlt, p
+    tail = "" if worst < 1e-6 else " at (%.3f, %.3f)" % wp
+    rep("C2", worst < 1e-6, "%s: %d pts, max abs(simulated - closed form) = %.2e%s" % (name, npt, worst, tail))
+wcase("RECT gable (ends x=0, x=12 at w=0)", RECT, [[(0,0),(0,8)], [(12,0),(12,8)]])
+wcase("RECT shed (eave z=0, three edges w=0)", RECT, [[(12,0),(12,8)], [(12,8),(0,8)], [(0,8),(0,0)]])
+wcase("L cross-gable (plan s4.4 gable ends)", L, [[(0,44),(16,44)], [(32,20),(32,0)]])
+wcase("U gabled legs", U, [[(0,20),(10,20)], [(20,20),(30,20)]])
+wcase("T cross-gable (three ends)", T, [[(0,0),(0,8)], [(24,0),(24,8)], [(8,26),(16,26)]])
+wcase("L shed, eave Edge_06 (z=0): reflex edges w=0", L, [[(0,0),(0,44)], [(0,44),(16,44)], [(16,44),(16,20)], [(16,20),(32,20)], [(32,20),(32,0)]])
+wcase("L shed, eave Edge_05 (x=32)", L, [[(0,0),(0,44)], [(0,44),(16,44)], [(16,44),(16,20)], [(16,20),(32,20)], [(32,0),(0,0)]])
+wcase("L, gable on Edge_03 (16,44)->(16,20) only (reflex-adjacent)", L, [[(16,44),(16,20)]])
 
 # ================================================================ D
 print("\n=== D. weights {0, w}: leaving stationary edges out of the minimum ===")
