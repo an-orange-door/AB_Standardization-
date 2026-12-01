@@ -1,0 +1,29 @@
+// Ground-floor bays of a ROUND building (AB::DowntownBuilding::3.7, Building Shape = Circular). Detail wrangle on
+// every ground-floor bay. A drum has no front wall, so doors go on the bays that face most nearly the right way:
+//   Front Doors bays nearest +Z, Back Doors bays nearest -Z, Side Doors bays nearest +X and nearest -X.
+// Every other bay is a shop window: solid bays are built by a node that only understands walls square to the axes,
+// so Side Windows / Back Windows do not apply to a round building.
+string R = "../../../../../../";
+int front_doors = max(chi(R + "GF_FrontDoors"), 0), side_doors = max(chi(R + "GF_SideDoors"), 0), back_doors = max(chi(R + "GF_BackDoors"), 0);
+int np = nprimitives(0);
+if (np == 0) return;
+vector centre = (getbbox_min(0) + getbbox_max(0)) / 2;
+vector dirs[];  float taken[];
+for (int pr = 0; pr < np; pr++) {
+    int pts[] = primpoints(0, pr);
+    vector c = 0;
+    foreach (int p; pts) c += point(0, "P", p);
+    c /= len(pts);
+    vector d = c - centre;  d.y = 0;
+    append(dirs, normalize(d));  append(taken, 0.0);
+}
+vector want[] = array({0, 0, 1}, {0, 0, -1}, {1, 0, 0}, {-1, 0, 0});
+int counts[] = array(front_doors, back_doors, side_doors, side_doors);
+int isdoor[];  resize(isdoor, np);
+for (int w = 0; w < 4; w++) {
+    float score[];
+    for (int pr = 0; pr < np; pr++) append(score, isdoor[pr] ? 2.0 : -dot(dirs[pr], want[w]));     // best first; bays already doors go last
+    int ord[] = argsort(score);
+    for (int k = 0; k < min(counts[w], np); k++) if (!isdoor[ord[k]]) isdoor[ord[k]] = 1;
+}
+for (int pr = 0; pr < np; pr++) setprimgroup(0, isdoor[pr] ? "gf_door" : "gf_window", pr, 1);

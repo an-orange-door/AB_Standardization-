@@ -211,8 +211,43 @@ for swn, usrc in (("switch1", uo), ("switch4", ut)):
     assert len(sw.inputs()) == 3, swn
     third = sw.inputs()[2]
     sw.setInput(3, usrc)                    # menu entry 3 = U
-    sw.setInput(4, third)                   # menu entry 4 = Circular: still not built, stays on Arced Corner as in 3.6
+    sw.setInput(4, third)                   # menu entry 4 = Circular: placeholder, rewired to the circle just below
 say("/CreateBldBase: U footprint wired from AB Building Footprint Generator 1.1")
+
+# ── Circular: the circle footprint exists in 3.6 (FootprintRound) but was never wired ────────────────
+kb = base + hou.Vector2(24, 0)
+fr = cb.node("FootprintRound")
+rsr = fr.node("resample1")                          # modules: cut the circle at the module size, as every other wall is
+rsr.parm("dolength").set(1); rsr.parm("dosegs").set(0); rsr.parm("edge").set(0)
+rsr.parm("length").setExpression('ch("../../../BaseModSize")', hou.exprLanguage.Hscript)
+# The wall pieces must run the same way round as Square's (negative XZ shoelace) or every wall is extruded inside out;
+# the trim line runs the other way, also as Square's. Measured: Square footprint -6912 / trim +, circle +5628 before this.
+kdir = cb.createNode("reverse", "Circular_same_direction_as_square"); kdir.setInput(0, fr, 0); kdir.setPosition(kb); mark(kdir)
+unroll = cb.createNode("ends", "Circular_open_loop"); unroll.setInput(0, kdir); unroll.setPosition(kb + hou.Vector2(0, -1)); mark(unroll)
+unroll.parm("closeu").set(4)                        # unroll with a new point: the massing extrudes CURVES; a closed polygon would extrude as a disc
+ycol = cb.createNode("attribwrangle", "Circular_wall_colour"); ycol.setInput(0, unroll); ycol.setPosition(kb + hou.Vector2(0, -2)); mark(ycol)
+ycol.parm("class").set("primitive"); ycol.parm("snippet").set("// a circle has no corner pieces: every bay is a wall (yellow)\nv@Cd = {1, 1, 0};")
+ycl = cb.createNode("attribdelete", "Circular_clean"); ycl.setInput(0, ycol); ycl.setPosition(kb + hou.Vector2(0, -3)); mark(ycl)
+ycl.parm("ptdel").set("* ^P"); ycl.parm("vtxdel").set("*"); ycl.parm("primdel").set("* ^Cd")
+ko = cb.createNode("null", "CircularFootprintOut"); ko.setInput(0, ycl); ko.setPosition(kb + hou.Vector2(0, -4)); null_style(ko); mark(ko)
+ktc = cb.createNode("attribdelete", "Circular_trim_clean"); ktc.setInput(0, fr, 0); ktc.setPosition(kb + hou.Vector2(2, -2)); mark(ktc)
+ktc.parm("ptdel").set("* ^P"); ktc.parm("vtxdel").set("*"); ktc.parm("primdel").set("*")
+kt = cb.createNode("null", "CircularTrimOut"); kt.setInput(0, ktc); kt.setPosition(kb + hou.Vector2(2, -4)); null_style(kt); mark(kt)
+cb.node("switch1").setInput(4, ko); cb.node("switch4").setInput(4, kt)
+say("/CreateBldBase: Circular footprint wired from FootprintRound")
+
+# ── mouldings: every trim line reaches the sweeps as the same kind of curve, with no colour on it ────
+# Square and Arced Corner publish a NURBS trim line; L and U published a polygon, and the sweeps that build the
+# cornice and trims orient a polygon the other way round (the top cornice rendered inside out). Arced Corner's
+# line also carried the red corner colour, which the mouldings kept when Use Color is off.
+nup = cb.node("CreateNUp1")
+src_trim = nup.inputs()[0]
+tclean = cb.createNode("attribdelete", "trimline_no_colour"); tclean.setInput(0, src_trim); tclean.setPosition(nup.position() + hou.Vector2(2, 1)); mark(tclean)
+tclean.parm("ptdel").set("Cd"); tclean.parm("vtxdel").set("Cd"); tclean.parm("primdel").set("Cd")
+tconv = hou.copyNodesTo([cb.node("FootprintSquare/convert1")], cb)[0]; tconv.setName("trimline_as_curve"); tconv.setInput(0, tclean)
+tconv.setPosition(nup.position() + hou.Vector2(2, 0)); mark(tconv)
+nup.setInput(0, tconv)
+say("/CreateBldBase: trim lines cleaned and converted to one curve type")
 
 # ── top cornice follows the highest tier ─────────────────────────────────────────────────────────────
 om = n.node("Classical/ProcessWalls/ProcessWalls/TF_top/CreateCornice/object_merge4")
@@ -311,16 +346,27 @@ gb = right_of(lw)
 roles = lw.createNode("attribwrangle", "ground_bay_roles"); roles.setInput(0, lw.node("GroupedWallsOut")); roles.setPosition(gb); mark(roles)
 roles.parm("class").set(0); roles.parm("snippet").set(open("U:/AB_Standardization/phase_b3/gf_bay_roles.vex", encoding="utf-8").read())
 arc = lw.createNode("object_merge", "ArcWallsIn"); arc.parm("objpath1").set("../GroupedWalls/ArcOut"); arc.setPosition(gb + hou.Vector2(-2, -1)); omerge_style(arc); mark(arc)
+# a round building has no front wall: its own rule, on every bay (square-on and curved together)
+ROUND = 'ch("../../../../../../BuildingShape") == 4 && ch("../../../../../../switch4/input") == 1 && ch("../../../../../../ToolModeOn") == 0'
+allb = lw.createNode("merge", "all_ground_bays"); allb.setInput(0, lw.node("GroupedWallsOut")); allb.setInput(1, arc); allb.setPosition(gb + hou.Vector2(-2, 2)); mark(allb)
+rroles = lw.createNode("attribwrangle", "ground_bay_roles_round"); rroles.setInput(0, allb); rroles.setPosition(gb + hou.Vector2(-2, 1)); mark(rroles)
+rroles.parm("class").set(0); rroles.parm("snippet").set(open("U:/AB_Standardization/phase_b3/gf_bay_roles_round.vex", encoding="utf-8").read())
+roles.setPosition(gb + hou.Vector2(0, 1))
+sw_round = lw.createNode("switch", "switch_round_building"); sw_round.setInput(0, roles); sw_round.setInput(1, rroles); sw_round.setPosition(gb); mark(sw_round)
+sw_round.parm("input").setExpression(ROUND, hou.exprLanguage.Hscript)
+no_arc = lw.createNode("add", "NO_ARCS"); no_arc.setPosition(gb + hou.Vector2(-4, -1)); mark(no_arc)
+sw_arc = lw.createNode("switch", "switch_arcs_already_shared"); sw_arc.setInput(0, arc); sw_arc.setInput(1, no_arc); sw_arc.setPosition(gb + hou.Vector2(-2, -2)); mark(sw_arc)
+sw_arc.parm("input").setExpression(ROUND, hou.exprLanguage.Hscript)
 streams = {}
 for i, (kind, target, legacy) in enumerate((("window", "WindowWallsOut", "ProcessWindowWalls"), ("door", "DoorWallsOut", "ProcessDoorWalls"),
                                             ("solid", "SolidWallsOut", "ProcessSolidWalls"))):
     col = gb + hou.Vector2(i * 2, -1)
-    b = lw.createNode("blast", f"bays_{kind}"); b.setInput(0, roles); b.setPosition(col); mark(b)
+    b = lw.createNode("blast", f"bays_{kind}"); b.setInput(0, sw_round); b.setPosition(col); mark(b)
     b.parm("group").set(f"gf_{kind}"); b.parm("grouptype").set("prims"); b.parm("negate").set(1)
     gd = lw.createNode("groupdelete", f"bays_{kind}_ungroup"); gd.setInput(0, b); gd.parm("group1").set("*"); gd.setPosition(col + hou.Vector2(0, -1)); mark(gd)
     last = gd
     if kind == "window":                    # arcs and slanted walls stay windows, as before
-        mw = lw.createNode("merge", "bays_window_and_arcs"); mw.setInput(0, gd); mw.setInput(1, arc); mw.setPosition(col + hou.Vector2(0, -2)); mark(mw); last = mw
+        mw = lw.createNode("merge", "bays_window_and_arcs"); mw.setInput(0, gd); mw.setInput(1, sw_arc); mw.setPosition(col + hou.Vector2(0, -2)); mark(mw); last = mw
     if kind == "solid":                     # Create Solid Wall keeps only the bays in a group called group1
         g1 = lw.createNode("groupcreate", "group1"); g1.setInput(0, gd); g1.parm("groupname").set("$OS"); g1.setPosition(col + hou.Vector2(0, -2)); mark(g1); last = g1
     out = lw.node(target)
@@ -340,8 +386,12 @@ help_add = ("\n\n== Tiers (added in 3.7) ==\n\nTiers 2 or 3 makes the building s
             "facade stays a window or stays a pier all the way up. Recompose Per Tier divides each tier's walls independently.\n\n"
             "Tiers apply to the Square footprint in the Classical style. With Tiers = 1 the tool is identical to 3.6.\n\n"
             "== U shape (built in 3.7) ==\n\nBuilding Shape U now makes a U-shaped block whose court opens to the front; U Court Width and "
-            "U Court Depth set the court as fractions of the building. In 3.6 the U entry made the Arced Corner shape. Circular is "
-            "still not built and still makes the Arced Corner shape.\n\n"
+            "U Court Depth set the court as fractions of the building. In 3.6 the U entry made the Arced Corner shape.\n\n"
+            "== Circular (built in 3.7) ==\n\nBuilding Shape Circular makes a round building of Building Diameter. In 3.6 it made the "
+            "Arced Corner shape. A round building has no front wall: its doors go on the bays that face most nearly front, back and "
+            "to each side, and every other ground-floor bay is a shop window.\n\n"
+            "== Mouldings ==\n\nThe top cornice on the L shape faced inwards in 3.6 (it rendered black); it now faces out on every "
+            "shape. Mouldings on the Arced Corner shape no longer keep a red colour when Use Color is off.\n\n"
             "== Ground floor by side (new in 3.7) ==\n\nThe front of the building faces +Z. Ground Floor Layout = Street Front, Service "
             "Sides And Back puts the entrance (Front Doors) and shop windows on the front, and makes the sides and the back solid "
             "bays with Side Doors / Back Doors spread along the longest wall; Side Windows and Back Windows turn a share of the "

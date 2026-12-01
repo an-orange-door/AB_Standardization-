@@ -292,5 +292,65 @@ bc = bays(hc); db = door_bays(hc)
 chk(not hc.errors() and hc.geometry() is not None and bc[1] == 5 and sum(1 for c in db if abs(c[2] - 10) < 0.01) == 2,
     f"H12 curve input (30 x 20 rectangle): the same layout, entrance on the +Z wall {bc}")
 hc.destroy()
+# ── I: mouldings face out on every shape; no stray colour; the round building ─────────────────────────
+say("-- I: mouldings and the Circular shape (30 x 24, Use Color off)")
+def poly_inside(q, P):
+    c = False
+    for i in range(len(P)):
+        a, b = P[i], P[(i + 1) % len(P)]
+        if (a[2] > q[2]) != (b[2] > q[2]) and a[0] + (q[2] - a[2]) * (b[0] - a[0]) / (b[2] - a[2]) > q[0]: c = not c
+    return c
+def cornice_outward(n):
+    """share of the top cornice's upright faces whose front is on the street side of the trim line"""
+    geo = n.geometry(); tl = n.node("CreateBldBase/BuildingTrimLineOut").geometry()
+    outline = [v.point().position() for v in tl.prims()[0].vertices()]
+    tot = out = 0
+    for p in zone_prims(geo, "TF_Cornice"):
+        for u in range(1, 16):
+            for v in range(1, 6):
+                nn, c = p.normalAt(u / 16.0, v / 6.0), p.positionAt(u / 16.0, v / 6.0)
+                if abs(nn[1]) > 0.7: continue
+                h = hou.Vector3(nn[0], 0, nn[2]).normalized()
+                fwd, back = poly_inside(c + h * 0.02, outline), poly_inside(c - h * 0.02, outline)
+                if fwd == back: fwd, back = poly_inside(c + h * 2.0, outline), poly_inside(c - h * 2.0, outline)
+                if fwd == back: continue
+                tot += 1; out += (back and not fwd)
+    return out / tot if tot else -1, geo
+res = {}
+for shp, lab in ((0, "Square"), (1, "L"), (2, "Arced Corner"), (3, "U"), (4, "Circular")):
+    m = make(BuildingShape=shp, NumOfFloor=1, UseColor=0, BuildingWidth=30, BuildingDepth=24)
+    share, mg = cornice_outward(m)
+    stray = [z for z in ("BuildingTrim", "TF_Cornice") if mg.findPrimAttrib("Cd") and any(p.attribValue("Cd")[0] > 0.9 and p.attribValue("Cd")[1] < 0.1 for p in zone_prims(mg, z))]
+    res[lab] = (round(share, 3), stray, str(m.errors())[-80:] if m.errors() else "")
+    m.destroy()
+chk(all(v[0] > 0.99 and not v[2] for v in res.values()), f"I1 the top cornice faces out on every shape (share of faces: { {k: v[0] for k, v in res.items()} }); L and U were inside out")
+chk(not any(v[1] for v in res.values()), f"I2 with Use Color off no moulding carries the red corner colour { {k: v[1] for k, v in res.items() if v[1]} or ''}")
+r = make(BuildingShape=4, NumOfFloor=1)
+rg = r.geometry(); dia = r.parm("BuildingDiameter").eval()
+tot = out = 0.0
+for p in zone_prims(rg, "Walls"):
+    if p.type() != hou.primType.Polygon: continue
+    nn = p.normal(); c = p.boundingBox().center()
+    if abs(nn[1]) > 0.5: continue
+    a = p.intrinsicValue("measuredarea"); tot += a; out += a * (nn.dot(hou.Vector3(c[0], 0, c[2])) > 0)
+sq = make(NumOfFloor=1); sg = sq.geometry(); t2 = o2 = 0.0
+for p in zone_prims(sg, "Walls"):
+    if p.type() != hou.primType.Polygon: continue
+    nn = p.normal(); c = p.boundingBox().center()
+    if abs(nn[1]) > 0.5: continue
+    a = p.intrinsicValue("measuredarea"); t2 += a; o2 += a * (nn.dot(hou.Vector3(c[0], 0, c[2])) > 0)
+sq.destroy()
+chk(not r.errors() and out / tot > 0.85 and abs(out / tot - o2 / t2) < 0.1, f"I3 Circular cooks and its walls face out like Square's ({out / tot:.2f} of wall area; Square {o2 / t2:.2f}; inside-out would be near 0)")
+bb = rg.boundingBox(); rp = zone_prims(rg, "RoofPlane")
+chk(abs(bb.sizevec()[0] - bb.sizevec()[2]) < 0.5 and dia <= bb.sizevec()[0] <= dia + 5 and len(rp) == 1 and abs(rp[0].intrinsicValue("measuredarea") - math.pi * (dia / 2 - 0.5) ** 2) < 0.03 * math.pi * (dia / 2) ** 2,
+    f"I4 Circular is round: {bb.sizevec()[0]:.1f} x {bb.sizevec()[2]:.1f} m for diameter {dia}; roof {rp[0].intrinsicValue('measuredarea') if rp else 0:.0f} m2 (a disc inset 0.5 = {math.pi * (dia / 2 - 0.5) ** 2:.0f})")
+db = door_bays(r)
+front = [c for c in db if c[2] > dia / 2 * 0.9]; back = [c for c in db if c[2] < -dia / 2 * 0.9]; sides = [c for c in db if abs(c[0]) > dia / 2 * 0.9]
+chk(len(db) == 5 and len(front) == 2 and len(back) == 1 and len(sides) == 2 and len(zone_prims(rg, "DoorGlass")) == 10 and bays(r)[2] == 0,
+    f"I5 round building: 2 doors at the front, 1 at the back, 1 each side, built on the curved bays; no solid bays ({len(db)} door bays)")
+for dval in (55, 47):                       # other diameters give other bay counts: the doors must not depend on a bay facing exactly forward
+    r.parm("BuildingDiameter").set(dval); db = door_bays(r)
+    chk(len(db) == 5 and sum(1 for c in db if c[2] > dval / 2 * 0.85) == 2, f"I6 diameter {dval}: still 5 doors, 2 at the front")
+r.destroy()
 say(f"RESULT: {'PASS' if not fails else 'FAIL'} ({fails} failing)")
 open("U:/AB_Standardization/phase_b3/test_tiers_37.log", "w").write("\n".join(log) + "\n")
