@@ -1,0 +1,666 @@
+{
+  "schema_version": "core_typology_v001",
+  "date": "2026-11-30",
+  "companion_md": "core_typology_and_houses_v001.md",
+  "confidence_scheme": {
+    "derived": "follows from arithmetic on other values in this file; the check script recomputes it",
+    "cited": "read by the author in a fetched source (all listed sources have read=true and none is wikipedia)",
+    "snippet": "seen only in a search-engine summary of a source the author could not open; at least one listed source has read=false",
+    "trade": "vendor, broker, consultant or blog page that the author read; directionally right, not authoritative",
+    "UNVERIFIED": "recalled or inferred, not read; a placeholder"
+  },
+  "census_slots": {
+    "type_dimension_slots": ["plan_width", "plan_depth", "structural_bay", "storey_or_clear_height", "roof_pitch_or_rise", "wall_module", "opening_width", "opening_height", "street_setback", "lot_frontage", "floor_area"],
+    "type_list_slots": ["period", "regions", "governing_constraints", "invariants", "free_parameters"],
+    "house_slots": ["grid", "structure", "enclosure_module", "plan_type", "section_notes", "overall_dimensions", "floor_area", "keeps", "breaks", "sources"]
+  },
+  "sources": {
+    "eames_nhl": {"title": "Eames House National Historic Landmark nomination (NPS)", "url": "https://npgallery.nps.gov/GetAsset/69014eb9-9eb2-491a-910e-a3e9d3414a58", "kind": "nomination", "read": true},
+    "csh_mps": {"title": "Case Study House Program 1945-1966, NRHP Multiple Property Documentation Form (Moruzzi, 2013)", "url": "https://npgallery.nps.gov/GetAsset/54215cf5-9b1b-45af-875d-d8b965494d0d", "kind": "nomination", "read": true},
+    "csh16_nr": {"title": "Case Study House #16, NRHP registration form (2013)", "url": "https://demo2.parks.ca.gov/pages/1067/files/ca_los%20angeles%20county_case%20study%20house%2016_nomination.pdf", "kind": "nomination", "read": true},
+    "aa_1956_02": {"title": "Arts & Architecture, February 1956 (CSH 17; project for CSH 18, text signed Craig Ellwood)", "url": "https://usmodernist.org/AA/AA-1956-02.pdf", "kind": "period_magazine", "read": true},
+    "aa_1958_06": {"title": "Arts & Architecture, June 1958 (CSH 18 as built; credits Jerrold E. Lomax, Associate)", "url": "https://usmodernist.org/AA/AA-1958-06.pdf", "kind": "period_magazine", "read": true},
+    "hh_1956_06": {"title": "House & Home, June 1956 (CSH 17, Hoffman house)", "url": "https://www.usmodernist.org/HH/HH-1956-06.pdf", "kind": "period_magazine", "read": true},
+    "ar_1959_rh": {"title": "Architectural Record Houses of 1959 (Ellwood, Hunt house, J. E. Lomax Associate)", "url": "https://usmodernist.org/AR/AR-1959-05-RH.pdf", "kind": "period_magazine", "read": true},
+    "ar_1964_rh": {"title": "Architectural Record Houses of 1964 (Ellwood, Rosen house)", "url": "https://usmodernist.org/AR/AR-1964-05-RH.pdf", "kind": "period_magazine", "read": true},
+    "jacobs_nhl": {"title": "Herbert and Katherine Jacobs First House, NHL nomination (2003)", "url": "https://npgallery.nps.gov/GetAsset/fcbea39e-a8a5-4015-8db5-939f6ac007e0", "kind": "nomination", "read": true},
+    "hanna_nr": {"title": "Hanna House, NRHP nomination (1978)", "url": "https://npgallery.nps.gov/GetAsset/dbd5074d-1c45-4087-8807-650d55197510", "kind": "nomination", "read": true},
+    "habs_ennis": {"title": "HABS data pages, Ennis House (loc.gov ca0227)", "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0227/data/ca0227data.pdf", "kind": "habs", "read": true},
+    "habs_freeman": {"title": "HABS inventory form, Samuel Freeman House (loc.gov ca0228, 1983)", "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0228/data/ca0228data.pdf", "kind": "habs", "read": true},
+    "habs_storer": {"title": "HABS inventory form, Storer House (loc.gov ca0268)", "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0268/data/ca0268data.pdf", "kind": "habs", "read": true},
+    "flw_found_ennis": {"title": "Frank Lloyd Wright Foundation page on Ennis House (block 16 x 16 x 3.5 in)", "url": "https://franklloydwright.org/?p=230", "kind": "snippet", "read": false},
+    "habs_lovell": {"title": "HABS CA-1936, Lovell (Health) House, data pages (Esther McCoy, 1969)", "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0236/data/ca0236data.pdf", "kind": "habs", "read": true},
+    "lovell_nr": {"title": "Lovell House NRHP nomination (1970-71), OCR text", "url": "https://npgallery.nps.gov/GetAsset/2e283833-6a68-430e-aada-6ad2e2e7b85b", "kind": "nomination", "read": true},
+    "vdl_nr": {"title": "Richard and Dion Neutra VDL Research House II, NRHP nomination (Bricker)", "url": "https://npgallery.nps.gov/GetAsset/dd656e37-b3c6-4365-b547-3b972f61e2f0", "kind": "nomination", "read": true},
+    "kaufmann_snip": {"title": "Kaufmann Desert House floor area (dwell / galerie / Wikipedia summaries)", "url": "https://www.dwell.com/article/kaufmann-house-richard-neutra-8520af09", "kind": "snippet", "read": false},
+    "habs_schindler": {"title": "HABS CA-1939, Rudolph M. Schindler House, data pages", "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0200/ca0254/data/ca0254data.pdf", "kind": "habs", "read": true},
+    "habs_lovellbeach": {"title": "HABS CA-1986, Lovell Beach House, data pages (Esther McCoy, 1968)", "url": "https://tile.loc.gov/storage-services/master/pnp/habshaer/ca/ca0400/ca0448/data/ca0448data.pdf", "kind": "habs", "read": true},
+    "wws_bowstring": {"title": "Gilham & Matthias, An Update on Bowstring Truss Issues (Western Wood Structures white paper)", "url": "https://westernwoodstructures.com/wp-content/uploads/2021/12/An-Update-on-Bowstring-Truss-Issues-.pdf", "kind": "trade", "read": true},
+    "vertex_bowstring": {"title": "Vertex, Historic Building Systems Series: Bowstring Trusses (2024)", "url": "https://vertexeng.com/insights/historic-building-systems-series-post-3-bowstring-trusses/", "kind": "trade", "read": true},
+    "ccpia_bowstring": {"title": "CCPIA, What Inspectors Should Know About Bowstring Trusses", "url": "https://ccpia.org/what-inspectors-should-know-about-bowstring-trusses/", "kind": "snippet", "read": false},
+    "portblakely_snip": {"title": "Port Blakely Mill cultural resources report (WA DAHP)", "url": "https://dahp.wa.gov/sites/default/files/PortBlakelyMillCR_Report.pdf", "kind": "snippet", "read": false},
+    "structure_chicago": {"title": "Lessons from Bowstring Truss Failures in Chicago, STRUCTURE magazine (2026)", "url": "https://www.structuremag.org/article/lessons-from-bowstring-truss-failures-in-chicago/", "kind": "trade", "read": true},
+    "nchrp723": {"title": "NCHRP Report 723, A Model for Identifying and Evaluating the Historic Significance of Post-World War II Housing (Mead & Hunt / Louis Berger, 2012)", "url": "https://dahp.wa.gov/sites/default/files/nchrp_PostWWIIHousingEval.pdf", "kind": "report", "read": true},
+    "lakewood_ch2": {"title": "City of Lakewood, The Lakewood Story ch. 2", "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/02-City-of-Tomorrow", "kind": "municipal_history", "read": true},
+    "lakewood_snip": {"title": "Lakewood house sizes 825 / 1,050 sq ft and 50 x 100 lots (search summary of city history pages)", "url": "https://www.lakewoodca.gov/About/Our-History/The-Lakewood-Story/03-Suburban-Pioneers", "kind": "snippet", "read": false},
+    "amheritage_levitt": {"title": "American Heritage, Levittown article (node 57985)", "url": "https://americanheritage.com/node/57985", "kind": "secondary", "read": true},
+    "levitt750_snip": {"title": "Levittown Cape Cod 750 sq ft (search summaries)", "url": "https://www.jlconline.com/how-to/foundations/levittowns-cellarless-homes_o", "kind": "snippet", "read": false},
+    "tsukuba_51c": {"title": "Chu Qiuxia, doctoral dissertation on the formation of public housing standard design 51C and its influence (University of Tsukuba)", "url": "https://tsukuba.repo.nii.ac.jp/record/55117/files/DA09534.pdf", "kind": "dissertation", "read": true},
+    "jaanus": {"title": "JAANUS, Dictionary of Japanese Architectural and Art Historical Terminology (entries ken, kyoma, inakama, tsubo, genkan, engawa)", "url": "https://projects.mcah.columbia.edu/jaanus/record/ken", "kind": "reference", "read": true},
+    "waseda_tatami": {"title": "Watanabe Taishi, A Floor for a Person or Building (Waseda)", "url": "https://watanabetaishi.w.waseda.jp/11_A_Floor_for_a_Person_or_Building.pdf", "kind": "scholarly", "read": true},
+    "tatami_snip": {"title": "Danchi-ma 850 x 1700 mm and regional mat sizes (real-estate and trade pages, search summaries)", "url": "https://www.akiyajapan.com/articles/tatami-mats-japanese-room-sizes-explained", "kind": "snippet", "read": false},
+    "park_matsumura_2002": {"title": "Park Byungsoon & Matsumura Shuichi, Changes of characteristics of rental wooden multiple dwellings in Tokyo, J. Archit. Plann. Environ. Eng. AIJ no. 553 (2002) 139-145", "url": "https://www.jstage.jst.go.jp/article/aija/67/553/67_KJ00004230520/_article/-char/ja", "kind": "scholarly", "read": true},
+    "pm100": {"title": "Julia Park, One Hundred Years of Housing Space Standards: What Now? (Levitt Bernstein, 2017)", "url": "https://levittbernstein.co.uk/site/assets/files/2682/one_hundred_years_of_space_standards.pdf", "kind": "secondary", "read": true},
+    "wiki_parkermorris": {"title": "Wikipedia, Parker Morris Committee (table attributed to report p. 35)", "url": "https://en.wikipedia.org/wiki/Parker_Morris_Committee", "kind": "wikipedia", "read": false},
+    "savills_isg": {"title": "Savills, Raise the roof! When to consider higher cubic clear heights (2018), Toronto-area table", "url": "https://pdf.euro.savills.co.uk/usa/in-depth-reports/ov-warehouseoperations-isg-2018-03-29.pdf", "kind": "trade", "read": true},
+    "bro_ctc": {"title": "Coastal Trade Center brochure (Building 3 spec)", "url": "https://www.coastaltradecenter.com/uploads/1/4/9/3/149335235/ctc_brochure_final.pdf", "kind": "trade", "read": true},
+    "bro_key": {"title": "Key Logistics Center brochure (Buildings 100 and 200)", "url": "https://www.cfdc.org/wp-content/uploads/Key-Logistics-Center-Building-200.pdf", "kind": "trade", "read": true},
+    "bro_pasco": {"title": "Double Branch / Pasco EDC flyer (Building A spec)", "url": "https://pascoedc.com/images/uploads/Flyer_Double_Branch_Pasco_EDC.pdf", "kind": "trade", "read": true},
+    "bro_ganorth": {"title": "GA North Logistics Center site plan and specs (JLL)", "url": "https://www.ganorthlogistics.com/site-plan.html", "kind": "trade", "read": true},
+    "tca_snip": {"title": "Tilt-Up Concrete Association: panel thickness 5.5-10 in, h/50 and h/65 (search summary)", "url": "https://tilt-up.org/tilt-uptoday/?p=2695", "kind": "snippet", "read": false},
+    "osha_aisle_snip": {"title": "OSHA Powered Industrial Trucks eTool, narrow aisles (counterbalance ~12 ft aisle)", "url": "https://osha.gov/etools/powered-industrial-trucks/workplace/narrow-aisles", "kind": "snippet", "read": false},
+    "icsc_class": {"title": "ICSC, U.S. Shopping-Center Classification and Characteristics", "url": "https://www.icsc.com/uploads/research/general/US_CENTER_CLASSIFICATION.pdf", "kind": "industry_standard", "read": true},
+    "parking_snip": {"title": "Shopping-centre parking 4.0 / 1,000 sq ft GLA (ordinance and library summaries citing ULI)", "url": "https://www.fairfaxcounty.gov/planningcommission/sites/planningcommission/files/assets/documents/pdf/lupr/reginalmallparkingratesandmemo.pdf", "kind": "snippet", "read": false},
+    "pb11": {"title": "NPS Preservation Brief 11, Rehabilitating Historic Storefronts (Jandl)", "url": "https://www.nps.gov/orgs/1739/upload/preservation-brief-11-storefronts.pdf", "kind": "government_guidance", "read": true},
+    "lpc_storefront": {"title": "NYC LPC Guidelines for Storefront Design", "url": "https://www.nyc.gov/assets/lpc/downloads/pdf/LPC%20Guidelines%20for%20Storefront%20Design.pdf", "kind": "government_guidance", "read": true},
+    "dc_hpo": {"title": "DC Historic Preservation Office, commercial buildings guidelines (2010)", "url": "https://planning.dc.gov/sites/default/files/dc/sites/op/publication/attachments/HPO_commercial_guidelines_revis_08_2010.pdf", "kind": "government_guidance", "read": true},
+    "tulare_snip": {"title": "Tulare CA Downtown Overlay Zone 10.42 (bulkhead 24-42 in)", "url": "https://codelibrary.amlegal.com/codes/tulare/latest/tulare_ca/0-0-0-40411", "kind": "snippet", "read": false},
+    "lpc_2492": {"title": "NYC LPC, East 10th Street Historic District designation report (LP-2492)", "url": "https://s-media.nyc.gov/agencies/lpc/lp/2492.pdf", "kind": "designation_report", "read": true},
+    "surveyla_mf": {"title": "SurveyLA, Multi-Family Residential Development 1895-1970 context (2018)", "url": "https://planning.lacity.gov/odocument/1a7b1647-4516-45da-9cff-db2db3b9b440/Multi-FamilyResidentialDevelopment_1910-1980.pdf", "kind": "context_statement", "read": true},
+    "surveyla_ind": {"title": "SurveyLA, Industrial Development 1850-1980 context (rev. 2018)", "url": "https://planning.lacity.gov/odocument/ad40500b-cf5a-436e-8c80-a81606544c01/IndustrialDevelopment_1850-1980.pdf", "kind": "context_statement", "read": true},
+    "quonset_snip": {"title": "Stran-Steel Quonset sizes 20 x 48 and 40 x 100 ft; original 16 x 36 ft (search summaries of inventionandtech, MST and Fort Collins documents)", "url": "https://inventionandtech.com/node/85982", "kind": "snippet", "read": false},
+    "wa_quonset": {"title": "Houser, Mid-Century Modern Architecture in Washington State: Quonset Hut 1941-1960 (WA DAHP, 2014)", "url": "https://dahp.wa.gov/sites/default/files/MID-CENTURY%20MODERN_QuonsetHut_0.pdf", "kind": "context_statement", "read": true},
+    "pb46": {"title": "NPS Preservation Brief 46, Historic Gas Stations", "url": "https://www.nps.gov/orgs/1739/upload/preservation-brief-46-gas-stations.pdf", "kind": "government_guidance", "read": true},
+    "ellis_snip": {"title": "Ellis Service Station Garage NRHP nomination (35 ft x 40 ft 2 in), search summary", "url": "https://npgallery.nps.gov/GetAsset/bb40fb19-0170-4401-b484-f27466ab99a4", "kind": "snippet", "read": false}
+  },
+  "types": [
+    {
+      "id": "bowstring_brick_warehouse",
+      "name": "Bowstring-truss brick (or block) warehouse / garage",
+      "period": "c.1900-1965 overall; McKeown lattice drawing dated 1924; Summerbell laminated-chord type late 1930s-late 1940s; TECO mid-1940s-mid-1950s",
+      "regions": ["US (Chicago, Pacific Northwest, Los Angeles cited)"],
+      "governing_constraints": [
+        {"rule": "clear span of one timber truss sets building width; the radius of the top chord usually equals the span (most economical), giving a 30 degree spring angle at the heel", "confidence": "trade", "sources": ["wws_bowstring"]},
+        {"rule": "uses needing an open floor (warehouses, garages, bottling, laundries, small factories, retail)", "confidence": "trade", "sources": ["structure_chicago"]}
+      ],
+      "dimensions": {
+        "plan_width": {"min": 30, "max": 120, "unit": "ft", "n_examples": 1, "status": "observation", "sources": ["ccpia_bowstring", "vertex_bowstring", "wws_bowstring", "portblakely_snip"], "confidence": "snippet", "note": "clear span; 30-60 (CCPIA, snippet), 50-100 (Vertex, trade), Summerbell up to 120 (WWS, trade); one measured building: Port Blakely mill 102 ft (snippet)"},
+        "plan_depth": null,
+        "structural_bay": {"min": 12, "max": 25, "unit": "ft", "n_examples": 1, "status": "observation", "sources": ["vertex_bowstring", "portblakely_snip"], "confidence": "snippet", "note": "truss spacing; 20-25 ft (Vertex, trade); Port Blakely 12 ft o.c. (snippet)"},
+        "storey_or_clear_height": null,
+        "roof_pitch_or_rise": {"min": 0.134, "max": 0.134, "unit": "ratio", "n_examples": 0, "status": "derived", "sources": ["wws_bowstring"], "confidence": "derived", "note": "rise/span of a circular arc with radius = span: 1 - sqrt(3)/2; holds only where radius = span ('usually')"},
+        "wall_module": null,
+        "opening_width": null,
+        "opening_height": null,
+        "street_setback": null,
+        "lot_frontage": null,
+        "floor_area": null
+      },
+      "derived_checks": [{"kind": "bowstring_rise", "radius_over_span": 1.0, "expect_rise_over_span": 0.134, "expect_spring_angle_deg": 30.0}],
+      "invariants": [
+        {"rule": "curved top chord, straight bottom chord (tie); no interior columns within the span", "confidence": "trade", "sources": ["wws_bowstring"]},
+        {"rule": "end bearing on masonry walls or pilasters (brick or steel-supported pilasters named in the Chicago cases; no dimensions given)", "confidence": "trade", "sources": ["structure_chicago"]}
+      ],
+      "free_parameters": [
+        {"param": "truss maker type (lattice / laminated chord / TECO split-ring)", "confidence": "trade", "sources": ["wws_bowstring"]},
+        {"param": "parapet profile that hides or shows the bow", "confidence": "UNVERIFIED", "sources": []},
+        {"param": "number of trusses (building length)", "confidence": "derived", "sources": []}
+      ]
+    },
+    {
+      "id": "auto_repair_shop",
+      "name": "Brick or concrete-block auto repair / service garage",
+      "period": "standardized national type by the 1920s",
+      "regions": ["US"],
+      "governing_constraints": [
+        {"rule": "vehicle stall size and overhead door size", "confidence": "UNVERIFIED", "sources": []}
+      ],
+      "dimensions": {
+        "plan_width": {"min": 35, "max": 35, "unit": "ft", "n_examples": 1, "status": "observation", "sources": ["ellis_snip"], "confidence": "snippet", "note": "Ellis Service Station Garage, Nashville; one example only"},
+        "plan_depth": {"min": 40.17, "max": 40.17, "unit": "ft", "n_examples": 1, "status": "observation", "sources": ["ellis_snip"], "confidence": "snippet", "note": "40 ft 2 in; one example"},
+        "structural_bay": null,
+        "storey_or_clear_height": null,
+        "roof_pitch_or_rise": null,
+        "wall_module": null,
+        "opening_width": null,
+        "opening_height": null,
+        "street_setback": null,
+        "lot_frontage": null,
+        "floor_area": null
+      },
+      "invariants": [
+        {"rule": "service and repair bays with glazed service-bay doors define the type (stated for box gas stations; the stand-alone repair garage was not separately sourced)", "confidence": "cited", "sources": ["pb46"]}
+      ],
+      "free_parameters": []
+    },
+    {
+      "id": "us_postwar_minimal_house",
+      "name": "US post-war minimal traditional / tract ranch (stucco box in the Southwest and California)",
+      "period": "late 1930s-c.1955 (minimal traditional); ranch after",
+      "regions": ["US; stucco cladding common in the Southwest and California"],
+      "governing_constraints": [
+        {"rule": "FHA-insured mortgage: a compact plan for a small single-family house; simplicity of exterior", "confidence": "cited", "sources": ["nchrp723"]},
+        {"rule": "lot and setback from the tract plat: houses sited toward the centre and front third of the lot, uniform setback along the street", "confidence": "cited", "sources": ["nchrp723"]},
+        {"rule": "car: garage 8 x 18 ft typical before the war, 9 x 20 ft the 1949 ideal", "confidence": "cited", "sources": ["nchrp723"]}
+      ],
+      "dimensions": {
+        "plan_width": {"min": 24, "max": 25, "unit": "ft", "n_examples": 2, "status": "observation", "sources": ["nchrp723", "amheritage_levitt"], "confidence": "cited", "note": "24 x 28 ft prefabrication standard (early 1940s, NCHRP); Levittown 1949 ranch 25 x 32 ft"},
+        "plan_depth": {"min": 28, "max": 32, "unit": "ft", "n_examples": 2, "status": "observation", "sources": ["nchrp723", "amheritage_levitt"], "confidence": "cited"},
+        "structural_bay": null,
+        "storey_or_clear_height": null,
+        "roof_pitch_or_rise": null,
+        "wall_module": null,
+        "opening_width": null,
+        "opening_height": null,
+        "street_setback": null,
+        "lot_frontage": {"min": 50, "max": 60, "unit": "ft", "n_examples": 3, "status": "observation", "sources": ["nchrp723", "lakewood_snip", "amheritage_levitt"], "confidence": "snippet", "note": "pre-war tract average 50-55 x 100-120 (NCHRP); Lakewood 50 x 100 (snippet); Levittown 60 x 100 (cited)"},
+        "floor_area": {"min": 750, "max": 1050, "unit": "sqft", "n_examples": 3, "status": "observation", "sources": ["levitt750_snip", "lakewood_snip", "nchrp723"], "confidence": "snippet", "note": "Levittown Cape Cod 750; Lakewood 825 (2 bed) and 1,050 (3 bed); NCHRP: minimal traditional rarely exceeds 1,000 sq ft"},
+        "garage": {"min": 8, "max": 9, "unit": "ft", "n_examples": 2, "status": "observation", "sources": ["nchrp723"], "confidence": "cited", "note": "width; depth 18 -> 20 ft"}
+      },
+      "invariants": [
+        {"rule": "one or one-and-a-half storeys; rectangular or L plan; compact", "confidence": "cited", "sources": ["nchrp723"]},
+        {"rule": "small inset entrance or stoop on the street facade", "confidence": "cited", "sources": ["nchrp723"]},
+        {"rule": "moderately pitched gable or hip roof, shallow eaves tight to the gable", "confidence": "cited", "sources": ["nchrp723"]}
+      ],
+      "free_parameters": [
+        {"param": "cladding (clapboard, board-and-batten, shingle, stucco, block, brick accent)", "confidence": "cited", "sources": ["nchrp723"]},
+        {"param": "trim/siding package (Lakewood: 52 combinations)", "confidence": "cited", "sources": ["lakewood_ch2"]},
+        {"param": "garage detached / attached / carport", "confidence": "cited", "sources": ["nchrp723", "amheritage_levitt"]}
+      ]
+    },
+    {
+      "id": "jp_postwar_minimum_dwelling",
+      "name": "Japan 1950s minimum dwelling: public-housing 51C unit and Japan Housing Corporation 2DK (danchi)",
+      "period": "1946-1950 construction-area cap; 51C 1951; JHC from 1955",
+      "regions": ["Japan"],
+      "governing_constraints": [
+        {"rule": "Temporary Building Restriction Order 1946-1950 capped construction area per dwelling at 12 tsubo", "confidence": "cited", "sources": ["tsukuba_51c"]},
+        {"rule": "51C brief: 12 tsubo, two tatami bedrooms of 4.5-6 jo, eat-in kitchen, separation of eating and sleeping", "confidence": "cited", "sources": ["tsukuba_51c"]},
+        {"rule": "family room and kitchen face south; entry from a stair hall, with north-entry and south-entry variants", "confidence": "cited", "sources": ["tsukuba_51c"]},
+        {"rule": "reinforced concrete freed rooms from the 3-shaku tatami unit (Suzuki), which drew accusations of shrinking the mat count", "confidence": "cited", "sources": ["tsukuba_51c"]}
+      ],
+      "dimensions": {
+        "plan_width": null,
+        "plan_depth": null,
+        "structural_bay": null,
+        "storey_or_clear_height": null,
+        "roof_pitch_or_rise": null,
+        "wall_module": {"min": 6.0, "max": 6.5, "unit": "shaku", "n_examples": 0, "status": "standard", "sources": ["jaanus"], "confidence": "cited", "note": "one ken: 6.5 shaku under Hideyoshi, reduced to 6.0 shaku c.1650; kyoma bay 6.5 shaku measured between pillars, inakama bay up to 1.8 m centre to centre"},
+        "opening_width": null,
+        "opening_height": null,
+        "street_setback": null,
+        "lot_frontage": null,
+        "floor_area": {"min": 11.8, "max": 13.0, "unit": "tsubo", "n_examples": 2, "status": "observation", "sources": ["tsukuba_51c"], "confidence": "cited", "note": "51C drawn at 11.8 tsubo (nominal 12); JHC 55-4-2DK 13 tsubo"},
+        "bedroom": {"min": 4.5, "max": 6.0, "unit": "jo", "n_examples": 1, "status": "standard", "sources": ["tsukuba_51c"], "confidence": "cited"},
+        "stair_hall_width": {"min": 1.2, "max": 1.25, "unit": "m", "n_examples": 1, "status": "observation", "sources": ["tsukuba_51c"], "confidence": "cited", "note": "narrowed from 1.25 to 1.2 m in a north-entry design iteration"},
+        "tatami_kyoma": {"min": 955, "max": 1910, "unit": "mm", "n_examples": 0, "status": "standard", "sources": ["waseda_tatami", "jaanus"], "confidence": "cited", "note": "min=short side, max=long side; 3.15 x 6.3 shaku"},
+        "tatami_chukyoma": {"min": 910, "max": 1820, "unit": "mm", "n_examples": 0, "status": "standard", "sources": ["waseda_tatami"], "confidence": "cited", "note": "3 x 6 shaku"},
+        "tatami_edoma_inakama": {"min": 880, "max": 1760, "unit": "mm", "n_examples": 0, "status": "standard", "sources": ["waseda_tatami", "jaanus"], "confidence": "cited", "note": "2.9 x 5.8 shaku"},
+        "tatami_danchima": {"min": 850, "max": 1700, "unit": "mm", "n_examples": 0, "status": "standard", "sources": ["tatami_snip"], "confidence": "snippet", "note": "no scholarly or JIS source read"}
+      },
+      "derived_checks": [
+        {"kind": "shaku_to_mm", "shaku": 3.15, "expect_mm": 955, "tol_mm": 3, "note": "Waseda gives mm as approx.; commercial mat sizes are rounded"},
+        {"kind": "shaku_to_mm", "shaku": 6.3, "expect_mm": 1910, "tol_mm": 3, "note": "Waseda gives mm as approx.; commercial mat sizes are rounded"},
+        {"kind": "shaku_to_mm", "shaku": 3.0, "expect_mm": 910, "tol_mm": 3, "note": "Waseda gives mm as approx.; commercial mat sizes are rounded"},
+        {"kind": "shaku_to_mm", "shaku": 2.9, "expect_mm": 880, "tol_mm": 3, "note": "Waseda gives mm as approx.; commercial mat sizes are rounded"},
+        {"kind": "shaku_to_mm", "shaku": 5.8, "expect_mm": 1760, "tol_mm": 3, "note": "Waseda gives mm as approx.; commercial mat sizes are rounded"},
+        {"kind": "tsubo_m2", "expect_m2": 3.3058, "tol": 0.001}
+      ],
+      "invariants": [
+        {"rule": "genkan (entry floor) before a raised floor; engawa veranda family in detached houses", "confidence": "UNVERIFIED", "sources": []}
+      ],
+      "free_parameters": [
+        {"param": "north or south entry variant (55-4N / 55-4S)", "confidence": "cited", "sources": ["tsukuba_51c"]},
+        {"param": "regional mat size where the house is timber and mat-led", "confidence": "cited", "sources": ["jaanus", "waseda_tatami"]}
+      ]
+    },
+    {
+      "id": "uk_council_semi",
+      "name": "British inter-war and post-war council house (Tudor Walters 1918 to Parker Morris 1961)",
+      "period": "1918-1980",
+      "regions": ["England and Wales"],
+      "governing_constraints": [
+        {"rule": "Tudor Walters: back-to-back spacing 70 ft and 12 dwellings/acre in towns (8 elsewhere) for winter sun; living room ideally a through room", "confidence": "cited", "sources": ["pm100"]},
+        {"rule": "minimum floor area by persons (Parker Morris), quickly used as maxima for subsidy", "confidence": "cited", "sources": ["pm100"]},
+        {"rule": "byelaw minimum street width 36 ft, room height 8 ft, 150 sq ft unbuilt space at rear (c.1880)", "confidence": "cited", "sources": ["pm100"]}
+      ],
+      "dimensions": {
+        "plan_width": {"min": 22.5, "max": 22.5, "unit": "ft", "n_examples": 0, "status": "observation", "sources": ["pm100"], "confidence": "cited", "note": "AVERAGE frontage of a Tudor Walters house, 22 ft 6 in; an average, not a range"},
+        "plan_depth": null,
+        "structural_bay": null,
+        "storey_or_clear_height": {"min": 8, "max": 8, "unit": "ft", "n_examples": 0, "status": "standard", "sources": ["pm100"], "confidence": "cited", "note": "byelaw minimum room height"},
+        "roof_pitch_or_rise": null,
+        "wall_module": null,
+        "opening_width": null,
+        "opening_height": null,
+        "street_setback": null,
+        "lot_frontage": null,
+        "floor_area": {"min": 71.5, "max": 98.0, "unit": "m2", "n_examples": 0, "status": "standard", "sources": ["pm100"], "confidence": "cited", "note": "Parker Morris 2-storey semi 4p 71.5, 5p 81.8, 6p 92.0 m2; Tudor Walters non-parlour 855 sq ft (79.4) and parlour 1,055 sq ft (98). Standards, not measured houses. Wikipedia's table gives different single-storey values (32.5/48.3/...)"}
+      },
+      "invariants": [
+        {"rule": "three ground-floor rooms (living, parlour, scullery) and three bedrooms above in the 1918 model", "confidence": "cited", "sources": ["pm100"]}
+      ],
+      "free_parameters": [
+        {"param": "parlour or non-parlour", "confidence": "cited", "sources": ["pm100"]}
+      ]
+    },
+    {
+      "id": "tiltup_distribution_center",
+      "name": "Tilt-up concrete distribution centre (cross-dock)",
+      "period": "1970s-present; 36-40 ft clear in 2010s-2020s examples",
+      "regions": ["US (Southeast examples); Toronto clear-height series"],
+      "governing_constraints": [
+        {"rule": "depth = 2 x speed bay + n x column bay (cross-dock); width = equal column bays plus fixed end bays", "confidence": "derived", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"]},
+        {"rule": "53-ft trailer manoeuvring sets truck-court depth", "confidence": "trade", "sources": ["bro_pasco"]},
+        {"rule": "racking and lift equipment drove clear height up from under 20 ft (1970s) to 36 ft (2010s)", "confidence": "trade", "sources": ["savills_isg"]}
+      ],
+      "dimensions": {
+        "plan_width": {"min": 946, "max": 1960, "unit": "ft", "n_examples": 5, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade", "note": "long dimension"},
+        "plan_depth": {"min": 360, "max": 620, "unit": "ft", "n_examples": 5, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade"},
+        "structural_bay": {"min": 50, "max": 60, "unit": "ft", "n_examples": 5, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade", "note": "column bays 54x50, 54x60, 56x50 (x2), 50x56; speed bay 60 ft in all five"},
+        "storey_or_clear_height": {"min": 36, "max": 40, "unit": "ft", "n_examples": 5, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade"},
+        "roof_pitch_or_rise": null,
+        "wall_module": {"min": 5.5, "max": 10, "unit": "in", "n_examples": 0, "status": "standard", "sources": ["tca_snip"], "confidence": "snippet", "note": "panel THICKNESS (not width); panel width not found"},
+        "opening_width": {"min": 9, "max": 9, "unit": "ft", "n_examples": 4, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade", "note": "dock door 9 x 10 ft in all four that state it; drive-in 12x14 or 13x14"},
+        "opening_height": {"min": 10, "max": 10, "unit": "ft", "n_examples": 4, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade"},
+        "street_setback": null,
+        "lot_frontage": null,
+        "floor_area": {"min": 349929, "max": 1215200, "unit": "sqft", "n_examples": 5, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade"},
+        "truck_court_depth": {"min": 130, "max": 195, "unit": "ft", "n_examples": 5, "status": "observation", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"], "confidence": "trade", "note": "130 (Key x2), 185 (CTC; Pasco incl. 55-ft trailer parks), 195 (GA North)"},
+        "slab_thickness": {"min": 7, "max": 7, "unit": "in", "n_examples": 3, "status": "observation", "sources": ["bro_key", "bro_ganorth"], "confidence": "trade"}
+      },
+      "dc_examples": [
+        {"name": "Coastal Trade Center Bldg 3", "sqft": 1215200, "width_ft": 1960, "depth_ft": 620, "col_w": 56, "col_d": 50, "speed": 60, "n_col_w": 35, "end_w": 0, "clear_ft": 40, "dock_doors": 220, "court_ft": 185, "source": "bro_ctc"},
+        {"name": "Key Logistics Bldg 200", "sqft": 491920, "width_ft": 946, "depth_ft": 520, "col_w": 54, "col_d": 50, "speed": 60, "n_col_w": 16, "end_w": 41, "clear_ft": 36, "dock_doors": 92, "court_ft": 130, "source": "bro_key"},
+        {"name": "Key Logistics Bldg 100", "sqft": 349929, "width_ft": 972, "depth_ft": 360, "col_w": 54, "col_d": 60, "speed": 60, "n_col_w": 18, "end_w": 0, "clear_ft": 36, "dock_doors": 104, "court_ft": 130, "source": "bro_key"},
+        {"name": "Double Branch Bldg A", "sqft": 446360, "width_ft": 1064, "depth_ft": 420, "col_w": 56, "col_d": 50, "speed": 60, "n_col_w": 19, "end_w": 0, "clear_ft": 40, "dock_doors": 101, "court_ft": 185, "source": "bro_pasco"},
+        {"name": "GA North Logistics Center", "sqft": 1010100, "width_ft": 1624, "depth_ft": 620, "col_w": 56, "col_d": 50, "speed": 60, "n_col_w": 29, "end_w": 0, "clear_ft": 40, "dock_doors": 166, "court_ft": 195, "source": "bro_ganorth"}
+      ],
+      "clear_height_by_decade_toronto": {"source": "savills_isg", "confidence": "trade", "rows": [["1970s", 16, 211], ["1980s", 22, 258], ["1990s", 24, 216], ["2000s", 28, 385], ["2010-2018", 36, 130]]},
+      "invariants": [
+        {"rule": "speed bay of 60 ft along each dock wall", "confidence": "trade", "sources": ["bro_ctc", "bro_key", "bro_pasco", "bro_ganorth"]},
+        {"rule": "ESFR sprinklers", "confidence": "trade", "sources": ["bro_key", "bro_ganorth"]}
+      ],
+      "free_parameters": [
+        {"param": "length (number of column bays)", "confidence": "derived", "sources": []},
+        {"param": "cross-dock vs rear-load", "confidence": "trade", "sources": ["bro_ctc"]},
+        {"param": "office pod size and corner", "confidence": "trade", "sources": ["bro_key", "bro_ctc"]}
+      ]
+    },
+    {
+      "id": "big_box_power_center",
+      "name": "Big-box retail in a power / community centre",
+      "period": "1980s-present",
+      "regions": ["US"],
+      "governing_constraints": [
+        {"rule": "centre class sets GLA band and anchor share", "confidence": "cited", "sources": ["icsc_class"]},
+        {"rule": "parking at about 4 spaces per 1,000 sq ft GLA", "confidence": "snippet", "sources": ["parking_snip"]}
+      ],
+      "dimensions": {
+        "plan_width": null, "plan_depth": null, "structural_bay": null, "storey_or_clear_height": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "lot_frontage": null,
+        "floor_area": {"min": 250000, "max": 600000, "unit": "sqft", "n_examples": 2258, "status": "standard", "sources": ["icsc_class"], "confidence": "cited", "note": "POWER CENTRE GLA band (whole centre, 3+ anchors at 70-90% of GLA); count 2,258 centres; average 438,626 sq ft"},
+        "community_center_gla": {"min": 125000, "max": 400000, "unit": "sqft", "n_examples": 9776, "status": "standard", "sources": ["icsc_class"], "confidence": "cited"},
+        "strip_center_gla": {"min": 0, "max": 30000, "unit": "sqft", "n_examples": 68936, "status": "standard", "sources": ["icsc_class"], "confidence": "cited"}
+      },
+      "invariants": [
+        {"rule": "parking in front of the stores (strip); anchor tenants are category killers", "confidence": "cited", "sources": ["icsc_class"]}
+      ],
+      "free_parameters": []
+    },
+    {
+      "id": "main_street_commercial_block",
+      "name": "One-part and two-part commercial block",
+      "period": "1840s-1930s (cast iron from the 1840s; catalogs early 1850s; sheet-metal fronts 1870s)",
+      "regions": ["US"],
+      "governing_constraints": [
+        {"rule": "lot width from the town plat; NYC traditional lot 25 x 100 ft", "confidence": "cited", "sources": ["lpc_2492"]},
+        {"rule": "storefront = bulkhead + display window + transom + recessed entry + signboard, framed by piers", "confidence": "cited", "sources": ["pb11"]}
+      ],
+      "dimensions": {
+        "plan_width": null, "plan_depth": null, "structural_bay": null, "storey_or_clear_height": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null,
+        "lot_frontage": {"min": 25, "max": 25, "unit": "ft", "n_examples": 0, "status": "observation", "sources": ["lpc_2492"], "confidence": "cited", "note": "NYC only; the general US main-street frontage was NOT verified"},
+        "floor_area": null,
+        "bulkhead_height": {"min": 18, "max": 42, "unit": "in", "n_examples": 0, "status": "standard", "sources": ["lpc_storefront", "dc_hpo", "tulare_snip"], "confidence": "snippet", "note": "18-30 (NYC LPC, cited), 18-24 (DC HPO, cited), 24-42 (Tulare zoning, snippet) - guidance for NEW work, not measured"},
+        "display_window_recess": {"min": 4, "max": 4, "unit": "in", "n_examples": 0, "status": "standard", "sources": ["lpc_storefront"], "confidence": "cited", "note": "minimum recess of glass from building face"}
+      },
+      "invariants": [
+        {"rule": "upper floors carry their own window rhythm; storefront glazing framed by piers", "confidence": "cited", "sources": ["pb11"]}
+      ],
+      "free_parameters": [
+        {"param": "storefront material by era (cast iron, sheet metal, wood, aluminium, structural glass)", "confidence": "cited", "sources": ["pb11"]}
+      ]
+    },
+    {
+      "id": "la_dingbat",
+      "name": "Los Angeles stucco box / dingbat",
+      "period": "1954-1968",
+      "regions": ["Los Angeles"],
+      "governing_constraints": [
+        {"rule": "one-to-one parking requirement on a single residential lot -> open tuck-under carport (soft storey); stricter ratios ended the type", "confidence": "cited", "sources": ["surveyla_mf"]}
+      ],
+      "dimensions": {
+        "plan_width": null, "plan_depth": null, "structural_bay": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "lot_frontage": null, "floor_area": null,
+        "storey_or_clear_height": {"min": 2, "max": 3, "unit": "count", "n_examples": 0, "status": "standard", "sources": ["surveyla_mf"], "confidence": "cited", "note": "storeys, not height"},
+        "units": {"min": 4, "max": 16, "unit": "count", "n_examples": 0, "status": "standard", "sources": ["surveyla_mf"], "confidence": "cited"}
+      },
+      "invariants": [
+        {"rule": "full lot depth, minimal setbacks, flat or very low roof, flush aluminium windows; ornament and name only on the street facade", "confidence": "cited", "sources": ["surveyla_mf"]}
+      ],
+      "free_parameters": [
+        {"param": "applied ornament (starburst, scored stucco, mosaic, stone veneer), building name in script", "confidence": "cited", "sources": ["surveyla_mf"]}
+      ]
+    },
+    {
+      "id": "la_bungalow_court",
+      "name": "Bungalow court",
+      "period": "1910-1939 (St. Francis Court, Pasadena, 1908)",
+      "regions": ["Southern California"],
+      "governing_constraints": [
+        {"rule": "lot size sets the unit count and plan: linear row on small lots, U around a court on large", "confidence": "cited", "sources": ["surveyla_mf"]}
+      ],
+      "dimensions": {
+        "plan_width": null, "plan_depth": null, "structural_bay": null, "storey_or_clear_height": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "lot_frontage": null, "floor_area": null,
+        "units": {"min": 6, "max": 10, "unit": "count", "n_examples": 0, "status": "standard", "sources": ["surveyla_mf"], "confidence": "cited"}
+      },
+      "invariants": [{"rule": "free-standing single-storey cottages, symmetrical about a landscaped court", "confidence": "cited", "sources": ["surveyla_mf"]}],
+      "free_parameters": []
+    },
+    {
+      "id": "nyc_tenement",
+      "name": "New York pre-law and old-law (dumbbell) tenement",
+      "period": "pre-1867 to 1901",
+      "regions": ["New York City"],
+      "governing_constraints": [
+        {"rule": "25 x 100 ft lot; 1879 act required every room to have a window to street, yard or air shaft -> dumbbell footprint", "confidence": "cited", "sources": ["lpc_2492"]}
+      ],
+      "dimensions": {
+        "plan_width": {"min": 25, "max": 25, "unit": "ft", "n_examples": 1, "status": "observation", "sources": ["lpc_2492"], "confidence": "cited", "note": "lots about 25 ft wide (East 10th St)"},
+        "plan_depth": {"min": 50, "max": 50, "unit": "ft", "n_examples": 1, "status": "observation", "sources": ["lpc_2492"], "confidence": "cited", "note": "pre-law tenements about 50 ft deep on the lot"},
+        "structural_bay": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "floor_area": null,
+        "storey_or_clear_height": {"min": 5, "max": 5, "unit": "count", "n_examples": 1, "status": "observation", "sources": ["lpc_2492"], "confidence": "cited", "note": "storeys"},
+        "lot_frontage": {"min": 25, "max": 25, "unit": "ft", "n_examples": 0, "status": "standard", "sources": ["lpc_2492"], "confidence": "cited"}
+      },
+      "invariants": [{"rule": "two to four apartments per floor of two to three rooms; central entrance, sometimes flanked by shops", "confidence": "cited", "sources": ["lpc_2492"]}],
+      "free_parameters": []
+    },
+    {
+      "id": "jp_mokuchin",
+      "name": "Japanese wooden rental apartment (mokuzo chintai, 'mokuchin')",
+      "period": "late 1950s-1970s peak (Tokyo sample by period: pre-1970 25 bldgs, 1970s 46, 1980s 55, 1990s 38)",
+      "regions": ["Tokyo, Osaka"],
+      "governing_constraints": [],
+      "dimensions": {"plan_width": null, "plan_depth": null, "structural_bay": null, "storey_or_clear_height": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "lot_frontage": null, "floor_area": null},
+      "invariants": [{"rule": "two storeys; external single-loaded corridor and steel stair common (from a partly legible OCR of Park & Matsumura 2002)", "confidence": "cited", "sources": ["park_matsumura_2002"]}],
+      "free_parameters": []
+    },
+    {
+      "id": "quonset_hut",
+      "name": "Quonset hut (Stran-Steel and others)",
+      "period": "1941-1960 (Stran-Steel production ended 1959)",
+      "regions": ["US and military worldwide"],
+      "governing_constraints": [{"rule": "steel arched ribs; built in 10 ft increments; entry on the arched end", "confidence": "cited", "sources": ["wa_quonset"]}],
+      "dimensions": {
+        "plan_width": {"min": 16, "max": 40, "unit": "ft", "n_examples": 0, "status": "standard", "sources": ["quonset_snip"], "confidence": "snippet", "note": "catalogue sizes: original 16 x 36; Stran-Steel '20' = 20 x 48, '40' = 40 x 100"},
+        "plan_depth": {"min": 36, "max": 100, "unit": "ft", "n_examples": 0, "status": "standard", "sources": ["quonset_snip"], "confidence": "snippet"},
+        "structural_bay": null, "storey_or_clear_height": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "lot_frontage": null, "floor_area": null
+      },
+      "invariants": [{"rule": "round section, rectangular plan, little or no side glazing; false front sometimes hides the arch", "confidence": "cited", "sources": ["wa_quonset"]}],
+      "free_parameters": [{"param": "length in 10 ft increments", "confidence": "cited", "sources": ["wa_quonset"]}]
+    },
+    {
+      "id": "jp_bunka_jutaku_detached",
+      "name": "Japanese detached middle-income house, 1950s (bunka jutaku lineage) - NOT SOURCED",
+      "period": null,
+      "regions": ["Japan"],
+      "governing_constraints": [],
+      "dimensions": {"plan_width": null, "plan_depth": null, "structural_bay": null, "storey_or_clear_height": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "lot_frontage": null, "floor_area": null},
+      "invariants": [],
+      "free_parameters": []
+    },
+    {
+      "id": "gas_station_box",
+      "name": "Box-type gas station with service bays",
+      "period": "early 1930s onward; post-war stylized boxes 1950s-60s",
+      "regions": ["US"],
+      "governing_constraints": [{"rule": "rectangular footprint extended by service and repair bays; pump island and canopy in front", "confidence": "cited", "sources": ["pb46"]}],
+      "dimensions": {"plan_width": null, "plan_depth": null, "structural_bay": null, "storey_or_clear_height": null, "roof_pitch_or_rise": null, "wall_module": null, "opening_width": null, "opening_height": null, "street_setback": null, "lot_frontage": null, "floor_area": null},
+      "invariants": [{"rule": "large display windows and glazed service-bay doors; flat or very low roof on box stations", "confidence": "cited", "sources": ["pb46"]}],
+      "free_parameters": [{"param": "brand styling and canopy form", "confidence": "cited", "sources": ["pb46"]}]
+    }
+  ],
+  "houses": [
+    {
+      "id": "eames_csh8", "architect": "Charles and Ray Eames", "year": "1945-49 (redesign 1947; built 1949)",
+      "grid": {"module": "7'-4\"", "unit": "ft-in", "cross": "20'-0\"", "confidence": "cited", "sources": ["eames_nhl"]},
+      "structure": "steel frames of two rows of 4-in H-columns 20 ft apart with 12-in open-web joist; steel deck spanning perpendicular; cable cross-bracing; west columns partly embedded in an 8-ft concrete retaining wall",
+      "enclosure_module": "each bay one panel or subdivided into up to 12 (2 rows of 6) lower and 14 (2 rows of 7) upper; plaster, plywood, asbestos, glass, Pylon",
+      "plan_type": "two rectangles in line (residence 8 bays, studio 5 bays) separated by an open court of 4 bays",
+      "section_notes": "17 ft high bays; inner parts split by joists at 8 ft into two storeys; outer parts double height",
+      "overall_dimensions": {"residence_bays": 8, "studio_bays": 5, "court_bays": 4, "bay": "7'-4\"", "height": "17'-0\""},
+      "floor_area": {"value": 2500, "unit": "sqft", "note": "1,500 residence + 1,000 studio"},
+      "keeps": ["equal bay repeated along a straight run (builder rule: equal module)", "off-the-shelf catalogue parts (builder habit taken literally)", "rectangular volumes, flat roof (period habit)"],
+      "breaks": ["frame exposed inside and out (signature of the group; extreme here)", "infill varies bay by bay in colour and transparency (personal signature)", "section: 17 ft double-height against 8 ft split levels under one roof (personal)", "sited parallel to the slope behind trees, not addressed to a street (period habit of the CSH hillside houses)"],
+      "sources": ["eames_nhl", "csh_mps"]
+    },
+    {
+      "id": "eames_saarinen_csh9", "architect": "Charles Eames and Eero Saarinen", "year": "1945-49",
+      "grid": {"module": null, "unit": null, "confidence": "cited", "sources": ["eames_nhl"]},
+      "structure": "same steel frame and open-web joist system as CSH 8",
+      "enclosure_module": null,
+      "plan_type": null,
+      "section_notes": null,
+      "overall_dimensions": null,
+      "floor_area": null,
+      "keeps": ["structure concealed behind cladding, as a builder house would"],
+      "breaks": [],
+      "sources": ["eames_nhl", "csh_mps"]
+    },
+    {
+      "id": "ellwood_csh16", "architect": "Craig Ellwood (office)", "year": "1952-53",
+      "grid": {"module": "4'-0\"", "unit": "ft-in", "confidence": "cited", "sources": ["csh16_nr"]},
+      "structure": "steel frame, steel posts; interior walls are floating panels inset between steel posts",
+      "enclosure_module": "interchangeable floating panels recessed at the base and separated from the ceiling; frosted-glass street wall; frameless floor-to-ceiling glass to the living room",
+      "plan_type": "rectangle 28 x 56 ft with bedroom courts behind a frosted-glass street screen; carport on a slab to the street",
+      "section_notes": "one storey, flat roof cantilevered over the walls; two wire-glass skylights at entry",
+      "overall_dimensions": {"width": "28'-0\"", "length": "56'-0\""},
+      "floor_area": {"value": 1750, "unit": "sqft"},
+      "keeps": ["single storey, single rectangle (builder rule)", "carport toward the street (builder habit)", "equal module, integer multiples (28 = 7 x 4, 56 = 14 x 4)"],
+      "breaks": ["street facade is a translucent screen, not a door and windows (signature)", "courts inside the rectangle (period habit)", "partitions stop short of the ceiling (signature of the frame/infill separation)"],
+      "sources": ["csh16_nr", "csh_mps"]
+    },
+    {
+      "id": "ellwood_csh17", "architect": "Craig Ellwood (office)", "year": "1954-55 (MPS); open to the public until March 1956 (A&A)",
+      "grid": {"module": null, "unit": null, "confidence": "cited", "sources": ["hh_1956_06"], "note": "open grid of 4-in steel H-columns; bay not stated in what was read"},
+      "structure": "light steel girders on 4-in H-columns carrying 2x6 joists; clay block and wood infill anchored to the H-columns",
+      "enclosure_module": "aluminium-framed window walls between 4-in columns; clay block walls",
+      "plan_type": "about 5,300 sq ft roofed, five courts besides the terrace",
+      "section_notes": null,
+      "overall_dimensions": null,
+      "floor_area": {"value": 5300, "unit": "sqft", "note": "roofed area incl. courts? H&H: 'roofed over area totaling about 5,300 sq ft'"},
+      "keeps": ["partitions on lines of the steel grid"],
+      "breaks": ["five courts (signature at this scale)", "since altered beyond recognition (Regency facade)"],
+      "sources": ["hh_1956_06", "csh_mps", "aa_1956_02"]
+    },
+    {
+      "id": "ellwood_csh18", "architect": "Craig Ellwood (office; Jerrold E. Lomax, Associate)", "year": "1956-58",
+      "grid": {"module": "8'-0\"", "unit": "ft-in", "confidence": "cited", "sources": ["aa_1956_02", "aa_1958_06"], "note": "1956 project text: 8-ft modular frame; 1958 built text: shop-fabricated 16-ft 'bents'; deck spans 8 ft beam to beam"},
+      "structure": "2-in square steel tube columns, 2 x 5.5 in rectangular tube beams; Fenestra steel deck spanning 8 ft; columns fixed at base (moment frame, no shear walls); steel piling",
+      "enclosure_module": "prefabricated sandwich panels (plastic-faced marine plywood skins); one connection detail for glass, panel, sash and sliding door; partitions on module or mid-module",
+      "plan_type": "rectangle 32 x 72 ft (1956 project); private rooms one side, living and music centre, kitchen/dining/entry the other end; motor court",
+      "section_notes": "one storey, flat roof",
+      "overall_dimensions": {"width": "32'-0\"", "length": "72'-0\""},
+      "floor_area": null,
+      "keeps": ["single storey rectangle", "car court at the street", "equal module"],
+      "breaks": ["structure and panel separated and both colour-coded (frame blue, panels off-white) (signature)", "half-module partition rule (signature)"],
+      "sources": ["aa_1956_02", "aa_1958_06", "csh_mps"]
+    },
+    {
+      "id": "ellwood_rosen", "architect": "Craig Ellwood Associates", "year": "published 1964 (AR Houses)",
+      "grid": {"module": null, "unit": null, "confidence": "cited", "sources": ["ar_1964_rh"]},
+      "structure": "trim steel frame; pavilion elevated above grade",
+      "enclosure_module": null,
+      "plan_type": "raised pavilion around a central court (atrium); only two interior partitions touch the exterior wall",
+      "section_notes": "floor raised above grade for the canyon view",
+      "overall_dimensions": null, "floor_area": null,
+      "keeps": [], "breaks": ["court-centred square plan, raised floor (signature)"],
+      "sources": ["ar_1964_rh", "csh_mps"]
+    },
+    {
+      "id": "ellwood_hale", "architect": "Craig Ellwood", "year": "1949-51 (sources differ)",
+      "grid": {"module": null, "unit": null, "confidence": "cited", "sources": ["csh_mps"]},
+      "structure": "steel frame filled with glass and wood, on long slender pillars over sloping ground (MPS text)",
+      "enclosure_module": null, "plan_type": null, "section_notes": null, "overall_dimensions": null, "floor_area": null,
+      "keeps": [], "breaks": [], "sources": ["csh_mps"]
+    },
+    {
+      "id": "neutra_lovell_health", "architect": "Richard Neutra", "year": "1927-29",
+      "grid": {"module": "5'-1.5\"", "unit": "ft-in", "confidence": "cited", "sources": ["habs_lovell"], "note": "HABS: bay module 5'-1 1/2\" from a 4-in column + standard triple steel casement; NR form says sash 3'-5\" wide 'the module for the house' (OCR) - CONFLICT"},
+      "structure": "light steel frame of 4-in I-section posts at 5'-1 1/2\" o.c., I-beams 4-10 in, welded open-web bar joists, 12-in wing plates at spandrel connections; gunite 1 1/4 in on expanded metal",
+      "enclosure_module": "standard triple-light steel window (casements to the sides, fixed centre), stated as 4'-10 1/8\" and 4'-10 1/2\" in the same HABS text",
+      "plan_type": "three-level hillside house, entry from the street on the top level; 15 bays E-W x 8 bays N-S",
+      "section_notes": "steps down the hill; two-storey stair hall glazed to the south; balconies hung from the roof frame",
+      "overall_dimensions": {"width": "78'-9\"", "depth": "42'-0\"", "overall_package": "130' x 42'", "bays_long": 15, "bays_short": 8},
+      "floor_area": null,
+      "keeps": ["entry from the street (builder rule)", "equal bay throughout"],
+      "breaks": ["frame of factory parts, bay set by a catalogue window (signature, and the Eames move 20 years early)", "section is the plan: three levels down a slope", "skin as continuous horizontal bands of concrete and glass"],
+      "sources": ["habs_lovell", "lovell_nr"]
+    },
+    {
+      "id": "neutra_vdl", "architect": "Richard Neutra (VDL I 1932; VDL II with Dion Neutra 1964-66)", "year": "1932 / 1966",
+      "grid": {"module": "3'-3\"", "unit": "ft-in", "confidence": "cited", "sources": ["vdl_nr"], "note": "3'-3\" module to take standard 3'-0\" steel casements; kept in VDL II although the steel casements were gone"},
+      "structure": "balloon (wood) frame on the 1932 concrete foundation and concrete floor joists",
+      "enclosure_module": "3'-3\" grid of framing and windows on the street facade",
+      "plan_type": "main house spanning the lot north-south, garden house behind, joined by a link; lot 60 x 70 ft",
+      "section_notes": "roof reflecting pond; garden house three feet lower than the main ground floor",
+      "overall_dimensions": {"lot": "60' x 70'"},
+      "floor_area": null,
+      "keeps": ["wood frame (builder)", "small urban lot, faces the street"],
+      "breaks": ["module chosen from a stock window and kept after the window was abandoned (signature)", "roof pond, mirrors, layered glass (signature)"],
+      "sources": ["vdl_nr"]
+    },
+    {
+      "id": "neutra_kaufmann", "architect": "Richard Neutra", "year": "1946-47",
+      "grid": {"module": null, "unit": null, "confidence": "UNVERIFIED", "sources": []},
+      "structure": null, "enclosure_module": null,
+      "plan_type": "pinwheel of wings from a central living core (commonly described; NOT verified from a primary source)",
+      "section_notes": "rooftop gloriette reached by an outdoor stair (snippet)",
+      "overall_dimensions": null,
+      "floor_area": {"value": 3200, "unit": "sqft", "note": "original, about; snippet"},
+      "keeps": [], "breaks": [], "sources": ["kaufmann_snip"]
+    },
+    {
+      "id": "schindler_kings_road", "architect": "R. M. Schindler", "year": "1921-22",
+      "grid": {"module": "4'-0\"", "unit": "ft-in", "confidence": "cited", "sources": ["habs_schindler"], "note": "HABS: 'no bay system; the house does follow a four foot module'; windows on a 2-ft module"},
+      "structure": "tilt-up reinforced concrete wall slabs cast on the floor slab, 45 in wide, 8 in at base tapering to about 4 in, with 3-in gaps filled by glass or concrete; beams over openings carry roof beams and 7-in T&G roof boards",
+      "enclosure_module": "45 in slab + 3 in slit = 48 in; wood and glass walls to the patios on a 2-ft module; sliding glass panels",
+      "plan_type": "superimposed T and J (HABS); about 80 x 80 ft; two households, each with its own garden patio enclosed by house and hedge",
+      "section_notes": "mostly one storey with clerestories; two rooftop sleeping 'baskets' later enclosed",
+      "overall_dimensions": {"width": "80'-0\"", "depth": "80'-0\"", "slab": "3'-9\"", "slit": "0'-3\""},
+      "floor_area": {"value": 3420, "unit": "sqft", "note": "HABS OCR '3^20' read as 3,420 - uncertain"},
+      "keeps": ["slab on grade, one storey", "equal module"],
+      "breaks": ["walls blank to the street, open to gardens through sliding glass (signature)", "outdoor rooms as part of the plan (signature, later period habit)", "no entry facing the street axis; two deep entries under overhangs N and S"],
+      "sources": ["habs_schindler"]
+    },
+    {
+      "id": "schindler_lovell_beach", "architect": "R. M. Schindler", "year": "1922-26",
+      "grid": {"module": null, "unit": null, "confidence": "cited", "sources": ["habs_lovellbeach"], "note": "five equal reinforced-concrete frames (Schindler's own words quoted in HABS); bay derived approx. 14'-8\" if frames span the full 58'-8\""},
+      "structure": "five poured-in-place concrete frames ('cradles'); house raised on their legs; floors suspended by iron rods",
+      "enclosure_module": "frame-and-stucco walls between frames; multi-light window panels of various sizes",
+      "plan_type": "rectangle 58'-8\" x 27'-8\"; garage and open play area under; living/dining in three south bays, kitchen in the north bay; four bedrooms on the west front off a balcony",
+      "section_notes": "lifted on frames; double-height living with balcony",
+      "overall_dimensions": {"width": "58'-8\"", "depth": "27'-8\"", "frames": 5},
+      "floor_area": null,
+      "keeps": ["rectangle", "rooms assigned bay by bay (one bay = one bedroom)"],
+      "breaks": ["frame is the facade and lifts the house off the ground (signature)"],
+      "sources": ["habs_lovellbeach"]
+    },
+    {
+      "id": "flw_jacobs1", "architect": "Frank Lloyd Wright", "year": "1936-37",
+      "grid": {"module": "2'-0\" x 4'-0\"", "unit": "ft-in", "confidence": "cited", "sources": ["jacobs_nhl"], "note": "troweled into the slab; walls on grid lines, a few at half module"},
+      "structure": "heated concrete slab on sand, no footings below the slab perimeter as described; brick masses; sandwich board walls (vertical boards with horizontal boards and redwood battens both sides); roof of three stacked 2x4s",
+      "enclosure_module": "horizontal boards (OCR '9%-inch', likely 9 1/4) with 3 1/4-in redwood battens; glass doors 9 ft (living) and 7 ft (bedrooms) high",
+      "plan_type": "L: living wing parallel to the street set back 30 ft; bedroom wing along the north line; entry under the carport, 3-ft hall then the living room",
+      "section_notes": "three roof levels: about 10 ft (living), about 8 ft (bedrooms), nearly 13 ft (kitchen/bath with clerestory); ceilings 7'-3\", 9'-4\", 11'-7\"",
+      "overall_dimensions": {"living_room": "29' x 18' nominal"},
+      "floor_area": {"value": 1550, "unit": "sqft"},
+      "keeps": ["single storey, slab, carport facing the street (builder rule of the next decade)", "a module governs every wall"],
+      "breaks": ["glass faces the garden, brick and board to the street (signature)", "three ceiling heights under one flat roof (signature)", "entry by compression then release along the side of the room (signature)"],
+      "sources": ["jacobs_nhl"]
+    },
+    {
+      "id": "flw_hanna", "architect": "Frank Lloyd Wright", "year": "1936-37 (built in 4 phases over 25 years)",
+      "grid": {"module": "hexagon (120 deg); 1'-1\" basic unit", "unit": "ft-in", "confidence": "cited", "sources": ["hanna_nr"], "note": "hexagon side not stated in the nomination"},
+      "structure": "redwood board-and-batten on 1x3 studs (same both faces), San Jose common brick, plate glass; concrete mat scored into hexagons",
+      "enclosure_module": "board + recessed batten at 1'-1\"",
+      "plan_type": "hexagonal (honeycomb) plan following a 1.5-acre slope",
+      "section_notes": "floor and court levels follow the slope; central clerestory",
+      "overall_dimensions": null,
+      "floor_area": null,
+      "keeps": [], "breaks": ["120-degree unit system throughout (signature)"],
+      "sources": ["hanna_nr"]
+    },
+    {
+      "id": "flw_ennis", "architect": "Frank Lloyd Wright", "year": "1923-24",
+      "grid": {"module": "1'-4\"", "unit": "ft-in", "confidence": "cited", "sources": ["habs_ennis"], "note": "16-in square blocks; thickness 4 in per HABS OCR vs 3.5 in per FLW Foundation (snippet) - CONFLICT"},
+      "structure": "structural textile block, reinforced and mortared; teak beams",
+      "enclosure_module": "16-in block, plain / patterned / perforated; 16-in-wide casements",
+      "plan_type": null,
+      "section_notes": null,
+      "overall_dimensions": null,
+      "floor_area": null,
+      "keeps": ["masonry bearing wall"],
+      "breaks": ["every dimension a multiple of the block (signature)"],
+      "sources": ["habs_ennis", "flw_found_ennis"]
+    },
+    {
+      "id": "flw_freeman", "architect": "Frank Lloyd Wright", "year": "1923-24",
+      "grid": {"module": null, "unit": null, "confidence": "cited", "sources": ["habs_freeman"]},
+      "structure": "textured concrete block reinforced with steel rods",
+      "enclosure_module": "casements in block; vertical glazed bands at SE and SW corners",
+      "plan_type": "L; two storey",
+      "section_notes": "two storeys on a hillside",
+      "overall_dimensions": {"width": "37'-0\"", "depth": "47'-0\"", "garage": "18' x 22'"},
+      "floor_area": null,
+      "keeps": [], "breaks": ["glass at the corners between block piers (signature)"],
+      "sources": ["habs_freeman"]
+    }
+  ],
+  "module_checks": [
+    {"name": "CSH16 width on 4-ft module", "a": "28'-0\"", "b": "4'-0\"", "op": "integer_multiple", "expect": "match"},
+    {"name": "CSH16 length on 4-ft module", "a": "56'-0\"", "b": "4'-0\"", "op": "integer_multiple", "expect": "match"},
+    {"name": "CSH18 project width on 8-ft module", "a": "32'-0\"", "b": "8'-0\"", "op": "integer_multiple", "expect": "match"},
+    {"name": "CSH18 project length on 8-ft module", "a": "72'-0\"", "b": "8'-0\"", "op": "integer_multiple", "expect": "match"},
+    {"name": "CSH18 16-ft bent = 2 modules", "a": "16'-0\"", "b": "8'-0\"", "op": "integer_multiple", "expect": "match"},
+    {"name": "Schindler slab + slit = 4 ft", "parts": ["3'-9\"", "0'-3\""], "total": "4'-0\"", "op": "sum_equals", "expect": "match"},
+    {"name": "Lovell bay = 4in column + triple casement 4'-10 1/8\"", "parts": ["0'-4\"", "4'-10.125\""], "total": "5'-1.5\"", "op": "sum_equals", "expect": "conflict"},
+    {"name": "Lovell 15 bays x 5'-1 1/2\" vs basic plan 78'-9\"", "count": 15, "unit_len": "5'-1.5\"", "total": "78'-9\"", "op": "count_times", "expect": "conflict"},
+    {"name": "Lovell 8 bays x 5'-1 1/2\" vs basic plan 42'-0\"", "count": 8, "unit_len": "5'-1.5\"", "total": "42'-0\"", "op": "count_times", "expect": "conflict"},
+    {"name": "VDL module = 3-ft casement + 3 in", "parts": ["3'-0\"", "0'-3\""], "total": "3'-3\"", "op": "sum_equals", "expect": "match"},
+    {"name": "Eames residence 8 bays", "count": 8, "unit_len": "7'-4\"", "total": "58'-8\"", "op": "count_times", "expect": "match"},
+    {"name": "Lovell Beach length vs 4 bays of 14'-8\" (equal-frame assumption)", "count": 4, "unit_len": "14'-8\"", "total": "58'-8\"", "op": "count_times", "expect": "match"}
+  ],
+  "cross_cultural": {
+    "areas": [
+      {"label": "US Levittown Cape Cod (1947)", "value": 750, "unit": "sqft", "confidence": "snippet"},
+      {"label": "US Lakewood 2-bed (1950)", "value": 825, "unit": "sqft", "confidence": "snippet"},
+      {"label": "US Lakewood 3-bed (1950)", "value": 1050, "unit": "sqft", "confidence": "snippet"},
+      {"label": "US prefab standard 24x28 (early 1940s)", "value": 672, "unit": "sqft", "confidence": "derived"},
+      {"label": "JP construction cap per dwelling 1946-50", "value": 12, "unit": "tsubo", "confidence": "cited"},
+      {"label": "JP 51C (drawn)", "value": 11.8, "unit": "tsubo", "confidence": "cited"},
+      {"label": "JP JHC 55-4-2DK", "value": 13, "unit": "tsubo", "confidence": "cited"},
+      {"label": "UK Tudor Walters non-parlour (1918)", "value": 855, "unit": "sqft", "confidence": "cited"},
+      {"label": "UK Parker Morris 4p semi (1961)", "value": 71.5, "unit": "m2", "confidence": "cited"}
+    ],
+    "lengths": [
+      {"label": "US house frontage, Levittown ranch", "value": "25'-0\"", "confidence": "cited"},
+      {"label": "UK Tudor Walters average frontage", "value": "22'-6\"", "confidence": "cited"},
+      {"label": "NYC lot frontage", "value": "25'-0\"", "confidence": "cited"},
+      {"label": "US tract lot frontage low", "value": "50'-0\"", "confidence": "cited"},
+      {"label": "US Levittown lot frontage", "value": "60'-0\"", "confidence": "cited"},
+      {"label": "US building module CSH16", "value": "4'-0\"", "confidence": "cited"},
+      {"label": "JP ken (Edo, 6 shaku)", "value_shaku": 6.0, "confidence": "cited"},
+      {"label": "JP kyoma bay (6.5 shaku)", "value_shaku": 6.5, "confidence": "cited"},
+      {"label": "US garage width 1949 ideal", "value": "9'-0\"", "confidence": "cited"}
+    ]
+  }
+}
