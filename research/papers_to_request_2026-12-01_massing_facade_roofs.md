@@ -47,7 +47,9 @@ comes from the scan's own folios and was not checked against a contents page.
 ## Tier 1: closes a gap the research docs name
 
 **T1.1 Corbett, H. W. (1923).** "Zoning and the Envelope of the Building." *Pencil Points* 4(4), April 1923.
-- **Pages:** unknown. The OCR shows folios 15 and 18 inside the article.
+- **RECEIVED AND READ 2026-12-01** (`U:/Research/sim_progressive-architecture_1923-04_4_4.pdf`). Notes:
+  `reading_notes_2026-12-01_hill_1893_corbett_1923.md`. It says nothing about structural bays or column lines.
+- **Pages:** 15–18, confirmed from the scan (text 15 and 18, Figures 1–4 on 16, Ferriss drawing on 17, Figure 5 on 15).
 - **Access:** FREE NOW (public domain). https://archive.org/details/sim_progressive-architecture_1923-04_4_4
 - **Verified:** read the issue's contents line and the article's title block in the OCR.
 - **Fixes:** `massing_and_section_v001.md` §10 item 12, "the first publication of the four stages (cited in LP-1745
@@ -148,7 +150,9 @@ Buildings.* New York: American Institute of Steel Construction. **Book.**
 
 **1.3 Hill, G. (1893).** "Some Practical Limiting Conditions in the Design of the Modern Office Building."
 *Architectural Record* 2(4), April–June 1893.
-- **Pages:** unconfirmed. The OCR shows folios 447–462 inside the article.
+- **RECEIVED AND READ 2026-12-01** (`U:/Research/sim_architectural-record_april-june-1893_2_4.pdf`). Notes:
+  `reading_notes_2026-12-01_hill_1893_corbett_1923.md`.
+- **Pages:** 445–468, confirmed from the scan (signed on 468; plans on 452–453, tables 455–459, unrelated plates interleaved).
 - **Access:** FREE NOW (public domain). https://archive.org/details/sim_architectural-record_april-june-1893_2_4
 - **Verified:** read the contents line and parts of the article in the OCR.
 - **Why:** the window-per-office-unit logic that sets a tower's bay. In Hill's words, it is "desirable to use a unit for
