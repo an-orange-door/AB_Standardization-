@@ -1,0 +1,39 @@
+{
+  "schema": "core_typology_v002_additions",
+  "date": "2026-12-01",
+  "extends": "core_typology_v001.json (unchanged)",
+  "note": "Values added or corrected in core_typology_and_houses_v002.md. 'expect' = match | conflict: a recorded conflict that stops conflicting, or a match that breaks, fails the check.",
+  "lattice": {
+    "ken_m": 1.818, "shaku_per_ken": 6, "tatami_m": {"kyoma": [1.91, 0.955], "chukyoma": [1.82, 0.91], "edoma": [1.76, 0.88]},
+    "us_brick": {"module_in": 4, "metric_module_mm": 100, "specified_in": [3.625, 2.25, 7.625], "joint_in": 0.375, "coursing_3c_in": 8},
+    "us_stud_in": 16, "us_sheet_in": [48, 96],
+    "sources": {"brick": "BIA TN10 [cited]", "ken_tatami": "en.wikipedia Ken (unit), Tatami [cited-2]", "stud_sheet": "[snippet]"}
+  },
+  "bowstring": {"span_ft": [50, 100], "height_ft": [10, 12], "source": "Arrieta Martinez, STRUCTURE [trade]"},
+  "dc_rule": {
+    "speed_bay_ft": 60,
+    "cross_dock": [{"name": "Coastal B3", "depth": 620, "col_d": 50}, {"name": "GA North", "depth": 620, "col_d": 50},
+                   {"name": "Key B200", "depth": 520, "col_d": 50}, {"name": "Double Branch A", "depth": 420, "col_d": 50},
+                   {"name": "Key B300", "depth": 360, "col_d": 60}],
+    "rear_load": [{"name": "Double Branch D", "depth": 160, "col_d": 50, "clear_ft": 32}, {"name": "Double Branch B", "depth": 260, "col_d": 50}],
+    "end_walls_single_modulewidth": [
+      {"name": "Coastal", "end_wall": 500, "module_w": 56, "source_bays": [10, 50]},
+      {"name": "Key 360", "end_wall": 240, "module_w": 54, "source_bays": [4, 60]},
+      {"name": "GA North", "end_wall": 500, "module_w": 56, "source_bays": [10, 50]}],
+    "source": "spec sheets via v001 and the review [trade]"
+  },
+  "parker_morris": {"park_net_single_storey": [29.7, 44.6, 56.7, 66.8, 75.2, 83.6], "park_storage": [2.8, 3.5, 4.1, 4.6, 4.6, 4.6],
+                    "wikipedia": [32.5, 48.3, 60.9, 71.5, 79.9, 88.2], "semi_4p_net": 71.5, "source": "Park 2017 via review [cited]"},
+  "house_checks": [
+    {"id": "eames_house_bay_vs_measured", "n": 8, "bay_ft": 7.3333, "measured_ft": 59.0, "tol_ft": 0.5, "expect": "match", "source": "HABS CA-2903"},
+    {"id": "eames_studio_bay_vs_measured", "n": 5, "bay_ft": 7.3333, "measured_ft": 37.0833, "tol_ft": 0.5, "expect": "match", "source": "HABS CA-2903"},
+    {"id": "eames_narrative_51ft", "n": 8, "bay_ft": 7.3333, "measured_ft": 51.0, "tol_ft": 1.0, "expect": "conflict", "source": "HABS CA-2903 narrative"},
+    {"id": "eames_narrative_7_5_bay", "n": 8, "bay_ft": 7.5, "measured_ft": 59.0, "tol_ft": 0.5, "expect": "conflict", "source": "HABS CA-2903 narrative"},
+    {"id": "csh16_long_side", "n": 7, "bay_ft": 8.0, "measured_ft": 56.0, "tol_ft": 0.01, "expect": "match", "source": "DAYA_CSH16 vs CSH16 NR"},
+    {"id": "lovell_bay_sum", "parts_in": [4, 58.125], "stated_in": 61.5, "tol_in": 0.25, "expect": "conflict", "source": "HABS CA-1936"},
+    {"id": "schindler_slab", "parts_in": [45, 3], "stated_in": 48, "tol_in": 0.01, "expect": "match", "source": "HABS CA-1939"}
+  ],
+  "csh16_short_side": {"bays": 4, "bay_options_ft": [6, 12], "stated_ft": 28, "expect": "conflict", "source": "DAYA_CSH16 axes vs NR 28 ft"},
+  "jp_frontage": {"min_frontage_m": 2.0, "min_road_m": 4.0, "centreline_setback_m": 2.0, "source": "Building Standards Act arts. 42-43 via ja.wikipedia [cited-2]"},
+  "census_review": {"types_filled": 31, "types_slots": 165, "houses_filled": 24, "houses_slots": 48}
+}
