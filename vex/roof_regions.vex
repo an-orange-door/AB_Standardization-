@@ -1,0 +1,277 @@
+// AB::RoofRegions::1.0 — tier stack -> roof regions (Phase B2 = roof_build_plan_v001 S3).
+// Detail wrangle. Input 0: one closed polygon per tier footprint, prim i@tier (0 = lowest) and f@tier_top
+// (Y of that tier's roof). Several polygons may share a tier; a polygon inside another of the SAME tier is a
+// courtyard (even-odd). Plan is read from (x, z); the input's Y is ignored.
+//
+//   region(k) = tier k's footprint minus every footprint above it, at Y = tier_top(k)
+//
+// METHOD — no polygon boolean, one rule for every degenerate case:
+//   1. candidates = the edges of tier k (Perimeter) and of every tier above (Abutment)
+//   2. cut each candidate wherever another candidate touches or crosses it
+//   3. keep a piece only if the region lies on exactly ONE side of it (tested 1 mm either side), and point it
+//      so the region is on the material side of the house winding
+//   4. chain the pieces into loops, taking the rightmost turn where loops touch at a corner
+//   A tower wall flush with the podium wall has no region on either side, so both copies drop out; a tower
+//   touching only at a corner changes nothing; two regions meeting at a corner stay two loops.
+//
+// Output: one closed polygon per loop (outers negative shoelace, holes positive) at Y = tier_top.
+//   prim   region_id, tier, roof_y, region_area (whole region), hole_count, loop_is_hole
+//   vertex (the edge that STARTS at the vertex) edge_role, region_edge (Perimeter / Abutment),
+//          abut_tier (-1 for Perimeter), tier_prim, tier_edge (the input polygon and its 0-based edge)
+
+function int in_tier(vector p; int k; vector SA[]; vector SB[]; int ST[]) {
+    int c = 0;
+    int n = len(SA);
+    for (int i = 0; i < n; i++) {
+        if (ST[i] != k) continue;
+        vector a = SA[i], b = SB[i];
+        if ((a.z > p.z) != (b.z > p.z)) { if (a.x + (p.z - a.z) * (b.x - a.x) / (b.z - a.z) > p.x) c = !c; }
+    }
+    return c;
+}
+function int in_region(vector p; int k; int tiers[]; vector SA[]; vector SB[]; int ST[]) {
+    if (!in_tier(p, k, SA, SB, ST)) return 0;
+    foreach (int j; tiers) { if (j > k && in_tier(p, j, SA, SB, ST)) return 0; }
+    return 1;
+}
+function float crossxz(vector a; vector b) { return a.x * b.z - a.z * b.x; }
+
+float QSTEP = max(chf("../QuantiseStep"), 0.0);
+float TOLP = 1e-5;          // two points are the same
+float EPS  = 1e-3;          // side test offset: features thinner than 2 mm are not resolved
+
+int nprim = nprimitives(0);
+if (nprim < 1) { error("AB Roof Regions needs at least one tier polygon on input 0."); return; }
+if (!hasprimattrib(0, "tier")) { error("AB Roof Regions: the input polygons need an integer primitive attribute 'tier' (0 = lowest)."); return; }
+if (!hasprimattrib(0, "tier_top")) { error("AB Roof Regions: the input polygons need a float primitive attribute 'tier_top' (the height of that tier's roof)."); return; }
+int has_role_v = hasvertexattrib(0, "edge_role"), has_role_p = haspointattrib(0, "edge_role");
+
+// ── gather every tier edge ───────────────────────────────────────────────────────────────────────────
+vector SA[], SB[];  int ST[], SP[], SE[];  string SROLE[];
+int tiers[];  float tops[];
+for (int pr = 0; pr < nprim; pr++) {
+    if (!primintrinsic(0, "closed", pr)) { error("AB Roof Regions: primitive %d is an open curve; every tier footprint must be a closed polygon.", pr); return; }
+    int k = prim(0, "tier", pr);
+    float top = prim(0, "tier_top", pr);
+    int at = find(tiers, k);
+    if (at < 0) { append(tiers, k); append(tops, top); }
+    else if (abs(tops[at] - top) > 1e-4) { error("AB Roof Regions: tier %d has two different tier_top values (%g and %g).", k, tops[at], top); return; }
+    int vtx[] = primvertices(0, pr);
+    int n = len(vtx);
+    if (n < 3) { error("AB Roof Regions: primitive %d has %d points; a footprint needs at least 3.", pr, n); return; }
+    vector P[];
+    foreach (int v; vtx) {
+        vector p = point(0, "P", vertexpoint(0, v));
+        if (QSTEP > 0) { p.x = rint(p.x / QSTEP) * QSTEP; p.z = rint(p.z / QSTEP) * QSTEP; }
+        p.y = 0;
+        append(P, p);
+    }
+    for (int i = 0; i < n; i++) {
+        if (distance(P[i], P[(i + 1) % n]) < TOLP) continue;        // zero-length edge: nothing to contribute
+        string role = "";
+        if (has_role_v) role = vertex(0, "edge_role", vtx[i]); else if (has_role_p) role = point(0, "edge_role", vertexpoint(0, vtx[i]));
+        append(SA, P[i]); append(SB, P[(i + 1) % n]); append(ST, k); append(SP, pr); append(SE, i); append(SROLE, role);
+    }
+}
+// tiers in ascending order, and each must be higher than the one below
+int order[] = argsort(tiers);
+int stiers[];  float stops[];
+foreach (int o; order) { append(stiers, tiers[o]); append(stops, tops[o]); }
+for (int i = 1; i < len(stiers); i++)
+    if (stops[i] <= stops[i - 1]) { error("AB Roof Regions: tier %d (tier_top %g) must be higher than tier %d (tier_top %g).", stiers[i], stops[i], stiers[i - 1], stops[i - 1]); return; }
+int nseg = len(SA);
+
+// an upper tier that hangs over the tier below is not roofed (roof plan Q14): say so.
+// Sampled at 9 places along every upper edge, just inside the upper tier.
+int overhang = 0;
+string overhang_msg = "";
+for (int i = 0; i < nseg && !overhang; i++) {
+    int ti = find(stiers, ST[i]);
+    if (ti < 1) continue;
+    vector d = normalize(SB[i] - SA[i]);
+    vector o = set(-d.z, 0, d.x);
+    for (int sidx = 1; sidx <= 9 && !overhang; sidx++) {
+        vector q = lerp(SA[i], SB[i], sidx / 10.0);
+        vector inside = in_tier(q + o * EPS, ST[i], SA, SB, ST) ? q + o * EPS : q - o * EPS;
+        if (!in_tier(inside, stiers[ti - 1], SA, SB, ST)) {
+            // a wrangle's own warning() stays inside the asset; the Error SOP after this node shows this text on it
+            overhang_msg = sprintf("Tier %d overhangs tier %d near (%g, %g). Overhangs are not roofed.", ST[i], stiers[ti - 1], q.x, q.z);
+            overhang = 1;
+        }
+    }
+}
+
+int region_id = 0;
+for (int tk = 0; tk < len(stiers); tk++) {
+    int k = stiers[tk];
+    // ── 1-3: cut the candidates and keep the pieces with the region on exactly one side ──────────────
+    vector KA[], KB[];  int KCLS[], KABUT[], KP[], KE[];  string KROLE[];
+    for (int pass = 0; pass < 2; pass++)                    // tier k's own edges first: Perimeter wins a tie
+        for (int i = 0; i < nseg; i++) {
+            if ((pass == 0) != (ST[i] == k) || ST[i] < k) continue;
+            vector a = SA[i], ab = SB[i] - SA[i];
+            float l2 = dot(ab, ab), tolu = TOLP / sqrt(l2);
+            float us[] = array(0.0, 1.0);
+            for (int j = 0; j < nseg; j++) {
+                if (j == i || ST[j] < k) continue;
+                vector c = SA[j], cd = SB[j] - SA[j];
+                for (int e = 0; e < 2; e++) {               // the other edge's ends lying on this one
+                    vector q = e ? SB[j] : SA[j];
+                    float u = dot(q - a, ab) / l2;
+                    if (u > tolu && u < 1 - tolu && distance(q, a + u * ab) < TOLP) append(us, u);
+                }
+                float den = crossxz(ab, cd);
+                if (abs(den) > 1e-12) {                     // a crossing
+                    float u = crossxz(c - a, cd) / den, v = crossxz(c - a, ab) / den;
+                    if (u > tolu && u < 1 - tolu && v > -1e-9 && v < 1 + 1e-9) append(us, u);
+                }
+            }
+            us = sort(us);
+            vector d = normalize(ab), o = set(-d.z, 0, d.x);
+            for (int s = 0; s + 1 < len(us); s++) {
+                if (us[s + 1] - us[s] <= tolu) continue;
+                vector p0 = a + us[s] * ab, p1 = a + us[s + 1] * ab;
+                if (QSTEP > 0) {
+                    p0.x = rint(p0.x / QSTEP) * QSTEP; p0.z = rint(p0.z / QSTEP) * QSTEP;
+                    p1.x = rint(p1.x / QSTEP) * QSTEP; p1.z = rint(p1.z / QSTEP) * QSTEP;
+                }
+                vector mid = (p0 + p1) / 2;
+                int in_mat = in_region(mid - o * EPS, k, stiers, SA, SB, ST);   // the material side of a -> b
+                int in_out = in_region(mid + o * EPS, k, stiers, SA, SB, ST);
+                if (in_mat == in_out) continue;
+                vector q0 = in_mat ? p0 : p1, q1 = in_mat ? p1 : p0;
+                int dup = 0;
+                for (int m = 0; m < len(KA) && !dup; m++) dup = distance(KA[m], q0) < TOLP && distance(KB[m], q1) < TOLP;
+                if (dup) continue;
+                int cls = ST[i] != k;
+                append(KA, q0); append(KB, q1); append(KCLS, cls); append(KABUT, cls ? ST[i] : -1);
+                append(KP, SP[i]); append(KE, SE[i]); append(KROLE, cls ? "" : SROLE[i]);
+            }
+        }
+    int nk = len(KA);
+    if (nk == 0) continue;                                  // this tier is completely covered by tiers above
+
+    // ── 4: chain into loops (rightmost turn where loops touch) ───────────────────────────────────────
+    int used[];  resize(used, nk);
+    int LSEG[];  int lstart[], llen[];
+    for (int k0 = 0; k0 < nk; k0++) {
+        if (used[k0]) continue;
+        int chain[];  int cur = k0;  int closed = 0;
+        for (int guard = 0; guard <= nk; guard++) {
+            used[cur] = 1;  append(chain, cur);
+            vector din = normalize(KB[cur] - KA[cur]);
+            int nxt = -1;  float bestc = 1e30;
+            for (int m = 0; m < nk; m++) {
+                if ((used[m] && m != k0) || distance(KA[m], KB[cur]) >= TOLP) continue;
+                float c = crossxz(din, normalize(KB[m] - KA[m]));
+                if (c < bestc) { bestc = c; nxt = m; }
+            }
+            if (nxt == k0) { closed = 1; break; }
+            if (nxt < 0) break;
+            cur = nxt;
+        }
+        if (!closed) { error("AB Roof Regions: tier %d's region does not close near (%g, %g). The tier footprints probably cross themselves.", k, KB[cur].x, KB[cur].z); return; }
+        append(lstart, len(LSEG)); append(llen, len(chain));
+        foreach (int c; chain) append(LSEG, c);
+    }
+
+    // ── merge straight runs of the same kind; canonical start; area ──────────────────────────────────
+    vector MP[];  int MCLS[], MABUT[], MKP[], MKE[];  string MROLE[];      // per merged edge, flattened
+    int mstart[], mlen[];  float marea2[];
+    for (int L = 0; L < len(lstart); L++) {
+        int s = lstart[L], m = llen[L];
+        int r = 0;                                          // rotate so we do not start in the middle of a run
+        for (; r < m; r++) {
+            int e0 = LSEG[s + (r - 1 + m) % m], e1 = LSEG[s + r];
+            int same = KCLS[e0] == KCLS[e1] && KABUT[e0] == KABUT[e1] && KROLE[e0] == KROLE[e1]
+                       && abs(crossxz(normalize(KB[e0] - KA[e0]), normalize(KB[e1] - KA[e1]))) < 1e-6;
+            if (!same) break;
+        }
+        if (r == m) { error("AB Roof Regions: tier %d produced a region with no corners.", k); return; }
+        vector P[];  int C[], AB_[], PP[], PE[];  string R[];
+        for (int i = 0; i < m; i++) {
+            int e1 = LSEG[s + (r + i) % m];
+            int np_ = len(P);
+            if (np_ > 0) {
+                int e0 = LSEG[s + (r + i - 1) % m];
+                int same = KCLS[e0] == KCLS[e1] && KABUT[e0] == KABUT[e1] && KROLE[e0] == KROLE[e1]
+                           && abs(crossxz(normalize(KB[e0] - KA[e0]), normalize(KB[e1] - KA[e1]))) < 1e-6;
+                if (same) continue;
+            }
+            append(P, KA[e1]); append(C, KCLS[e1]); append(AB_, KABUT[e1]); append(PP, KP[e1]); append(PE, KE[e1]); append(R, KROLE[e1]);
+        }
+        int n = len(P);
+        if (n < 3) { error("AB Roof Regions: tier %d produced a region with fewer than 3 corners.", k); return; }
+        float a2 = 0;
+        vector lo = P[0];
+        for (int i = 0; i < n; i++) { vector a = P[i], b = P[(i + 1) % n]; a2 += a.x * b.z - b.x * a.z; lo.x = min(lo.x, a.x); lo.z = min(lo.z, a.z); }
+        int st = 0;  float best = 1e30;
+        for (int i = 0; i < n; i++) {
+            float dd = (P[i].x - lo.x) * (P[i].x - lo.x) + (P[i].z - lo.z) * (P[i].z - lo.z);
+            if (dd < best - 1e-9 || (abs(dd - best) <= 1e-9 && (P[i].x < P[st].x - 1e-9 || (abs(P[i].x - P[st].x) <= 1e-9 && P[i].z < P[st].z)))) { best = dd; st = i; }
+        }
+        append(mstart, len(MP)); append(mlen, n); append(marea2, a2);
+        for (int i = 0; i < n; i++) {
+            int q = (st + i) % n;
+            append(MP, P[q]); append(MCLS, C[q]); append(MABUT, AB_[q]); append(MKP, PP[q]); append(MKE, PE[q]); append(MROLE, R[q]);
+        }
+    }
+
+    // ── regions: outers ordered by start vertex (x, then z); each hole joins the smallest outer round it ──
+    int outers[], holes[];
+    for (int L = 0; L < len(mstart); L++) { if (marea2[L] < 0) append(outers, L); else append(holes, L); }
+    int sorted_outers[];
+    while (len(outers) > 0) {
+        int bi = 0;
+        for (int c = 1; c < len(outers); c++) {
+            vector a = MP[mstart[outers[c]]], b = MP[mstart[outers[bi]]];
+            if (a.x < b.x - 1e-9 || (abs(a.x - b.x) <= 1e-9 && a.z < b.z - 1e-9)) bi = c;
+        }
+        append(sorted_outers, outers[bi]);  removeindex(outers, bi);
+    }
+    int hole_of[];
+    foreach (int h; holes) {
+        vector d = normalize(MP[mstart[h] + 1] - MP[mstart[h]]);
+        vector q = (MP[mstart[h]] + MP[mstart[h] + 1]) / 2 - set(-d.z, 0, d.x) * EPS;    // just inside the material
+        int owner = -1;  float owner_a = 1e30;
+        foreach (int o; sorted_outers) {
+            int inside = 0;
+            for (int i = 0; i < mlen[o]; i++) {
+                vector a = MP[mstart[o] + i], b = MP[mstart[o] + (i + 1) % mlen[o]];
+                if ((a.z > q.z) != (b.z > q.z)) { if (a.x + (q.z - a.z) * (b.x - a.x) / (b.z - a.z) > q.x) inside = !inside; }
+            }
+            if (inside && -marea2[o] < owner_a) { owner = o; owner_a = -marea2[o]; }
+        }
+        if (owner < 0) { error("AB Roof Regions: internal: a hole in tier %d has no outline round it.", k); return; }
+        append(hole_of, owner);
+    }
+    foreach (int o; sorted_outers) {
+        int loops[] = array(o);
+        float area2 = marea2[o];
+        for (int h = 0; h < len(holes); h++) if (hole_of[h] == o) { append(loops, holes[h]); area2 += marea2[holes[h]]; }
+        foreach (int L; loops) {
+            int pts[];
+            for (int i = 0; i < mlen[L]; i++) append(pts, addpoint(0, set(MP[mstart[L] + i].x, stops[tk], MP[mstart[L] + i].z)));
+            int pr = addprim(0, "poly", pts);
+            setprimattrib(0, "region_id", pr, region_id);
+            setprimattrib(0, "tier", pr, k);
+            setprimattrib(0, "roof_y", pr, stops[tk]);
+            setprimattrib(0, "region_area", pr, -area2 / 2.0);
+            setprimattrib(0, "hole_count", pr, len(loops) - 1);
+            setprimattrib(0, "loop_is_hole", pr, L != o);
+            for (int i = 0; i < mlen[L]; i++) {
+                int q = mstart[L] + i;
+                setvertexattrib(0, "edge_role", pr, i, MROLE[q]);
+                setvertexattrib(0, "region_edge", pr, i, MCLS[q] ? "Abutment" : "Perimeter");
+                setvertexattrib(0, "abut_tier", pr, i, MABUT[q]);
+                setvertexattrib(0, "tier_prim", pr, i, MKP[q]);
+                setvertexattrib(0, "tier_edge", pr, i, MKE[q]);
+            }
+        }
+        region_id++;
+    }
+}
+// remove the input tier polygons (a detail wrangle starts from a copy of input 0)
+for (int pr = 0; pr < nprim; pr++) removeprim(0, pr, 1);
+setdetailattrib(0, "region_count", region_id);
+setdetailattrib(0, "overhang_warning", overhang_msg);

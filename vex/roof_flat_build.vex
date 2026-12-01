@@ -8,6 +8,7 @@
 //   parapet   outer face, inner face, top, and an end cap wherever the neighbouring edge has no parapet
 //   roofedge  the outline edges, classed Parapet / Eave / Abutment
 //   deckedge  the deck boundary, classed Parapet / PartyWall / Open / Abutment
+// AB Roof runs this wrangle once per region (for-each over region_id), so everything here is ONE roof.
 //
 // THE DECK is the outline with every edge moved inward by ITS OWN distance: the parapet thickness where the
 // edge carries a parapet, 0 where it does not (no parapet, or an abutment against a wall above). Two
@@ -16,13 +17,14 @@
 //
 // Houdini's polygon normal is cross(p2 - p0, p1 - p0): a house-wound loop faces DOWN, so the deck is reversed.
 
-function int addquad(vector a; vector b; vector c; vector d; vector want; int src) {
+function int addquad(vector a; vector b; vector c; vector d; vector want; int src; int RID) {
     vector n = cross(c - a, b - a);
     int p0 = addpoint(0, a), p1 = addpoint(0, b), p2 = addpoint(0, c), p3 = addpoint(0, d);
     int pr = -1;
     if (dot(n, want) >= 0) pr = addprim(0, "poly", p0, p1, p2, p3);
     else                   pr = addprim(0, "poly", p3, p2, p1, p0);
     setprimattrib(0, "ab_stream", pr, "parapet");
+    setprimattrib(0, "region_id", pr, RID);
     setprimattrib(0, "src_edge", pr, src);
     return pr;
 }
@@ -81,6 +83,16 @@ for (int k = 0; k < np; k++) {
     append(SRC, ei); append(LOOP, li);
 }
 float roof_y = A[0].y;
+// one region per cook (AB Roof runs this once per region_id). Bare outlines have no region data: region 0.
+int RID  = hasprimattrib(0, "region_id") ? prim(0, "region_id", eprim[0]) : 0;
+int TIER = hasprimattrib(0, "tier") ? prim(0, "tier", eprim[0]) : 0;
+int tier_above = -1;
+if (hasprimattrib(0, "abut_tier"))
+    for (int k = 0; k < np; k++) {
+        if (!ABUT[k]) continue;
+        int t = prim(0, "abut_tier", eprim[k]);
+        if (t >= 0 && (tier_above < 0 || t < tier_above)) tier_above = t;
+    }
 
 // ── inset: where each edge's deck line starts (SA) and ends (EB) ─────────────────────────────────────
 vector SA[], EB[];  resize(SA, np);  resize(EB, np);
@@ -127,6 +139,7 @@ for (int l = 0; l < nloop; l++) {
         int pr = addprim(0, "polyline", addpoint(0, SA[k]), addpoint(0, EB[k]));
         string cls = ABUT[k] ? "Abutment" : (PAR[k] ? (ROLE[k] == "Party" ? "PartyWall" : "Parapet") : "Open");
         setprimattrib(0, "ab_stream", pr, "deckedge");
+        setprimattrib(0, "region_id", pr, RID);
         setprimattrib(0, "deck_edge", pr, cls);
         setprimattrib(0, "edge_role", pr, ROLE[k]);
         setprimattrib(0, "edge_out", pr, OUT[k]);
@@ -142,6 +155,7 @@ for (int l = 0; l < nloop; l++) {
             append(GA, EB[k]); append(GB, SA[kn]); append(GN, -jout);
             int jp = addprim(0, "polyline", addpoint(0, EB[k]), addpoint(0, SA[kn]));
             setprimattrib(0, "ab_stream", jp, "deckedge");
+            setprimattrib(0, "region_id", jp, RID);
             setprimattrib(0, "deck_edge", jp, ROLE[own] == "Party" ? "PartyWall" : "Parapet");
             setprimattrib(0, "edge_role", jp, ROLE[own]);
             setprimattrib(0, "edge_out", jp, jout);
@@ -158,6 +172,7 @@ for (int l = 0; l < nloop; l++) {
     int dp = addprim(0, "poly", rp);
     append(deckprims, dp);
     setprimattrib(0, "ab_stream", dp, "deck");
+    setprimattrib(0, "region_id", dp, RID);
     setprimattrib(0, "src_edge", dp, -1);
     setprimattrib(0, "loop_id", dp, l);
 }
@@ -204,6 +219,7 @@ for (int l = 0; l < nloop; l++) {
         int k = s + i, kp = s + (i - 1 + m) % m, kn = s + (i + 1) % m;
         int ep = addprim(0, "polyline", addpoint(0, A[k]), addpoint(0, B[k]));
         setprimattrib(0, "ab_stream", ep, "roofedge");
+        setprimattrib(0, "region_id", ep, RID);
         setprimattrib(0, "roof_edge", ep, PAR[k] ? "Parapet" : (ABUT[k] ? "Abutment" : "Eave"));
         setprimattrib(0, "edge_role", ep, ROLE[k]);
         setprimattrib(0, "edge_out", ep, OUT[k]);
@@ -213,11 +229,11 @@ for (int l = 0; l < nloop; l++) {
         setprimattrib(0, "src_edge", ep, SRC[k]);
         setprimattrib(0, "loop_id", ep, LOOP[k]);
         if (!PAR[k]) continue;
-        addquad(A[k], B[k], B[k] + up, A[k] + up, OUT[k], SRC[k]);                 // outer face
-        addquad(SA[k], EB[k], EB[k] + up, SA[k] + up, -OUT[k], SRC[k]);            // inner face
-        addquad(A[k] + up, B[k] + up, EB[k] + up, SA[k] + up, {0, 1, 0}, SRC[k]);  // top
-        if (!PAR[kp]) addquad(A[k], SA[k], SA[k] + up, A[k] + up, -DIR[k], SRC[k]);    // start cap
-        if (!PAR[kn]) addquad(B[k], EB[k], EB[k] + up, B[k] + up, DIR[k], SRC[k]);     // end cap
+        addquad(A[k], B[k], B[k] + up, A[k] + up, OUT[k], SRC[k], RID);                 // outer face
+        addquad(SA[k], EB[k], EB[k] + up, SA[k] + up, -OUT[k], SRC[k], RID);            // inner face
+        addquad(A[k] + up, B[k] + up, EB[k] + up, SA[k] + up, {0, 1, 0}, SRC[k], RID);  // top
+        if (!PAR[kp]) addquad(A[k], SA[k], SA[k] + up, A[k] + up, -DIR[k], SRC[k], RID);    // start cap
+        if (!PAR[kn]) addquad(B[k], EB[k], EB[k] + up, B[k] + up, DIR[k], SRC[k], RID);     // end cap
     }
 }
 
@@ -268,9 +284,9 @@ if (ng <= 160) {
 // ── the dressing contract (roof_build_plan_v001.md 2.7): every deck face carries these ──────────────
 // Written here, not downstream, so every stream leaves this node with the same attribute set.
 foreach (int dp; deckprims) {
-    setprimattrib(0, "region_id", dp, 0);
-    setprimattrib(0, "tier", dp, 0);
-    setprimattrib(0, "tier_above", dp, -1);
+    setprimattrib(0, "region_id", dp, RID);
+    setprimattrib(0, "tier", dp, TIER);
+    setprimattrib(0, "tier_above", dp, tier_above);
     setprimattrib(0, "is_terrace", dp, has_abut);
     setprimattrib(0, "is_ledge", dp, 0);
     setprimattrib(0, "deck_y", dp, roof_y);
@@ -282,6 +298,3 @@ foreach (int dp; deckprims) {
 
 // remove the classified input edges (a detail wrangle starts from a copy of input 0)
 for (int pr = 0; pr < np; pr++) removeprim(0, pr, 1);
-
-setdetailattrib(0, "roof_contract_version", 1);
-setdetailattrib(0, "deck_area_total", deck_area);

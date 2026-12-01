@@ -84,8 +84,14 @@ soptoolutils.genericTool(kwargs, '$HDA_NAME')]]></script>
 </shelfDocument>
 """
 
-SURFACE_ATTRS = r'''i@region_id = 0;
-i@band = 0;
+DECK_TOTALS = r'''// the contract's detail attributes, after every region has been built
+float total = 0;
+foreach (int pr; expandprimgroup(0, "Deck")) { float a = prim(0, "usable_area", pr); total += a; }
+setdetailattrib(0, "roof_contract_version", 1);
+setdetailattrib(0, "deck_area_total", total);
+'''
+
+SURFACE_ATTRS = r'''i@band = 0;
 f@pitch_deg = 0;
 s@roof_form = "Flat";
 '''
@@ -110,7 +116,7 @@ def build():
 
     def mk(kind, name, x, y, *inputs):
         n = sub.createNode(kind, name)
-        n.setPosition(hou.Vector2(x, y))            # 2 x 1 grid, placed by hand: never auto-layout
+        n.setPosition(hou.Vector2(x, y if (y > -5 or kind in ("block_begin", "block_end") or name == "build") else y - 3))   # 2 x 1 grid, by hand: never auto-layout
         for i, src in enumerate(inputs):
             n.setInput(i, src)
         return n
@@ -121,8 +127,18 @@ def build():
     classify.parm("QuantiseStep").setExpression('ch("../QuantiseStep")')
     sw = mk("switch", "already_classified", 0, -2, classify, IN)
     sw.parm("input").setExpression('hasprimattrib(opinputpath("..", 0), "edge_out") && hasprimattrib(opinputpath("..", 0), "edge_index")')
-    bw = mk("attribwrangle", "build", 0, -3, sw)
+    # one roof per region: RoofRegions sends several (region_id); a bare outline is region 0
+    ens = mk("attribwrangle", "ensure_region", 0, -3, sw)
+    ens.parm("class").set("primitive"); ens.parm("snippet").set("i@region_id = i@region_id;   // creates it (0) when absent")
+    fb = mk("block_begin", "foreach_region_begin", 0, -4, ens)
+    fb.parm("method").set("piece"); fb.parm("blockpath").set("../foreach_region_end")
+    bw = mk("attribwrangle", "build", 0, -5, fb)
     bw.parm("class").set(0); bw.parm("snippet").set(VEX)
+    fe = mk("block_end", "foreach_region_end", 0, -6, bw)
+    fe.parm("itermethod").set("pieces"); fe.parm("method").set("merge"); fe.parm("class").set("primitive")
+    fe.parm("useattrib").set(1); fe.parm("attrib").set("region_id")
+    fe.parm("blockpath").set("../foreach_region_begin"); fe.parm("templatepath").set("../foreach_region_begin")
+    bw = fe                                             # the streams read the merged result
 
     def stream(name, x):
         b = mk("blast", "stream_" + name, x, -5, bw)
@@ -147,7 +163,7 @@ def build():
     # out 1: classified outline edges
     c1 = mk("attribdelete", "clean_edges", 2, -13, s_redge)
     c1.parm("negate").set(1)
-    c1.parm("primdel").set("roof_edge edge_role edge_out edge_length parapet_height parapet_thickness src_edge loop_id")
+    c1.parm("primdel").set("region_id roof_edge edge_role edge_out edge_length parapet_height parapet_thickness src_edge loop_id")
     o1n = mk("null", "OUT_RoofEdges", 2, -14, c1); style_null(o1n)
     o1 = mk("output", "output1", 2, -15, o1n); o1.parm("outputidx").set(1)
 
@@ -155,7 +171,9 @@ def build():
     g_deck = mk("groupcreate", "Deck", 6, -9, hole); g_deck.parm("groupname").set("$OS")
     g_edge = mk("groupcreate", "DeckEdge", 8, -9, s_dedge); g_edge.parm("groupname").set("$OS")
     m2 = mk("merge", "merge_decks", 8, -10, g_deck, g_edge)
-    c2 = mk("attribdelete", "clean_decks", 8, -13, m2)
+    tot = mk("attribwrangle", "deck_totals", 8, -11, m2)
+    tot.parm("class").set(0); tot.parm("snippet").set(DECK_TOTALS)
+    c2 = mk("attribdelete", "clean_decks", 8, -13, tot)
     c2.parm("negate").set(1)
     c2.parm("primdel").set("region_id tier tier_above is_terrace is_ledge deck_y usable_area deck_axis max_clearance "
                            "roof_form deck_edge edge_role edge_out edge_height edge_length src_edge loop_id")
