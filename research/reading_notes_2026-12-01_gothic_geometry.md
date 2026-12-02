@@ -1,4 +1,4 @@
-# Reading notes: five papers on Gothic geometry
+# Reading notes: six papers on Gothic geometry
 
 **Date read:** 2026-12-01. **Sources:** `U:/Research/GothicArchitecture/` (five PDFs, 55 pages, all read in full
 except Bork's endnotes and reference list).
@@ -15,6 +15,7 @@ application to the tools; `[recalled]` = from memory, not from these papers, so 
 | `inglis_kaplan_2012_b.pdf` | T. Inglis and C. Kaplan, "Circle patterns in Gothic architecture", *Bridges 2012*, pp. 133–140 | Conference paper, computer science | **High** for tracery |
 | `vol62_no2_8.pdf` | S. Ren, "Mathematical formulation of the basic arch structures of Gothic architecture", *Parabola* 62(2), 2026, 15 pp. | School mathematics magazine; the author is a high-school student | Low authority, but clean formulas |
 | `bridges2005-385.pdf` | J. Barrallo and S. Sanchez-Beitia, "Mathematical Models of Gothic Structures", *Bridges 2005*, 8 pp. | Conference paper, structural restoration | Low for generation |
+| `Huerta_Art_001.pdf` | S. Huerta, "Geometry and equilibrium: The gothic theory of structural design", *The Structural Engineer*, 17 January 2006, pp. 23–28 (James Sutherland History Lecture) | Lecture paper by a structures professor (Madrid); scanned, OCR text | **High** for sizing rules (added later the same day, §7) |
 
 ---
 
@@ -214,3 +215,88 @@ is poor, the scans are a better source than the theory.
   masters' booklets including Lechler's *Unterweisungen*. German.
 - F. Toker, "Gothic Architecture by Remote Control: An Illustrated Building Contract of 1340", *Art Bulletin* 67
   (1985): 67–95: the source of "pseudo-modular".
+
+---
+
+## 7. Huerta 2006: the masters' sizing rules (added 2026-12-01, evening)
+
+Read in full from the OCR text (6 pages). The formulas are images and came through the OCR damaged, so each one below
+is rebuilt from the paper's own worked examples and marked. The figures were not read as images.
+
+### 7.1 The thesis `[read]`
+Gothic masters had no statics but did have a theory: rules of geometry that record stable shapes. Most rules are
+**proportional** (a part is a fraction of the span, at any size). Huerta argues this is correct for masonry, because
+masonry fails by losing balance, not by crushing, and balance depends on shape, not size. One late-Gothic Spanish
+master, Rodrigo Gil de Hontanon (treatise c. 1544–1554), wrote **non-proportional** rules, where parts get relatively
+slimmer as the building grows. Huerta argues these are a finer fit, not errors.
+
+### 7.2 Proportional rules, as fractions of the span s `[read]`
+| Part | Rule | Source named by Huerta |
+|---|---|---|
+| Wall thickness t | s/10 | German masters' booklets (Lechler and two others, 15th c.) |
+| Buttress depth | 3 t = s/3.33 at the base; breadth = t; steps back with height | same |
+| Cross (diagonal) rib depth | t/3 = s/30; width = half the depth | Lechler |
+| Transverse arch | one third larger than the cross rib (he writes "s/22 nearly"; 30 ÷ 4/3 = 22.5) | Lechler |
+| Tower wall thickness | height/20 | two of the booklets; Durer 1525 uses it (300 ft tower, 15 ft wall) |
+| Tower counterfort | depth = wall thickness, breadth = 2/3 of it | same |
+| Rib depths (Rodrigo Gil) | transverse s/20, diagonal s/24, tierceron s/28, wall rib s/30; for a rectangular bay s = mean of the two sides | Rodrigo Gil |
+| Safe semicircular arch ring | thickness = s/18 (Huerta's own modern example) | Huerta |
+| Buttress outer face | mean slope about 1:20 | Ungewitter 1890 |
+
+Alberti's Renaissance tower rule is thicker than the Gothic one; the OCR reads 1/16 in the text and 1/15 in a figure
+label, so the exact fraction is **unread**.
+
+### 7.3 Two geometric buttress rules `[read]`; consequence `[mine]`
+- **Rule 1** (Derand 1643; Martinez de Aranda c. 1590). Divide the transverse arch's curve into three equal parts.
+  Drop a perpendicular from the first division point to the springing line. Its distance from the springing is the
+  buttress thickness.
+- **Rule 2** (Hernan Ruiz, 16th c.; Ungewitter 1859). Draw half the arch with its thickness. Draw the chord of the
+  half arch, then a parallel line touching the outer curve. Where that line meets the springing line gives the
+  buttress thickness.
+- `[mine]` For a semicircular arch Rule 1 gives exactly s/4 (the division point is at 60 degrees; 1 − cos 60 = 1/2
+  of the radius). A pointed arch gives less, a flattened arch more. So the rule turns the arch shape straight into a
+  buttress size, which is how thrust really behaves. It pairs with the one-parameter pointed arch in §6.2.
+
+### 7.4 Rodrigo Gil's arithmetic rules `[read]`; formulas `[rebuilt from his examples, arithmetic checked]`
+All work only in Castilian feet (0.28 m); they are not unit-free.
+- **Pier diameter** d = half the square root of (bay width + bay length + pier height). His example: 40 + 30 + 40 =
+  110, root 10.49, d = 5.24 ft. Huerta reports a perfect match at the church of Villacastin.
+- **Buttress.** Add the lengths of the half-ribs that land on the buttress; take off one third; add the buttress
+  height; take the square root. One third of the root is the breadth, two thirds the depth (wall included), measured
+  at the vault springing.
+- **Tower wall** t = half the square root of the height. Checks: 120 ft gives 5.48 (he built 5); Segovia cathedral
+  tower, 322 ft, gives 8.97 ft = 2.5 m against 2.8 m built, where the h/20 rule would ask for 4.5 m.
+- **Tower counterfort** and **keystone weight** formulas: **unread** (OCR lost them). The keystone rule subtracts the
+  ribs "that are sustained" from those "that sustain".
+- Why non-proportional is right `[read]`: late Spanish vault webs have a fixed minimum thickness, so vault weight
+  grows with the square of size while buttress weight grows with the cube; and wind on a tower grows with area while
+  its weight grows with volume.
+
+### 7.5 Construction order of a rib vault `[read]`
+Platform at the springing; draw the vault plan on it; set the keystones on timber posts; build centring between
+keystones; build the ribs; fill the webs from the edges inward. The heavy central keystone holds the rib skeleton down
+while the webs load its haunches.
+
+### 7.6 What this adds for the tools `[mine]`
+- It fills two gaps listed in §6.4: **buttress size** and **rib sizes**. With §1.3 (heights from the plan) a church
+  bay could be sized end to end from one number, the span: wall, buttress depth and breadth, pier, rib sections,
+  tower wall.
+- These are thicknesses, not shapes. Buttress steps, pinnacles and rib moulding profiles still need other sources.
+- The data shape is the catalog pattern again: a small table of "part, fraction of span, source", with the rule set
+  (German proportional, Spanish arithmetic) as a menu. Like the pitch trap in the standards book, the Spanish rules
+  need a unit column: they are only valid in Castilian feet.
+- The vault construction order is a ready build order for a vault generator: plan on a plane, keystones as points
+  lifted to height, ribs as arcs between points, webs as skins between ribs. That is the skeleton-then-sweep pattern
+  the library already uses.
+- **Caution.** These are rules for churches with stone vaults. They say nothing about city buildings, and one
+  lecture paper is a summary; Huerta's 2004 book and Sanabria 1982 are the full treatments.
+
+### 7.7 Follow-up reading cited here
+- S. Huerta, *Arcos, bovedas y cupulas* (Instituto Juan de Herrera, Madrid, 2004). Spanish; the author has made it
+  freely available `[recalled]`.
+- S. L. Sanabria, "The mechanisation of design in the 16th century: the structural formulae of Rodrigo Gil de
+  Hontanon", *J. Soc. Architectural Historians* 41 (1982): 281–293. USC.
+- J. Heyman, *The Stone Skeleton* (Cambridge, 1995). Book; USC.
+- L. R. Shelby and R. Mark, "Late gothic structural design in the 'Instructions' of Lorenz Lechler", *Architectura* 9
+  (1979): 113–131.
+
