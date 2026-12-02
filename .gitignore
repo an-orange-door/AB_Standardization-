@@ -25,3 +25,7 @@ release_audit_2026-11/extract/
 legacy_backup/drive_listing_raw.json
 legacy_backup/drive_only_files_v001.csv
 legacy_site_content/text/
+
+# Python bytecode, regenerable
+__pycache__/
+*.pyc
