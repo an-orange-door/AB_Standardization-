@@ -1,0 +1,620 @@
+{
+ "cases": {
+  "CurveStyle=1 colStyle=0": {
+   "npoints": 68,
+   "prims": [
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ]
+   ],
+   "bbox_min": [
+    -3.0,
+    0.0,
+    -3.0
+   ],
+   "bbox_max": [
+    3.0,
+    0.0,
+    3.0
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "CurveStyle=1 colStyle=1": {
+   "npoints": 68,
+   "prims": [
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ]
+   ],
+   "bbox_min": [
+    -3.0,
+    0.0,
+    -3.0
+   ],
+   "bbox_max": [
+    3.0,
+    0.0,
+    3.0
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "CurveStyle=0 MoldingStyle=0": {
+   "npoints": 122,
+   "prims": [
+    [
+     "Polygon",
+     122,
+     true
+    ]
+   ],
+   "bbox_min": [
+    -1.57841,
+    0.0,
+    -0.58208
+   ],
+   "bbox_max": [
+    0.0,
+    0.0,
+    0.58208
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "CurveStyle=0 MoldingStyle=1": {
+   "npoints": 48,
+   "prims": [
+    [
+     "NURBSCurve",
+     48,
+     true
+    ]
+   ],
+   "bbox_min": [
+    -0.24,
+    0.0,
+    -0.23
+   ],
+   "bbox_max": [
+    0.0,
+    0.0,
+    0.23
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "node CreateColumnCurves": {
+   "npoints": 68,
+   "prims": [
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ]
+   ],
+   "bbox_min": [
+    -3.0,
+    -3.0,
+    0.0
+   ],
+   "bbox_max": [
+    3.0,
+    3.0,
+    0.0
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "node CreateColumnCurves/CreateColumnCurve_01": {
+   "npoints": 100,
+   "prims": [
+    [
+     "NURBSCurve",
+     3,
+     false
+    ],
+    [
+     "NURBSCurve",
+     14,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     14,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     14,
+     false
+    ],
+    [
+     "NURBSCurve",
+     4,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ]
+   ],
+   "bbox_min": [
+    -0.5,
+    -0.5,
+    0.0
+   ],
+   "bbox_max": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "prim_groups": [
+    "col_curve_inside",
+    "col_curve_outside"
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  "node CreateColumnCurves/CreateColumnCurve_02": {
+   "npoints": 141,
+   "prims": [
+    [
+     "Polygon",
+     81,
+     false
+    ],
+    [
+     "Polygon",
+     52,
+     true
+    ],
+    [
+     "Polygon",
+     8,
+     true
+    ]
+   ],
+   "bbox_min": [
+    -0.5,
+    -0.5,
+    0.0
+   ],
+   "bbox_max": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "prim_groups": [
+    "base1",
+    "base2",
+    "main_col_curve"
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  "node CreateColumnCurves/CreateColumnCurve_03": {
+   "npoints": 68,
+   "prims": [
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ]
+   ],
+   "bbox_min": [
+    -3.0,
+    -3.0,
+    0.0
+   ],
+   "bbox_max": [
+    3.0,
+    3.0,
+    0.0
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "node CreateColumnCurves/OUT": {
+   "npoints": 141,
+   "prims": [
+    [
+     "Polygon",
+     81,
+     false
+    ],
+    [
+     "Polygon",
+     52,
+     true
+    ],
+    [
+     "Polygon",
+     8,
+     true
+    ]
+   ],
+   "bbox_min": [
+    -0.5,
+    -0.5,
+    0.0
+   ],
+   "bbox_max": [
+    0.5,
+    0.5,
+    0.0
+   ],
+   "prim_groups": [
+    "base1",
+    "base2",
+    "main_col_curve"
+   ],
+   "errors": [],
+   "warnings": []
+  },
+  "node ColumnsOut": {
+   "npoints": 68,
+   "prims": [
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ],
+    [
+     "NURBSCurve",
+     17,
+     false
+    ]
+   ],
+   "bbox_min": [
+    -3.0,
+    -3.0,
+    0.0
+   ],
+   "bbox_max": [
+    3.0,
+    3.0,
+    0.0
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "node CreateDoorTrim": {
+   "npoints": 48,
+   "prims": [
+    [
+     "NURBSCurve",
+     48,
+     true
+    ]
+   ],
+   "bbox_min": [
+    -0.24,
+    -0.23,
+    0.0
+   ],
+   "bbox_max": [
+    0.0,
+    0.23,
+    0.0
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  },
+  "node DoorTrimOut": {
+   "npoints": 48,
+   "prims": [
+    [
+     "NURBSCurve",
+     48,
+     true
+    ]
+   ],
+   "bbox_min": [
+    -0.24,
+    -0.23,
+    0.0
+   ],
+   "bbox_max": [
+    0.0,
+    0.23,
+    0.0
+   ],
+   "prim_groups": [],
+   "errors": [],
+   "warnings": []
+  }
+ },
+ "col03_nodes": [
+  [
+   "circle1",
+   "circle",
+   [],
+   {
+    "type": "nurbs",
+    "reverse": "off",
+    "order": "2",
+    "arc": "openarc",
+    "endangle": "180"
+   }
+  ],
+  [
+   "add1",
+   "add",
+   [],
+   {
+    "pt1x": "1",
+    "pt2x": "1",
+    "pt2y": "-1"
+   }
+  ],
+  [
+   "convert1",
+   "convert",
+   [
+    "circle1"
+   ],
+   {
+    "divu": "0",
+    "divv": "0"
+   }
+  ],
+  [
+   "grouprange1",
+   "grouprange",
+   [
+    "convert1"
+   ],
+   {
+    "groupname1": "start",
+    "grouptype1": "points",
+    "start1": "1",
+    "invert1": "on"
+   }
+  ],
+  [
+   "grouprange2",
+   "grouprange",
+   [
+    "grouprange1"
+   ],
+   {
+    "groupname1": "end",
+    "grouptype1": "points",
+    "end1": "1",
+    "invert1": "on"
+   }
+  ],
+  [
+   "copytopoints1",
+   "copytopoints::2.0",
+   [
+    "add1",
+    "grouprange2"
+   ],
+   {
+    "targetgroup": "start",
+    "idattrib": "variant",
+    "applyattribs1": "*,^v,^Alpha,^N,^up,^pscale,^scale,^orient,^rot,^pivot,^trans,^transform",
+    "applymethod2": "mult",
+    "applyattribs2": "Alpha",
+    "applymethod3": "add",
+    "applyattribs3": "v"
+   }
+  ],
+  [
+   "copytopoints2",
+   "copytopoints::2.0",
+   [
+    "transform1",
+    "grouprange2"
+   ],
+   {
+    "targetgroup": "end",
+    "idattrib": "variant",
+    "applyattribs1": "*,^v,^Alpha,^N,^up,^pscale,^scale,^orient,^rot,^pivot,^trans,^transform",
+    "applymethod2": "mult",
+    "applyattribs2": "Alpha",
+    "applymethod3": "add",
+    "applyattribs3": "v"
+   }
+  ],
+  [
+   "transform1",
+   "xform",
+   [
+    "add1"
+   ],
+   {
+    "ry": "180"
+   }
+  ],
+  [
+   "merge1",
+   "merge",
+   [
+    "copytopoints1",
+    "grouprange2",
+    "copytopoints2"
+   ],
+   {}
+  ],
+  [
+   "convert2",
+   "convert",
+   [
+    "merge1"
+   ],
+   {
+    "totype": "nurbCurve",
+    "divu": "0",
+    "divv": "0",
+    "orderu": "2"
+   }
+  ],
+  [
+   "join1",
+   "join",
+   [
+    "convert2"
+   ],
+   {}
+  ],
+  [
+   "transform2",
+   "xform",
+   [
+    "join1"
+   ],
+   {
+    "ty": "-$YMIN"
+   }
+  ],
+  [
+   "transform3",
+   "xform",
+   [
+    "MAIN_CURVE_OUT"
+   ],
+   {
+    "ty": "bbox(\"../MAIN_CURVE_OUT\", D_YSIZE)/2"
+   }
+  ],
+  [
+   "MAIN_CURVE_OUT",
+   "null",
+   [
+    "transform2"
+   ],
+   {}
+  ],
+  [
+   "copy1",
+   "copyxform",
+   [
+    "transform3"
+   ],
+   {
+    "ncy": "4",
+    "rz": "90"
+   }
+  ],
+  [
+   "output0",
+   "output",
+   [
+    "copy1"
+   ],
+   {
+    "outputidx": "0"
+   }
+  ]
+ ],
+ "consumers": {
+  "ColumnsOut": [
+   [
+    "object_merge5",
+    "object_merge"
+   ]
+  ],
+  "DoorTrimOut": [
+   [
+    "MoldingIn",
+    "object_merge"
+   ]
+  ]
+ }
+}
