@@ -21,3 +21,10 @@ Open points:
 - Sizes 2 to 3 have no OS&Y gate valve data here (the manufacturer's sheet starts at 4 in).
 - One manufacturer. Other makers' heights will differ by a few per cent.
 - The current edition of ASME B16.1 is later than the 1998 edition the secondary sources cite.
+
+## Added 2026-12-01 evening
+- `book_gate_valve_envelope.csv`: the handbook gate valve table (printed p.444, fig. 13.44), all ten sizes. Column
+  letters have no key on the page; meanings inferred and cross-checked (see `valve_book_compare.py`). Fills 2 to 3 inch.
+- `pipe_sizes.csv`: steel outside and standard inside diameter (handbook printed p.134, fig. 7.20); ductile iron
+  outside diameter (AWWA C151 as tabulated on the web; the standard itself not read).
+- Notes: `research/ags/extract_pipes_valves_v001.md`.
